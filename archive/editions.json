@@ -1,7 +1,17 @@
 {
  "source": "https://buttondown.com/ramosdisis/archive/",
- "count": 249,
+ "count": 250,
  "editions": [
+  {
+   "num": 252,
+   "title": "Confiança no fornecedor de IA vira o tema do dia",
+   "url": "https://buttondown.com/ramosdisis/archive/aya-252-confianca-no-fornecedor-de-ia-vira-o-tema/",
+   "date": "2026-11-29",
+   "main_title": "Engenheiro acusa prática de degradar modelos silenciosamente de sabotagem",
+   "source": "HackerNews",
+   "work_line": "se sua equipe usa um modelo via API ou assinatura, vale acompanhar se o fornecedor documenta mudanças de capacidade — e considerar testes próprios de regressão antes de confiar em resultados críticos.",
+   "excerpt": "Tim Sweeney, CEO da Epic Games, publicou no X uma crítica à prática de reduzir a capacidade de modelos de IA sem avisar os usuários — o post teve 853 pontos no HackerNews."
+  },
   {
    "num": 251,
    "title": "Quem audita, quem processa e o que a IA já entrega de verdade",
