@@ -1,7 +1,16 @@
 {
  "source": "https://buttondown.com/ramosdisis/archive/",
- "count": 250,
+ "count": 251,
  "editions": [
+  {
+   "num": 253,
+   "title": "Ferramentas de IA saem do chat e entram na rotina de escrever e operar",
+   "url": "https://buttondown.com/ramosdisis/archive/aya-253-ferramentas-de-ia-saem-do-chat-e-entram-na/",
+   "date": "2026-11-30",
+   "main_title": "Tencent lança Chatterfly, assistente de voz para escrever e editar",
+   "source": "TechNode",
+   "excerpt": "O Chatterfly é um assistente de voz da Tencent, a dona do WeChat, e chega a Windows, macOS, Android e iOS — ou seja, não fica preso ao ecossistema de um único sistema operacional."
+  },
   {
    "num": 252,
    "title": "Confiança no fornecedor de IA vira o tema do dia",
