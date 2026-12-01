@@ -31,7 +31,7 @@ Uma mudança por vez, medida no Content Report seguinte (regra de produção em 
 | 17/11/2026 | **Passo 2.2 (v5.5.3)** — follow-up controlado no guard de repetição (ver `context/editorial.md`) | ✅ Em produção (PR #69), em medição desde 18/11 |
 | 17/11/2026 | **Passo 2.3** — replay e lint de prompt (`scripts/prompt_replay.py`, `scripts/prompt_lint.py`), guard do radar sem link e resumo de ~650 caracteres. Sem texto de prompt alterado | ✅ Em produção (PR #71), desde 19/11 (ed. 242); a ed. 241 saiu com resumo de 320 caracteres e sem o guard do radar |
 | 24/11/2026 | **Passo 1.2** — medição de relevância para PM: `decision_labels.py` rotula P/T/C e o Content Report ganha a seção 2b. Tooling: não muda a edição. Linha de base #234–#247 (42% P) | ✅ Mergeado em 24/11 (#85); falta calibrar o juiz |
-| 01/12/2026 | **Passo 2 (pesos)** — `arxiv_ai` e `huggingface_papers` de 1,3 para 0,9 em `sources_config.json`. Parâmetro, não muda o prompt. Dry run do pool: pesquisa 8 → 5, top 10 sem paper | 🔜 Em PR; medir 3 a 5 edições na seção 2b |
+| 01/12/2026 | **Passo 2 (pesos)** — `arxiv_ai` e `huggingface_papers` de 1,3 para 0,9 em `sources_config.json`. Parâmetro, não muda o prompt. Dry run do pool: pesquisa 8 → 5, top 10 sem paper | ✅ Mergeado em 01/12 (#88); medir 3 a 5 edições na seção 2b |
 | após 5 edições reais | **Passo 2.4** — limpeza do prompt (voltar ao tamanho de antes de 17/11, 4,5 mil palavras no `curation_template`), validada no replay contra a base. **Editorial congelado até lá** | ⏸ Planejado |
 | jan/2027 | **Passo 3** — pilar 5 (IA, consciência e cultura), com exceção de evento âncora e máximo 1 item por edição | ⏸ Planejado |
 
