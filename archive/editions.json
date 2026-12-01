@@ -1,7 +1,17 @@
 {
  "source": "https://buttondown.com/ramosdisis/archive/",
- "count": 251,
+ "count": 252,
  "editions": [
+  {
+   "num": 254,
+   "title": "Quem hospeda seu modelo virou decisão de custo e de risco",
+   "url": "https://buttondown.com/ramosdisis/archive/aya-254-quem-hospeda-seu-modelo-virou-decisao-de/",
+   "date": "2026-12-01",
+   "main_title": "Hetzner lança API de inferência com preço por token e sem guardar histórico",
+   "source": "HackerNews",
+   "work_line": "se o custo de API de LLM pesa no orçamento ou se o jurídico trava o envio de dados para fora, vale rodar uma comparação de preço e de termos de retenção contra o fornecedor atual antes da próxima…",
+   "excerpt": "A Hetzner é a provedora de servidores e cloud alemã conhecida por preços baixos em infraestrutura."
+  },
   {
    "num": 253,
    "title": "Ferramentas de IA saem do chat e entram na rotina de escrever e operar",
