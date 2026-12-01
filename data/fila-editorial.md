@@ -26,6 +26,11 @@ Por que não bateu: sua intuição, mesmo que ainda não esteja articulada como 
 Critério novo (preenchido durante a sessão de ajuste, não precisa vir pronto): —
 -->
 
+## 2026-12-01 — peso das fontes de pesquisa (parâmetro)
+Tema/achado: as edições seguem técnicas demais (linha de base de 24/11: 42% P, 31% T, 28% C).
+Por que não bateu: `arxiv_ai` e `huggingface_papers` tinham o maior peso do sistema (1,3) e puxavam papers para o topo do ranking.
+Critério novo: **peso de `arxiv_ai` e `huggingface_papers` de 1,3 para 0,9** (parâmetro em `sources_config.json`, sem mexer no prompt). Dry run do pool com os mesmos 312 itens: pesquisa de arXiv e HF no pool de 40 vai de 8 para 5, o top 10 deixa de ter paper, 7 itens saem e 7 entram. O piso de 3 itens de pesquisa (`_ensure_epistemic_diversity`) continua. Efeito esperado: pequeno; alcança no máximo os itens de pesquisa. Medir pelo % P e pelo T por edição na seção 2b do Content Report, 3 a 5 edições. **Ainda aberto:** trava de código de dev/pesquisa na saída, campo de decisão obrigatório (passo 2.4).
+
 ## 2026-11-24 — edições #234 a #247 (relevância para PM)
 Tema/achado: a edição segue técnica demais. Nos 65 itens de #234 a #247 (achado do dia + quick finds), 27 (42%) passam no teste "muda uma decisão de produto", 20 (31%) são técnicos e 18 (28%) são contexto sem decisão. O achado do dia foi P em 11 de 14 edições; a #246 teve 0 de 5.
 Por que não bateu: o recorte PM está no prompt (TESTE DE DECISÃO), mas nada o mede. O audit usa critério genérico e o Content Report de 23/11 recomenda mais recall de arXiv e HackerNews (P1), o oposto do que se quer.

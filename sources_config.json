@@ -35,10 +35,10 @@
       "rss_url": "https://lobste.rs/rss"
     },
 
-    "_comment_primary": "T1 Primary Sources — pesquisa acadêmica original. Peso 1.3 (maior do sistema). Papers são candidatos naturais ao RADAR. Não são blogs corporativos — STEP 1.5 não se aplica.",
+    "_comment_primary": "T1 Primary Sources — pesquisa acadêmica original. Peso 0.9 desde 01/12/2026 (era 1.3, o maior do sistema; baixado porque a edição segue técnica demais — ver data/fila-editorial.md). O piso de 3 itens de pesquisa no pool (`_ensure_epistemic_diversity`) continua valendo. Papers são candidatos naturais ao RADAR. Não são blogs corporativos — STEP 1.5 não se aplica.",
     "arxiv_ai": {
       "enabled": true,
-      "weight": 1.3,
+      "weight": 0.9,
       "tier": "T1",
       "limit": 15,
       "feeds": {
@@ -50,7 +50,7 @@
     "huggingface_papers": {
       "enabled": true,
       "_comment": "Atualizado 2026-09-06: papers.rss nunca existiu de fato (404, issue aberta há anos no repo huggingface/blog sem resolução) — fonte estava 100% morta desde sempre. Trocado pra API JSON oficial /api/daily_papers (sources/huggingface_papers.py), mesmo endpoint que a própria página usa.",
-      "weight": 1.3,
+      "weight": 0.9,
       "tier": "T1",
       "limit": 20,
       "api_url": "https://huggingface.co/api/daily_papers"
