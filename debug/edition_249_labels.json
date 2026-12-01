@@ -1,0 +1,49 @@
+{
+  "edition": "249",
+  "labeled_at": "2026-11-30T21:44:02.873766-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "NYT orienta fotógrafos a não atualizar Photoshop por causa de recursos de IA",
+      "label": "P",
+      "decision": "Quem publica conteúdo visual com IA revisa a política de atualização de ferramentas de edição para garantir rastreabilidade e origem das imagens."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "OpenAI reduz uso do GPT-6.2: Astra bate limite 40% mais rápido e Sol, 25%",
+      "label": "P",
+      "decision": "Quem depende de volume alto de chamadas aos modelos GPT-6.2 precisa recalcular custo e limites de uso dos fluxos da equipe."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Tencent libera Hy4 Flash quantizado para rodar em desktop, incluindo Mac mini de 64 GB",
+      "label": "P",
+      "decision": "Times que não podem enviar dados a APIs externas avaliam rodar o Hy4 Flash localmente em hardware desktop."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "FCC aprova plano da SpaceX para colocar data centers de IA no espaço",
+      "label": "C",
+      "decision": "Aprovação regulatória de data centers orbitais sem efeito imediato na conta de nuvem de ninguém."
+    },
+    {
+      "field": "quick_finds[3]",
+      "title": "Pesquisa propõe roteamento parcial para dividir tarefas entre modelo caro e modelo barato",
+      "label": "T",
+      "decision": "Método de pesquisa sobre roteamento entre modelos, sem ferramenta pronta para decisão de negócio."
+    },
+    {
+      "field": "quick_finds[4]",
+      "title": "XPeng planeja produzir robô humanoide IRON em janeiro, com estreia em showrooms",
+      "label": "C",
+      "decision": "Anúncio de produção de robô humanoide pela XPeng, sem decisão direta para quem usa IA no trabalho."
+    },
+    {
+      "field": "radar[0]",
+      "title": "Huawei avança em ferramentas próprias de design de chips e mira mercado global",
+      "label": "C",
+      "decision": "Avanço da Huawei em ferramentas de design de chip, notícia de mercado sem decisão acionável."
+    }
+  ]
+}

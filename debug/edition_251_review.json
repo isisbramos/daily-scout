@@ -1,0 +1,54 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\"idx\": 0, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento singular e datado (DeepSeek contrata auditoria externa sobre risco de perda de controle do V4 Pro), com fonte primária SCMP e ângulo claro de AI safety.\"},\n    {\"idx\": 1, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento singular e verificável (artigo da Tencent aceito na Nature sobre IA para descoberta de fármacos), com resultado concreto de pesquisa.\"},\n    {\"idx\": 2, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Ação judicial datada de procuradores-gerais estaduais contra SpaceX/Grok por conteúdo gerado, com fonte primária oficial.\"},\n    {\"idx\": 3, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Issue concreta em repositório público do Convex sobre envio de dados a servidor remoto; claim marcado como especulativo, mas há fonte primária rastreável.\"},\n    {\"idx\": 4, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Reportagem com evento concreto (sobrecarga do sistema de registros públicos dos EUA por uso de IA) e ângulo relevante de tech/política.\"}\n  ],\n  \"missed\": [\n    {\"candidate\": \"C16\", \"why\": \"Lançamento de produto concreto e datado (Tencent Hy3D 3.6 para geração profissional de assets 3D), com fonte TechNode e ângulo direto de AI generativa.\"},\n    {\"candidate\": \"C29\", \"why\": \"Notícia singular e datada (Xiaomi planeja lançar segunda geração de óculos de IA em dezembro, incluindo versão com display), relevante para o leitor de tech/AI.\"}\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado (DeepSeek contrata auditoria externa sobre risco de perda de controle do V4 Pro), com fonte primária SCMP e ângulo claro de AI safety."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e verificável (artigo da Tencent aceito na Nature sobre IA para descoberta de fármacos), com resultado concreto de pesquisa."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Ação judicial datada de procuradores-gerais estaduais contra SpaceX/Grok por conteúdo gerado, com fonte primária oficial."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Issue concreta em repositório público do Convex sobre envio de dados a servidor remoto; claim marcado como especulativo, mas há fonte primária rastreável."
+    },
+    {
+      "idx": 4,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Reportagem com evento concreto (sobrecarga do sistema de registros públicos dos EUA por uso de IA) e ângulo relevante de tech/política."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C16",
+      "title": "Tencent launches Hy3D 3.6 for professional 3D asset generation",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/11/27/tencent-launches-hy3d-3-6-for-professional-3d-asset-generation/",
+      "why": "Lançamento de produto concreto e datado (Tencent Hy3D 3.6 para geração profissional de assets 3D), com fonte TechNode e ângulo direto de AI generativa."
+    },
+    {
+      "candidate": "C29",
+      "title": "Xiaomi reportedly plans December launch for second-generation AI glasses, including display version",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/11/27/xiaomi-reportedly-plans-december-launch-for-second-generation-ai-glasses-including-display-version/",
+      "why": "Notícia singular e datada (Xiaomi planeja lançar segunda geração de óculos de IA em dezembro, incluindo versão com display), relevante para o leitor de tech/AI."
+    }
+  ]
+}

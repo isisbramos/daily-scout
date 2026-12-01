@@ -1,0 +1,55 @@
+{
+  "edition": "248",
+  "labeled_at": "2026-11-30T21:43:59.554222-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Pesquisa mostra como histórico benigno de conversa vira vetor de injeção de prompt",
+      "label": "T",
+      "decision": "Método de pesquisa em red-teaming, sem decisão acionável direta para quem usa IA no negócio."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "OpenAI relata que modelos GPT-6 projetam proteínas com raciocínio e código",
+      "label": "C",
+      "decision": "Demonstração de capacidade de modelo em pesquisa, sem decisão de ferramenta ou fluxo para o profissional."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Ternary Bonsai 2.5 27B: modelo de 27 bilhões de parâmetros em pesos ternários",
+      "label": "P",
+      "decision": "Quem evita enviar dados a APIs externas pode avaliar rodar o modelo em máquina própria."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "PL dos Mercados Digitais entra na pauta de votação da Câmara na próxima semana",
+      "label": "P",
+      "decision": "Quem opera produto dependente de plataformas digitais de terceiros precisa revisar obrigações e riscos de acesso com a votação do PL."
+    },
+    {
+      "field": "quick_finds[3]",
+      "title": "Benchmark mostra que um espelho simples derruba políticas de robôs de manipulação",
+      "label": "T",
+      "decision": "Benchmark de políticas de robótica, sem decisão acionável para quem usa IA no negócio."
+    },
+    {
+      "field": "quick_finds[4]",
+      "title": "OceanBase monta plataforma de IA empresarial sobre seu banco de dados transacional",
+      "label": "P",
+      "decision": "Quem está avaliando onde rodar agentes de IA ganha mais um fornecedor a comparar."
+    },
+    {
+      "field": "radar[0]",
+      "title": "Huawei cria times de patentes para chips e IA mirando ecossistema rival ao da Nvidia",
+      "label": "C",
+      "decision": "Movimento de propriedade intelectual da Huawei, sem decisão direta."
+    },
+    {
+      "field": "radar[1]",
+      "title": "Data centers constroem usinas a gás próprias para fugir da fila de conexão à rede",
+      "label": "C",
+      "decision": "Sinal de mercado sobre energia para data centers, sem decisão direta ainda."
+    }
+  ]
+}

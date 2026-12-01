@@ -1,0 +1,37 @@
+{
+  "edition": "247",
+  "labeled_at": "2026-11-30T21:43:57.300891-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Anthropic lança Claude Ship para agentes revisarem e aprovarem mudanças de código",
+      "label": "P",
+      "decision": "Quem lidera times de engenharia decide se adota agentes de IA para aprovar mudanças de código rotineiras, reduzindo carga de revisão humana."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "OpenAI e Cisco lançam Shirudo, runtime aberto para proteger sistemas durante patches",
+      "label": "P",
+      "decision": "Quem gerencia infraestrutura decide se avalia o Shirudo para proteger sistemas durante janelas de aplicação de patches de segurança."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "NariQ comprime Qwen3.8-27B em arquivo de 10 GB com qualidade BF16",
+      "label": "T",
+      "decision": ""
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Análise questiona se tokens mais baratos pagam o capex bilionário das big techs",
+      "label": "C",
+      "decision": ""
+    },
+    {
+      "field": "radar[0]",
+      "title": "Open Vision Banana adapta gerador de imagens aberto para percepção visual",
+      "label": "T",
+      "decision": ""
+    }
+  ]
+}

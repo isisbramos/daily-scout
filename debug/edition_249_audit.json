@@ -1,0 +1,111 @@
+{
+  "edition": "249",
+  "audited_at": "2026-11-30T21:42:42.594489-03:00",
+  "editorial_alignment": {
+    "score": 3,
+    "rationale": "A maioria dos itens passa no AI Gate e tem conexão real com AI. Mas o main_find (NYT/Photoshop) é o item mais fraco da edição: o sinal de mercado é sobre política editorial de uma organização de mídia, não sobre movimento de um player de AI, e a acionabilidade é indireta. O quick_find do FCC/SpaceX é regulação de infraestrutura, não de AI — passa pela exceção de magnitude, mas é borderline.",
+    "issues": [
+      "main_find (NYT/Photoshop): o 'sinal de mercado' é uma orientação interna de um jornal sobre uma ferramenta da Adobe — não é movimento estratégico de um player de AI. A acionabilidade é fraca (política editorial, não workflow de tech/AI). Deveria ser quick_find, não main_find.",
+      "quick_find FCC/SpaceX: a aprovação é de telecomunicações/órbita, não de AI. O ângulo AI é periférico (data centers de IA). Passa só pela exceção de magnitude, e mesmo assim é discutível.",
+      "quick_find XPeng IRON: produto de robótica com AI embutida, mas o fato é 'planeja produzir' — sem detalhe de capacidade, sem número de unidades, sem preço. Acionabilidade baixa."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 4,
+    "rationale": "O tom é contido, sem hype, e preserva condicionais onde o original tinha ('planeja', 'pode'). Há um problema de acurácia no quick_find do GPT-6.2: o título original é de um tweet sem summary, e o texto afirma 'corte nos limites de uso' como fato confirmado, embora o claim_status esteja como 'especulativo' — inconsistência interna.",
+    "issues": [
+      "quick_find GPT-6.2: o signal afirma 'A OpenAI decidiu reduzir os limites' como fato, mas o claim_status é 'especulativo' e a fonte é um tweet sem confirmação. O texto deveria usar condicional ('relata-se que', 'segundo o post').",
+      "main_find body: 'O New York Times é o jornal de referência que define padrões editoriais seguidos por boa parte da imprensa' — afirmação não sustentada pela fonte (The Verge), é opinião editorial apresentada como fato."
+    ]
+  },
+  "diversity": {
+    "score": 3,
+    "rationale": "Fontes: TechNode aparece 2x (Hy4, XPeng) — no limite. Audiência: 2 devs, 2 executivos, 1 todos — ok. Geografia: China aparece 2x (Tencent, XPeng) — no limite. O problema é que o main_find e o quick_find de GPT-6.2 são ambos sobre política de uso de ferramenta de AI, e o FCC é infraestrutura — a edição fica concentrada em 'regras e limites' e carece de um item de produto concreto com capacidade demonstrada.",
+    "issues": [
+      "TechNode 2x (Hy4, XPeng) — no limite do cap.",
+      "China 2x (Tencent, XPeng) — no limite do cap.",
+      "Dois itens sobre 'limites/regras de uso' (Photoshop, GPT-6.2) — sobreposição temática."
+    ]
+  },
+  "correspondent_intro_quality": {
+    "score": 2,
+    "rationale": "A primeira frase é genérica ('A edição de hoje é sobre atrito: onde a IA encosta no processo de alguém') e não menciona o tema específico do main_find (NYT/Photoshop, política editorial de imagem). Poderia servir para qualquer edição sobre adoção de IA.",
+    "issues": [
+      "Primeira frase não menciona NYT, Photoshop, política editorial de imagem ou rastreabilidade — é abstrata.",
+      "A frase 'Separei 6 achados de 312 posts' é boilerplate e não ancora o tema."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 2,
+    "rationale": "O reasoning lista itens e descarta corretamente vários anti-signals, mas há contradições: (1) diz que o main_find é o GPT-6.2 por ser 'mais acionável' e depois escolhe o Photoshop sem justificar a troca; (2) diz que o GPT-6.2 'sustenta pouco' e mesmo assim o inclui como quick_find; (3) afirma 'Máx 2 devs: Hy4 + Partial Routing = 2, ok' mas não checa que o main_find é 'todos' e o GPT-6.2 também é 'todos' — a checagem de diversidade é parcial; (4) o perspective_check é uma lista de categorias, não uma observação real.",
+    "issues": [
+      "Contradição: reasoning diz 'Main find: escolho o corte de uso do GPT-6.2' e em seguida 'Escolho Photoshop como main_find' — sem justificar a mudança.",
+      "Reasoning reconhece que o GPT-6.2 'sustenta pouco' e ainda o mantém como quick_find.",
+      "perspective_check é preenchimento ('produto, pesquisa, regulação, produto/plataforma'), não análise.",
+      "Não há main_find_rationale explícito comparando Photoshop vs. GPT-6.2 vs. Huawei."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "Much shorter version of GRH Lean verification from Anthropic",
+      "source": "HackerNews",
+      "why_should_include": "464 pontos no HN, verificação formal com LLM (Anthropic) — sinal de capacidade concreta de AI em matemática, com repositório público testável. Passa no AI Gate e é acionável para quem trabalha com verificação formal.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "Sinal de mercado"
+      ]
+    },
+    {
+      "title": "Mixture-of-Loops Transformer",
+      "source": "HuggingFace Papers",
+      "why_should_include": "49 pontos no HF Papers, arquitetura de Transformer com ganho de eficiência — pesquisa com capacidade concreta, não panorama. Passa no AI Gate e afeta workflows de quem treina modelos.",
+      "missed_criteria": [
+        "AI Gate",
+        "Afeta workflows"
+      ]
+    },
+    {
+      "title": "Where scientists draw the line on AI agents",
+      "source": "HuggingFace Blog",
+      "why_should_include": "Post da AllenAI sobre limites de agentes de AI em ciência — sinal de política/estratégia de um player de AI, com implicação para quem adota agentes. Passa no AI Gate e tem sinal de mercado.",
+      "missed_criteria": [
+        "AI Gate",
+        "Sinal de mercado"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "NYT orienta fotógrafos a não atualizar Photoshop por causa de recursos de IA",
+      "field": "main_find",
+      "why_should_discard": "Não é movimento estratégico de um player de AI — é orientação interna de um jornal sobre ferramenta da Adobe. Acionabilidade indireta (política editorial, não workflow de tech/AI). Deveria ser quick_find ou descartado.",
+      "violated_rule": "Critério 2 (Sinal de mercado) — não é movimento de player de AI; e ranking: main_find deve ser o mais acionável ou maior sinal de mercado, o que este item não é."
+    },
+    {
+      "title": "FCC aprova plano da SpaceX para colocar data centers de IA no espaço",
+      "field": "quick_finds",
+      "why_should_discard": "A aprovação é de telecomunicações/órbita, não de AI. O ângulo AI é periférico. Passa só pela exceção de magnitude, e mesmo assim é borderline — não há detalhe de capacidade, prazo ou impacto em preço de infraestrutura.",
+      "violated_rule": "STEP 1 - AI Gate (conexão periférica); exceção de magnitude aplicada de forma frouxa."
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "Ranking: o prompt diz 'main_find = mais acionável OU maior sinal de mercado', mas não define desempate quando o item mais acionável é de tech geral e o de maior sinal de mercado é de AI. A Aya escolheu Photoshop (tech geral, alta tração) sobre GPT-6.2 (AI, mas fonte fraca).",
+      "evidence": "main_find é NYT/Photoshop, com 402 pontos no HN, enquanto o reasoning reconhece que o GPT-6.2 é 'mais acionável' mas 'sustenta pouco'.",
+      "suggested_fix": "Adicionar regra: em empate, priorizar item com conexão AI direta e fonte primária confirmada; tração é tiebreaker, nunca desempate contra AI Gate."
+    },
+    {
+      "hypothesis": "STEP de false negatives: o prompt não instrui a Aya a varrer itens de pesquisa com repositório público (GRH Lean, MoLT) como candidatos a quick_find. A Aya descartou 'GRH Lean' sem justificar no reasoning.",
+      "evidence": "GRH Lean (464 pontos, Anthropic, repositório público) não aparece no reasoning nem no output; MoLT (49 pontos) também não.",
+      "suggested_fix": "Adicionar ao STEP de seleção: 'itens de pesquisa com repositório público ou demo testável contam como acionáveis'."
+    },
+    {
+      "hypothesis": "Correspondent intro: o prompt não exige que a primeira frase ancore o main_find em nome/tema específico. A Aya produziu intro genérica sobre 'atrito'.",
+      "evidence": "correspondent_intro: 'A edição de hoje é sobre atrito: onde a IA encosta no processo de alguém' — não menciona NYT, Photoshop ou política editorial.",
+      "suggested_fix": "Exigir que a primeira frase do intro cite o tema específico do main_find (nome do player ou do evento)."
+    }
+  ],
+  "overall_score": 2,
+  "top_issues_summary": "O main_find é o item mais fraco da edição: NYT/Photoshop é política editorial de mídia, não movimento de player de AI, e foi escolhido sobre itens com conexão AI mais direta (GRH Lean, MoLT). O reasoning se contradiz sobre qual item é o main_find e não justifica a troca. A intro é genérica e não ancora o tema."
+}

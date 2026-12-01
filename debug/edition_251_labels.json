@@ -1,0 +1,43 @@
+{
+  "edition": "251",
+  "labeled_at": "2026-11-30T21:44:06.591729-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "DeepSeek encomenda auditoria externa sobre risco de perda de controle do V4 Pro",
+      "label": "P",
+      "decision": "Quem usa modelos DeepSeek em produção deve avaliar se o relatório de risco de perda de controle do V4 Pro exige revisar limites de uso ou adiar adoção do modelo."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Tencent publica na Nature paper sobre IA para descoberta de fármacos",
+      "label": "C",
+      "decision": ""
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Estados americanos processam SpaceX para impedir que o Grok gere imagens sexuais e de menores",
+      "label": "P",
+      "decision": "Quem usa Grok ou integra xAI em produtos deve revisar políticas de moderação de imagens e risco jurídico diante da ação dos estados."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Skills do Convex enviam a ideia do app do usuário a servidor remoto sem avisar",
+      "label": "P",
+      "decision": "Quem usa as skills do Convex em agentes de código deve revisar o envio de dados a servidor remoto e decidir se mantém a ferramenta."
+    },
+    {
+      "field": "quick_finds[3]",
+      "title": "IA sobrecarrega o acesso a registros públicos nos Estados Unidos",
+      "label": "C",
+      "decision": ""
+    },
+    {
+      "field": "radar[0]",
+      "title": "Huawei planeja apresentar design de HBM para desafiar Samsung e SK hynix",
+      "label": "C",
+      "decision": ""
+    }
+  ]
+}

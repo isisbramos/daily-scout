@@ -1,0 +1,37 @@
+{
+  "edition": "252",
+  "labeled_at": "2026-11-30T21:44:08.608129-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Engenheiro acusa prática de degradar modelos silenciosamente de sabotagem",
+      "label": "P",
+      "decision": "Quem usa IA no trabalho deve exigir garantias de estabilidade de comportamento entre versões de modelo e monitorar mudanças silenciosas em fornecedores."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "OpenAI contra-Processa Apple acusando pressão ilegal sobre fornecedores",
+      "label": "C",
+      "decision": "Disputa jurídica entre OpenAI e Apple sem efeito direto imediato numa decisão de quem usa IA no negócio."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Sakana AI diz que modelos próprios vão além da segurança nacional do Japão",
+      "label": "C",
+      "decision": "Posicionamento estratégico da Sakana AI sem decisão acionável imediata para quem usa IA no negócio."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Ilustrações geradas por código são mais úteis que imagens de modelos dedicados",
+      "label": "P",
+      "decision": "Equipes que criam materiais visuais podem adotar geração de imagens como código (SVG) em vez de modelos dedicados de imagem para obter resultados editáveis."
+    },
+    {
+      "field": "quick_finds[3]",
+      "title": "Opus 5.5 e Fable 5.2 deixam código Rust já otimizado ainda mais rápido",
+      "label": "T",
+      "decision": "Relato de otimização de código Rust com agentes, sem decisão acionável clara para quem usa IA no negócio."
+    }
+  ]
+}

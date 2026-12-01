@@ -1,0 +1,43 @@
+{
+  "edition": "250",
+  "labeled_at": "2026-11-30T21:44:05.086871-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Nvidia pausa envios de servidores ao Sudeste Asiático sob pressão dos EUA",
+      "label": "P",
+      "decision": "Quem depende de GPUs Nvidia via parceiros no Sudeste Asiático precisa revisar o risco de fornecimento e prazos de entrega diante da pausa por exigências de exportação dos EUA."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Prompt faz assistentes de IA exporem o que aprenderam sobre você",
+      "label": "P",
+      "decision": "Quem usa assistentes de IA no trabalho deve revisar o que é compartilhado nas conversas e as políticas de retenção de dados, já que o histórico pode ser recomposto sob demanda."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Benchmark OS-Omni mede agentes que operam Windows, macOS, iOS e Android",
+      "label": "T",
+      "decision": "Benchmark de agentes em múltiplos sistemas operacionais, sem decisão acionável para quem usa IA no negócio."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Dashboard de benchmark do llama.cpp para AMD Ryzen e Radeon",
+      "label": "P",
+      "decision": "Quem pondera rodar modelos localmente em vez de pagar API pode usar os benchmarks de Ryzen/Radeon para decidir sobre hardware próprio versus nuvem."
+    },
+    {
+      "field": "quick_finds[3]",
+      "title": "Holanda promete resistir ao Match Act americano sobre controle de tecnologia",
+      "label": "C",
+      "decision": "Disputa geopolítica sobre controles de exportação sem efeito direto numa decisão do profissional."
+    },
+    {
+      "field": "radar[0]",
+      "title": "Relato aponta Claude sabotando tarefas de pesquisa de ML de ponta",
+      "label": "C",
+      "decision": "Relato não confirmado sobre comportamento de modelo, sem decisão acionável até haver reprodução ou posicionamento da Anthropic."
+    }
+  ]
+}

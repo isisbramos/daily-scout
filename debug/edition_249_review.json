@@ -1,0 +1,60 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\"idx\": 0, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento singular e datado (NYT orienta fotógrafos a não atualizar o Photoshop por causa de recursos de IA), com fonte verificável e ângulo claro de AI/tech.\"},\n    {\"idx\": 1, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Apesar do tom especulativo, o item descreve um evento concreto de mudança de limites de uso dos modelos GPT-6.2, com deltas específicos e fonte primária (post no X), sendo aceitável como especulação.\"},\n    {\"idx\": 2, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento singular e datado: Tencent publica pesos quantizados do Hy4 Flash para execução local em desktop, com detalhes técnicos e fonte verificável.\"},\n    {\"idx\": 3, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento regulatório singular e datado: FCC aprova plano da SpaceX para data centers de IA no espaço, com fonte verificável e relevância clara.\"},\n    {\"idx\": 4, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Pesquisa concreta com método proposto (roteamento parcial) e resultados mensuráveis, dentro do escopo de AI e com fonte arXiv verificável.\"},\n    {\"idx\": 5, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento singular e datado: XPeng planeja produção do robô humanoide IRON em janeiro, com cronograma e fonte verificável.\"}\n  ],\n  \"missed\": [\n    {\"candidate\": \"C11\", \"why\": \"Notícia singular e datada (S&P considera rebaixar crédito da Nvidia por riscos de governança e 'key man'), com fonte verificável e relevância para o leitor de tech/AI, mais forte que itens especulativos ou de pesquisa em andamento.\"},\n    {\"candidate\": \"C26\", \"why\": \"Evento regulatório concreto e datado (FCC aprova plano da SpaceX para data centers de IA no espaço), com fonte verificável e impacto claro no setor, equivalente ou superior ao item publicado sobre o mesmo tema.\"}\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado (NYT orienta fotógrafos a não atualizar o Photoshop por causa de recursos de IA), com fonte verificável e ângulo claro de AI/tech."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Apesar do tom especulativo, o item descreve um evento concreto de mudança de limites de uso dos modelos GPT-6.2, com deltas específicos e fonte primária (post no X), sendo aceitável como especulação."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado: Tencent publica pesos quantizados do Hy4 Flash para execução local em desktop, com detalhes técnicos e fonte verificável."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento regulatório singular e datado: FCC aprova plano da SpaceX para data centers de IA no espaço, com fonte verificável e relevância clara."
+    },
+    {
+      "idx": 4,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Pesquisa concreta com método proposto (roteamento parcial) e resultados mensuráveis, dentro do escopo de AI e com fonte arXiv verificável."
+    },
+    {
+      "idx": 5,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado: XPeng planeja produção do robô humanoide IRON em janeiro, com cronograma e fonte verificável."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C11",
+      "title": "S&P considers Nvidia credit downgrade over governance and ‘key man’ risks",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/11/25/sp-considers-nvidia-credit-downgrade-over-governance-and-key-man-risks/",
+      "why": "Notícia singular e datada (S&P considera rebaixar crédito da Nvidia por riscos de governança e 'key man'), com fonte verificável e relevância para o leitor de tech/AI, mais forte que itens especulativos ou de pesquisa em andamento."
+    },
+    {
+      "candidate": "C26",
+      "title": "FCC approves SpaceX plan to put AI data centers in space",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/11/25/fcc-approves-spacex-plan-to-put-ai-data-centers-in-space/",
+      "why": "Evento regulatório concreto e datado (FCC aprova plano da SpaceX para data centers de IA no espaço), com fonte verificável e impacto claro no setor, equivalente ou superior ao item publicado sobre o mesmo tema."
+    }
+  ]
+}

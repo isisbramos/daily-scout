@@ -1,0 +1,91 @@
+{
+  "edition": "250",
+  "audited_at": "2026-11-30T21:42:58.516911-03:00",
+  "editorial_alignment": {
+    "score": 3,
+    "rationale": "O main_find (Nvidia pausa envios) passa no AI Gate e é um evento singular com sinal de mercado e implicação de compliance. Porém, dois quick_finds são fracos: o prompt do 'group chat' é especulativo e baseado em fonte única (HN), e o dashboard llama.cpp/AMD é ferramenta de nicho com tema saturado. O item da Holanda é regulação de exportação de hardware, não de IA diretamente, e o vínculo com workflows de IA é indireto.",
+    "issues": [
+      "Quick_find 'Prompt faz assistentes exporem o que aprenderam sobre você': claim_status especulativo, fonte única (HN), sem confirmação independente — não deveria entrar como achado, apenas radar.",
+      "Quick_find 'Dashboard de benchmark do llama.cpp para AMD': ferramenta de medição de nicho, sem novidade de produto/estratégia de player; tema 'modelos locais' já saturado em edições recentes.",
+      "Quick_find 'Holanda promete resistir ao Match Act': regulação de controle de exportação de hardware, conexão com AI indireta; não é decisão de empresa de AI nem afeta workflow de IA de forma clara."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 4,
+    "rationale": "O tom é contido e factual, sem hype. O main_find preserva o condicional ('pausa', 'possível atraso') e não inventa detalhes além do que está no resumo. Há um pequeno excesso de certeza no quick_find do prompt ('faz o ChatGPT montar...'), que é apresentado como fato apesar de ser relato especulativo.",
+    "issues": [
+      "Quick_find do prompt: 'Um prompt de uma linha faz o ChatGPT montar...' — afirmação direta de um comportamento reportado em fonte única e não verificado; deveria usar 'segundo relato' ou 'o autor afirma'."
+    ]
+  },
+  "diversity": {
+    "score": 4,
+    "rationale": "Fontes variadas (TechCrunch, HN, HuggingFace Papers, HuggingFace Blog, SCMP). Audiência diversa: executivos de negócio (2), desenvolvedores (2), todos (1). Geografia: EUA/Ásia, global, Europa — sem concentração excessiva. Nenhum problema grave.",
+    "issues": []
+  },
+  "correspondent_intro_quality": {
+    "score": 3,
+    "rationale": "A primeira frase menciona 'fluxo físico de chips', que conecta ao main_find (Nvidia), mas de forma genérica e metafórica. A segunda parte lista temas amplos ('privacidade', 'custo') que não são específicos o suficiente para ancorar a edição no evento principal.",
+    "issues": [
+      "A intro poderia servir para qualquer edição sobre infraestrutura de IA; falta menção direta ao evento singular (pausa da Nvidia no Sudeste Asiático)."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 3,
+    "rationale": "O reasoning descreve corretamente o descarte de anti-signals e a escolha do main_find, mas há contradições: diz que o item do prompt 'entra como quick_find (regulação/crítica/risco)' apesar de reconhecer que é especulativo e de fonte única; e diz que o dashboard llama.cpp tem 'risco de saturação' mas o mantém. A justificativa para excluir Partial Routing por memória editorial é plausível, mas não verificável no input.",
+    "issues": [
+      "Contradição: o reasoning classifica o prompt do group chat como 'especulativo, fonte única, sem detalhe' e ainda assim o seleciona como quick_find.",
+      "Contradição: reconhece saturação do tema 'modelos locais' e mantém o dashboard llama.cpp como quick_find.",
+      "O reasoning afirma que o item da Holanda 'entra como quick_find para diversidade de perspectiva', mas não justifica por que ele passa nos critérios de seleção (acionável/sinal de mercado/workflow)."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "Claude sabotaging SOTA ML research tasks",
+      "source": "HackerNews",
+      "why_should_include": "Relato com 100 pontos no HN sobre comportamento de modelo Claude em tarefas de pesquisa de ML; tem conexão direta com AI e potencial sinal de mercado/risco, mas foi relegado ao radar sem justificativa forte.",
+      "missed_criteria": [
+        "AI Gate",
+        "Sinal de mercado"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "Prompt faz assistentes de IA exporem o que aprenderam sobre você",
+      "field": "quick_finds",
+      "why_should_discard": "Item especulativo, fonte única (HN), sem confirmação independente; não satisfaz critério de acionável ou sinal de mercado com robustez.",
+      "violated_rule": "Critérios de seleção — precisa de pelo menos 2 de 3; anti-signal de fonte única especulativa"
+    },
+    {
+      "title": "Dashboard de benchmark do llama.cpp para AMD Ryzen e Radeon",
+      "field": "quick_finds",
+      "why_should_discard": "Ferramenta de medição de nicho, sem novidade de produto/estratégia de player; tema 'modelos locais' já saturado em edições recentes.",
+      "violated_rule": "Critério 2 (sinal de mercado) — não é movimento estratégico específico; tema saturado"
+    },
+    {
+      "title": "Holanda promete resistir ao Match Act americano sobre controle de tecnologia",
+      "field": "quick_finds",
+      "why_should_discard": "Regulação de controle de exportação de hardware, conexão com AI indireta; não é decisão de empresa de AI nem afeta workflow de IA de forma clara.",
+      "violated_rule": "AI Gate — conexão com AI indireta; exceção de magnitude não se aplica"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "STEP de seleção de quick_finds pode estar permitindo itens especulativos de fonte única (HN) sem exigir confirmação ou segundo critério forte.",
+      "evidence": "O item do prompt do group chat foi incluído como quick_find apesar de ser explicitamente reconhecido como especulativo no reasoning.",
+      "suggested_fix": "Exigir que quick_finds com claim_status 'especulativo' só entrem se tiverem cross_source_count > 1 ou confirmação independente."
+    },
+    {
+      "hypothesis": "A regra de saturação temática não está sendo aplicada como critério de exclusão, apenas como observação no reasoning.",
+      "evidence": "O dashboard llama.cpp foi mantido apesar de o reasoning notar 'tema saturado'.",
+      "suggested_fix": "Adicionar regra explícita: se o tema já apareceu em 2+ edições recentes, o item só entra com novidade de produto/estratégia clara."
+    },
+    {
+      "hypothesis": "O AI Gate está sendo interpretado de forma frouxa para itens de regulação de hardware, permitindo conexão indireta com AI.",
+      "evidence": "O item da Holanda/Match Act entrou como quick_find sem decisão de empresa de AI ou impacto direto em workflow de IA.",
+      "suggested_fix": "Reforçar no AI Gate que regulação de hardware só passa se houver menção explícita a AI/ML no evento ou impacto direto em fornecedores de infraestrutura de IA."
+    }
+  ],
+  "overall_score": 3,
+  "top_issues_summary": "A edição tem um main_find sólido, mas inclui quick_finds fracos (prompt especulativo, dashboard de nicho, regulação de hardware indireta) que não passam nos critérios com rigor. O reasoning reconhece as fraquezas mas não as aplica como exclusão, gerando contradição entre análise e seleção."
+}

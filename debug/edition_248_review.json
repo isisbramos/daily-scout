@@ -1,0 +1,60 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\"verdicts\":[{\"idx\":0,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Pesquisa concreta de red-teaming com framework nomeado e fonte primária arXiv, evento singular e relevante para AI.\"},{\"idx\":1,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Resultado de pesquisa concreto com evidência de binding em cinco alvos, fonte primária OpenAI, sem violar regras.\"},{\"idx\":2,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Lançamento de modelo com detalhe técnico específico (pesos ternários, 27B) e fonte primária verificável.\"},{\"idx\":3,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Evento datado e singular (pauta de votação do PL 4675/2025) com fonte primária Agência Brasil, relevante para regulação tech no Brasil.\"},{\"idx\":4,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Benchmark de pesquisa com achado concreto (RoboDojo-Mirror) e fonte primária HuggingFace Papers.\"},{\"idx\":5,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Anúncio de produto empresarial em evento datado (AI Data Conference) com fonte TechNode, sem violar regras.\"}],\"missed\":[{\"candidate\":\"C16\",\"why\":\"Pesquisa de produto concreto (Depth Pro 2) com fonte primária Apple ML Research, evento singular e verificável, mais forte que itens de menor novidade.\"},{\"candidate\":\"C21\",\"why\":\"Reportagem com evento singular e datado (data centers construindo usinas a gás próprias) da MIT Technology Review, ângulo tech/AI claro e verificável.\"}]}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Pesquisa concreta de red-teaming com framework nomeado e fonte primária arXiv, evento singular e relevante para AI."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Resultado de pesquisa concreto com evidência de binding em cinco alvos, fonte primária OpenAI, sem violar regras."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento de modelo com detalhe técnico específico (pesos ternários, 27B) e fonte primária verificável."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento datado e singular (pauta de votação do PL 4675/2025) com fonte primária Agência Brasil, relevante para regulação tech no Brasil."
+    },
+    {
+      "idx": 4,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Benchmark de pesquisa com achado concreto (RoboDojo-Mirror) e fonte primária HuggingFace Papers."
+    },
+    {
+      "idx": 5,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Anúncio de produto empresarial em evento datado (AI Data Conference) com fonte TechNode, sem violar regras."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C16",
+      "title": "Depth Pro 2: Sharp and Temporally Consistent Metric Monocular Depth",
+      "source": "Apple Machine Learning Research",
+      "url": "https://machinelearning.apple.com/research/depth-pro-2-monocular",
+      "why": "Pesquisa de produto concreto (Depth Pro 2) com fonte primária Apple ML Research, evento singular e verificável, mais forte que itens de menor novidade."
+    },
+    {
+      "candidate": "C21",
+      "title": "Data centers are getting their own natural gas power plants",
+      "source": "MIT Technology Review",
+      "url": "https://www.technologyreview.com/2026/11/24/1149622/data-centers-natural-gas/",
+      "why": "Reportagem com evento singular e datado (data centers construindo usinas a gás próprias) da MIT Technology Review, ângulo tech/AI claro e verificável."
+    }
+  ]
+}

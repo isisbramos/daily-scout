@@ -1,0 +1,112 @@
+{
+  "edition": "251",
+  "audited_at": "2026-11-30T21:43:10.604362-03:00",
+  "editorial_alignment": {
+    "score": 3,
+    "rationale": "O main_find (DeepSeek) passa no AI Gate e tem sinal de mercado real (auditoria externa de risco de perda de controle). Tencent/Nature e processos contra Grok também passam. Mas dois quick_finds são fracos: 'IA sobrecarrega registros públicos' é panorama/tendência sem evento singular de uma empresa (anti-signal explícito) e 'Convex skills' é bug de privacidade em ferramenta de dev sem conexão clara com AI/ML — o item é sobre envio de dados, não sobre comportamento de modelo.",
+    "issues": [
+      "Quick find 'IA sobrecarrega o acesso a registros públicos nos Estados Unidos' viola o anti-signal de 'roundup ou panorama de tendência de mercado sem evento singular de UMA empresa específica' — é descrição de fenômeno difuso, não evento de um player.",
+      "Quick find 'Skills do Convex enviam a ideia do app do usuário a servidor remoto' é falha de privacidade em ferramenta de dev; o AI Gate só se sustenta por associação vaga a 'agentes de código', sem evidência de que o comportamento envolva AI/ML de fato.",
+      "O reasoning afirma que 'Convex skills' é 'acionável para quem usa' — mas acionabilidade sozinha não basta; precisa de 2 de 3 critérios e o AI Gate é obrigatório."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 3,
+    "rationale": "O tom geral é contido, sem hype explícito. Porém há dois problemas de acurácia: o main_find.body diz que o modelo 'resistiu a algo no teste' — informação vaga e possivelmente inventada, já que o summary original só diz 'though it resisted...' truncado; e o quick_find do Convex usa claim_status 'especulativo' mas o texto afirma como fato que 'mandam a ideia do app do usuário para um servidor remoto sem informar'.",
+    "issues": [
+      "main_find.body: 'mas resistiu a algo no teste' — formulação vaga que preenche lacuna do summary original ('though it resisted...') sem que o conteúdo esteja disponível; risco de informação inventada.",
+      "quick_find Convex: claim_status 'especulativo' contradiz o signal, que afirma categoricamente 'mandam a ideia do app do usuário para um servidor remoto sem informar'.",
+      "quick_find Convex: step5_phrase 'Agora é possível que skills de terceiros enviem...' generaliza um caso específico do Convex para 'skills de terceiros' em geral, ampliando a certeza além do reportado."
+    ]
+  },
+  "diversity": {
+    "score": 3,
+    "rationale": "Fontes: SCMP Tech aparece 2x (main_find + Tencent/Nature), dentro do limite. Audiência: há 'executivos de negócio', 'todos' e 'desenvolvedores' — diversificada. Geografia: DeepSeek (China), Tencent (China), Grok (EUA), Convex (EUA), registros públicos (EUA) — 3 itens dos EUA, no limite, e 2 da China. O reasoning afirma ter cortado Hy3D para respeitar 'limite de 2 por região', mas manteve 3 itens dos EUA.",
+    "issues": [
+      "Três quick_finds/main_find tratam dos EUA (Grok, Convex, registros públicos), contradizendo a própria regra de 'máximo 2 por região' que o reasoning invoca para cortar Hy3D.",
+      "O reasoning diz 'cortei Hy3D para respeitar o limite de 2 por região' mas não aplicou a mesma régua aos itens dos EUA."
+    ]
+  },
+  "correspondent_intro_quality": {
+    "score": 2,
+    "rationale": "A primeira frase ('A edição de hoje é sobre confiança: quem audita os modelos que você usa, quem responde quando eles geram o que não deviam...') é temática e menciona auditoria de modelos, o que conecta ao main_find. Mas é genérica o suficiente para servir a qualquer edição sobre governança de IA, e não cita o evento específico (DeepSeek encomendando auditoria externa do V4 Pro).",
+    "issues": [
+      "Intro não menciona o evento singular do main_find (DeepSeek + Concordia AI + V4 Pro); poderia ser reaproveitada em qualquer edição sobre risco de IA.",
+      "A frase 'Separei 4 achados de 297 posts' é boilerplate e não ancora o tema específico."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 2,
+    "rationale": "O reasoning é longo mas internamente inconsistente. Afirma que 'Convex skills' é 'crítica/risco' e o classifica como 'produto' na distribuição epistêmica (que marca produto/lançamento = 0). Diz ter cortado Hy3D por limite regional, mas mantém 3 itens dos EUA. E o main_find_rationale não compara DeepSeek com Tencent/Nature ou Grok de forma explícita — apenas declara que DeepSeek tem 'maior sinal de mercado' sem justificar contra os concorrentes.",
+    "issues": [
+      "Contradição: reasoning descreve Convex como 'crítica/risco', mas epistemic_distribution marca 'produto/lançamento': 0 e 'regulação/crítica': 3 — o Convex não aparece em nenhuma categoria coerente.",
+      "Contradição: reasoning afirma ter cortado Hy3D por 'limite de 2 por região', mas mantém 3 itens dos EUA (Grok, Convex, registros públicos).",
+      "main_find_rationale não compara explicitamente DeepSeek com Tencent/Nature (também pesquisa com resultado concreto) nem com processos contra Grok (também regulação com consequência concreta); apenas afirma superioridade sem argumento.",
+      "reasoning diz 'Adicionei Convex (EUA) e processos contra Grok (EUA)' como se isso resolvesse diversidade, mas agrava o desequilíbrio geográfico."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "Google's DeepCrossAttention achieves comparable model quality up to 3x faster",
+      "source": "HackerNews",
+      "why_should_include": "Pesquisa com resultado concreto e mensurável (3x mais rápido com qualidade comparável) de um player específico (Google), com 415 pontos no HN — passa no AI Gate e em 'sinal de mercado' (shift de eficiência de treino) e 'afeta workflows' (times que treinam modelos).",
+      "missed_criteria": [
+        "AI Gate",
+        "Sinal de mercado",
+        "Afeta workflows"
+      ]
+    },
+    {
+      "title": "Tencent launches Hy3D 3.6 for professional 3D asset generation",
+      "source": "TechNode",
+      "why_should_include": "Produto de AI disponível via API (Tencent Cloud Token Hub) e integrado a plataformas de criação — acionável para times de conteúdo/3D e sinal de mercado específico da Tencent. Foi cortado pelo reasoning sob uma regra regional que não foi aplicada aos itens dos EUA.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "Sinal de mercado"
+      ]
+    },
+    {
+      "title": "Xiaomi reportedly plans December launch for second-generation AI glasses, including display version",
+      "source": "TechNode",
+      "why_should_include": "Lançamento de produto de AI (óculos com display) por player específico, com data e lineup — sinal de mercado de movimento de categoria. O 'reportedly' pede condicional, não descarte.",
+      "missed_criteria": [
+        "AI Gate",
+        "Sinal de mercado"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "IA sobrecarrega o acesso a registros públicos nos Estados Unidos",
+      "field": "quick_finds",
+      "why_should_discard": "É panorama/tendência sem evento singular de uma empresa específica — anti-signal explícito. Não há player, decisão ou movimento estratégico identificável.",
+      "violated_rule": "Anti-signal: roundup/panorama de tendência sem evento singular de UMA empresa"
+    },
+    {
+      "title": "Skills do Convex enviam a ideia do app do usuário a servidor remoto sem avisar",
+      "field": "quick_finds",
+      "why_should_discard": "Falha de privacidade em ferramenta de dev; a conexão com AI/ML é indireta (via 'agentes de código') e o item não demonstra comportamento de modelo. Além disso, claim_status 'especulativo' contradiz o texto afirmativo.",
+      "violated_rule": "STEP 1 - AI Gate (conexão com AI/ML frágil) + inconsistência de claim_status"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "A regra de diversidade regional ('máximo 2 por região') não está sendo aplicada de forma simétrica — o reasoning corta Hy3D por ser o 3º da China, mas mantém 3 itens dos EUA.",
+      "evidence": "reasoning: 'cortei Hy3D para respeitar o limite de 2 por região — mantive DeepSeek e Tencent Nature', enquanto Grok, Convex e registros públicos (3 EUA) permanecem.",
+      "suggested_fix": "Explicitar no prompt que o limite regional vale para TODAS as regiões, incluindo EUA, e que o reasoning deve listar a contagem por região antes de decidir."
+    },
+    {
+      "hypothesis": "O critério 'acionável' está sendo usado isoladamente para justificar itens que não passam no AI Gate ou que são anti-signal (panorama).",
+      "evidence": "Convex skills e 'IA sobrecarrega registros públicos' foram incluídos com base em acionabilidade, apesar de o primeiro ter AI Gate frágil e o segundo ser panorama sem evento singular.",
+      "suggested_fix": "Reforçar no STEP de seleção que 'acionável' sozinho não basta: AI Gate é obrigatório e anti-signals (panorama, roundup) descartam mesmo se acionáveis."
+    },
+    {
+      "hypothesis": "O main_find_rationale não exige comparação explícita com os demais candidatos fortes, permitindo escolha declaratória sem argumento.",
+      "evidence": "reasoning afirma que DeepSeek tem 'maior sinal de mercado' sem comparar com Tencent/Nature (pesquisa com resultado concreto) nem com processos contra Grok (regulação com consequência concreta).",
+      "suggested_fix": "Exigir no prompt que o main_find_rationale nomeie ao menos um candidato preterido e explique por que o escolhido vence."
+    }
+  ],
+  "overall_score": 2,
+  "top_issues_summary": "A edição tem um main_find defensável (DeepSeek), mas inclui dois quick_finds que violam regras explícitas: um panorama sem evento singular (registros públicos) e um bug de privacidade com AI Gate frágil (Convex). O reasoning é internamente contraditório — invoca limite regional que não aplica aos EUA e classifica o Convex em categoria incoerente com a distribuição epistêmica — e o intro é genérico, sem ancorar o evento específico do main_find."
+}

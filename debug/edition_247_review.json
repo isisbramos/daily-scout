@@ -1,0 +1,48 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\"idx\": 0, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Lançamento de produto concreto (Claude Ship) com evento datado e fonte primária (TechCrunch), relevante para fluxo de código com agentes.\"},\n    {\"idx\": 1, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Anúncio de runtime open source por OpenAI e Cisco, com uso concreto (proteção durante patches) e fonte primária (blog da OpenAI).\"},\n    {\"idx\": 2, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Publicação de modelo quantizado concreto no HuggingFace com detalhe técnico verificável (10 GB, BF16), não é alegação anônima.\"},\n    {\"idx\": 3, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Análise com dados numéricos específicos (tokens processados) sobre custo de capex, com evento/dado concreto e fonte rastreável.\"}\n  ],\n  \"missed\": [\n    {\"candidate\": \"C18\", \"why\": \"Evento singular e datado do Google DeepMind sobre descoberta de algoritmos quânticos com agentes e verificação formal — pesquisa concreta, fonte primária e ângulo de AI relevante.\"},\n    {\"candidate\": \"C27\", \"why\": \"Lançamento de beta do assistente pessoal de IA Xiaodou pela ByteDance — produto concreto, empresa identificável e relevante para o leitor de tech/AI.\"}\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento de produto concreto (Claude Ship) com evento datado e fonte primária (TechCrunch), relevante para fluxo de código com agentes."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Anúncio de runtime open source por OpenAI e Cisco, com uso concreto (proteção durante patches) e fonte primária (blog da OpenAI)."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Publicação de modelo quantizado concreto no HuggingFace com detalhe técnico verificável (10 GB, BF16), não é alegação anônima."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Análise com dados numéricos específicos (tokens processados) sobre custo de capex, com evento/dado concreto e fonte rastreável."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C18",
+      "title": "Finding faster quantum algorithms with agents and formal verification",
+      "source": "Google DeepMind Blog",
+      "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+      "why": "Evento singular e datado do Google DeepMind sobre descoberta de algoritmos quânticos com agentes e verificação formal — pesquisa concreta, fonte primária e ângulo de AI relevante."
+    },
+    {
+      "candidate": "C27",
+      "title": "ByteDance opens invitation-only beta for Xiaodou personal AI assistant",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/11/24/bytedance-opens-invitation-only-beta-for-xiaodou-personal-ai-assistant/",
+      "why": "Lançamento de beta do assistente pessoal de IA Xiaodou pela ByteDance — produto concreto, empresa identificável e relevante para o leitor de tech/AI."
+    }
+  ]
+}

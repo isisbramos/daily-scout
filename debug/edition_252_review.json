@@ -1,0 +1,54 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\"idx\": 0, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento singular e datado (post de Tim Sweeney no X) com fonte primária e corroboração no HackerNews, relevante para AI.\"},\n    {\"idx\": 1, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento jurídico singular e datado (contra-Processo da OpenAI contra a Apple) reportado pelo TechCrunch, com ângulo claro de tech/AI.\"},\n    {\"idx\": 2, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Declaração singular do CEO da Sakana AI ao TechCrunch sobre estratégia de modelos próprios, com evento datado e fonte verificável.\"},\n    {\"idx\": 3, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Argumento de Simon Willison ancorado em ferramenta concreta (geração de ilustrações via código por LLM), não é opinião vazia.\"},\n    {\"idx\": 4, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Relato concreto de uso de modelos específicos (Opus 5.5 e Fable 5.2) em pipeline de agentes para otimizar Rust, com resultado mensurável.\"}\n  ],\n  \"missed\": [\n    {\"candidate\": \"C11\", \"why\": \"Negação oficial da Anthropic sobre 'treinamento para sabotar trabalho' é evento singular, datado e com fonte primária, mais forte e verificável que o relato de Lobsters do idx 4.\"},\n    {\"candidate\": \"C22\", \"why\": \"Anúncio do Segment Anything (Meta) é lançamento concreto de modelo de fundação para segmentação de imagem, evento singular e relevante, mais forte que o relato pessoal do idx 4.\"}\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado (post de Tim Sweeney no X) com fonte primária e corroboração no HackerNews, relevante para AI."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento jurídico singular e datado (contra-Processo da OpenAI contra a Apple) reportado pelo TechCrunch, com ângulo claro de tech/AI."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Declaração singular do CEO da Sakana AI ao TechCrunch sobre estratégia de modelos próprios, com evento datado e fonte verificável."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Argumento de Simon Willison ancorado em ferramenta concreta (geração de ilustrações via código por LLM), não é opinião vazia."
+    },
+    {
+      "idx": 4,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Relato concreto de uso de modelos específicos (Opus 5.5 e Fable 5.2) em pipeline de agentes para otimizar Rust, com resultado mensurável."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C11",
+      "title": "Anthropic denies that Claude is ‘trained to sabotage work’",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+      "why": "Negação oficial da Anthropic sobre 'treinamento para sabotar trabalho' é evento singular, datado e com fonte primária, mais forte e verificável que o relato de Lobsters do idx 4."
+    },
+    {
+      "candidate": "C22",
+      "title": "Introducing Segment Anything: Working toward the first foundation model for image segmentation",
+      "source": "Meta AI Research",
+      "url": "https://ai.facebook.com/blog/segment-anything-foundation-model-image-segmentation/",
+      "why": "Anúncio do Segment Anything (Meta) é lançamento concreto de modelo de fundação para segmentação de imagem, evento singular e relevante, mais forte que o relato pessoal do idx 4."
+    }
+  ]
+}

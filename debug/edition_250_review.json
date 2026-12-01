@@ -1,0 +1,54 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\"idx\": 0, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento singular e datado (pausa da Nvidia em envios ao Sudeste Asiático) com fonte primária (TechCrunch/WSJ) e ângulo claro de tech/IA.\"},\n    {\"idx\": 1, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Achado concreto de ferramenta/prompt com relato verificável no HackerNews e tom explicitamente especulativo, sem violar regras.\"},\n    {\"idx\": 2, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Pesquisa com benchmark novo (OS-Omni) é tipo desejado e tem fonte primária (HuggingFace Papers).\"},\n    {\"idx\": 3, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Lançamento de dashboard de benchmark concreto e verificável, relevante para quem roda modelos localmente.\"},\n    {\"idx\": 4, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Declaração datada de autoridade (ministro holandês) sobre regulação de exportação, com evento singular e fonte SCMP.\"}\n  ],\n  \"missed\": [\n    {\"candidate\": \"C9\", \"why\": \"É o mesmo evento do main_find (pausa da Nvidia), mas o item publicado já cobre; não é candidato mais forte que o pior publicado.\"},\n    {\"candidate\": \"C21\", \"why\": \"Evento singular e datado (China lança testes 6G em oito regiões com meta para 2030), fonte TechNode, relevante e mais forte que itens especulativos.\"}\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado (pausa da Nvidia em envios ao Sudeste Asiático) com fonte primária (TechCrunch/WSJ) e ângulo claro de tech/IA."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Achado concreto de ferramenta/prompt com relato verificável no HackerNews e tom explicitamente especulativo, sem violar regras."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Pesquisa com benchmark novo (OS-Omni) é tipo desejado e tem fonte primária (HuggingFace Papers)."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento de dashboard de benchmark concreto e verificável, relevante para quem roda modelos localmente."
+    },
+    {
+      "idx": 4,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Declaração datada de autoridade (ministro holandês) sobre regulação de exportação, com evento singular e fonte SCMP."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C9",
+      "title": "Nvidia hits pause on chip shipments to Southeast Asia",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/",
+      "why": "É o mesmo evento do main_find (pausa da Nvidia), mas o item publicado já cobre; não é candidato mais forte que o pior publicado."
+    },
+    {
+      "candidate": "C21",
+      "title": "China launches 6G trials across eight regions, eyes 2030 rollout",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/11/27/china-launches-6g-trials-across-eight-regions-eyes-2030-rollout/",
+      "why": "Evento singular e datado (China lança testes 6G em oito regiões com meta para 2030), fonte TechNode, relevante e mais forte que itens especulativos."
+    }
+  ]
+}

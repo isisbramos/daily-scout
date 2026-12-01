@@ -1,0 +1,93 @@
+{
+  "edition": "252",
+  "audited_at": "2026-11-30T21:43:26.733354-03:00",
+  "editorial_alignment": {
+    "score": 2,
+    "rationale": "O main_find passa no AI Gate e é acionável, mas o quick_find da OpenAI contra-Processo Apple é essencialmente disputa jurídica corporativa sem conexão com AI/ML — a Aya nem menciona o produto de AI no texto. O quick_find da Sakana AI é borderline: 'CEO diz que modelos são sobre mais que segurança nacional' é declaração de intenção sem evento singular concreto (sem lançamento, sem mudança de política específica).",
+    "issues": [
+      "Quick find 'OpenAI contra-Processa Apple' — viola AI Gate: é disputa jurídica entre empresas de tech, sem conexão com AI/ML, automação ou decisão de empresa de AI. O texto não menciona nenhum produto de AI da OpenAI ou da Apple.",
+      "Quick find 'Sakana AI' — sinal de mercado fraco: 'CEO diz que modelos são sobre mais que segurança nacional' é declaração de posicionamento sem evento singular (sem lançamento, sem mudança de política, sem M&A). Não satisfaz claramente o critério 2.",
+      "Main find 'Silently degrading the model's capabilities is sabotage' — passa no AI Gate e é acionável, mas o texto é um tweet de Tim Sweeney sem detalhes sobre qual fornecedor ou qual prática. A Aya não cita o conteúdo do tweet além do título, o que enfraquece a acionabilidade."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 3,
+    "rationale": "O tom é contido e sem hype, mas há problemas de acurácia: o título original do main_find é uma afirmação de opinião ('Silently degrading... is sabotage') e a Aya a transforma em 'Engenheiro acusa prática...' — Tim Sweeney é CEO da Epic Games, não 'engenheiro', e a acusação é dele, não de um engenheiro genérico. Além disso, o quick_find da OpenAI usa 'contra-Processo' com maiúscula no meio da palavra, erro de formatação repetido.",
+    "issues": [
+      "Main find: 'Engenheiro acusa' — Tim Sweeney é CEO da Epic Games, não engenheiro. O título original não o descreve como engenheiro; a Aya inventou o cargo.",
+      "Quick find OpenAI: 'contra-Processo' com P maiúsculo no meio da palavra — erro de formatação repetido em título, signal e step5_phrase.",
+      "Quick find Sakana: 'modelos próprios vão além da segurança nacional' — o título original diz 'about more than Japan's national security', que é mais vago; a Aya transforma em 'vão além', levemente mais assertivo."
+    ]
+  },
+  "diversity": {
+    "score": 3,
+    "rationale": "Há 3 itens do TechCrunch entre os 5 quick finds (OpenAI, Sakana, e o main find é HN). Fontes: TechCrunch 2x, HN 1x, Simon Willison 1x, Lobsters 1x — dentro do limite de 2 por fonte. Audiência: 'todos' 2x, 'executivos de negócio' 2x, 'desenvolvedores' 1x — ok. Geografia: EUA 3x (OpenAI/Apple, Anthropic, Tim Sweeney), Japão 1x — ok.",
+    "issues": [
+      "TechCrunch aparece 2x entre os quick finds (OpenAI e Sakana) — no limite, mas concentra a cobertura em uma fonte.",
+      "Nenhum item da Europa ou China — a edição fica muito centrada em EUA."
+    ]
+  },
+  "correspondent_intro_quality": {
+    "score": 4,
+    "rationale": "A primeira frase menciona o tema específico do main_find ('dá para confiar que o modelo não está piorando de propósito?'), o que é bom. Mas a segunda frase é genérica ('Juntei o debate sobre sabotagem silenciosa, a resposta da Anthropic e mais alguns movimentos de mercado') e o número '297 posts' não bate com o input (40 itens).",
+    "issues": [
+      "O intro diz '5 achados entre 297 posts' — o input tem 40 itens, não 297. Número inventado ou inconsistente com o meta.total_analyzed.",
+      "A menção à 'resposta da Anthropic' no intro não corresponde a nenhum quick_find selecionado — a Anthropic foi descartada no reasoning mas citada no intro."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 2,
+    "rationale": "O reasoning lista a Anthropic denial como item direto e com sinal, mas ela não aparece no output (nem main_find nem quick_finds). O reasoning também diz 'Vou escolher 5 quick finds: Anthropic denial, OpenAI countersuit, Sakana, Simon Willison, Opus/Fable' — mas o output tem apenas 4 quick finds (OpenAI, Sakana, Simon Willison, Opus/Fable), sem a Anthropic. Há contradição direta entre o que o reasoning descreve e o que foi selecionado.",
+    "issues": [
+      "Reasoning afirma que a Anthropic denial seria um dos 5 quick finds, mas ela não está no output — contradição entre reasoning e seleção final.",
+      "Reasoning diz '5 quick finds' mas o output tem 4 — contagem inconsistente.",
+      "Reasoning classifica o item da Anthropic como 'direto e com sinal' mas não explica por que foi descartado depois — falta de coerência interna.",
+      "O reasoning não explica por que o main_find é o tweet de Sweeney e não a Anthropic denial (que tem o outro lado da mesma história) — a rationale de main_find não compara os dois."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "Anthropic denies that Claude is ‘trained to sabotage work’",
+      "source": "TechCrunch",
+      "why_should_include": "É o outro lado direto do main_find (acusação de sabotagem) e tem evento singular: resposta oficial da Anthropic a acusações. Passa no AI Gate e é sinal de mercado (posicionamento de fornecedor de AI).",
+      "missed_criteria": [
+        "AI Gate",
+        "Sinal de mercado",
+        "Afeta workflows"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’",
+      "field": "quick_finds",
+      "why_should_discard": "Disputa jurídica corporativa entre OpenAI e Apple sem conexão com AI/ML, automação ou decisão de produto de AI. O texto não menciona nenhum produto de AI — é briga de contratos.",
+      "violated_rule": "STEP 1 - AI Gate"
+    },
+    {
+      "title": "Sakana AI’s CEO says its homegrown models are about more than Japan’s national security",
+      "field": "quick_finds",
+      "why_should_discard": "Declaração de posicionamento de CEO sem evento singular concreto (sem lançamento, sem mudança de política, sem M&A). Não satisfaz claramente o critério 2 (sinal de mercado exige movimento estratégico específico).",
+      "violated_rule": "Critério 2 - Sinal de mercado (declaração sem evento singular)"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "O STEP de seleção de quick_finds não exige que cada item passe individualmente no AI Gate com a mesma régua do main_find — a Aya tratou 'disputa jurídica entre empresas de tech' como suficiente.",
+      "evidence": "O quick_find da OpenAI contra-Processo Apple não menciona AI em nenhum momento e foi incluído.",
+      "suggested_fix": "Reforçar no prompt que TODO item (main_find e quick_finds) precisa passar no AI Gate individualmente, com conexão explícita a AI/ML no texto."
+    },
+    {
+      "hypothesis": "O prompt não exige consistência entre o reasoning e o output final — a Aya listou 5 quick finds no reasoning mas entregou 4, sem sinalizar o descarte.",
+      "evidence": "Reasoning diz 'Vou escolher 5 quick finds: Anthropic denial, OpenAI countersuit, Sakana, Simon Willison, Opus/Fable' mas o output tem 4, sem a Anthropic.",
+      "suggested_fix": "Adicionar regra: se um item listado no reasoning for descartado, o reasoning deve explicar o descarte e o output deve refletir a lista final."
+    },
+    {
+      "hypothesis": "O prompt não valida números no correspondent_intro contra o input real — a Aya inventou '297 posts' quando o input tem 40.",
+      "evidence": "correspondent_intro diz '5 achados entre 297 posts' e meta.total_analyzed é 297, mas o input tem 40 itens.",
+      "suggested_fix": "Instruir a Aya a usar o número real de itens do input no intro e no meta.total_analyzed, ou remover a contagem se não for verificável."
+    }
+  ],
+  "overall_score": 2,
+  "top_issues_summary": "A edição tem um false positive claro (OpenAI contra-Processo Apple, sem AI Gate) e um borderline (Sakana sem evento singular). O reasoning contradiz o output (lista 5 quick finds, entrega 4, omite a Anthropic que era o contraponto natural do main_find). O intro cita a Anthropic que não está no output e inventa '297 posts' contra 40 no input."
+}
