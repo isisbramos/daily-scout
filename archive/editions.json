@@ -1,7 +1,17 @@
 {
  "source": "https://buttondown.com/ramosdisis/archive/",
- "count": 252,
+ "count": 253,
  "editions": [
+  {
+   "num": 255,
+   "title": "Modelos abertos e transcrição: a conta de qual IA usar no trabalho",
+   "url": "https://buttondown.com/ramosdisis/archive/aya-255-modelos-abertos-e-transcricao-a-conta-de/",
+   "date": "2026-12-02",
+   "main_title": "Amazon lança Ergo, modelo de pesos abertos que promete custo baixo",
+   "source": "HackerNews",
+   "work_line": "se sua equipe paga por chamadas de API para tarefas repetitivas, vale rodar uma prova de conceito com o Ergo no seu próprio caso de uso antes de renovar contrato — compare qualidade, custo por…",
+   "excerpt": "O Ergo é um modelo de pesos abertos (o arquivo do modelo pode ser baixado e rodado fora da infraestrutura de quem o treinou) apresentado pela Amazon, e a discussão no HackerNews chegou a 1.092 pontos com 447 comentários."
+  },
   {
    "num": 254,
    "title": "Quem hospeda seu modelo virou decisão de custo e de risco",
