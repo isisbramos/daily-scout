@@ -11,7 +11,7 @@ Pipeline por trás da **AYA**, uma newsletter diária de tech & IA com curadoria
 ## Como funciona
 
 ```
-sources/ (23 fontes habilitadas em sources_config.json)
+sources/ (27 fontes habilitadas em sources_config.json)
     │   Reddit, HackerNews, Lobsters, TechCrunch, arXiv, blogs de labs de IA (Anthropic,
     │   OpenAI, DeepMind, Meta, Mistral, HuggingFace, Apple, GitHub...), fontes geográficas (Brasil,
     │   China, Rest of World)

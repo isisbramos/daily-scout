@@ -491,6 +491,47 @@ class TechNodeSource(BaseSource):
         )
 
 
+# ── Fontes de lançamento de produto (01/12/2026) ─────────────────────
+# Release notes e blogs de produto das ferramentas que um PM usa. Os blogs
+# institucionais não cobrem funcionalidade nova (ex.: anthropic_blog só traz
+# notícia corporativa). Cada classe só muda id, rótulo, URL padrão e categoria.
+
+def _release_source(cls_name: str, sid: str, name: str, url: str, category: str):
+    """Cria e registra uma fonte RSS de lançamento de produto."""
+
+    class _Source(BaseSource):
+        source_id = sid
+        source_name = name
+
+        def __init__(self, config: dict | None = None):
+            super().__init__(config)
+            self.limit = self.config.get("limit", 10)
+            self.feed_url = self.config.get("rss_url", url)
+
+        def fetch(self) -> list[SourceItem]:
+            return _fetch_rss(
+                feed_url=self.feed_url,
+                source_id=self.source_id,
+                source_label=name,
+                limit=self.limit,
+                default_category=category,
+            )
+
+    _Source.__name__ = cls_name
+    _Source.__qualname__ = cls_name
+    return SourceRegistry.register(_Source)
+
+
+ClaudeBlogSource = _release_source(
+    "ClaudeBlogSource", "claude_blog", "Claude Blog", "https://claude.com/blog/rss.xml", "ai")
+GoogleAIBlogSource = _release_source(
+    "GoogleAIBlogSource", "google_ai_blog", "Google AI Blog", "https://blog.google/technology/ai/rss/", "ai")
+FigmaReleasesSource = _release_source(
+    "FigmaReleasesSource", "figma_releases", "Figma Release Notes", "https://www.figma.com/release-notes/feed/atom.xml", "dev")
+NotionReleasesSource = _release_source(
+    "NotionReleasesSource", "notion_releases", "Notion Releases", "https://www.notion.com/releases/rss.xml", "dev")
+
+
 # ── Shared RSS fetch logic ───────────────────────────────────────────
 
 def _fetch_rss(

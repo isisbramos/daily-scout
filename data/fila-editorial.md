@@ -26,6 +26,11 @@ Por que não bateu: sua intuição, mesmo que ainda não esteja articulada como 
 Critério novo (preenchido durante a sessão de ajuste, não precisa vir pronto): —
 -->
 
+## 2026-12-03 — edição #256 (relevância: notícia de negócio no lugar de lançamento)
+Tema/achado: o achado do dia foi a Manifest comprando um escritório de advocacia; os quick finds trouxeram Xiaomi (modelo de robótica), ByteDance (agentes com teste de 14 dias) e OpenAI/Cursor/SpaceX. Notícia de negócio ou de modelo, não algo que mude uma decisão de produto de quem usa IA para construir. Um lançamento de ferramenta (Claude no Apple Watch, visto no LinkedIn) ficou de fora; não achei lançamento oficial da Anthropic, então pode ser app de terceiros.
+Por que não bateu: (1) os blogs oficiais das ferramentas tinham os menores pesos do sistema (0,8), abaixo de HN (1,2) e TechCrunch (1,1); no pool de 03/12, `openai_blog` entrou com 2 de 8 itens recentes, e ficaram de fora "Bringing dots to more people in ChatGPT" e a parceria OpenAI e Salesforce; (2) nenhuma fonte cobre release notes (o `anthropic_blog` só traz notícia corporativa); (3) o TESTE DE DECISÃO deixa uma aquisição ser o achado do dia.
+Critério novo: **(1) e (2) em parâmetro e fonte, sem mexer no prompt.** Pesos de `anthropic_blog`, `openai_blog` e `github_blog` de 0,8 para 1,2; fontes novas `claude_blog` (1,2), `google_ai_blog` (1,0), `figma_releases` e `notion_releases` (0,9). Dry run do pool com os mesmos itens: 10 entram e 10 saem; saem 6 itens de papers e technode (inclusive o da Xiaomi), entram Claude Managed Agents for Bedrock, Notion Notetaker e "How agents are reshaping software engineering". Risco conhecido: o feed do Figma mistura itens sem IA. **(3)** vai em PR separado (prompt, exige replay). Descartados: GitHub Changelog (ruído de API), Cursor (changelog parado desde 06/11), Linear, Gemini e ChatGPT release notes (sem feed).
+
 ## 2026-12-01 — peso das fontes de pesquisa (parâmetro)
 Tema/achado: as edições seguem técnicas demais (linha de base de 24/11: 42% P, 31% T, 28% C).
 Por que não bateu: `arxiv_ai` e `huggingface_papers` tinham o maior peso do sistema (1,3) e puxavam papers para o topo do ranking.
