@@ -1,7 +1,16 @@
 {
  "source": "https://buttondown.com/ramosdisis/archive/",
- "count": 253,
+ "count": 254,
  "editions": [
+  {
+   "num": 256,
+   "title": "IA vira dona de escritório de advocacia e de coworker corporativo",
+   "url": "https://buttondown.com/ramosdisis/archive/aya-256-ia-vira-dona-de-escritorio-de-advocacia-e/",
+   "date": "2026-12-03",
+   "main_title": "Manifest, startup jurídica de IA, compra escritório de advocacia em Nova York",
+   "source": "TechCrunch",
+   "excerpt": "A Manifest é uma startup de tecnologia jurídica que levantou uma Série A de US$ 60 milhões em abril e agora quer ser advogada, não só fornecedora de software."
+  },
   {
    "num": 255,
    "title": "Modelos abertos e transcrição: a conta de qual IA usar no trabalho",
