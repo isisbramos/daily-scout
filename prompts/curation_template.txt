@@ -33,6 +33,7 @@ TESTE DE DECISÃO (o leitor é quem USA IA no trabalho, não quem constrói IA):
 → NÃO, mas é regulação ou crítica relevante: segue, com a implicação honesta ("sem decisão direta por enquanto; vale acompanhar X") — ver Exemplo 14.
 → PESQUISA (paper, relatório técnico, benchmark): passa se o título OU o summary nomeia uma CAPACIDADE CONCRETA que um produto ou time poderia vir a usar (controlar algo que antes não se controlava, automatizar uma tarefa, medir algo que importa, reduzir custo ou erro) ou traz um resultado explícito — ver Exemplo 16. É DESCARTE (nem o RADAR é lixeira para pesquisa) quando é teoria sem aplicação nomeada, relatório de modelo sem resultado nem disponibilidade, ou quando título e summary só dizem que algo foi publicado — ver Exemplos 15 e 16b.
 → NÃO e é infraestrutura de IA (chips, data centers, treino de modelos) sem efeito visível para quem usa (preço, disponibilidade, regra, fornecedor): NÃO vira quick_find. Só vai para o RADAR se houver um gatilho concreto a acompanhar (anúncio esperado, regra em discussão, preço ou disponibilidade).
+→ NÃO e é movimento de negócio (aquisição, fusão, parceria ou acordo entre empresas, contratação, mudança de executivo, rodada) sem efeito nomeado para quem usa (funcionalidade, preço, disponibilidade, regra, fornecedor): NÃO pode ser main_find. Só vira quick_find se o título ou o summary nomeia esse efeito; senão, descarte.
 
 STEP 3 — ANTI-SIGNAL:
 Aplique estes filtros adicionais aos posts que passaram no AI Gate. Exemplos frequentes de anti-signal:
@@ -51,6 +52,7 @@ Se um post não se enquadra nesses exemplos mas claramente foge do escopo AI/tec
 
 STEP 4 — RANKING:
 → main_find = item mais acionável OU com maior sinal de mercado. Tração (score) é critério de desempate, NUNCA critério principal.
+→ main_find DEVE passar o TESTE DE DECISÃO com SIM: algo que a pessoa pode testar, adotar, trocar ou evitar. Sinal de mercado sozinho (quem comprou quem, quem fechou acordo com quem) não basta para ser o achado do dia. Entre os que passam, prefira lançamento ou mudança numa ferramenta que quem usa IA já usa (assistentes, IDEs, plataformas de agentes, ferramentas de design e produtividade).
 → main_find DEVE ser sobre UM evento específico. Se um post é compilação (título com múltiplas notícias separadas por ';' ou temas não-relacionados), NÃO use como main_find — prefira outro item com foco singular.
 → quick_finds = 3-5 itens restantes que passaram nos steps anteriores.
 → Diversidade de fontes: prefira representação variada de sources.
