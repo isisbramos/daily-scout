@@ -1,7 +1,17 @@
 {
  "source": "https://buttondown.com/ramosdisis/archive/",
- "count": 254,
+ "count": 255,
  "editions": [
+  {
+   "num": 257,
+   "title": "Modelos abertos e agentes: o que dá pra rodar, medir e auditar hoje",
+   "url": "https://buttondown.com/ramosdisis/archive/aya-257-modelos-abertos-e-agentes-o-que-da-pra/",
+   "date": "2026-12-04",
+   "main_title": "Alibaba abre Qwen4-35B-A3B com entrada multimodal e contexto de 1 milhão de tokens",
+   "source": "HackerNews",
+   "work_line": "se sua equipe evita mandar dados para APIs externas, este é um candidato a rodar internamente — vale testar em documentos longos e comparar custo e qualidade com o modelo que você usa hoje antes de…",
+   "excerpt": "O Qwen4-35B-A3B é a versão mais recente da família Qwen, da Alibaba, publicada com pesos abertos — ou seja, o arquivo do modelo pode ser baixado e rodado na infraestrutura de quem quiser, sem passar pela API da empresa."
+  },
   {
    "num": 256,
    "title": "IA vira dona de escritório de advocacia e de coworker corporativo",
