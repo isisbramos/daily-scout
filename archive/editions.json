@@ -1,7 +1,16 @@
 {
  "source": "https://buttondown.com/ramosdisis/archive/",
- "count": 255,
+ "count": 256,
  "editions": [
+  {
+   "num": 258,
+   "title": "Agentes de IA ganham casa nova — e a fatura de confiança chega junto",
+   "url": "https://buttondown.com/ramosdisis/archive/aya-258-agentes-de-ia-ganham-casa-nova-e-a-fatura/",
+   "date": "2026-12-05",
+   "main_title": "Claude Managed Agents chega ao Amazon Bedrock em preview público",
+   "source": "Claude Blog",
+   "excerpt": "O Claude Managed Agents é o conjunto de APIs da Anthropic para construir e operar agentes de IA de longa duração — com o mecanismo de execução, controles de segurança e infraestrutura já montados."
+  },
   {
    "num": 257,
    "title": "Modelos abertos e agentes: o que dá pra rodar, medir e auditar hoje",
