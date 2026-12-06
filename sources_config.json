@@ -78,10 +78,11 @@
     },
     "meta_ai_blog": {
       "enabled": true,
-      "_comment": "Adicionado Onda 1 (2026-04-19). Feed é research.facebook.com — cobertura mais ampla que só AI; conta com AI Gate + STEP 1.5 para filtrar marketing e non-AI.",
+      "_comment": "Adicionado Onda 1 (2026-04-19) com research.facebook.com/feed, que estava parado desde mai/2023 e, sem data reconhecível pelo feedparser, entrava todo dia carimbado como 'agora' (posts de 2023 no pool, nenhuma notícia da Meta). Trocado em 06/12/2026 pelo Meta Newsroom (about.fb.com/news/feed/, datas válidas, cobre Muse e lançamentos de produto). Feed corporativo misto (Instagram, Threads, segurança): conta com AI Gate + STEP 1.5 para filtrar non-AI. recency_hours 72 como as fontes de lançamento: posts de IA saem a cada poucos dias.",
       "weight": 0.8,
       "limit": 15,
-      "rss_url": "https://research.facebook.com/feed/"
+      "recency_hours": 72,
+      "rss_url": "https://about.fb.com/news/feed/"
     },
     "apple_ml_research": {
       "enabled": true,
