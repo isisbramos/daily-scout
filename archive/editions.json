@@ -1,7 +1,17 @@
 {
  "source": "https://buttondown.com/ramosdisis/archive/",
- "count": 256,
+ "count": 257,
  "editions": [
+  {
+   "num": 259,
+   "title": "Agentes de código e transcrição viram produto; plataformas começam a cobrar regras",
+   "url": "https://buttondown.com/ramosdisis/archive/aya-259-agentes-de-codigo-e-transcricao-viram/",
+   "date": "2026-12-06",
+   "main_title": "Mistral lança Vibe, agente de código para bases grandes",
+   "source": "HackerNews",
+   "work_line": "se sua equipe já paga por um agente de código, vale colocar o Vibe na comparação antes da próxima renovação — e conferir preço, limites de uso e política de dados no anúncio oficial.",
+   "excerpt": "A Mistral é a empresa francesa de modelos de IA que ficou conhecida por liberar modelos com pesos abertos; o Vibe é sua aposta em agente de código, e quem trouxe o lançamento foi o HackerNews, onde o post acumulou 423 pontos."
+  },
   {
    "num": 258,
    "title": "Agentes de IA ganham casa nova — e a fatura de confiança chega junto",
