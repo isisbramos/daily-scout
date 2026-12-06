@@ -26,6 +26,11 @@ Por que não bateu: sua intuição, mesmo que ainda não esteja articulada como 
 Critério novo (preenchido durante a sessão de ajuste, não precisa vir pronto): —
 -->
 
+## 2026-12-06 — edições #256 a #259 (cobertura: lançamento de big tech no Brasil)
+Tema/achado: o Muse, agente pessoal da Meta, foi lançado no Brasil em 03/12 (app, web e WhatsApp, com parceiros brasileiros) e nenhuma edição citou. Não foi descarte da curadoria: a notícia nunca entrou no pool. As duas fontes BR não cobrem produto (Agência Brasil passa por keyword filter no título; MIT TR Brasil não publicou), o HN não teve post sobre o lançamento brasileiro e a fonte da Meta estava morta (corrigida em 06/12, ver "Estado em 1 minuto").
+Por que não bateu: `context/produto.md` promete perspectiva fora do eixo US/EU, mas notícia brasileira só chega se virar post no HN. Lançamento local de big tech muda decisão de PM brasileiro.
+Critério novo (próximo passo, um por vez, depois de medir a correção da Meta): fonte de imprensa tech BR. Candidata `tecnoblog` (`https://tecnoblog.net/feed/`, testado em 06/12, já trazia o Muse) com `region: latam`; checar antes se o cap geográfico comporta 3 fontes latam.
+
 ## 2026-12-03 — edição #256 (relevância: notícia de negócio no lugar de lançamento)
 Tema/achado: o achado do dia foi a Manifest comprando um escritório de advocacia; os quick finds trouxeram Xiaomi (modelo de robótica), ByteDance (agentes com teste de 14 dias) e OpenAI/Cursor/SpaceX. Notícia de negócio ou de modelo, não algo que mude uma decisão de produto de quem usa IA para construir. Um lançamento de ferramenta (Claude no Apple Watch, visto no LinkedIn) ficou de fora; não achei lançamento oficial da Anthropic, então pode ser app de terceiros.
 Por que não bateu: (1) os blogs oficiais das ferramentas tinham os menores pesos do sistema (0,8), abaixo de HN (1,2) e TechCrunch (1,1); no pool de 03/12, `openai_blog` entrou com 2 de 8 itens recentes, e ficaram de fora "Bringing dots to more people in ChatGPT" e a parceria OpenAI e Salesforce; (2) nenhuma fonte cobre release notes (o `anthropic_blog` só traz notícia corporativa); (3) o TESTE DE DECISÃO deixa uma aquisição ser o achado do dia.

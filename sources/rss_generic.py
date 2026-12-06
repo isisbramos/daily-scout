@@ -86,13 +86,13 @@ class DeepMindBlogSource(BaseSource):
 @SourceRegistry.register
 class MetaAIBlogSource(BaseSource):
     source_id = "meta_ai_blog"
-    source_name = "Meta AI Research"
+    source_name = "Meta Newsroom"
 
     def __init__(self, config: dict | None = None):
         super().__init__(config)
         self.limit = self.config.get("limit", 15)
         self.feed_url = self.config.get(
-            "rss_url", "https://research.facebook.com/feed/"
+            "rss_url", "https://about.fb.com/news/feed/"
         )
 
     def fetch(self) -> list[SourceItem]:
