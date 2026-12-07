@@ -228,9 +228,13 @@ DIMENSÃO 3 — DIVERSIDADE (score 1-5)
 - Geografia: mais de 2 itens da mesma região (ex: todos dos EUA, ou 3+ da China)?
 
 DIMENSÃO 4 — CORRESPONDENT INTRO (score 1-5)
-Leia o campo correspondent_intro.
-- A PRIMEIRA frase menciona o tema específico do main_find?
-- Ou é genérica (poderia servir para qualquer edição)?
+Leia o campo correspondent_intro. Ela aparece logo ACIMA do main_find.title, então o trabalho
+dela é dar o RECORTE do dia, não anunciar o achado.
+- Reconta o main_find.title (repete o fato, o verbo ou os números dele)? É falha: score no máximo 2.
+- É genérica (poderia servir para qualquer edição)? É falha: score no máximo 2.
+- Score 5: é específica desta edição (o que liga os achados, ou que tipo de decisão a edição toca)
+  sem recontar o achado. Nomear entidades (só o nome) é permitido.
+- A frase de volume (posts/fontes analisados) não conta a favor nem contra, desde que completa.
 
 DIMENSÃO 5 — REASONING COHERENCE (score 1-5)
 Leia o campo reasoning.
