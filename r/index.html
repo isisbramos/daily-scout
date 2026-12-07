@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>AYA · redirecionando…</title>
+  <style>
+    body{background:#0F172A;color:#94A3B8;font-family:'Courier New',Courier,monospace;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;text-align:center;padding:24px;box-sizing:border-box}
+    a{color:#818CF8;word-break:break-all}
+  </style>
+</head>
+<body>
+  <!-- Camada 2: clique por achado (07/12/2026). O e-mail aponta os links dos achados para cá
+       (TRACK_BASE_URL = https://assineaya.com.br/r/). A página registra o clique no Apps Script
+       e segue para a fonte na hora. Por que não redirecionar direto do Apps Script: o web app
+       roda num iframe sem permissão de navegar a página inteira, então o leitor cairia numa
+       tela em branco (developers.google.com/apps-script/guides/html/restrictions). -->
+  <div id="msg">redirecionando…</div>
+  <noscript><p>Sem JavaScript, siga pelo link abaixo.</p></noscript>
+  <script>
+    (function () {
+      var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwZcWYGmKQ9sTO1ibCE2Vhs87H1f2M8tOwjo6SAVImG1NHfutUHDcovdCRhl4bkEFV5cQ/exec";
+      var p = new URLSearchParams(window.location.search);
+      var to = p.get("to") || "";
+      var msg = document.getElementById("msg");
+      if (!/^https?:\/\//i.test(to)) {
+        msg.textContent = "Link inválido. Volte ao e-mail e tente de novo.";
+        return;
+      }
+      var click = {
+        type: "click",
+        ed: (p.get("ed") || "").replace(/[^0-9]/g, "").slice(0, 6),
+        id: (p.get("id") || "").slice(0, 20),
+        aud: (p.get("aud") || "").slice(0, 40),
+        src: (p.get("src") || "").slice(0, 40),
+        claim: (p.get("claim") || "").slice(0, 20),
+        to: to.slice(0, 500),
+        // Scanners de e-mail (Safe Links, Proofpoint) pré-visitam links; o user agent ajuda a
+        // filtrar na análise. O redirect não pode esperar um clique humano, então o filtro é depois.
+        ua: (navigator.userAgent || "").slice(0, 120)
+      };
+      // Registro em segundo plano: nunca segura o redirect. sendBeacon sobrevive à troca de
+      // página; se não existir ou falhar, fetch com keepalive.
+      try {
+        var sent = navigator.sendBeacon &&
+          navigator.sendBeacon(APPS_SCRIPT_URL, new Blob([JSON.stringify(click)], { type: "text/plain" }));
+        if (!sent) {
+          var qs = Object.keys(click).map(function (k) {
+            return encodeURIComponent(k) + "=" + encodeURIComponent(click[k]);
+          }).join("&");
+          fetch(APPS_SCRIPT_URL + "?" + qs, { mode: "no-cors", keepalive: true });
+        }
+      } catch (e) {}
+      var a = document.createElement("a");
+      a.href = to;
+      a.rel = "noreferrer";
+      a.textContent = to;
+      msg.textContent = "Seguindo para ";
+      msg.appendChild(a);
+      window.location.replace(to);
+    })();
+  </script>
+</body>
+</html>

@@ -51,9 +51,13 @@ Pesos (`weight`) variam de 0.7 a 1.2 (`arxiv_ai` e `huggingface_papers` baixaram
 
 `SOCIAL_ENABLED` é `false` por padrão em `pipeline.py` e explicitamente setado como `'false'` em `daily-scout.yml` — a geração de conteúdo social está desligada na produção atual. O workflow `social-post.yml` roda todo dia mesmo assim, mas sem conteúdo para postar (ver risco de cross-workflow download em `data/roadmap.md`, achado da revisão dos PRs #17/#18 do Dependabot).
 
-## Tracking de clique (Camada 2, desligado)
+## Tracking de clique (Camada 2, desligado até o secret)
 
-`pipeline.py` tem um filtro Jinja `track` que embrulha URLs dos achados num redirect rastreável, controlado por `TRACK_BASE_URL` (secret). Sem essa env var, devolve a URL crua — é a situação hoje. Se ligado, dá sinal de CTR por achado complementar ao analytics do Buttondown.
+`pipeline.py` tem um filtro Jinja `track` que embrulha as URLs dos achados num redirect rastreável, controlado por `TRACK_BASE_URL` (secret). Sem essa env var, devolve a URL crua, e é a situação até o secret ser criado.
+
+Desde 07/12/2026 o redirect é a página `r/index.html` do GitHub Pages (`https://assineaya.com.br/r/`): ela segue para a fonte na hora e manda o clique para o Apps Script (`logClick_`, aba `clicks`: edição, id do achado, público, fonte, claim_status, url, user agent). Nenhum dado de assinante é gravado. **Não aponte o secret para o Apps Script:** o web app roda num iframe sem permissão de navegar a página e o leitor cai numa tela em branco.
+
+Para ligar, nesta ordem: (1) colar o `apps-script/Code.gs` no editor do Apps Script e publicar nova versão na implantação existente (a URL não muda); (2) abrir um link de teste `https://assineaya.com.br/r/?ed=0&id=teste&to=https://assineaya.com.br` e conferir a linha na aba `clicks`; (3) criar o secret `TRACK_BASE_URL` = `https://assineaya.com.br/r/`. Para desligar, apague o secret. Scanners de e-mail pré-visitam links: filtre pelo user agent e por rajadas antes de ler os números.
 
 ## Automação (GitHub Actions)
 
