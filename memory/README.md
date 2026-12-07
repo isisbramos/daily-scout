@@ -34,3 +34,11 @@ preencher depois, como base de calibração futura.
 ## `fallbacks.jsonl`
 
 Marcador append-only dos dias em que saiu o e-mail "transmissão parcial" (`{"edition", "date"}`, nunca o motivo do erro). Escrito por `delivery.send_fallback` e commitado pelo passo "Persist fallback marker" do workflow. O guard do envio (`scripts/edition_guard.py`) lê este arquivo para não mandar a edição completa por cima do parcial. Contexto em [`ops/disparo-externo.md`](../ops/disparo-externo.md). Não é lido pela curadoria.
+
+## `llm_usage.jsonl`
+
+Uso de tokens e latência por edição (passo 0 do marco agente, ver `data/roadmap.md`). Gerado por
+[`llm_usage.py`](../llm_usage.py) ao fim de cada edição **enviada** e commitado pelo workflow.
+Uma linha por edição: totais e quebra por etapa (`curation`, com cada tentativa de retry;
+`final_review`; `coherence`). O detalhe chamada a chamada fica em `debug/edition_N_usage.json`
+(artifact do run). Não tem preço em dólar: custo = tokens × preço vigente, conferido na análise.

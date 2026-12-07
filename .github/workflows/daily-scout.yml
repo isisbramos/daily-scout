@@ -132,6 +132,12 @@ jobs:
         continue-on-error: true
         run: 'scripts/persist_to_git.sh memory/editions.jsonl "chore(memory): registra edição ${{ steps.edition.outputs.number }}"'
 
+      - name: Persist LLM usage (tokens e latência — passo 0 do marco agente)
+        # Mesmo isolamento dos demais passos de persistência: só medição, nunca afeta o envio.
+        if: success() && github.event.inputs.dry_run != 'true'
+        continue-on-error: true
+        run: 'scripts/persist_to_git.sh memory/llm_usage.jsonl "chore(usage): registra uso de LLM da edição ${{ steps.edition.outputs.number }}"'
+
       - name: Persist notices (aviso ao leitor — one-shot)
         # Mesmo isolamento dos demais passos de persistência: a newsletter já foi
         # enviada, falha de git aqui não pode afetar o envio. notices.py já apagou

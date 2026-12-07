@@ -19,6 +19,7 @@ import logging
 import os
 import re
 
+import llm_usage
 from llm_config import DEEPSEEK_BASE_URL, DEEPSEEK_EXTRA_BODY, DEEPSEEK_MODEL
 
 logger = logging.getLogger("daily-scout")
@@ -100,7 +101,7 @@ def _call_llm(prompt: str, client=None) -> str:
     if client is None:
         from openai import OpenAI
         client = OpenAI(api_key=os.environ["DEEPSEEK_API_KEY"], base_url=DEEPSEEK_BASE_URL)
-    resp = client.chat.completions.create(
+    resp = llm_usage.track("coherence", lambda: client.chat.completions.create(
         model=DEEPSEEK_MODEL,
         messages=[
             {"role": "system", "content": "Você é a AYA. Retorne sempre um JSON válido."},
@@ -110,7 +111,7 @@ def _call_llm(prompt: str, client=None) -> str:
         temperature=0.3,
         max_tokens=600,
         extra_body=DEEPSEEK_EXTRA_BODY,
-    )
+    ))
     return resp.choices[0].message.content
 
 
