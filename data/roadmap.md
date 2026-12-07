@@ -51,6 +51,35 @@ Conclusão: a concentração da Apple foi efeito do domingo; a falta de trava na
 
 **Correção de higiene (23/11/2026, PR #84, sem mudar `prompts/`):** `pipeline.enforce_source_diversity` (no máximo 2 itens por fonte na edição e 1 por fonte no radar; prioridade achado > quick finds > radar) e `pipeline.refill_quick_finds` (completa até 3 quick finds com itens do radar, sem nova chamada de LLM). Replay nas 8 edições: mudaria só a #246 (sai o item TechNode do radar) e a #244 (o item do radar vira 3º quick find). Log: `[FONTE]` e `[PREENCHE]`. Entra separada do passo 1.1 na leitura do Content Report.
 
+## Next — marco: de agentic workflow para agente (decidido em 07/12)
+
+Hoje o LLM decide dentro de cada etapa, mas a ordem das etapas é fixa em código. O marco é a AYA decidir as próprias ações num loop. O primeiro passo é o **deep dive autônomo**. Ainda falta o plano técnico, e nada aqui muda a edição enquanto estiver em shadow.
+
+**Onde entra no pipeline.** `curate_and_write` escolhe e escreve numa chamada só, então não existe um momento entre "achei relevante" e "escrevi". Por isso o deep dive entra **depois da curadoria**, numa etapa própria (ex.: `deep_dive.py`). A AYA olha os itens que escolheu, decide em quais vale pesquisar e reescreve só esses. Separar julgar de escrever mexeria em `prompts/` e quebraria o freeze editorial, então essa opção ficou de fora.
+
+**A AYA decide por critério, não por regra.** Três sinais vão para ela como contexto: `claim_status`, `cross_source_count` e se o item tem excerpt. Eles não disparam a busca. Um `if` do tipo "especulativo + 1 fonte → pesquisa" continuaria sendo workflow. A Isis dá o critério, por exemplo "pesquise quando a notícia pode mudar o roadmap de quem faz produto mas falta informação para afirmar isso com segurança", com princípios e exemplos de casos bons e ruins. A decisão em cada caso é da AYA, inclusive pesquisar um item confirmado. Como já acontece hoje, a Isis não edita a edição: ajusta o texto do critério a partir do decision log.
+
+**Por que até 3 buscas por notícia.** Cada busca tem uma função, seguindo a regra jornalística de que um fato se sustenta com a fonte primária ou com duas fontes independentes:
+1. **Fonte primária:** anúncio oficial, paper, documento.
+2. **Confirmação independente:** outro veículo, que não seja uma cópia do primeiro.
+3. **Contexto ou contraponto:** alguém desmentiu, questionou ou dá a escala do fato?
+
+A AYA para assim que a função fecha. Se a primeira busca já acha o anúncio oficial, as outras podem não rodar. O teto por edição segue a mesma conta (itens candidatos × 3) e começa folgado no shadow. Depois, o log mostra quantas vezes cada busca mudou o texto de fato: se a 3ª quase nunca muda nada, ela é cortada. O limite passa a ter dado por trás.
+
+**Guardrails.** Feature flag em `sources_config.json` (`off` | `shadow` | `enforce`), igual ao `final_review`. Se a busca falhar ou o budget estourar, a notícia segue como hoje: falha aberta, a edição nunca deixa de sair. Fontes de baixa qualidade são descartadas e a fonte primária tem prioridade.
+
+**Decision log.** Um arquivo por edição em `debug/`, ao lado do `edition_N_review.json`. Para cada notícia, registra se pesquisou, por quê, o que buscou, o que achou e o texto antes e depois.
+
+**Medição.** No shadow, a edição sai exatamente como hoje e a versão aprofundada fica guardada ao lado para comparar profundidade, precisão e utilidade para quem faz produto. O shadow não entra na contagem do freeze, porque não muda o que o leitor recebe.
+
+**Ordem.**
+0. Instrumentar o uso de tokens e a latência por chamada de LLM (hoje o código não registra). Isso dá a base de custo.
+1. A Isis escolhe a API de busca (candidatas: Tavily, Brave Search API, Exa), cria a conta e põe a chave como secret no GitHub.
+2. Plano técnico aprovado pela Isis: arquivos afetados, trade-offs, riscos.
+3. PR com `deep_dive.py` em `shadow`.
+4. Alguns dias de shadow lendo o decision log, depois a decisão de ir para `enforce`.
+5. Registrar como marco editorial: changelog do produto e, se fizer sentido, uma nota para os leitores na própria edição.
+
 ## Next — backlog não verificável só pelo código
 
 Estes itens vêm do `docs/historico/ROADMAP.md` (maio/2026) e dependem de configuração fora do repo (Buttondown, secrets do GitHub) — o código não confirma se já foram feitos. Confirmar com a Isis antes de assumir o status:
