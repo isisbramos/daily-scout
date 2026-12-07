@@ -21,7 +21,7 @@ Newsletter diária de tech & IA, curada e escrita por uma persona de IA. O pipel
 - **Fonte da Meta corrigida (06/12, fonte, não muda o prompt):** `meta_ai_blog` lia `research.facebook.com/feed`, parado desde mai/2023 e injetado no pool todo dia como se fosse novo; agora lê o Meta Newsroom (`about.fb.com/news/feed/`, `recency_hours` 72). Achado ao investigar por que o lançamento do Muse no Brasil (03/12) não entrou; o gap de imprensa tech BR está em `data/fila-editorial.md`.
 - **Content Report no sábado (06/12):** `content-report.yml` passou de segunda 12:00 UTC para sábado 06:00 UTC, para o ciclo ler → decidir → mergear caber no fim de semana. Se o cron nativo atrasar, a revisão semanal agendada no Claude dispara o workflow manualmente.
 - **Marco agente (07/12):** primeiro passo é o deep dive autônomo depois da curadoria, com até 3 buscas por notícia, decidido por critério e não por regra, em `shadow` atrás de feature flag. **Passo 0 em produção (PR #95, 07/12):** `llm_usage.py` registra tokens e latência por chamada de LLM (`[USAGE]` no log, resumo em `memory/llm_usage.jsonl`). **API de busca:** Tavily, secret `TAVILY_API_KEY` configurado em 07/12. Ainda não há código do deep dive. Detalhe e ordem em `data/roadmap.md`.
-- **Fontes:** 27 habilitadas. Confira com `python scripts/source_stats.py`.
+- **Fontes:** 27 habilitadas. Confira com `python scripts/source_stats.py`. [2026-12-07] Números alinhados no site, no about e em `data/`; `tests/test_docs_sync.py` agora trava todos eles. Para mexer em fonte, siga o checklist de `ops/fontes.md`, e use `scripts/check_feed.py` para saber se o feed está vivo.
 - **Prioridade editorial:** plano de out/2026 — as 6 recomendações estão concluídas. Estado atual e próximos passos em `data/roadmap.md`.
 - **Posicionamento decidido (15/11):** recorte para PMs dentro do Tech Operator, com critério "muda uma decisão de produto", linha "→ No seu trabalho:" (revisada em 17/11, passo 1.1) e pilar 5 (IA, consciência e cultura). Passo 1 (a linha) está em produção desde 15/11 e foi revisada em 17/11 (a medição reinicia), em medição até ~13/12; o passo 2 (critério de curadoria, TESTE DE DECISÃO) entrou na calibração v5.5 de 17/11; o passo 3 (pilar 5) ainda não está no prompt. Ordem e medição em `context/produto.md`.
 - **Migração de contexto em andamento:** Fase 2. `context/produto.md`, `context/marca.md`, `context/editorial.md` e `data/` (estado-atual, roadmap, fila editorial, métricas) já migrados; falta mover o resto de `docs/` pra `ops/`. Este mapa é atualizado a cada passo.
@@ -50,7 +50,7 @@ Quando o código e um doc discordarem, o código vence.
 ## Quando ler o quê
 
 - **Ajuste editorial** (o que entra, o que sai, tom): `data/fila-editorial.md` → `data/roadmap.md` → `context/editorial.md` (o porquê) → o prompt em `prompts/` (a execução).
-- **Fonte nova ou quebrada:** `sources_config.json` + `sources/`.
+- **Fonte nova, trocada, quebrada ou desligada:** `ops/fontes.md` (checklist) → `sources_config.json` + `sources/`.
 - **Edição não saiu, saiu tarde ou saiu duplicada:** `ops/disparo-externo.md` (falhas, métricas, reenvio) + `README.md` (seção CI) + `.github/workflows/daily-scout.yml` + `debug/`.
 - **Produto, público, posicionamento:** `context/produto.md`.
 - **Marca, visual, persona:** `context/marca.md` → `SYSTEM.md` no vault pro detalhe.

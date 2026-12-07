@@ -5,7 +5,7 @@
 ## Shipped — o que já está rodando
 
 - **Pipeline v5.4** em produção (AI Gate + anti-hype + anti-opinion + revisor final em shadow) — detalhe completo em `data/estado-atual.md`.
-- **23 fontes ativas**, em 3 ondas de expansão + ajustes pontuais (Apple ML Research e GitHub Blog entraram, Qwen Blog saiu — ver abaixo).
+- **27 fontes ativas** (contagem real: `python scripts/source_stats.py`), em 3 ondas de expansão + ajustes pontuais (Apple ML Research e GitHub Blog entraram, Qwen Blog saiu — ver abaixo; 4 fontes de lançamento de produto entraram em 03/12; `meta_ai_blog` trocou de feed em 06/12). Processo para mexer em fonte: `ops/fontes.md`.
 - **Migração DeepSeek** (de Gemini, abr/2026) — concluída, sem plano de reavaliar sem degradação documentada.
 - **Memória editorial** (`memory_store.py`, jun/2026) — pipeline deixou de ser stateless; evita repetição de quick_finds e temas saturados.
 - **Plano de melhoria editorial de out/2026** — as 6 recomendações (fonte por item, barra do main_find, funding penalty, revisor final em shadow, coerência na troca de destaque, investigação de fontes ociosas) estão **todas implementadas**. Detalhe de cada uma, incluindo o que ficou pendente de decisão, em `docs/historico/EDITORIAL_IMPROVEMENT_PLAN.md`.

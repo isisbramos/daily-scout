@@ -1,6 +1,6 @@
 # Estado atual do pipeline
 
-> last-reviewed: 2026-11-15 · Gerado a partir do código (`llm_config.py`, `sources_config.json`, `.github/workflows/`), não do `docs/historico/CURRENT_STATE.md` (esse é de maio e ficou parado). Quando este arquivo e o código discordarem, o código vence — rode `python scripts/source_stats.py` para a contagem real de fontes.
+> last-reviewed: 2026-12-07 · Gerado a partir do código (`llm_config.py`, `sources_config.json`, `.github/workflows/`), não do `docs/historico/CURRENT_STATE.md` (esse é de maio e ficou parado). Quando este arquivo e o código discordarem, o código vence — rode `python scripts/source_stats.py` para a contagem real de fontes.
 
 ## Modelo
 
@@ -33,9 +33,9 @@ Pós-processamento: `validate_tone()` (hype detector léxico).
 
 ## Fontes
 
-23 fontes habilitadas em `sources_config.json` (confirme com `python scripts/source_stats.py`) + 1 desabilitada (`qwen_blog` — feed parado desde set/2025, blog migrou para site sem RSS, PR #46).
+27 fontes habilitadas em `sources_config.json` (confirme com `python scripts/source_stats.py`) + 1 desabilitada (`qwen_blog` — feed parado desde set/2025, blog migrou para site sem RSS, PR #46).
 
-Pesos (`weight`) variam de 0.7 a 1.3; `arxiv_ai` e `huggingface_papers` têm tier `T1` (pesquisa acadêmica original, isenta do STEP 1.5). Algumas fontes têm `recency_hours` próprio (`apple_ml_research`, `github_blog`: 168h; `ethan_mollick`: 72h) em vez do padrão de 24h.
+Pesos (`weight`) variam de 0.7 a 1.2 (`arxiv_ai` e `huggingface_papers` baixaram para 0.9 em 01/12; `anthropic_blog`, `openai_blog` e `github_blog` subiram para 1.2 em 03/12); `arxiv_ai` e `huggingface_papers` têm tier `T1` (pesquisa acadêmica original, isenta do STEP 1.5). Algumas fontes têm `recency_hours` próprio em vez do padrão de 24h: `apple_ml_research`, `github_blog`, `figma_releases`: 168h; `notion_releases`: 240h; `meta_ai_blog`, `ethan_mollick`, `claude_blog`, `google_ai_blog`: 72h. Como adicionar, trocar ou desligar uma fonte: `ops/fontes.md`.
 
 ## Pre-filter e scoring (`pre_filter.py` + `sources_config.json`)
 
@@ -70,4 +70,4 @@ Pesos (`weight`) variam de 0.7 a 1.3; `arxiv_ai` e `huggingface_papers` têm tie
 
 ## Dependências externas
 
-DeepSeek (P0, curadoria), Buttondown (P0, entrega), GitHub Actions (P0, automação), Reddit API (P1, 1 de 23 fontes), GitHub Pages (P2, feedback.html + archive), Google Sheets + Apps Script (P2, armazenamento de feedback), LinkedIn API (desligado — ver Social posting acima).
+DeepSeek (P0, curadoria), Buttondown (P0, entrega), GitHub Actions (P0, automação), Reddit API (P1, 1 de 27 fontes), GitHub Pages (P2, feedback.html + archive), Google Sheets + Apps Script (P2, armazenamento de feedback), LinkedIn API (desligado — ver Social posting acima).
