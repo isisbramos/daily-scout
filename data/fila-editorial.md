@@ -100,3 +100,7 @@ Critério novo: tratado no passo 2.3 (PR do replay): (1) e (2) viram parâmetro 
 Tema/achado: o achado do dia (GPT-6.2 Astra e Sol) saiu com o bullet "o título não detalha diferenças de capacidade, preço ou disponibilidade entre elas" — meta-linguagem falando com o leitor sobre o input da AYA.
 Por que não bateu: a proibição de mencionar "o título" entrou na v5.5.1 só para o `why_watch` do radar; nada impede o mesmo no main_find e nos quick_finds. E o `prompt_lint` conta meta-linguagem no `body`/`signal` e no radar, mas não nos `bullets` do main_find, onde este caso apareceu — o replay não pegaria.
 Critério novo: **congelado até 5 edições reais** (junto com o item (3) da entrada anterior). Candidatos: (a) lint conta `bullets` em `meta_linguagem` (ferramenta, não muda produção); (b) estender a regra do radar para todo texto do leitor, medido no replay no passo 2.4.
+
+## 2026-12-07 — replay retroativo do passo 2.6 (#91)
+Tema/achado: o #91 mudou `prompts/curation_template.txt` sem passar pelo replay contra a base, que a regra de 17/11 exige. Foi uma exceção decidida pela Isis em 03/12, mas o PR foi mergeado (não ficou em rascunho) e está em produção desde a edição de 04/12.
+Critério novo: rodar `scripts/prompt_replay.py` comparando o prompt atual com o de antes do #91 (precisa de `DEEPSEEK_API_KEY`) e registrar o resultado aqui. Se o replay mostrar regressão, reverter as 2 linhas.
