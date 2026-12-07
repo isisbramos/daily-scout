@@ -37,6 +37,20 @@ Uma mudança por vez, medida no Content Report seguinte (regra de produção em 
 | após 5 edições reais | **Passo 2.4** — limpeza do prompt (voltar ao tamanho de antes de 17/11, 4,5 mil palavras no `curation_template`), validada no replay contra a base. **Editorial congelado até lá** | ⏸ Planejado |
 | jan/2027 | **Passo 3** — pilar 5 (IA, consciência e cultura), com exceção de evento âncora e máximo 1 item por edição | ⏸ Planejado |
 
+### Revisão de feedback das ed. 245–260 (07/12/2026)
+
+Leitor real (ed. 257 e 260) e LLM-as-a-judge; detalhe em `data/fila-editorial.md`. Higiene e tooling andam em paralelo; a mudança editorial entra na fila, uma por vez.
+
+| Item | Tipo | Status |
+| --- | --- | --- |
+| **C** — guard `[INTRO]`: nome próprio da Transmissão precisa estar num item publicado | Higiene (código) | 🔄 PR aberto em 07/12 |
+| **E** — linha do link mostra o título original da peça | Higiene (template) | 🔄 PR aberto em 07/12 |
+| **A** — `audit_agent.py` usa o TESTE DE DECISÃO na dimensão Editorial e nos false negatives; re-auditar 245+ | Tooling | ⏸ Planejado |
+| **G** — separar o voto da Isis do voto de leitor no feedback | Tooling | ⏸ Planejado |
+| **D** — quick finds com a mesma régua do achado do dia | Editorial (prompt, replay) | ⏸ Depois do replay retroativo do #91 |
+| **B** — revisor final: calibrar contra o audit realinhado (hoje aprova tudo) | Tooling | ⏸ Depois do A |
+| **F** — preço e comparativo em lançamento de modelo | Feature | ⏸ Dentro do deep dive (marco agente) |
+
 ### Diagnóstico de concentração por fonte
 
 **23/11/2026** — diagnóstico feito nas 8 edições de 16 a 23/11 (#239–#246), lendo o HTML enviado (artifacts `edition-N` do Actions):
