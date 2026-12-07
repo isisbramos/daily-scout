@@ -1,10 +1,10 @@
 # Roadmap
 
-> last-reviewed: 2026-11-23 · Junta `docs/ROADMAP.md` e `docs/EDITORIAL_IMPROVEMENT_PLAN.md` no que ainda vale; os originais foram para `docs/historico/` como registro. Para o histórico completo de como cada coisa foi construída → `docs/historico/ROADMAP.md`, `docs/historico/EDITORIAL_IMPROVEMENT_PLAN.md`, `docs/EDITORIAL_RETROSPECTIVE.md`, `docs/DOC_PROCESSO_DAILY_SCOUT.md`.
+> last-reviewed: 2026-12-07 · Junta `docs/ROADMAP.md` e `docs/EDITORIAL_IMPROVEMENT_PLAN.md` no que ainda vale; os originais foram para `docs/historico/` como registro. Para o histórico completo de como cada coisa foi construída → `docs/historico/ROADMAP.md`, `docs/historico/EDITORIAL_IMPROVEMENT_PLAN.md`, `docs/EDITORIAL_RETROSPECTIVE.md`, `docs/DOC_PROCESSO_DAILY_SCOUT.md`.
 
 ## Shipped — o que já está rodando
 
-- **Pipeline v5.4** em produção (AI Gate + anti-hype + anti-opinion + revisor final em shadow) — detalhe completo em `data/estado-atual.md`.
+- **Pipeline v5.5.3 + passo 2.6** em produção (AI Gate + anti-hype + anti-opinion + TESTE DE DECISÃO + revisor final em shadow) — detalhe completo em `data/estado-atual.md`.
 - **27 fontes ativas** (contagem real: `python scripts/source_stats.py`), em 3 ondas de expansão + ajustes pontuais (Apple ML Research e GitHub Blog entraram, Qwen Blog saiu — ver abaixo; 4 fontes de lançamento de produto entraram em 03/12; `meta_ai_blog` trocou de feed em 06/12). Processo para mexer em fonte: `ops/fontes.md`.
 - **Migração DeepSeek** (de Gemini, abr/2026) — concluída, sem plano de reavaliar sem degradação documentada.
 - **Memória editorial** (`memory_store.py`, jun/2026) — pipeline deixou de ser stateless; evita repetição de quick_finds e temas saturados.
@@ -32,8 +32,8 @@ Uma mudança por vez, medida no Content Report seguinte (regra de produção em 
 | 17/11/2026 | **Passo 2.3** — replay e lint de prompt (`scripts/prompt_replay.py`, `scripts/prompt_lint.py`), guard do radar sem link e resumo de ~650 caracteres. Sem texto de prompt alterado | ✅ Em produção (PR #71), desde 19/11 (ed. 242); a ed. 241 saiu com resumo de 320 caracteres e sem o guard do radar |
 | 24/11/2026 | **Passo 1.2** — medição de relevância para PM: `decision_labels.py` rotula P/T/C e o Content Report ganha a seção 2b. Tooling: não muda a edição. Linha de base #234–#247 (42% P) | ✅ Mergeado em 24/11 (#85); falta calibrar o juiz |
 | 01/12/2026 | **Passo 2 (pesos)** — `arxiv_ai` e `huggingface_papers` de 1,3 para 0,9 em `sources_config.json`. Parâmetro, não muda o prompt. Dry run do pool: pesquisa 8 → 5, top 10 sem paper | ✅ Mergeado em 01/12 (#88); medir 3 a 5 edições na seção 2b |
-| 03/12/2026 | **Passo 2.5 (fontes)** — blogs oficiais de 0,8 para 1,2 e 4 fontes de lançamento (`claude_blog`, `google_ai_blog`, `figma_releases`, `notion_releases`). Parâmetro e fonte, não muda o prompt | 🔜 Em PR; medir 3 a 5 edições na seção 2b |
-| 03/12/2026 | **Passo 2.6 (prompt)** — achado do dia exige TESTE DE DECISÃO com SIM; movimento de negócio sem efeito nomeado não é main_find (2 linhas em `curation_template.txt`). Sem replay | 🔜 PR em rascunho; falta replay (`scripts/prompt_replay.py`) |
+| 03/12/2026 | **Passo 2.5 (fontes)** — blogs oficiais de 0,8 para 1,2 e 4 fontes de lançamento (`claude_blog`, `google_ai_blog`, `figma_releases`, `notion_releases`). Parâmetro e fonte, não muda o prompt | ✅ Mergeado em 03/12 (#90); medir 3 a 5 edições na seção 2b |
+| 03/12/2026 | **Passo 2.6 (prompt)** — achado do dia exige TESTE DE DECISÃO com SIM; movimento de negócio sem efeito nomeado não é main_find (2 linhas em `curation_template.txt`). Sem replay | ✅ Mergeado em 03/12 (#91), em produção desde a edição de 04/12; **entrou sem replay** (`scripts/prompt_replay.py`), replay retroativo pendente |
 | após 5 edições reais | **Passo 2.4** — limpeza do prompt (voltar ao tamanho de antes de 17/11, 4,5 mil palavras no `curation_template`), validada no replay contra a base. **Editorial congelado até lá** | ⏸ Planejado |
 | jan/2027 | **Passo 3** — pilar 5 (IA, consciência e cultura), com exceção de evento âncora e máximo 1 item por edição | ⏸ Planejado |
 

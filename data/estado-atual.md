@@ -10,7 +10,7 @@ O judge (`audit_agent.py`) usa o mesmo modelo por padrão; pode trocar por env v
 
 ## Framework editorial
 
-Versão v5.4, em `prompts/curation_template.txt` + `prompts/system_instruction.txt`. Pipeline de curadoria:
+Versão v5.5.3 (calibração v5.5 de 17/11, PRs #66–#69) + achado do dia exige TESTE DE DECISÃO com SIM (#91, desde a edição de 04/12), em `prompts/curation_template.txt` + `prompts/system_instruction.txt`. Pipeline de curadoria:
 
 | Step | O que faz |
 | --- | --- |
