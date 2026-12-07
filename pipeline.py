@@ -24,6 +24,7 @@ from jinja2 import Environment, FileSystemLoader
 from markupsafe import Markup, escape
 
 from llm_config import DEEPSEEK_MODEL, DEEPSEEK_EXTRA_BODY
+import llm_usage
 from sources.base import SourceRegistry, SourceItem, clean_summary
 # Importar sources registra elas automaticamente no registry
 import sources.reddit
@@ -578,7 +579,7 @@ def curate_and_write(
     for attempt in range(max_retries):
         try:
             logger.info(f"DeepSeek attempt {attempt + 1}/{max_retries}...")
-            response = client.chat.completions.create(
+            response = llm_usage.track("curation", lambda: client.chat.completions.create(
                 model=DEEPSEEK_MODEL,
                 messages=[
                     {"role": "system", "content": SYSTEM_INSTRUCTION + "\n\nRetorne sempre um JSON válido."},
@@ -591,7 +592,7 @@ def curate_and_write(
                 # token gerado, então a folga não custa nada nas respostas de tamanho normal.
                 max_tokens=32768,
                 extra_body=DEEPSEEK_EXTRA_BODY,
-            )
+            ), attempt=attempt + 1)
 
             # ── v5.2: Detecta truncação antes de tentar parse ──
             finish_reason = response.choices[0].finish_reason if response.choices else None
@@ -977,6 +978,7 @@ def run_pipeline():
 
     # ── Fail fast: valida env vars antes de qualquer I/O ──
     _validate_env()
+    llm_usage.reset()
 
     try:
         # ── Step 0: Load config ──
@@ -1097,6 +1099,17 @@ def run_pipeline():
             success = send_via_buttondown(subject, html)
             if not success:
                 raise DeliveryError("Buttondown delivery failed — HTML saved as artifact")
+
+        # ── Step 6a: Uso de tokens e latência por chamada de LLM (passo 0 do marco agente) ──
+        # Só mede. Detalhe em debug/ (artifact); resumo em memory/llm_usage.jsonl só em envio real.
+        # Falha aberta dentro de llm_usage.save().
+        llm_usage.save(
+            EDITION_NUMBER,
+            DEEPSEEK_MODEL,
+            debug_dir=os.path.join(os.path.dirname(os.path.abspath(__file__)), "debug") if DEBUG_SAVE else None,
+            jsonl_path=None if DRY_RUN else llm_usage.DEFAULT_JSONL,
+            pipeline_seconds=time.time() - start_time,
+        )
 
         # ── Step 6b: Registra a edição na memória editorial (só envios reais) ──
         # Dry runs não escrevem para não poluir o histórico. Se a entrega falhou,
