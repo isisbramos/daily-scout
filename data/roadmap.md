@@ -73,8 +73,8 @@ A AYA para assim que a função fecha. Se a primeira busca já acha o anúncio o
 **Medição.** No shadow, a edição sai exatamente como hoje e a versão aprofundada fica guardada ao lado para comparar profundidade, precisão e utilidade para quem faz produto. O shadow não entra na contagem do freeze, porque não muda o que o leitor recebe.
 
 **Ordem.**
-0. Instrumentar o uso de tokens e a latência por chamada de LLM (hoje o código não registra). Isso dá a base de custo.
-1. A Isis escolhe a API de busca (candidatas: Tavily, Brave Search API, Exa), cria a conta e põe a chave como secret no GitHub.
+0. ~~Instrumentar o uso de tokens e a latência por chamada de LLM.~~ **Feito em 07/12 (PR #95):** `llm_usage.py`, resumo por edição em `memory/llm_usage.jsonl`. Com ~1 semana de dados, propor o teto de buscas por edição.
+1. ~~Escolher a API de busca.~~ **Feito em 07/12:** Tavily (plano gratuito com 1.500 créditos/mês, conferido pela Isis na página da Tavily); chave no secret `TAVILY_API_KEY`.
 2. Plano técnico aprovado pela Isis: arquivos afetados, trade-offs, riscos.
 3. PR com `deep_dive.py` em `shadow`.
 4. Alguns dias de shadow lendo o decision log, depois a decisão de ir para `enforce`.
