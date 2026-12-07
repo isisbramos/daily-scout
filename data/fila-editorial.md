@@ -26,6 +26,11 @@ Por que não bateu: sua intuição, mesmo que ainda não esteja articulada como 
 Critério novo (preenchido durante a sessão de ajuste, não precisa vir pronto): —
 -->
 
+## 2026-12-07 — régua da intro no audit (medição, não muda a edição)
+Tema/achado: a Dimensão 4 do `audit_agent.py` perguntava se a 1ª frase da Transmissão mencionava o tema do main_find, e não checava recontagem. Desde 21/11 os prompts pedem o contrário: dar o recorte do dia sem recontar o achado.
+Por que não bateu: a medição podia premiar a repetição que o prompt tenta evitar.
+Critério novo: a Dimensão 4 penaliza intro que reconta o título ou é genérica. Notas de Intro (e o overall) de audits anteriores não são comparáveis com as novas; o `--skip-existing` não reavalia as antigas.
+
 ## 2026-12-06 — edições #256 a #259 (cobertura: lançamento de big tech no Brasil)
 Tema/achado: o Muse, agente pessoal da Meta, foi lançado no Brasil em 03/12 (app, web e WhatsApp, com parceiros brasileiros) e nenhuma edição citou. Não foi descarte da curadoria: a notícia nunca entrou no pool. As duas fontes BR não cobrem produto (Agência Brasil passa por keyword filter no título; MIT TR Brasil não publicou), o HN não teve post sobre o lançamento brasileiro e a fonte da Meta estava morta (corrigida em 06/12, ver "Estado em 1 minuto").
 Por que não bateu: `context/produto.md` promete perspectiva fora do eixo US/EU, mas notícia brasileira só chega se virar post no HN. Lançamento local de big tech muda decisão de PM brasileiro.
