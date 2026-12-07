@@ -2,8 +2,12 @@ name: AYA — Content Report (Weekly)
 
 on:
   schedule:
-    # Segunda-feira 9:00 BRT = 12:00 UTC (BRT é UTC-3), depois do pipeline diário.
-    - cron: '0 12 * * 1'
+    # Sábado 3:00 BRT = 06:00 UTC (desde 06/12/2026; antes era segunda 12:00 UTC).
+    # A Isis mexe na AYA no fim de semana: relatório pronto no sábado permite ler,
+    # decidir e mergear até domingo. Horário de madrugada porque o cron nativo do
+    # Actions atrasa 4,5–10h (ver ops/disparo-externo.md): mesmo atrasado, sai até ~13h.
+    # A revisão semanal agendada no Claude dispara via workflow_dispatch se ainda não rodou.
+    - cron: '0 6 * * 6'
 
   # Trigger manual para rodar sob demanda.
   workflow_dispatch:
