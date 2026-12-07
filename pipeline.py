@@ -389,6 +389,43 @@ def sanitize_radar(radar: list, items_by_url: dict | None = None) -> list:
     return out
 
 
+# ── Título original da peça na linha do link (higiene, 07/12/2026) ─────
+# Ed. 260: o achado do dia era um guia e o título da AYA parafraseava ("Guia cataloga os vícios
+# visuais…"); o texto não citava o nome da peça e o leitor não reconheceu o que procurava no link.
+# O título original vem do input (não do LLM): só entra quando a url bate com um item do dia.
+SOURCE_TITLE_MAX_CHARS = 90
+
+
+def attach_source_titles(content: dict, items_by_url: dict | None) -> int:
+    """Grava `source_title` (título original do item de input) em main_find, quick_finds e radar.
+
+    Casamento por url (ignora barra final). Sem casamento, nada muda e o template mostra só o
+    display_url, como antes. Retorna quantos itens ganharam título.
+    """
+    known = {}
+    for url, item in (items_by_url or {}).items():
+        title = " ".join(str(getattr(item, "title", "") or "").split())
+        if url and title:
+            known[url.strip().rstrip("/")] = title
+    if not known:
+        return 0
+    targets = [content.get("main_find") or {}]
+    targets += list(content.get("quick_finds") or [])
+    targets += list(content.get("radar") or [])
+    count = 0
+    for it in targets:
+        if not isinstance(it, dict):
+            continue
+        original = known.get(str(it.get("url") or "").strip().rstrip("/"))
+        if not original:
+            continue
+        if len(original) > SOURCE_TITLE_MAX_CHARS:
+            original = original[: SOURCE_TITLE_MAX_CHARS - 1].rstrip() + "…"
+        it["source_title"] = original
+        count += 1
+    return count
+
+
 # ── Diversidade por fonte na SAÍDA (higiene, 23/11/2026) ─────────────
 # `max_per_source_pct` só limita a ENTRADA do LLM; nada impedia a edição de sair com 3 itens
 # da mesma fonte (ed. 246: TechNode no achado, num quick find e no radar; dry run de 15/11:
@@ -781,6 +818,13 @@ def curate_and_write(
                 )
             except Exception as radar_err:
                 logger.warning(f"Radar sanitize falhou (não-bloqueante): {radar_err}")
+
+            # ── Título original da peça na linha do link (higiene, 07/12/2026) ──
+            try:
+                n_titles = attach_source_titles(content, {it.url: it for it in filtered_items})
+                logger.info(f"Source titles: {n_titles} itens com título original no link")
+            except Exception as st_err:
+                logger.warning(f"Source titles falhou (não-bloqueante): {st_err}")
 
             # ── Diversidade por fonte na saída + preenchimento (higiene, 23/11/2026) ──
             # Roda depois do dedup guard, da barra do destaque e do sanitize do radar, com o
