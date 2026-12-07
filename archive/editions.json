@@ -1,7 +1,16 @@
 {
  "source": "https://buttondown.com/ramosdisis/archive/",
- "count": 257,
+ "count": 258,
  "editions": [
+  {
+   "num": 260,
+   "title": "A IA que desenha e a IA que trabalha: o que checar antes de confiar",
+   "url": "https://buttondown.com/ramosdisis/archive/aya-260-a-ia-que-desenha-e-a-ia-que-trabalha-o-que/",
+   "date": "2026-12-07",
+   "main_title": "Guia cataloga os vícios visuais de interfaces geradas por LLM",
+   "source": "HackerNews",
+   "excerpt": "O guia reúne os sinais que denunciam uma interface desenhada por LLM — de subtítulos em caixa-alta no topo da página a textos que vazam contexto do arquivo."
+  },
   {
    "num": 259,
    "title": "Agentes de código e transcrição viram produto; plataformas começam a cobrar regras",
