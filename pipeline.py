@@ -902,12 +902,16 @@ def make_tracked_url(url, edition, kind, idx="", aud="", claim="", src=""):
     return f"{TRACK_BASE_URL}?{qs}"
 
 
-# Etapa 1 do recorte PM (passo 1.1): a linha "→ No seu produto: ..." é um sufixo
-# inline dentro de main_find.body / quick_finds[].signal (não é campo separado no
-# schema). Este filtro separa esse sufixo pra dar destaque visual; se o padrão não
-# for encontrado, devolve o texto original intacto (fail-safe — nenhuma edição,
-# passada ou com formato diferente, muda de aparência).
-_NO_SEU_PRODUTO_RE = re.compile(r"→\s*no seu produto:\s*", re.IGNORECASE)
+# Etapa 1 do recorte PM: a linha "→ No seu trabalho: ..." (era "No seu produto" até
+# a revisão de 17/11) é um sufixo inline em main_find.body / quick_finds[].signal, ou
+# um bullet do main_find. O filtro separa a linha num callout; se o padrão não for
+# encontrado, devolve o texto intacto (fail-safe).
+# [2026-12-08] O regex só aceitava "produto": desde 17/11 o callout não aparecia e a
+# linha saía colada no texto (e como "-> →" nos bullets). Aceita os dois rótulos.
+_NO_SEU_PRODUTO_RE = re.compile(r"(?:→|->)\s*no seu (produto|trabalho):\s*", re.IGNORECASE)
+_LEADING_ARROW_RE = re.compile(r"^\s*(?:→|->)\s*")
+
+EMAIL_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 
 
 def highlight_no_seu_produto(text: str, font_size: str = "inherit", line_height: str = "inherit") -> str:
@@ -920,17 +924,47 @@ def highlight_no_seu_produto(text: str, font_size: str = "inherit", line_height:
     after = text[match.end():].strip()
     if not after:
         return text
+    label = f"No seu {match.group(1).lower()}"
     return Markup(
         f'{escape(before)}'
-        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top: 10px;">'
-        '<tr><td style="background-color: #1E293B; border-left: 3px solid #22C55E; padding: 8px 10px;">'
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top: 12px;">'
+        '<tr><td style="background-color: #1E293B; border-left: 3px solid #22C55E; padding: 10px 12px;">'
         '<span style="display: block; color: #22C55E; font-size: 10px; letter-spacing: 1px; '
         'font-weight: bold; text-transform: uppercase; font-family: \'Courier New\', Courier, monospace; '
-        'margin-bottom: 4px;">No seu produto:</span>'
-        f'<span style="color: #CBD5E1; font-size: {font_size}; line-height: {line_height}; '
-        f'font-family: \'Courier New\', Courier, monospace;">{escape(after)}</span>'
+        f'margin-bottom: 4px;">{escape(label)}</span>'
+        f'<span style="color: #E2E8F0; font-size: {font_size}; line-height: {line_height}; '
+        f'font-family: {EMAIL_SANS};">{escape(after)}</span>'
         '</td></tr></table>'
     )
+
+
+def is_work_line(text) -> bool:
+    """Jinja test: o bullet é a linha "→ No seu trabalho:" (vira callout, não bullet)."""
+    return bool(text) and bool(_NO_SEU_PRODUTO_RE.match(str(text).lstrip()))
+
+
+def strip_leading_arrow(text):
+    """Tira a seta que o LLM às vezes põe no início do bullet (o template já desenha uma)."""
+    return _LEADING_ARROW_RE.sub("", text or "")
+
+
+def link_domain(display_url) -> str:
+    """'simonwillison.net/2026/…' -> 'simonwillison.net' (a linha do link mostra só o domínio)."""
+    d = (display_url or "").strip()
+    for prefix in ("https://", "http://"):
+        if d.startswith(prefix):
+            d = d[len(prefix):]
+    d = d.split("/")[0]
+    return d[4:] if d.startswith("www.") else d
+
+
+def register_email_filters(env) -> None:
+    """Filtros e tests que templates/email.html usa (pipeline e dry run usam o mesmo conjunto).
+    O filtro `track` fica de fora: cada chamador registra o seu (o pipeline resolve a fonte)."""
+    env.filters["highlight_no_seu_produto"] = highlight_no_seu_produto
+    env.filters["strip_leading_arrow"] = strip_leading_arrow
+    env.filters["link_domain"] = link_domain
+    env.tests["work_line"] = is_work_line
 
 
 # ── Render: Jinja2 HTML ──────────────────────────────────────────────
@@ -963,7 +997,7 @@ def render_email(
         src = (source_index or {}).get(url, "")
         return make_tracked_url(url, edition, kind, idx, aud, claim, src)
     env.filters["track"] = _track
-    env.filters["highlight_no_seu_produto"] = highlight_no_seu_produto
+    register_email_filters(env)
     template = env.get_template("email.html")
 
     brt = timezone(timedelta(hours=-3))
