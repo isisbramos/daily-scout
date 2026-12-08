@@ -1,7 +1,17 @@
 {
  "source": "https://buttondown.com/ramosdisis/archive/",
- "count": 258,
+ "count": 259,
  "editions": [
+  {
+   "num": 261,
+   "title": "Agentes de código ficam mais baratos e a escolha do modelo vira decisão de custo",
+   "url": "https://buttondown.com/ramosdisis/archive/aya-261-agentes-de-codigo-ficam-mais-baratos-e-a/",
+   "date": "2026-12-08",
+   "main_title": "Alibaba lança HappyWan, que gera vídeo de 45 segundos em uma tomada",
+   "source": "SCMP Tech",
+   "work_line": "para quem produz vídeo de marketing com IA, vale testar se 45 segundos contínuos reduzem o retrabalho de montagem; confira disponibilidade e preço antes de trocar o gerador que a equipe já usa.",
+   "excerpt": "Segundo SCMP Tech, o HappyWan é um modelo de geração de vídeo do Alibaba, criado por um laboratório que juntou os times Wan e HappyHorse, e sucede o Wan 3.0 lançado em agosto."
+  },
   {
    "num": 260,
    "title": "A IA que desenha e a IA que trabalha: o que checar antes de confiar",
