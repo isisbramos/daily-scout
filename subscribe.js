@@ -1,9 +1,10 @@
 // Feedback de inscrição dos forms do Buttondown (landing, about, archive).
 //
-// O Buttondown pede que o form poste direto no endpoint embed-subscribe (sem fetch),
-// porque às vezes o assinante precisa passar por CAPTCHA ou corrigir o e-mail na
-// resposta deles. Então: o form continua postando nativo, só que numa aba nova
-// (target=_blank), e esta página troca o form por um aviso de "falta um passo".
+// O Buttondown pede que o form poste direto no endpoint embed-subscribe (sem fetch).
+// O form continua postando nativo, mas num iframe invisível: o assinante não sai do
+// site e não vê a página do Buttondown, só o aviso de "falta um passo" da AYA.
+// Limite: se o Buttondown pedir CAPTCHA, ele não aparece; por isso o aviso traz um
+// link para a página de inscrição do Buttondown como plano B.
 // Sem JS, o form posta na mesma aba e o Buttondown mostra a página dele.
 (function () {
   var forms = document.querySelectorAll('form.embeddable-buttondown-form');
@@ -30,7 +31,7 @@
     return n;
   }
 
-  forms.forEach(function (form) {
+  forms.forEach(function (form, i) {
     // Campo do snippet oficial do Buttondown.
     if (!form.querySelector('input[name="embed"]')) {
       var embed = document.createElement('input');
@@ -39,8 +40,16 @@
       embed.value = '1';
       form.appendChild(embed);
     }
-    form.target = '_blank';
-    form.rel = 'noopener';
+    var frameName = 'aya-sub-' + i;
+    var frame = document.createElement('iframe');
+    frame.name = frameName;
+    frame.title = 'inscrição';
+    frame.tabIndex = -1;
+    frame.setAttribute('sandbox', ''); // a resposta do Buttondown não roda script nem navega o site
+    frame.setAttribute('aria-hidden', 'true');
+    frame.style.cssText = 'position:absolute;width:0;height:0;border:0;visibility:hidden';
+    document.body.appendChild(frame);
+    form.target = frameName;
 
     form.addEventListener('submit', function () {
       var input = form.querySelector('input[name="email"]');
@@ -65,9 +74,17 @@
       main.appendChild(document.createTextNode(' Clique no link dele para ativar a assinatura.'));
       box.appendChild(main);
 
-      box.appendChild(el('p', 'sub-status-hint',
-        'Não chegou em 2 minutos? Procure em Promoções ou no spam. ' +
-        'Se a aba do Buttondown pedir uma verificação, conclua por lá.'));
+      var hint = el('p', 'sub-status-hint',
+        'Não chegou em 2 minutos? Procure em Promoções ou no spam. Se ainda não aparecer, ');
+      var alt = el('a', '', 'assine por esta página');
+      alt.href = 'https://buttondown.com/ramosdisis';
+      alt.target = '_blank';
+      alt.rel = 'noopener';
+      alt.style.color = 'inherit';
+      alt.style.textDecoration = 'underline';
+      hint.appendChild(alt);
+      hint.appendChild(document.createTextNode('.'));
+      box.appendChild(hint);
 
       var reset = el('button', 'sub-status-reset', 'usar outro e-mail');
       reset.type = 'button';
