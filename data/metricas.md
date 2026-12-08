@@ -11,7 +11,7 @@
 | Unsubscribe por edição (Quality signal) | Buttondown | Analytics nativo, por edição. |
 | Feedback ratio (Editorial fit) | Sheet de feedback → `reports/` | Votos 🔥/👍/😐 coletados por `feedback.html`, armazenados na planilha (ID em `feedback_join.py` e `apps-script/Code.gs`, não repetido aqui). `feedback_join.py` junta isso em `memory/editions.jsonl` (campo `feedback_score`); o Content Report semanal (`content_report.py` → `reports/`) agrega a série e cruza com a nota do audit agent ("Juiz × leitor"). |
 | Retenção de leitura em 30 dias (Retention) | Buttondown | Depende de analytics ativado; sem instrumentação própria no repo. |
-| % de assinantes que clicam ≥ 1 link/semana (Click distribution) | Buttondown | Analytics nativo. Complemento possível: a Camada 2 de tracking de clique por achado (`pipeline.py`, filtro `track`), desligada até criar o secret `TRACK_BASE_URL` (passo a passo em `data/estado-atual.md`); grava na aba `clicks` da planilha de feedback. |
+| % de assinantes que clicam ≥ 1 link/semana (Click distribution) | Buttondown | Analytics nativo. Complemento possível: a Camada 2 de tracking de clique por achado (`pipeline.py`, filtro `track`), ligada desde 07/12/2026 com o secret `TRACK_BASE_URL` (detalhe em `data/estado-atual.md`); grava na aba `clicks` da planilha de feedback. |
 
 ## Métrica operacional: pontualidade do envio
 
@@ -43,4 +43,4 @@ A planilha mistura votos da Isis e de leitores; o voto não diz quem é quem. At
 
 ## O que não está instrumentado no repo
 
-CTR, open rate, novos assinantes, unsubscribe e retenção dependem inteiramente do painel do Buttondown — não há coleta própria no código além da Camada 2 de tracking (clique por achado, desligada até o secret). Antes de cobrar essas métricas de alguém, confirme se o analytics do Buttondown já está ativo (item pendente em `data/roadmap.md`).
+CTR, open rate, novos assinantes, unsubscribe e retenção dependem inteiramente do painel do Buttondown — não há coleta própria no código além da Camada 2 de tracking (clique por achado, ligada desde 07/12/2026). Antes de cobrar essas métricas de alguém, confirme se o analytics do Buttondown já está ativo (item pendente em `data/roadmap.md`).

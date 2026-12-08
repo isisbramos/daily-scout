@@ -43,11 +43,11 @@ Leitor real (ed. 257 e 260) e LLM-as-a-judge; detalhe em `data/fila-editorial.md
 
 | Item | Tipo | Status |
 | --- | --- | --- |
-| **C** — guard `[INTRO]`: nome próprio da Transmissão precisa estar num item publicado | Higiene (código) | 🔄 PR aberto em 07/12 |
-| **E** — linha do link mostra o título original da peça | Higiene (template) | 🔄 PR aberto em 07/12 |
+| **C** — regra no prompt: a Transmissão só nomeia tema que tenha item publicado (o guard `[INTRO]` em código pegava 1 de 4 casos) | Editorial (prompt, replay) | ⏸ Regra de prompt decidida em 07/12; espera o replay retroativo do #91 |
+| **E** — linha do link mostra o título original da peça | Higiene (template) | ✅ Mergeado em 07/12 (#101) |
 | **A** — `audit_agent.py` usa o TESTE DE DECISÃO na dimensão Editorial e nos false negatives; re-auditar 245+ | Tooling | ⏸ Planejado |
 | **G** — separar o voto da Isis do voto de leitor no feedback | Tooling | ⏸ Planejado |
-| **D** — quick finds com a mesma régua do achado do dia | Editorial (prompt, replay) | ⏸ Depois do replay retroativo do #91 |
+| **D** — quick finds com a mesma régua do achado do dia | Editorial (prompt, replay) | ⏸ Depois do C medido |
 | **B** — revisor final: calibrar contra o audit realinhado (hoje aprova tudo) | Tooling | ⏸ Depois do A |
 | **F** — preço e comparativo em lançamento de modelo | Feature | ⏸ Dentro do deep dive (marco agente) |
 
