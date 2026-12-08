@@ -66,6 +66,8 @@ def test_email_mostra_titulo_original_no_link():
     items = {"https://example.com/llm-ui-smells": _item("LLM UI smells & friends", "https://example.com/llm-ui-smells")}
     attach_source_titles(content, items)
     html = render_email(content, 300, 40, ["hackernews"], "1s")
-    assert "&ldquo;LLM UI smells &amp; friends&rdquo; &middot; example.com/llm-ui-smells" in html
-    # item sem título original continua só com o display_url
-    assert ":: other.com/x" in " ".join(html.split())
+    flat = " ".join(html.split())
+    assert "LLM UI smells &amp; friends</span>" in flat
+    assert "HackerNews &middot; example.com" in flat
+    # item sem título original vira "ler em <domínio>"
+    assert "ler em other.com</span>" in flat

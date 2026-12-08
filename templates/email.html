@@ -13,7 +13,7 @@
     /* Mobile-first responsive overrides */
     @media only screen and (max-width: 480px) {
       /* Reduce side padding */
-      .section-pad { padding-left: 12px !important; padding-right: 12px !important; }
+      .section-pad { padding-left: 16px !important; padding-right: 16px !important; }
       /* Stack header: title + date */
       .header-title-cell, .header-date-cell {
         display: block !important;
@@ -21,11 +21,11 @@
         text-align: left !important;
       }
       .header-date-cell { padding-top: 6px !important; }
-      /* Improve readability */
-      .body-text { font-size: 13px !important; line-height: 1.8 !important; }
-      .main-title { font-size: 15px !important; line-height: 1.5 !important; }
-      .bullet-text { font-size: 12px !important; line-height: 1.7 !important; }
-      .intro-text { font-size: 13px !important; line-height: 1.8 !important; }
+      /* Improve readability (corpo em sans desde 08/12; mono só nos rótulos) */
+      .body-text { font-size: 16px !important; line-height: 1.6 !important; }
+      .main-title { font-size: 20px !important; line-height: 1.3 !important; }
+      .bullet-text { font-size: 15px !important; line-height: 1.6 !important; }
+      .intro-text { font-size: 15px !important; line-height: 1.6 !important; }
       /* Stack feedback buttons vertically */
       .feedback-btn-cell {
         display: block !important;
@@ -45,8 +45,8 @@
       /* Meta line */
       .meta-line { font-size: 11px !important; }
       /* Quick find titles */
-      .qf-title { font-size: 13px !important; }
-      .qf-signal { font-size: 11px !important; line-height: 1.6 !important; }
+      .qf-title { font-size: 17px !important; }
+      .qf-signal { font-size: 15px !important; line-height: 1.6 !important; }
       /* Brand title */
       .brand-title { font-size: 16px !important; }
       .brand-sub { font-size: 11px !important; }
@@ -54,8 +54,8 @@
 
     @media only screen and (max-width: 360px) {
       .section-pad { padding-left: 8px !important; padding-right: 8px !important; }
-      .main-title { font-size: 14px !important; }
-      .body-text { font-size: 12px !important; }
+      .main-title { font-size: 18px !important; }
+      .body-text { font-size: 15px !important; }
       .brand-title { font-size: 14px !important; }
     }
   </style>
@@ -132,12 +132,27 @@
               <div style="color: #22C55E; font-size: 11px; letter-spacing: 1.5px; margin-bottom: 8px; font-weight: bold; font-family: 'Courier New', Courier, monospace;">
                 &gt; TRANSMISSÃO
               </div>
-              <div class="intro-text" style="color: #CBD5E1; font-size: 13px; line-height: 1.7; font-style: italic; font-family: 'Courier New', Courier, monospace;">
+              <div class="intro-text" style="color: #CBD5E1; font-size: 15px; line-height: 1.6; font-style: italic; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
                 {{ correspondent_intro }}
               </div>
             </td>
           </tr>
           {% endif %}
+
+          {#- Linha do link (achado, quick finds, radar): título original da peça como link
+              (pedido de leitor, ed. 260) + "fonte · domínio" embaixo, em mono discreto.
+              Sem source_title, o link vira "ler em <domínio>". A cor vai também num <span>
+              porque alguns clientes (Gmail/iOS) repintam a cor do <a>. -#}
+          {% macro source_link(item, href, size='14px') -%}
+              <div style="margin-top: 14px; overflow-wrap: break-word; word-wrap: break-word;">
+                <a href="{{ href }}" target="_blank" style="color: #E2E8F0; text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+                  <span style="color: #E2E8F0; font-size: {{ size }}; line-height: 1.45; text-decoration: underline; text-decoration-color: #475569; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">{% if item.source_title %}{{ item.source_title }}{% else %}ler em {{ item.display_url | link_domain }}{% endif %}</span><span style="color: #22C55E; font-size: {{ size }};">&nbsp;&#8599;</span>
+                </a>
+                <div class="meta-src" style="color: #64748B; font-size: 11px; margin-top: 4px; font-family: 'Courier New', Courier, monospace;">
+                  {% if item.source %}{{ item.source }} &middot; {% endif %}{{ item.display_url | link_domain }}
+                </div>
+              </div>
+          {%- endmacro %}
 
           <!-- ====== MAIN FIND ====== -->
           <tr>
@@ -147,76 +162,54 @@
                 &gt; ACHADO DO DIA
               </div>
 
-              <div class="main-title" style="color: #F1F5F9; font-size: 16px; font-weight: bold; line-height: 1.4; margin-bottom: 8px; font-family: 'Courier New', Courier, monospace;">
+              <div class="main-title" style="color: #F1F5F9; font-size: 21px; font-weight: bold; line-height: 1.3; margin-bottom: 14px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
                 {{ main_find.title }}
               </div>
 
-              <div style="color: #94A3B8; font-size: 12px; margin-bottom: 14px; font-family: 'Courier New', Courier, monospace;">
-                src: {{ main_find.source }}
+              <div class="body-text" style="color: #CBD5E1; font-size: 16px; line-height: 1.6; margin-bottom: 14px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+                {{ main_find.body | highlight_no_seu_produto(font_size='16px', line_height='1.6') }}
               </div>
 
-              <div class="body-text" style="color: #CBD5E1; font-size: 14px; line-height: 1.7; margin-bottom: 16px; font-family: 'Courier New', Courier, monospace;">
-                {{ main_find.body | highlight_no_seu_produto(font_size='14px', line_height='1.7') }}
-              </div>
-
+              {% set work_bullets = main_find.bullets | select('work_line') | list %}
               <!-- Bullets -->
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-left: 2px solid #334155; margin-left: 4px;">
-                {% for bullet in main_find.bullets %}
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                {% for bullet in main_find.bullets | reject('work_line') %}
                 <tr>
-                  <td class="bullet-text" style="padding: 4px 0 4px 14px; color: #CBD5E1; font-size: 13px; line-height: 1.6; font-family: 'Courier New', Courier, monospace;">
-                    <span style="color: #22C55E; font-weight: bold;">-&gt;</span> {{ bullet }}
+                  <td width="16" valign="top" style="padding: 4px 0; color: #22C55E; font-size: 15px; line-height: 1.6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">&bull;</td>
+                  <td class="bullet-text" style="padding: 4px 0; color: #CBD5E1; font-size: 15px; line-height: 1.6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+                    {{ bullet | strip_leading_arrow }}
                   </td>
                 </tr>
                 {% endfor %}
               </table>
+              {% for bullet in work_bullets %}
+              {{ bullet | highlight_no_seu_produto(font_size='15px', line_height='1.6') }}
+              {% endfor %}
 
-              <!-- Link -->
-              <div style="margin-top: 14px; word-break: break-all;">
-                <a href="{{ main_find.url | track(edition_number, 'main', '', main_find.primary_audience, main_find.claim_status) }}" style="color: #818CF8; font-size: 13px; font-weight: bold; text-decoration: none; font-family: 'Courier New', Courier, monospace;">
-                  :: {% if main_find.source_title %}&ldquo;{{ main_find.source_title }}&rdquo; &middot; {% endif %}{{ main_find.display_url }}
-                </a>
-              </div>
+              {{ source_link(main_find, main_find.url | track(edition_number, 'main', '', main_find.primary_audience, main_find.claim_status), '15px') }}
             </td>
           </tr>
 
           {% if quick_finds %}
-          <!-- ====== SEPARATOR ====== -->
-          <tr>
-            <td class="section-pad" style="padding: 8px 24px;">
-              <div class="deco-line" style="color: #334155; font-size: 11px; letter-spacing: 2px; text-align: center; font-family: 'Courier New', Courier, monospace; overflow: hidden; white-space: nowrap;">
-                - - - - - - - - - - - - - - - - - - -
-              </div>
-            </td>
-          </tr>
-
           <!-- ====== QUICK FINDS ====== -->
           <tr>
-            <td class="section-pad" style="padding: 0 24px 24px;">
+            <td class="section-pad" style="padding: 24px 24px 24px; border-bottom: 1px solid #334155;">
 
-              <div style="color: #A78BFA; font-size: 11px; letter-spacing: 1.5px; margin-bottom: 16px; font-weight: bold; font-family: 'Courier New', Courier, monospace;">
+              <div style="color: #A78BFA; font-size: 11px; letter-spacing: 1.5px; margin-bottom: 18px; font-weight: bold; font-family: 'Courier New', Courier, monospace;">
                 &gt; QUICK FINDS
               </div>
 
               {% for find in quick_finds %}
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: {{ '16px' if not loop.last else '0' }}; {{ 'padding-bottom: 16px; border-bottom: 1px solid #1E293B;' if not loop.last else '' }}">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: {{ '20px' if not loop.last else '0' }}; {{ 'padding-bottom: 20px; border-bottom: 1px solid #1E293B;' if not loop.last else '' }}">
                 <tr>
                   <td>
-                    <div class="qf-title" style="color: #F1F5F9; font-size: 14px; font-weight: bold; font-family: 'Courier New', Courier, monospace;">
+                    <div class="qf-title" style="color: #F1F5F9; font-size: 17px; font-weight: bold; line-height: 1.35; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
                       {{ find.title }}
                     </div>
-                    {% if find.source %}
-                    <div style="color: #94A3B8; font-size: 10px; margin-top: 2px; font-family: 'Courier New', Courier, monospace;">
-                      src: {{ find.source }}
+                    <div class="qf-signal" style="color: #CBD5E1; font-size: 15px; margin-top: 8px; line-height: 1.6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+                      {{ find.signal | highlight_no_seu_produto(font_size='15px', line_height='1.6') }}
                     </div>
-                    {% endif %}
-                    <div class="qf-signal" style="color: #CBD5E1; font-size: 12px; margin-top: 4px; line-height: 1.5; font-family: 'Courier New', Courier, monospace;">
-                      <span style="color: #22C55E; font-weight: bold;">signal:</span> {{ find.signal | highlight_no_seu_produto(font_size='12px', line_height='1.5') }}
-                    </div>
-                    <div style="margin-top: 4px; word-break: break-all;">
-                      <a href="{{ find.url | track(edition_number, 'q', loop.index, find.primary_audience, find.claim_status) }}" style="color: #94A3B8; font-size: 11px; text-decoration: none; font-family: 'Courier New', Courier, monospace;">
-                        :: {% if find.source_title %}&ldquo;{{ find.source_title }}&rdquo; &middot; {% endif %}{{ find.display_url }}
-                      </a>
-                    </div>
+                    {{ source_link(find, find.url | track(edition_number, 'q', loop.index, find.primary_audience, find.claim_status)) }}
                   </td>
                 </tr>
               </table>
@@ -226,43 +219,25 @@
           {% endif %}
 
           {% if radar %}
-          <!-- ====== SEPARATOR ====== -->
-          <tr>
-            <td class="section-pad" style="padding: 8px 24px;">
-              <div class="deco-line" style="color: #334155; font-size: 11px; letter-spacing: 2px; text-align: center; font-family: 'Courier New', Courier, monospace; overflow: hidden; white-space: nowrap;">
-                - - - - - - - - - - - - - - - - - - -
-              </div>
-            </td>
-          </tr>
-
           <!-- ====== RADAR ====== -->
           <tr>
-            <td class="section-pad" style="padding: 0 24px 24px;">
+            <td class="section-pad" style="padding: 24px;">
 
-              <div style="color: #FBBF24; font-size: 11px; letter-spacing: 1.5px; margin-bottom: 16px; font-weight: bold; font-family: 'Courier New', Courier, monospace;">
+              <div style="color: #FBBF24; font-size: 11px; letter-spacing: 1.5px; margin-bottom: 18px; font-weight: bold; font-family: 'Courier New', Courier, monospace;">
                 &gt; RADAR
               </div>
 
               {% for item in radar %}
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: {{ '16px' if not loop.last else '0' }}; {{ 'padding-bottom: 16px; border-bottom: 1px solid #1E293B;' if not loop.last else '' }}">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: {{ '20px' if not loop.last else '0' }}; {{ 'padding-bottom: 20px; border-bottom: 1px solid #1E293B;' if not loop.last else '' }}">
                 <tr>
                   <td>
-                    <div style="color: #F1F5F9; font-size: 14px; font-weight: bold; font-family: 'Courier New', Courier, monospace;">
+                    <div class="qf-title" style="color: #F1F5F9; font-size: 16px; font-weight: bold; line-height: 1.35; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
                       {{ item.title }}
                     </div>
-                    {% if item.source %}
-                    <div style="color: #94A3B8; font-size: 10px; margin-top: 2px; font-family: 'Courier New', Courier, monospace;">
-                      src: {{ item.source }}
+                    <div class="qf-signal" style="color: #CBD5E1; font-size: 15px; margin-top: 8px; line-height: 1.6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+                      <span style="color: #FBBF24; font-size: 10px; letter-spacing: 1px; font-weight: bold; text-transform: uppercase; font-family: 'Courier New', Courier, monospace;">keep an eye&nbsp;</span> {{ item.why_watch }}
                     </div>
-                    {% endif %}
-                    <div style="color: #CBD5E1; font-size: 12px; margin-top: 4px; line-height: 1.5; font-family: 'Courier New', Courier, monospace;">
-                      <span style="color: #FBBF24; font-weight: bold;">keep an eye:</span> {{ item.why_watch }}
-                    </div>
-                    <div style="margin-top: 4px; word-break: break-all;">
-                      <a href="{{ item.url | track(edition_number, 'r', loop.index) }}" style="color: #94A3B8; font-size: 11px; text-decoration: none; font-family: 'Courier New', Courier, monospace;">
-                        :: {% if item.source_title %}&ldquo;{{ item.source_title }}&rdquo; &middot; {% endif %}{{ item.display_url }}
-                      </a>
-                    </div>
+                    {{ source_link(item, item.url | track(edition_number, 'r', loop.index)) }}
                   </td>
                 </tr>
               </table>
