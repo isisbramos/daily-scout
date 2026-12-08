@@ -911,7 +911,7 @@ def make_tracked_url(url, edition, kind, idx="", aud="", claim="", src=""):
 _NO_SEU_PRODUTO_RE = re.compile(r"(?:→|->)\s*no seu (produto|trabalho):\s*", re.IGNORECASE)
 _LEADING_ARROW_RE = re.compile(r"^\s*(?:→|->)\s*")
 
-EMAIL_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif"
+EMAIL_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 
 
 def highlight_no_seu_produto(text: str, font_size: str = "inherit", line_height: str = "inherit") -> str:
@@ -927,12 +927,12 @@ def highlight_no_seu_produto(text: str, font_size: str = "inherit", line_height:
     label = f"No seu {match.group(1).lower()}"
     return Markup(
         f'{escape(before)}'
-        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top: 14px;">'
-        '<tr><td style="background-color: #0E1612; border-left: 3px solid #1FE070; padding: 12px 14px;">'
-        '<span style="display: block; color: #1FE070; font-size: 12px; letter-spacing: 1.5px; '
-        f'font-weight: 600; text-transform: uppercase; font-family: {EMAIL_SANS}; '
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top: 12px;">'
+        '<tr><td style="background-color: #1E293B; border-left: 3px solid #22C55E; padding: 10px 12px;">'
+        '<span style="display: block; color: #22C55E; font-size: 10px; letter-spacing: 1px; '
+        'font-weight: bold; text-transform: uppercase; font-family: \'Courier New\', Courier, monospace; '
         f'margin-bottom: 4px;">{escape(label)}</span>'
-        f'<span style="color: #F4F2EA; font-size: {font_size}; line-height: {line_height}; '
+        f'<span style="color: #E2E8F0; font-size: {font_size}; line-height: {line_height}; '
         f'font-family: {EMAIL_SANS};">{escape(after)}</span>'
         '</td></tr></table>'
     )
