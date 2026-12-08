@@ -3,121 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="supported-color-schemes" content="dark">
   <title>AYA #{{ edition_number }} — {{ main_find.title }}</title>
   <!--[if mso]>
   <style>
-    table, td { font-family: 'Courier New', Courier, monospace !important; }
+    table, td, div, span, a { font-family: Arial, sans-serif !important; }
   </style>
   <![endif]-->
   <style>
-    /* Mobile-first responsive overrides */
+    /* Layout editorial (08/12): paleta da marca (context/marca.md), títulos em serif,
+       corpo em sans. Instrument Serif só carrega onde o cliente aceita web font;
+       nos outros cai pra Georgia. */
     @media only screen and (max-width: 480px) {
-      /* Reduce side padding */
-      .section-pad { padding-left: 16px !important; padding-right: 16px !important; }
-      /* Stack header: title + date */
-      .header-title-cell, .header-date-cell {
-        display: block !important;
-        width: 100% !important;
-        text-align: left !important;
-      }
-      .header-date-cell { padding-top: 6px !important; }
-      /* Improve readability (corpo em sans desde 08/12; mono só nos rótulos) */
-      .body-text { font-size: 16px !important; line-height: 1.6 !important; }
-      .main-title { font-size: 20px !important; line-height: 1.3 !important; }
-      .bullet-text { font-size: 15px !important; line-height: 1.6 !important; }
-      .intro-text { font-size: 15px !important; line-height: 1.6 !important; }
-      /* Stack feedback buttons vertically */
-      .feedback-btn-cell {
-        display: block !important;
-        width: 100% !important;
-        padding: 4px 0 !important;
-      }
-      .feedback-btn {
-        display: block !important;
-        width: 100% !important;
-        text-align: center !important;
-        box-sizing: border-box !important;
-      }
-      /* Shrink decorative lines */
-      .deco-line { font-size: 9px !important; letter-spacing: 0px !important; overflow: hidden !important; }
-      /* Transmission log wrap */
-      .log-text { font-size: 10px !important; word-break: break-word !important; }
-      /* Meta line */
-      .meta-line { font-size: 11px !important; }
-      /* Quick find titles */
-      .qf-title { font-size: 17px !important; }
-      .qf-signal { font-size: 15px !important; line-height: 1.6 !important; }
-      /* Brand title */
-      .brand-title { font-size: 16px !important; }
-      .brand-sub { font-size: 11px !important; }
-    }
-
-    @media only screen and (max-width: 360px) {
-      .section-pad { padding-left: 8px !important; padding-right: 8px !important; }
-      .main-title { font-size: 18px !important; }
-      .body-text { font-size: 15px !important; }
-      .brand-title { font-size: 14px !important; }
+      .section-pad { padding-left: 20px !important; padding-right: 20px !important; }
+      .main-title { font-size: 28px !important; line-height: 1.15 !important; }
+      .qf-title { font-size: 22px !important; line-height: 1.2 !important; }
+      .body-text, .qf-signal, .bullet-text, .intro-text { font-size: 16px !important; line-height: 1.6 !important; }
+      .feedback-btn-cell { display: block !important; width: 100% !important; padding: 4px 0 !important; }
+      .feedback-btn { display: block !important; width: 100% !important; text-align: center !important; box-sizing: border-box !important; }
     }
   </style>
 </head>
-<body style="margin: 0; padding: 0; background-color: #0F172A; font-family: 'Courier New', Courier, monospace; color: #CBD5E1; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%;">
+<body style="margin: 0; padding: 0; background-color: #060A09; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif; color: #F4F2EA; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%;">
 
-  <!-- Wrapper -->
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #0F172A;">
+  {#- Linha do link: título original da peça (pedido de leitor, ed. 260) como link,
+      "fonte · domínio" embaixo. Sem source_title: "Ler em <domínio>". A cor vai também
+      num <span> porque alguns clientes (Gmail/iOS) repintam a cor do <a>. -#}
+  {% macro source_link(item, href) -%}
+    <div style="margin-top: 16px; overflow-wrap: break-word; word-wrap: break-word;">
+      <a href="{{ href }}" target="_blank" style="color: #F4F2EA; text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif;">
+        <span style="color: #F4F2EA; font-size: 15px; line-height: 1.45; text-decoration: underline; text-decoration-color: #4FAE74; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif;">{% if item.source_title %}{{ item.source_title }}{% else %}Ler em {{ item.display_url | link_domain }}{% endif %}</span><span style="color: #1FE070; font-size: 15px;">&nbsp;&#8599;</span>
+      </a>
+      <div style="color: #6B7370; font-size: 13px; margin-top: 4px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif;">
+        {% if item.source %}{{ item.source }} &middot; {% endif %}{{ item.display_url | link_domain }}
+      </div>
+    </div>
+  {%- endmacro %}
+
+  {% macro section_label(text, color='#1FE070') -%}
+    <div style="color: {{ color }}; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; margin-bottom: 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif;">{{ text }}</div>
+  {%- endmacro %}
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #060A09;">
     <tr>
-      <td align="center" style="padding: 16px;">
+      <td align="center" style="padding: 16px 0;">
 
-        <!-- Main container -->
-        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width: 600px; width: 100%; background-color: #0F172A;">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width: 600px; width: 100%; background-color: #060A09;">
 
           <!-- ====== HEADER ====== -->
           <tr>
-            <td class="section-pad" style="padding: 24px 24px 20px; border-bottom: 1px solid #334155;">
-
-              <!-- Top bar -->
-              <div class="deco-line" style="color: #22C55E; font-size: 11px; letter-spacing: 1px; font-family: 'Courier New', Courier, monospace; overflow: hidden; white-space: nowrap;">
-                ========================================
-              </div>
-
-              <!-- Title row -->
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top: 10px;">
-                <tr>
-                  <td class="header-title-cell">
-                    <span class="brand-title" style="color: #22C55E; font-size: 18px; font-weight: bold; font-family: 'Courier New', Courier, monospace;">AYA</span>
-                    <span class="brand-sub" style="color: #94A3B8; font-size: 12px; font-family: 'Courier New', Courier, monospace;"> // curadoria diária sobre inteligência artificial</span>
-                    <div style="color: #475569; font-size: 10px; margin-top: 4px; font-family: 'Courier New', Courier, monospace;">field report #{{ edition_number }}</div>
-                  </td>
-                  <td class="header-date-cell" align="right">
-                    <span style="color: #94A3B8; font-size: 12px; font-family: 'Courier New', Courier, monospace;">{{ date }}</span>
-                  </td>
-                </tr>
-              </table>
-
-              <!-- Meta line -->
-              <div class="meta-line" style="color: #818CF8; font-size: 13px; margin-top: 10px; font-weight: bold; font-family: 'Courier New', Courier, monospace;">
-                [{{ num_sources | default(2) }} fontes | {{ sources_count }} posts &gt; {{ finds_count }} achados]
-              </div>
-
-              <!-- Bottom bar -->
-              <div class="deco-line" style="color: #22C55E; font-size: 11px; letter-spacing: 1px; margin-top: 10px; font-family: 'Courier New', Courier, monospace; overflow: hidden; white-space: nowrap;">
-                ========================================
+            <td class="section-pad" style="padding: 28px 28px 24px; border-bottom: 1px solid #2A332E;">
+              <div style="color: #F4F2EA; font-size: 34px; line-height: 1; font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;">AYA</div>
+              <div style="color: #4FAE74; font-size: 16px; font-style: italic; margin-top: 6px; font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;">curadoria de novidades sobre IA. todo dia.</div>
+              <div style="color: #6B7370; font-size: 13px; margin-top: 14px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif;">
+                Edição #{{ edition_number }} &middot; {{ date }} &middot; {{ finds_count }} achados entre {{ sources_count }} posts de {{ num_sources | default(2) }} fontes
               </div>
             </td>
           </tr>
 
           {% if update_notice %}
-          <!-- ====== AVISO DE ATUALIZAÇÃO (opcional, via env var) ====== -->
+          <!-- ====== AVISO DE ATUALIZAÇÃO (opcional) ====== -->
           <tr>
-            <td class="section-pad" style="padding: 16px 24px; background-color: #1C1917; border-bottom: 1px solid #334155;">
+            <td class="section-pad" style="padding: 20px 28px 0;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                 <tr>
-                  <td style="padding: 12px 14px; background-color: #0F2027; border: 1px solid #FBBF24; border-radius: 6px;">
-                    <div style="color: #FBBF24; font-size: 11px; letter-spacing: 1px; font-weight: bold; margin-bottom: 4px; font-family: 'Courier New', Courier, monospace;">
-                      📣 ATUALIZAÇÃO
-                    </div>
-                    <div class="body-text" style="color: #E2E8F0; font-size: 13px; line-height: 1.6; font-family: 'Courier New', Courier, monospace;">
-                      {{ update_notice }}
-                    </div>
+                  <td style="padding: 14px 16px; background-color: #0E1612; border-left: 3px solid #FBBF24;">
+                    <div style="color: #FBBF24; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; margin-bottom: 4px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif;">Atualização</div>
+                    <div class="body-text" style="color: #F4F2EA; font-size: 15px; line-height: 1.6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif;">{{ update_notice }}</div>
                   </td>
                 </tr>
               </table>
@@ -126,88 +79,56 @@
           {% endif %}
 
           {% if correspondent_intro %}
-          <!-- ====== CORRESPONDENT INTRO ====== -->
+          <!-- ====== TRANSMISSÃO ====== -->
           <tr>
-            <td class="section-pad" style="padding: 20px 24px; border-bottom: 1px solid #334155;">
-              <div style="color: #22C55E; font-size: 11px; letter-spacing: 1.5px; margin-bottom: 8px; font-weight: bold; font-family: 'Courier New', Courier, monospace;">
-                &gt; TRANSMISSÃO
-              </div>
-              <div class="intro-text" style="color: #CBD5E1; font-size: 15px; line-height: 1.6; font-style: italic; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+            <td class="section-pad" style="padding: 24px 28px; border-bottom: 1px solid #2A332E;">
+              <div class="intro-text" style="color: #C9C6BC; font-size: 18px; line-height: 1.55; font-style: italic; font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;">
                 {{ correspondent_intro }}
               </div>
             </td>
           </tr>
           {% endif %}
 
-          {#- Linha do link (achado, quick finds, radar): título original da peça como link
-              (pedido de leitor, ed. 260) + "fonte · domínio" embaixo, em mono discreto.
-              Sem source_title, o link vira "ler em <domínio>". A cor vai também num <span>
-              porque alguns clientes (Gmail/iOS) repintam a cor do <a>. -#}
-          {% macro source_link(item, href, size='14px') -%}
-              <div style="margin-top: 14px; overflow-wrap: break-word; word-wrap: break-word;">
-                <a href="{{ href }}" target="_blank" style="color: #E2E8F0; text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-                  <span style="color: #E2E8F0; font-size: {{ size }}; line-height: 1.45; text-decoration: underline; text-decoration-color: #475569; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">{% if item.source_title %}{{ item.source_title }}{% else %}ler em {{ item.display_url | link_domain }}{% endif %}</span><span style="color: #22C55E; font-size: {{ size }};">&nbsp;&#8599;</span>
-                </a>
-                <div class="meta-src" style="color: #64748B; font-size: 11px; margin-top: 4px; font-family: 'Courier New', Courier, monospace;">
-                  {% if item.source %}{{ item.source }} &middot; {% endif %}{{ item.display_url | link_domain }}
-                </div>
-              </div>
-          {%- endmacro %}
-
-          <!-- ====== MAIN FIND ====== -->
+          <!-- ====== ACHADO DO DIA ====== -->
           <tr>
-            <td class="section-pad" style="padding: 24px; border-bottom: 1px solid #334155;">
-
-              <div style="color: #A78BFA; font-size: 11px; letter-spacing: 1.5px; margin-bottom: 12px; font-weight: bold; font-family: 'Courier New', Courier, monospace;">
-                &gt; ACHADO DO DIA
-              </div>
-
-              <div class="main-title" style="color: #F1F5F9; font-size: 21px; font-weight: bold; line-height: 1.3; margin-bottom: 14px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+            <td class="section-pad" style="padding: 28px 28px; border-bottom: 1px solid #2A332E;">
+              {{ section_label('Achado do dia') }}
+              <div class="main-title" style="color: #F4F2EA; font-size: 32px; line-height: 1.15; margin-bottom: 16px; font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;">
                 {{ main_find.title }}
               </div>
-
-              <div class="body-text" style="color: #CBD5E1; font-size: 16px; line-height: 1.6; margin-bottom: 14px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-                {{ main_find.body | highlight_no_seu_produto(font_size='16px', line_height='1.6') }}
+              <div class="body-text" style="color: #DCD9CF; font-size: 17px; line-height: 1.6; margin-bottom: 12px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif;">
+                {{ main_find.body | highlight_no_seu_produto(font_size='17px', line_height='1.6') }}
               </div>
 
               {% set work_bullets = main_find.bullets | select('work_line') | list %}
-              <!-- Bullets -->
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                 {% for bullet in main_find.bullets | reject('work_line') %}
                 <tr>
-                  <td width="16" valign="top" style="padding: 4px 0; color: #22C55E; font-size: 15px; line-height: 1.6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">&bull;</td>
-                  <td class="bullet-text" style="padding: 4px 0; color: #CBD5E1; font-size: 15px; line-height: 1.6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-                    {{ bullet | strip_leading_arrow }}
-                  </td>
+                  <td width="18" valign="top" style="padding: 5px 0; color: #1FE070; font-size: 16px; line-height: 1.6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif;">&bull;</td>
+                  <td class="bullet-text" style="padding: 5px 0; color: #DCD9CF; font-size: 16px; line-height: 1.6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif;">{{ bullet | strip_leading_arrow }}</td>
                 </tr>
                 {% endfor %}
               </table>
               {% for bullet in work_bullets %}
-              {{ bullet | highlight_no_seu_produto(font_size='15px', line_height='1.6') }}
+              {{ bullet | highlight_no_seu_produto(font_size='16px', line_height='1.6') }}
               {% endfor %}
 
-              {{ source_link(main_find, main_find.url | track(edition_number, 'main', '', main_find.primary_audience, main_find.claim_status), '15px') }}
+              {{ source_link(main_find, main_find.url | track(edition_number, 'main', '', main_find.primary_audience, main_find.claim_status)) }}
             </td>
           </tr>
 
           {% if quick_finds %}
           <!-- ====== QUICK FINDS ====== -->
           <tr>
-            <td class="section-pad" style="padding: 24px 24px 24px; border-bottom: 1px solid #334155;">
-
-              <div style="color: #A78BFA; font-size: 11px; letter-spacing: 1.5px; margin-bottom: 18px; font-weight: bold; font-family: 'Courier New', Courier, monospace;">
-                &gt; QUICK FINDS
-              </div>
-
+            <td class="section-pad" style="padding: 28px 28px; border-bottom: 1px solid #2A332E;">
+              {{ section_label('Quick finds') }}
               {% for find in quick_finds %}
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: {{ '20px' if not loop.last else '0' }}; {{ 'padding-bottom: 20px; border-bottom: 1px solid #1E293B;' if not loop.last else '' }}">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: {{ '24px' if not loop.last else '0' }}; {{ 'padding-bottom: 24px; border-bottom: 1px solid #1A251F;' if not loop.last else '' }}">
                 <tr>
                   <td>
-                    <div class="qf-title" style="color: #F1F5F9; font-size: 17px; font-weight: bold; line-height: 1.35; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-                      {{ find.title }}
-                    </div>
-                    <div class="qf-signal" style="color: #CBD5E1; font-size: 15px; margin-top: 8px; line-height: 1.6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-                      {{ find.signal | highlight_no_seu_produto(font_size='15px', line_height='1.6') }}
+                    <div class="qf-title" style="color: #F4F2EA; font-size: 24px; line-height: 1.2; font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;">{{ find.title }}</div>
+                    <div class="qf-signal" style="color: #DCD9CF; font-size: 16px; margin-top: 10px; line-height: 1.6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif;">
+                      {{ find.signal | highlight_no_seu_produto(font_size='16px', line_height='1.6') }}
                     </div>
                     {{ source_link(find, find.url | track(edition_number, 'q', loop.index, find.primary_audience, find.claim_status)) }}
                   </td>
@@ -221,21 +142,15 @@
           {% if radar %}
           <!-- ====== RADAR ====== -->
           <tr>
-            <td class="section-pad" style="padding: 24px;">
-
-              <div style="color: #FBBF24; font-size: 11px; letter-spacing: 1.5px; margin-bottom: 18px; font-weight: bold; font-family: 'Courier New', Courier, monospace;">
-                &gt; RADAR
-              </div>
-
+            <td class="section-pad" style="padding: 28px 28px; border-bottom: 1px solid #2A332E;">
+              {{ section_label('No radar', '#FBBF24') }}
               {% for item in radar %}
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: {{ '20px' if not loop.last else '0' }}; {{ 'padding-bottom: 20px; border-bottom: 1px solid #1E293B;' if not loop.last else '' }}">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: {{ '24px' if not loop.last else '0' }}; {{ 'padding-bottom: 24px; border-bottom: 1px solid #1A251F;' if not loop.last else '' }}">
                 <tr>
                   <td>
-                    <div class="qf-title" style="color: #F1F5F9; font-size: 16px; font-weight: bold; line-height: 1.35; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-                      {{ item.title }}
-                    </div>
-                    <div class="qf-signal" style="color: #CBD5E1; font-size: 15px; margin-top: 8px; line-height: 1.6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-                      <span style="color: #FBBF24; font-size: 10px; letter-spacing: 1px; font-weight: bold; text-transform: uppercase; font-family: 'Courier New', Courier, monospace;">keep an eye&nbsp;</span> {{ item.why_watch }}
+                    <div class="qf-title" style="color: #F4F2EA; font-size: 22px; line-height: 1.2; font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;">{{ item.title }}</div>
+                    <div class="qf-signal" style="color: #DCD9CF; font-size: 16px; margin-top: 10px; line-height: 1.6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif;">
+                      <span style="color: #FBBF24; font-weight: 600;">Por que acompanhar:</span> {{ item.why_watch }}
                     </div>
                     {{ source_link(item, item.url | track(edition_number, 'r', loop.index)) }}
                   </td>
@@ -246,116 +161,50 @@
           </tr>
           {% endif %}
 
-          <!-- ====== AYA CARD ====== -->
+          <!-- ====== FEEDBACK ====== -->
           <tr>
-            <td class="section-pad" style="padding: 20px 24px; border-top: 1px solid #334155;">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
-                     style="background-color: #0F2027; border: 1px solid #22C55E; border-radius: 6px; padding: 0;">
+            <td class="section-pad" style="padding: 28px 28px 24px;">
+              <div style="color: #F4F2EA; font-size: 22px; text-align: center; margin-bottom: 14px; font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;">Como foi essa edição?</div>
+              <table role="presentation" cellpadding="0" cellspacing="0" style="margin: 0 auto;">
                 <tr>
-                  <td style="padding: 18px 20px;">
+                  {% for rating, label in [('fire', '🔥 Adorei'), ('solid', '👍 Boa'), ('meh', '😐 Meh')] %}
+                  <td class="feedback-btn-cell" align="center" style="padding: 0 5px;">
+                    <a href="{{ feedback_base_url }}?edition={{ edition_number }}&rating={{ rating }}" target="_blank" class="feedback-btn"
+                       style="display: inline-block; padding: 11px 18px; border: 1px solid #2A332E; border-radius: 999px; text-decoration: none; font-size: 15px; color: #F4F2EA; background-color: #0E1612; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif;">{{ label }}</a>
+                  </td>
+                  {% endfor %}
+                </tr>
+              </table>
+              <div style="color: #6B7370; font-size: 13px; text-align: center; margin-top: 10px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif;">Um clique ajuda a AYA a calibrar a curadoria.</div>
+            </td>
+          </tr>
 
-                    <!-- Label -->
-                    <div style="color: #22C55E; font-size: 10px; letter-spacing: 2px; font-weight: bold; margin-bottom: 12px; font-family: 'Courier New', Courier, monospace;">
-                      // QUEM É A AYA?
+          <!-- ====== QUEM É A AYA ====== -->
+          <tr>
+            <td class="section-pad" style="padding: 0 28px 24px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #0E1612; border-radius: 8px;">
+                <tr>
+                  <td width="56" valign="top" style="padding: 18px 0 18px 18px;">
+                    <img src="{{ aya_avatar_url | default('https://assineaya.com.br/brand-assets/persona-face-circular.jpg') }}" alt="AYA" width="56" height="56"
+                         style="border-radius: 50%; display: block; width: 56px; height: 56px; object-fit: cover;">
+                  </td>
+                  <td valign="top" style="padding: 18px 18px 18px 14px;">
+                    <div style="color: #F4F2EA; font-size: 15px; font-weight: 600; margin-bottom: 4px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif;">Quem é a AYA?</div>
+                    <div style="color: #C9C6BC; font-size: 14px; line-height: 1.6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif;">
+                      Sou uma correspondente de IA treinada para garimpar o que importa no mundo de inteligência artificial. Todo dia, analiso centenas de posts das últimas 24 horas e trago só o que vale o seu tempo.
                     </div>
-
-                    <!-- Avatar + text side by side -->
-                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-                      <tr>
-                        <!-- Avatar -->
-                        <td width="64" valign="top" style="padding-right: 16px;">
-                          <img src="{{ aya_avatar_url | default('https://assineaya.com.br/brand-assets/persona-face-circular.jpg') }}"
-                               alt="AYA"
-                               width="64" height="64"
-                               style="border-radius: 50%; border: 2px solid #22C55E; display: block; width: 64px; height: 64px; object-fit: cover;">
-                        </td>
-                        <!-- Bio text -->
-                        <td valign="top">
-                          <div style="color: #F1F5F9; font-size: 13px; font-weight: bold; margin-bottom: 4px; font-family: 'Courier New', Courier, monospace;">
-                            AYA
-                          </div>
-                          <div style="color: #CBD5E1; font-size: 12px; line-height: 1.7; font-family: 'Courier New', Courier, monospace;">
-                            Sou uma correspondente de IA treinada para garimpar o que importa no mundo de inteligência artificial. Todo dia, analiso centenas de posts das últimas 24hrs e trago só o que vale o seu tempo.
-                          </div>
-                        </td>
-                      </tr>
-                    </table>
-
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
 
-          <!-- ====== FEEDBACK RATING ====== -->
+          <!-- ====== RODAPÉ ====== -->
           <tr>
-            <td class="section-pad" style="padding: 20px 24px; background-color: #0B1120; border-top: 1px solid #334155;">
-
-              <div style="color: #22C55E; font-size: 11px; letter-spacing: 1.5px; margin-bottom: 12px; font-weight: bold; text-align: center; font-family: 'Courier New', Courier, monospace;">
-                &gt; COMO FOI ESSA EDIÇÃO?
-              </div>
-
-              <!-- Rating buttons (table-based for email client compat) -->
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-                <tr>
-                  <td align="center" style="padding: 0;">
-                    <table role="presentation" cellpadding="0" cellspacing="0" style="margin: 0 auto; width: 100%;">
-                      <tr>
-                        <!-- 🔥 Loved it -->
-                        <td class="feedback-btn-cell" align="center" style="padding: 0 6px;">
-                          <a href="{{ feedback_base_url }}?edition={{ edition_number }}&rating=fire"
-                             target="_blank"
-                             class="feedback-btn"
-                             style="display: inline-block; padding: 10px 14px; border: 1px solid #334155; border-radius: 4px; text-decoration: none; font-family: 'Courier New', Courier, monospace; font-size: 13px; color: #CBD5E1; background-color: #1E293B;">
-                            🔥 Loved it
-                          </a>
-                        </td>
-                        <!-- 👍 Solid -->
-                        <td class="feedback-btn-cell" align="center" style="padding: 0 6px;">
-                          <a href="{{ feedback_base_url }}?edition={{ edition_number }}&rating=solid"
-                             target="_blank"
-                             class="feedback-btn"
-                             style="display: inline-block; padding: 10px 14px; border: 1px solid #334155; border-radius: 4px; text-decoration: none; font-family: 'Courier New', Courier, monospace; font-size: 13px; color: #CBD5E1; background-color: #1E293B;">
-                            👍 Solid
-                          </a>
-                        </td>
-                        <!-- 😐 Meh -->
-                        <td class="feedback-btn-cell" align="center" style="padding: 0 6px;">
-                          <a href="{{ feedback_base_url }}?edition={{ edition_number }}&rating=meh"
-                             target="_blank"
-                             class="feedback-btn"
-                             style="display: inline-block; padding: 10px 14px; border: 1px solid #334155; border-radius: 4px; text-decoration: none; font-family: 'Courier New', Courier, monospace; font-size: 13px; color: #CBD5E1; background-color: #1E293B;">
-                            😐 Meh
-                          </a>
-                        </td>
-                      </tr>
-                    </table>
-                  </td>
-                </tr>
-              </table>
-
-              <div style="color: #475569; font-size: 10px; text-align: center; margin-top: 8px; font-family: 'Courier New', Courier, monospace;">
-                1 clique = signal pra AYA calibrar a curadoria
-              </div>
-            </td>
-          </tr>
-
-          <!-- ====== FOOTER / TRANSMISSION LOG ====== -->
-          <tr>
-            <td class="section-pad" style="padding: 18px 24px; background-color: #0B1120; border-top: 1px solid #1E293B;">
-
-              <div style="color: #94A3B8; font-size: 10px; letter-spacing: 1.5px; margin-bottom: 8px; font-weight: bold; font-family: 'Courier New', Courier, monospace;">
-                -- TRANSMISSION LOG --
-              </div>
-
-              <div class="log-text" style="color: #94A3B8; font-size: 11px; line-height: 2; font-family: 'Courier New', Courier, monospace; word-break: break-word;">
-                sources: {{ sources_detail }}<br>
-                analyzed: {{ posts_analyzed }} posts | signal: {{ signal_ratio }} | runtime: {{ runtime }}<br>
-                made_by: aya v3.0 | arch: multi-source
-              </div>
-
-              <div style="color: #94A3B8; font-size: 11px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #1E293B; font-family: 'Courier New', Courier, monospace;">
-                Todo dia, os melhores achados de Tech & AI.
+            <td class="section-pad" style="padding: 20px 28px 28px; border-top: 1px solid #1A251F;">
+              <div style="color: #6B7370; font-size: 12px; line-height: 1.7; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif;">
+                Nesta edição: {{ posts_analyzed }} posts analisados de {{ num_sources | default(2) }} fontes, {{ finds_count }} escolhidos.<br>
+                <span style="font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif; font-style: italic; color: #4FAE74;">AYA &middot; curadoria de novidades sobre IA. todo dia.</span>
               </div>
             </td>
           </tr>

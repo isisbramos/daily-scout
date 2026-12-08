@@ -69,5 +69,5 @@ def test_email_mostra_titulo_original_no_link():
     flat = " ".join(html.split())
     assert "LLM UI smells &amp; friends</span>" in flat
     assert "HackerNews &middot; example.com" in flat
-    # item sem título original vira "ler em <domínio>"
-    assert "ler em other.com</span>" in flat
+    # item sem título original vira "Ler em <domínio>"
+    assert "Ler em other.com</span>" in flat

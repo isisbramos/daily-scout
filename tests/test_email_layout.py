@@ -53,3 +53,6 @@ def test_email_sem_seta_dupla_sem_rotulos_antigos():
     assert "SCMP Tech &middot; scmp.com" in html
     assert "Simon Willison &middot; simonwillison.net" in html
     assert "break-all" not in html
+    # sem estética de terminal
+    for terminal in ("Courier", "&gt; QUICK", "TRANSMISSION LOG", "made_by", "field report"):
+        assert terminal not in html
