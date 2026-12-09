@@ -33,7 +33,8 @@ Uma mudança por vez, medida no Content Report seguinte (regra de produção em 
 | 24/11/2026 | **Passo 1.2** — medição de relevância para PM: `decision_labels.py` rotula P/T/C e o Content Report ganha a seção 2b. Tooling: não muda a edição. Linha de base #234–#247 (42% P) | ✅ Mergeado em 24/11 (#85); falta calibrar o juiz |
 | 01/12/2026 | **Passo 2 (pesos)** — `arxiv_ai` e `huggingface_papers` de 1,3 para 0,9 em `sources_config.json`. Parâmetro, não muda o prompt. Dry run do pool: pesquisa 8 → 5, top 10 sem paper | ✅ Mergeado em 01/12 (#88); medir 3 a 5 edições na seção 2b |
 | 03/12/2026 | **Passo 2.5 (fontes)** — blogs oficiais de 0,8 para 1,2 e 4 fontes de lançamento (`claude_blog`, `google_ai_blog`, `figma_releases`, `notion_releases`). Parâmetro e fonte, não muda o prompt | ✅ Mergeado em 03/12 (#90); medir 3 a 5 edições na seção 2b |
-| 03/12/2026 | **Passo 2.6 (prompt)** — achado do dia exige TESTE DE DECISÃO com SIM; movimento de negócio sem efeito nomeado não é main_find (2 linhas em `curation_template.txt`). Sem replay | ✅ Mergeado em 03/12 (#91), em produção desde a edição de 04/12; **entrou sem replay** (`scripts/prompt_replay.py`), replay retroativo pendente |
+| 09/12/2026 | **Passo 2.3.1** — replay automático em PR que toca `prompts/` ou `schemas.py` (`.github/workflows/prompt-replay.yml`): main × PR, 2 execuções por entrada, comentário único no PR com veredito e tabela. Revisor, não bloqueia o merge. Calibração no próprio PR (mesmo prompt dos dois lados): variação abaixo de ~1 por execução é ruído | ✅ Mergeado em 09/12 (#112) |
+| 03/12/2026 | **Passo 2.6 (prompt)** — achado do dia exige TESTE DE DECISÃO com SIM; movimento de negócio sem efeito nomeado não é main_find (2 linhas em `curation_template.txt`). Sem replay | ✅ Mergeado em 03/12 (#91), em produção desde a edição de 04/12; **entrou sem replay** (`scripts/prompt_replay.py`); replay retroativo opcional desde o #112 (precisaria de uma base anterior ao #91, que o workflow ainda não aceita) |
 | após 5 edições reais | **Passo 2.4** — limpeza do prompt (voltar ao tamanho de antes de 17/11, 4,5 mil palavras no `curation_template`), validada no replay contra a base. **Editorial congelado até lá** | ⏸ Planejado |
 | jan/2027 | **Passo 3** — pilar 5 (IA, consciência e cultura), com exceção de evento âncora e máximo 1 item por edição | ⏸ Planejado |
 
@@ -43,7 +44,7 @@ Leitor real (ed. 257 e 260) e LLM-as-a-judge; detalhe em `data/fila-editorial.md
 
 | Item | Tipo | Status |
 | --- | --- | --- |
-| **C** — regra no prompt: a Transmissão só nomeia tema que tenha item publicado (o guard `[INTRO]` em código pegava 1 de 4 casos) | Editorial (prompt, replay) | ⏸ Regra de prompt decidida em 07/12; espera o replay retroativo do #91 |
+| **C** — regra no prompt: a Transmissão só nomeia tema que tenha item publicado (o guard `[INTRO]` em código pegava 1 de 4 casos) | Editorial (prompt, replay) | ⏸ Regra de prompt decidida em 07/12. Desbloqueado: o PR do C já roda o replay sozinho (#112) contra a main atual |
 | **E** — linha do link mostra o título original da peça | Higiene (template) | ✅ Mergeado em 07/12 (#101) |
 | **A** — `audit_agent.py` usa o TESTE DE DECISÃO na dimensão Editorial e nos false negatives; re-auditar 245+ | Tooling | ⏸ Planejado |
 | **G** — separar o voto da Isis do voto de leitor no feedback | Tooling | ⏸ Planejado |
