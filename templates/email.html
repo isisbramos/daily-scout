@@ -182,6 +182,9 @@
                 </tr>
                 {% endfor %}
               </table>
+              {#- [2026-12-09] O LLM às vezes repete a linha "No seu trabalho" no body e num
+                  bullet (ed. 262): o callout do body vence e o do bullet não é desenhado. -#}
+              {% if main_find.body is has_work_line %}{% set work_bullets = [] %}{% endif %}
               {% for bullet in work_bullets %}
               {{ bullet | highlight_no_seu_produto(font_size='15px', line_height='1.6') }}
               {% endfor %}

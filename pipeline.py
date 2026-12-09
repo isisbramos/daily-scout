@@ -943,6 +943,11 @@ def is_work_line(text) -> bool:
     return bool(text) and bool(_NO_SEU_PRODUTO_RE.match(str(text).lstrip()))
 
 
+def has_work_line(text) -> bool:
+    """Jinja test: o texto contém a linha "→ No seu trabalho:" em qualquer posição."""
+    return bool(text) and bool(_NO_SEU_PRODUTO_RE.search(str(text)))
+
+
 def strip_leading_arrow(text):
     """Tira a seta que o LLM às vezes põe no início do bullet (o template já desenha uma)."""
     return _LEADING_ARROW_RE.sub("", text or "")
@@ -965,6 +970,7 @@ def register_email_filters(env) -> None:
     env.filters["strip_leading_arrow"] = strip_leading_arrow
     env.filters["link_domain"] = link_domain
     env.tests["work_line"] = is_work_line
+    env.tests["has_work_line"] = has_work_line
 
 
 # ── Render: Jinja2 HTML ──────────────────────────────────────────────
