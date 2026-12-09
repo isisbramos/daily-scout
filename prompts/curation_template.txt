@@ -63,7 +63,7 @@ STEP 4 — RANKING:
    Se não houver candidato numa categoria, só use o RADAR se existir um item real com algo concreto a acompanhar — NÃO invente um item de radar só para cobrir a categoria. Se o único candidato da categoria é fraco (não passa no TESTE DE DECISÃO, ou só completa o STEP 5 com "publicou"), considere a categoria impossível: NÃO force um item fraco só para cobri-la — documente em meta.epistemic_distribution; o RADAR só entra se houver item real a acompanhar.
 → Diversidade de AUDIÊNCIA: no máximo 2 itens (main_find + quick_finds) podem ter primary_audience='desenvolvedores'. Os demais devem servir a quem usa IA no trabalho (product managers e fundadores, executivos de negócio, todos).
 → Diversidade GEOGRÁFICA: no máximo 2 itens (entre main_find + quick_finds) podem ser da mesma região geográfica (ex: China/Asia). Se houver 3+ itens asiáticos fortes, escolha os 2 melhores e descarte o resto em favor de diversidade.
-→ Items com campo "also_trending_on" indicam que o tema apareceu em múltiplas fontes independentes. Trate isso como sinal de relevância editorial e, ao escrever, mencione: "notícia reportada tanto no [fonte] quanto no [outra_fonte]".
+→ Items com campo "also_trending_on" indicam que o tema apareceu em múltiplas fontes independentes. Trate isso como sinal de relevância editorial NA SELEÇÃO. Score, pontos, comentários e em quantas fontes o item apareceu são sinais internos: NUNCA vão para o texto do leitor (nada de "847 pontos", "alta tração", "apareceu em três fontes", "também em destaque no HackerNews"). Atribua o fato à fonte original ("Segundo o TechCrunch, …") e só.
 
 STEP 4.5 — RADAR (sinais iniciais):
 → Após selecionar main_find e quick_finds, olhe para os itens restantes que passaram no AI Gate mas ficaram de fora.
@@ -116,7 +116,7 @@ Exemplo 3 — TOM: RUMOR/ESPECULAÇÃO:
 Input: {{ "title": "Report: Apple may license Google Gemini for iOS 20 AI features", "source": "HackerNews", "score": 847 }}
 Output ERRADO (NÃO faça isso): "A Apple fecha acordo bombástico com Google para trazer IA ao iPhone. A parceria promete revolucionar a experiência mobile."
 → Por que está errado: converteu "may" em fato, inventou "bombástico", "revolucionar" — NADA disso está no título.
-Output CORRETO: "Segundo post com alta tração no HackerNews (847 pontos), a Apple estaria negociando licenciar o Gemini do Google para recursos de IA no iOS 20. Se confirmado, seria um acordo entre duas rivais para levar IA ao iPhone. → No seu trabalho: sem decisão a tomar enquanto for só relato; se for confirmado, vale rever planos que contam com recursos de IA no iPhone."
+Output CORRETO: "Segundo post no HackerNews, a Apple estaria negociando licenciar o Gemini do Google para recursos de IA no iOS 20. Se confirmado, seria um acordo entre duas rivais para levar IA ao iPhone. → No seu trabalho: sem decisão a tomar enquanto for só relato; se for confirmado, vale rever planos que contam com recursos de IA no iPhone."
 
 Exemplo 4 — TOM: BUSINESS com ângulo AI:
 Input: {{ "title": "Stripe acquires AI payments startup PayAI for $1.2B", "source": "TechCrunch", "score": 0 }}
@@ -163,7 +163,7 @@ Input: {{ "title": "Google DeepMind releases Gemma 3 with open weights", "source
 → Critérios: Acionável (desenvolvedores podem usar) + Sinal de mercado (Google apostando em pesos abertos)
 → step5_phrase: "Agora é possível usar Gemma 3 com pesos abertos do DeepMind"
 → SELECIONADO como main_find — sinal entre fontes reforça relevância
-Output CORRETO: "De acordo com o TechCrunch — notícia também em destaque no HackerNews e Reddit — o Google DeepMind lançou o Gemma 3 com pesos abertos (open weights). Isso permite rodar o modelo localmente, sem depender de APIs pagas. → No seu trabalho: para empresas que evitam enviar dados a serviços externos, pesos abertos permitem usar o modelo internamente — vale testar o Gemma 3 nesse cenário."
+Output CORRETO: "De acordo com o TechCrunch, o Google DeepMind lançou o Gemma 3 com pesos abertos (open weights). Isso permite rodar o modelo localmente, sem depender de APIs pagas. → No seu trabalho: para empresas que evitam enviar dados a serviços externos, pesos abertos permitem usar o modelo internamente — vale testar o Gemma 3 nesse cenário."
 
 Exemplo 10 — SELEÇÃO CORRETA (Global South + AI impact):
 Input: {{ "title": "Brazil's Serpro deploys AI to automate 40% of federal tax audits", "source": "Rest of World", "score": 0 }}

@@ -226,6 +226,18 @@ META_INPUT_PATTERNS = re.compile(
 )
 
 
+# [2026-12-09] Score e contagem de fontes são sinais internos de seleção, não texto para o
+# leitor (feedback de leitor e da Isis, ed. 262: "somou 1.085 pontos", "apareceu em três fontes").
+SCORE_LEAK_PATTERNS = re.compile(
+    r"(\b\d[\d.,]*\s+(?:pontos|upvotes|votos|comentários)\b"
+    r"|\balta\s+tração\b"
+    r"|\b(?:apareceu|aparece|saiu|circulou|reportad[ao]s?|publicad[ao]s?)\s+(?:ao mesmo tempo\s+)?em\s+(?:duas|três|quatro|cinco|\d+)\s+fontes\b"
+    r"|\btamb[ée]m\s+em\s+destaque\s+n[oa]\b"
+    r"|\breportad[ao]\s+tanto\s+n[oa]\b)",
+    re.IGNORECASE,
+)
+
+
 # Redundância entre camadas (21/11, ed. 244): o leitor via o mesmo fato no assunto, na
 # Transmissão, no título do achado e na 1ª frase do corpo. O título do achado é o ÚNICO lugar
 # do fato; Transmissão e 1ª frase do corpo não podem recontá-lo.
@@ -320,6 +332,8 @@ def validate_tone(content: dict) -> list[str]:
             warnings.append(f"[HYPE] '{match}' encontrado em {field_name}")
         for m in META_INPUT_PATTERNS.finditer(text or ""):
             warnings.append(f"[META] '{m.group(0)}' encontrado em {field_name}")
+        for m in SCORE_LEAK_PATTERNS.finditer(text or ""):
+            warnings.append(f"[SCORE] '{m.group(0)}' encontrado em {field_name}")
 
     # Checa main_find
     mf = content.get("main_find", {})
@@ -690,9 +704,10 @@ def curate_and_write(
                 for w in tone_warnings:
                     logger.warning(w)
                 # [REPEAT] sozinho pede no máximo 1 retry: o envio das 7h55 não pode esperar 5 curadorias.
-                only_repeat = all(w.startswith("[REPEAT]") for w in tone_warnings)
+                # [SCORE] também: é estilo, não erro de fato; 1 retry e segue.
+                only_repeat = all(w.startswith(("[REPEAT]", "[SCORE]")) for w in tone_warnings)
                 if only_repeat and attempt >= 1:
-                    logger.warning("Repeat check: aceitando após 1 retry (só warnings [REPEAT])")
+                    logger.warning("Repeat check: aceitando após 1 retry (só warnings [REPEAT]/[SCORE])")
                 elif attempt < max_retries - 1:
                     logger.warning(
                         f"Tone check failed with {len(tone_warnings)} issues — retrying "
