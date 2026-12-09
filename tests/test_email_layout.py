@@ -66,3 +66,28 @@ def test_linha_de_trabalho_no_body_e_no_bullet_aparece_uma_vez():
     assert html.count("teste antes de trocar o gerador.") == 1
     # os bullets normais continuam
     assert "Segundo o SCMP Tech, gera 45 segundos." in html
+
+
+def test_destaque_promovido_nao_repete_o_texto():
+    """Ed. 262: destaque trocado por quick find saía com o mesmo texto no body e nos bullets."""
+    from memory_store import promote_quick_find_to_main
+
+    qf = {
+        "title": "Nano Banana 3 chega à Busca do Google",
+        "source": "HackerNews",
+        "signal": ("O anúncio descreve edição de imagem dentro da Busca. Nano Banana é a linha "
+                   "de imagem do Google. → No seu trabalho: teste antes de abrir um pedido."),
+        "url": "https://blog.google/x", "display_url": "blog.google/x",
+    }
+    main = promote_quick_find_to_main(qf)
+    assert "→" not in main["body"]
+    assert main["bullets"] == ["→ No seu trabalho: teste antes de abrir um pedido."]
+
+    content = _content()
+    content["main_find"] = main
+    content["quick_finds"] = []
+    html = " ".join(render_email(content, 300, 40, ["hackernews"], "1s").split())
+    assert html.count("edição de imagem dentro da Busca") == 1
+    assert html.count("linha de imagem do Google") == 1
+    assert html.count("teste antes de abrir um pedido.") == 1
+    assert html.count("No seu trabalho</span>") == 1
