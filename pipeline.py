@@ -929,6 +929,9 @@ _LEADING_ARROW_RE = re.compile(r"^\s*(?:→|->)\s*")
 EMAIL_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 
 
+CALLOUT_LABEL = "O que muda pra você?"
+
+
 def highlight_no_seu_produto(text: str, font_size: str = "inherit", line_height: str = "inherit") -> str:
     if not text:
         return text
@@ -939,7 +942,10 @@ def highlight_no_seu_produto(text: str, font_size: str = "inherit", line_height:
     after = text[match.end():].strip()
     if not after:
         return text
-    label = f"No seu {match.group(1).lower()}"
+    # [2026-12-09] Rótulo de leitura "O que muda pra você?" (decisão da Isis, feedback de leitor
+    # na ed. 262). O LLM continua escrevendo o marcador "→ No seu trabalho:", que o código usa
+    # para achar a linha; só o rótulo exibido mudou.
+    label = CALLOUT_LABEL
     return Markup(
         f'{escape(before)}'
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top: 12px;">'

@@ -116,7 +116,7 @@ def edition_details(url: str) -> dict:
         det["main_title"] = m.group(1).strip()
         det["source"] = m.group(2).strip()
         body = re.sub(r"\s+", " ", m.group(3)).strip()
-        work = re.search(r"→ No seu (?:trabalho|produto):\s*(.+)$", body)
+        work = re.search(r"(?:→ No seu (?:trabalho|produto):|O que muda pra você\?)\s*(.+)$", body)
         if work:
             det["work_line"] = first_sentences(work.group(1), 200)
             body = body[: work.start()].strip()

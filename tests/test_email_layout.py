@@ -29,7 +29,7 @@ def _content():
 def test_callout_aceita_no_seu_trabalho_e_no_seu_produto():
     for label in ("trabalho", "produto"):
         out = highlight_no_seu_produto(f"Texto. → No seu {label}: faça X.")
-        assert f"No seu {label}</span>" in out and "faça X." in out and "→" not in out
+        assert "O que muda pra você?</span>" in out and "faça X." in out and "→" not in out
 
 
 def test_sem_linha_de_trabalho_texto_intacto():
@@ -48,7 +48,7 @@ def test_email_sem_seta_dupla_sem_rotulos_antigos():
     assert "-&gt; →" not in html and "&gt;</span> →" not in html
     assert "signal:</span>" not in html and "src: " not in html and ":: " not in html
     # bullet com a linha de trabalho vira callout, uma vez só
-    assert html.count("No seu trabalho</span>") == 2  # main find + quick find
+    assert html.count("O que muda pra você?</span>") == 2  # main find + quick find
     assert "Ponto com seta do LLM." in html and "→ Ponto" not in html
     assert "SCMP Tech &middot; scmp.com" in html
     assert "Simon Willison &middot; simonwillison.net" in html
@@ -62,7 +62,7 @@ def test_linha_de_trabalho_no_body_e_no_bullet_aparece_uma_vez():
     content["main_find"]["body"] = "Corpo do achado. " + line
     content["quick_finds"] = []
     html = " ".join(render_email(content, 300, 40, ["scmp_tech"], "1s").split())
-    assert html.count("No seu trabalho</span>") == 1
+    assert html.count("O que muda pra você?</span>") == 1
     assert html.count("teste antes de trocar o gerador.") == 1
     # os bullets normais continuam
     assert "Segundo o SCMP Tech, gera 45 segundos." in html
@@ -90,4 +90,4 @@ def test_destaque_promovido_nao_repete_o_texto():
     assert html.count("edição de imagem dentro da Busca") == 1
     assert html.count("linha de imagem do Google") == 1
     assert html.count("teste antes de abrir um pedido.") == 1
-    assert html.count("No seu trabalho</span>") == 1
+    assert html.count("O que muda pra você?</span>") == 1
