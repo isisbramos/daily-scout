@@ -48,7 +48,7 @@ Tokens canônicos (extraídos da landing, não inventados):
 | Green soft | `#4FAE74` | Accent de serif, hover |
 | Mute | `#6B7370` | Metadata, timestamps |
 
-**Atenção:** `templates/email.html` hoje usa uma paleta diferente desses tokens (`#0F172A`/`#22C55E`/`#334155`/`#94A3B8` — tons slate + verde, não os hex exatos acima). Antes de alterar cor em qualquer asset, confirme com a Isis se isso é uma adaptação deliberada pra e-mail ou drift a corrigir — não assuma nenhum dos dois.
+**Atenção:** `templates/email.html` hoje usa uma paleta diferente desses tokens (`#0F172A`/`#22C55E`/`#334155`/`#94A3B8` — tons slate + verde, não os hex exatos acima). [2026-12-09] Decisão da Isis: essa paleta é a **oficial do e-mail** (adaptação deliberada, não drift). Não "corrija" o e-mail para os tokens acima; os tokens seguem valendo para site e demais assets.
 
 ## Anti-padrões inegociáveis
 
