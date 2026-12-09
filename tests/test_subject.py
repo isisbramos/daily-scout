@@ -54,3 +54,10 @@ def test_exemplo_246_passa():
          "main_find": {"title": "MiniMax publica ataques criptográficos descobertos por IA, com papers e código", "source": "technode"},
          "quick_finds": [{"source": "huggingface_papers"}, {"source": "arxiv_ai"}]}
     assert headline_problem(c["edition_headline"], c) is None
+
+
+def test_rejeita_headline_acima_de_70_caracteres():
+    longa = "Agentes de IA entram no celular, no navegador e no e-mail, e a privacidade vira o problema"
+    assert len(longa) > 70
+    assert "tamanho" in headline_problem(longa, _content(""))
+    assert headline_problem("Agentes de IA entram no celular e a privacidade vira o problema", _content("")) is None

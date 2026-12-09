@@ -284,7 +284,7 @@ def check_title_repetition(content: dict) -> list[str]:
 # Assunto do e-mail (23/11, ed. 247+): a lista de protagonistas (21/11) não dizia o que a edição
 # trazia e chegou a incluir a fonte ("…, TechCrunch e …"). Agora o LLM escreve edition_headline,
 # uma linha que encapsula a edição; o código só valida e cai no título do achado se ela falhar.
-HEADLINE_MAX_CHARS = 90
+HEADLINE_MAX_CHARS = 70  # [2026-12-09] alinhado ao prompt (até 70); era 90. Decisão da Isis: assunto longo corta no celular.
 HEADLINE_MIN_CHARS = 20
 
 
@@ -354,6 +354,22 @@ def validate_tone(content: dict) -> list[str]:
     warnings.extend(check_title_repetition(content))
 
     return warnings
+
+
+def intro_problems(intro: str, content: dict) -> list[str]:
+    """Checagens que a Transmissão reescrita (coherence.py) precisa passar: as mesmas de
+    validate_tone para texto do leitor (hype, meta, score) + não recontar o título do novo achado.
+    [2026-12-09] Antes só o hype era checado na reescrita."""
+    problems = []
+    if HYPE_PATTERNS.search(intro or ""):
+        problems.append("[HYPE]")
+    if META_INPUT_PATTERNS.search(intro or ""):
+        problems.append("[META]")
+    if SCORE_LEAK_PATTERNS.search(intro or ""):
+        problems.append("[SCORE]")
+    if repeats_title(intro, (content.get("main_find", {}) or {}).get("title", "")):
+        problems.append("[REPEAT]")
+    return problems
 
 
 # Trecho do artigo (article_fetch.py) que acompanha os itens do topo no input do LLM.
@@ -1126,7 +1142,7 @@ def run_pipeline():
         # ── Step 3a-bis: Coerência (Rec. 6) — se algum guard trocou o destaque, a introdução
         # (que o leitor vê) é reescrita pro novo destaque. Falha aberta: nunca bloqueia o envio.
         try:
-            refresh_after_swaps(content, tone_check=lambda t: bool(HYPE_PATTERNS.search(t)))
+            refresh_after_swaps(content, tone_check=lambda t: intro_problems(t, content))
         except Exception as coh_err:
             logger.warning(f"Coerência falhou (não-bloqueante): {coh_err}")
 
