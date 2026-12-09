@@ -358,6 +358,13 @@ def promote_quick_find_to_main(qf: dict) -> dict:
     só falta o formato de main_find (body + bullets em vez de signal único)."""
     signal = (qf.get("signal") or "").strip()
     source = qf.get("source", "")
+    # [2026-12-09] Body e bullets não podem carregar o mesmo texto: antes, o body era o
+    # signal inteiro e os bullets eram o mesmo signal fatiado, e o achado saía duas vezes
+    # no e-mail (ed. 262, feedback de leitor; 17 de 97 notas do vault). Agora o body leva
+    # o contexto e o único bullet é a linha "→ No seu trabalho", que vira o callout.
+    implication = ""
+    if "→" in signal:
+        signal, implication = (part.strip() for part in signal.split("→", 1))
     # A fonte já aparece como sujeito da frase? (ex: signal "A Mistral lançou..." com
     # source "Mistral") — evita duplicar o nome ("Segundo Mistral, a Mistral lançou...").
     source_first_word = source.split(" ", 1)[0].lower() if source else ""
@@ -375,12 +382,7 @@ def promote_quick_find_to_main(qf: dict) -> dict:
     else:
         body = signal
 
-    if "→" in signal:
-        context, implication = signal.split("→", 1)
-        bullets = [s.strip() for s in context.strip().split(". ") if s.strip()]
-        bullets.append("→ " + implication.strip())
-    else:
-        bullets = [signal] if signal else []
+    bullets = ["→ " + implication] if implication else []
 
     return {
         "title": qf.get("title", ""),
