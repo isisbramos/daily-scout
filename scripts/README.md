@@ -101,6 +101,8 @@ python scripts/prompt_replay.py --label novo --compare debug/replay/base.json
 - As saídas completas ficam em `debug/replay/<label>/` para leitura humana: o lint conta violações de regras que o prompt já tem, mas não julga qualidade editorial.
 - Lint avulso sobre um dry run: `python scripts/prompt_lint.py curation.json items.json`.
 
+- [2026-12-09] **Automático em PR:** `.github/workflows/prompt-replay.yml` roda o replay (main × PR, 2 execuções por entrada) em todo PR que toca `prompts/` ou `schemas.py` e deixa um comentário único no PR, atualizado a cada push, com veredito, tabela e link para as edições geradas (artifact `prompt-replay`). É revisor, não bloqueia o merge. PR de fork é pulado (sem secret). Disparo manual: aba Actions → "Prompt replay" → Run workflow (resultado no summary do run).
+
 Limite conhecido: as 3 entradas atuais são do mesmo dia (17/11) e as mais antigas não carregam o `summary` de papers. Acrescente entradas de outros dias aos poucos.
 
 ## Lista de edições do site (`build_archive.py`)

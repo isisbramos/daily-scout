@@ -1,0 +1,107 @@
+name: Prompt replay
+
+# [2026-12-09] Replay automático em PR que mexe no prompt. Roda a curadoria sobre as entradas
+# fixas de tests/fixtures/replay/ com o código da main (base) e com o do PR, compara pelo
+# scripts/prompt_lint.py e comenta o resultado no PR (um comentário só, atualizado a cada push).
+#
+# É REVISOR, não gate: não é check obrigatório e o job não falha por regressão. A decisão de
+# merge continua com a Isis. Motivo: a regra "prompt só com replay" (CLAUDE.md) dependia de
+# rodar na máquina dela e foi pulada no #91 e no #109.
+#
+# Chama o LLM de verdade (custa tokens): só dispara quando o PR toca prompts/ ou schemas.py.
+# PR de fork não recebe o secret e é pulado. O comentário é público: não cita o modelo.
+
+on:
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - 'prompts/**'
+      - 'schemas.py'
+      - '.github/workflows/prompt-replay.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: prompt-replay-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  replay:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+      DRY_RUN: 'true'
+      SOCIAL_ENABLED: 'false'
+      RUNS: '2'
+
+    steps:
+      - name: Checkout PR
+        uses: actions/checkout@v7
+        with:
+          path: pr
+
+      - name: Checkout main (base)
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: base
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r pr/requirements.txt
+
+      - name: Replay com o prompt da main
+        continue-on-error: true
+        working-directory: base
+        run: python scripts/prompt_replay.py --label base --runs "$RUNS"
+
+      - name: Replay com o prompt do PR
+        continue-on-error: true
+        working-directory: pr
+        run: |
+          if [ -f ../base/debug/replay/base.json ]; then
+            python scripts/prompt_replay.py --label pr --runs "$RUNS" --compare ../base/debug/replay/base.json
+          else
+            python scripts/prompt_replay.py --label pr --runs "$RUNS"
+          fi
+
+      - name: Upload das edições geradas
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: prompt-replay
+          path: |
+            base/debug/replay/
+            pr/debug/replay/
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Monta o comentário
+        if: always()
+        run: |
+          python pr/scripts/replay_comment.py base/debug/replay/base.json pr/debug/replay/pr.json \
+            "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > comment.md
+          cat comment.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comenta no PR (atualiza o comentário anterior)
+        if: always() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          id=$(gh api "repos/${{ github.repository }}/issues/$PR/comments?per_page=100" \
+                 --jq '[.[] | select(.body | startswith("<!-- prompt-replay -->"))][0].id // empty')
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/${{ github.repository }}/issues/comments/$id" -F body=@comment.md > /dev/null
+          else
+            gh api -X POST "repos/${{ github.repository }}/issues/$PR/comments" -F body=@comment.md > /dev/null
+          fi
