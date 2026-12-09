@@ -53,3 +53,16 @@ def test_email_sem_seta_dupla_sem_rotulos_antigos():
     assert "SCMP Tech &middot; scmp.com" in html
     assert "Simon Willison &middot; simonwillison.net" in html
     assert "break-all" not in html
+
+
+def test_linha_de_trabalho_no_body_e_no_bullet_aparece_uma_vez():
+    """Ed. 262: o LLM pôs a mesma linha no body e num bullet; o callout saiu duplicado."""
+    content = _content()
+    line = "→ No seu trabalho: teste antes de trocar o gerador."
+    content["main_find"]["body"] = "Corpo do achado. " + line
+    content["quick_finds"] = []
+    html = " ".join(render_email(content, 300, 40, ["scmp_tech"], "1s").split())
+    assert html.count("No seu trabalho</span>") == 1
+    assert html.count("teste antes de trocar o gerador.") == 1
+    # os bullets normais continuam
+    assert "Segundo o SCMP Tech, gera 45 segundos." in html
