@@ -32,6 +32,9 @@ SPECULATION_RE = re.compile(r"pode antecipar|sinaliza|pode indicar|deve (levar|m
 INEDITISM_RE = re.compile(r"um dos primeiros|pela primeira vez|historicamente|in[eé]dito", re.I)
 ARROW_RE = re.compile(r"→ No seu trabalho:\s*(\w+)")
 NUM_RE = re.compile(r"\d[\d.,]*")
+# [2026-12-09] score e contagem de fontes no texto do leitor (mesma regra do guard [SCORE])
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from pipeline import SCORE_LEAK_PATTERNS as SCORE_RE  # noqa: E402
 RESEARCH_HOSTS = ("arxiv.org", "huggingface.co/papers")
 
 # Rótulos legíveis, na ordem em que aparecem no relatório.
@@ -49,10 +52,12 @@ METRICS = [
     ("papers", "papers (arXiv/HF)"),
     ("follow_ups", "follow-ups marcados"),
     ("numero_fora_do_input", "itens c/ número fora do input"),
+    ("score_no_texto", "score/nº de fontes no texto"),
 ]
 # Para estes, MAIS é pior; os demais são só informativos (contagem, mix).
 HIGHER_IS_WORSE = {"radar_sem_url", "meta_linguagem", "radar_especula", "ineditismo",
-                   "sem_linha_trabalho", "entidade_e_fonte", "numero_fora_do_input"}
+                   "sem_linha_trabalho", "entidade_e_fonte", "numero_fora_do_input",
+                   "score_no_texto"}
 
 
 def _numbers(text: str) -> set[str]:
@@ -95,6 +100,9 @@ def lint_curation(curation: dict, items: list[dict]) -> dict:
         "papers": sum(1 for i, _ in found if any(h in (i.get("url") or "") for h in RESEARCH_HOSTS)),
         "follow_ups": sum(1 for i, _ in found if (i.get("follow_up") or "").strip()),
         "numero_fora_do_input": suspect_numbers,
+        "score_no_texto": sum(1 for i, t in found
+                              if SCORE_RE.search(" ".join([t or ""] + list(i.get("bullets", []) or []))))
+                          + sum(1 for r in radar if SCORE_RE.search(r.get("why_watch", "") or "")),
     }
 
 
