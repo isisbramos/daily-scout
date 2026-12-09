@@ -67,7 +67,7 @@ Depois que a curadoria monta a edição, uma segunda chamada de LLM (curta, `pro
 5. **Exemplos.** Todos os "Output CORRETO" ganharam a linha "→" (antes só 11c/11e tinham, o que contradizia a regra obrigatória), com aberturas variadas; o exemplo 3 não inventa mais motivação; o 6 (Llama 4) virou ferramenta de trabalho (Teams). Novos: 14 (governança sem decisão direta, caso do pacto global) e 15 (relatório técnico, caso do Sage).
 6. **Persona.** Removido o nome legado "Daily Scout" do `system_instruction.txt`; exemplo de idioma com "Devs" e Llama 4 trocado pelo formato "→ No seu trabalho:".
 
-**Fora do prompt (código, tratado à parte):** atribuição duplicada, bullets repetidos e `claim_status` vazio no destaque promovido vêm de `promote_quick_find_to_main` em `memory_store.py`; a troca do destaque por "repetição de edição recente" tem falso positivo.
+**Fora do prompt (código, tratado à parte):** atribuição duplicada, bullets repetidos (corrigido em 09/12, #108: o corpo leva o contexto e o único bullet é a linha "→") e `claim_status` vazio no destaque promovido vêm de `promote_quick_find_to_main` em `memory_store.py`; a troca do destaque por "repetição de edição recente" tem falso positivo.
 
 **Como medir (Content Report):** (a) itens `desenvolvedores` por edição ≤ 2; (b) itens por edição não cai abaixo de 4; (c) linhas "→" abertas com "se…" abaixo de 50%; (d) audit sem número, ranking ou ineditismo que o título não traz.
 
