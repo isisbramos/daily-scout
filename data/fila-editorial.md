@@ -26,6 +26,10 @@ Por que não bateu: sua intuição, mesmo que ainda não esteja articulada como 
 Critério novo (preenchido durante a sessão de ajuste, não precisa vir pronto): —
 -->
 
+## 2026-12-09 — rótulo do callout: "No seu trabalho" → "O que muda pra você?"
+Tema/achado: o mesmo leitor da #262 achou que o nome do box não era o melhor e sugeriu "O que isso muda pra você?" ou "Tá, mas e aí??". Os leitores das ed. 257 e 260 tinham elogiado o conteúdo da linha, não o nome.
+Critério novo: só o rótulo exibido no e-mail muda (`pipeline.CALLOUT_LABEL`), e o site acompanha. O LLM continua escrevendo o marcador "→ No seu trabalho:", que o código usa para achar a linha (callout, dedup do #107/#108, `build_archive.py`); `prompts/` não muda. Decisão da Isis em 09/12, antes do fim da medição do passo 1 (~13/12) e no mesmo dia do #109: na leitura do Content Report, as duas mudanças entram juntas a partir da ed. de 10/12.
+
 ## 2026-12-09 — edição #262 (score e contagem de fontes no texto)
 Tema/achado: o achado do dia dizia que o anúncio "apareceu em três fontes ao mesmo tempo" e "somou 1.085 pontos" no HackerNews. Leitor de fora (Tech Operator, head de TI) pediu informação mais direta; a Isis também se incomodava. Score ou contagem de fontes aparece em 31 das 95 notas de achado do `vault-outbox`.
 Por que não bateu: é sinal interno de seleção, não informação para quem decide. Vinha de uma regra explícita do STEP 4 ("ao escrever, mencione: notícia reportada tanto no X quanto no Y") e dos Exemplos 3 e 9.
