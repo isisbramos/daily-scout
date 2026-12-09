@@ -1,6 +1,6 @@
 # Roadmap
 
-> last-reviewed: 2026-12-07 · Junta `docs/ROADMAP.md` e `docs/EDITORIAL_IMPROVEMENT_PLAN.md` no que ainda vale; os originais foram para `docs/historico/` como registro. Para o histórico completo de como cada coisa foi construída → `docs/historico/ROADMAP.md`, `docs/historico/EDITORIAL_IMPROVEMENT_PLAN.md`, `docs/EDITORIAL_RETROSPECTIVE.md`, `docs/DOC_PROCESSO_DAILY_SCOUT.md`.
+> last-reviewed: 2026-12-09 · Junta `docs/ROADMAP.md` e `docs/EDITORIAL_IMPROVEMENT_PLAN.md` no que ainda vale; os originais foram para `docs/historico/` como registro. Para o histórico completo de como cada coisa foi construída → `docs/historico/ROADMAP.md`, `docs/historico/EDITORIAL_IMPROVEMENT_PLAN.md`, `docs/EDITORIAL_RETROSPECTIVE.md`, `docs/DOC_PROCESSO_DAILY_SCOUT.md`.
 
 ## Shipped — o que já está rodando
 
@@ -50,6 +50,23 @@ Leitor real (ed. 257 e 260) e LLM-as-a-judge; detalhe em `data/fila-editorial.md
 | **D** — quick finds com a mesma régua do achado do dia | Editorial (prompt, replay) | ⏸ Depois do C medido |
 | **B** — revisor final: calibrar contra o audit realinhado (hoje aprova tudo) | Tooling | ⏸ Depois do A |
 | **F** — preço e comparativo em lançamento de modelo | Feature | ⏸ Dentro do deep dive (marco agente) |
+
+### Feedback de leitor da ed. 262 (09/12/2026)
+
+Leitor de fora, head de TI (Tech Operator, o público primário). Pediu texto mais direto, apontou a notícia duplicada e sugeriu personalização. Análise e RICE no artifact "Feedback Rafa, backlog" (projeto do Claude). Os três primeiros itens entraram no mesmo dia e valem desde a ed. de 10/12; na leitura do Content Report, eles contam juntos.
+
+| Item | Tipo | Horizonte | Status |
+| --- | --- | --- | --- |
+| **B1** — destaque promovido saía com o texto duplicado no corpo e nos bullets (`promote_quick_find_to_main`; 17 de 97 notas do vault) | Higiene (código) | Shipped | ✅ #108, 09/12 |
+| **Q1** — score, pontos e "apareceu em N fontes" fora do texto do leitor; guard `[SCORE]` | Editorial (prompt) | Shipped | ✅ #109, 09/12. **Entrou sem replay**; replay retroativo junto com o do #91 |
+| **Q2** — rótulo do callout vira "O que muda pra você?" (só display, o marcador do LLM segue "→ No seu trabalho:") | Template | Shipped | ✅ #110, 09/12 |
+| **Q3** — explicação de termo ("o que é X") sai do corpo e vira nota curta no rodapé. Tensão: o `system_instruction.txt` manda explicar para quem não é da área (Builder-Adjacent); o `context/produto.md` põe explainer introdutório como anti-persona | Editorial (prompt + schema + template, replay) | Now, na fila | ⏸ A decidir; candidata a próxima mudança editorial depois do C |
+| **Q4** — pergunta de interesse no cadastro ou no welcome (tags no Buttondown) | Buttondown, fora do repo | Now | ⏸ Planejado; depende de confirmar se o welcome existe (ver "backlog não verificável") |
+| **M1** — macro-temas fixos (6 a 8) atribuídos a cada item. Hoje `themes` é livre e por edição, só para saturação | Tooling, não muda a edição | Next | ⏸ Planejado; base para M2 a M5 |
+| **M2** — "O que ficou de fora": 3 itens bem pontuados que não entraram, iguais para todos, com clique rastreado (#102). Primeiro loop de aprendizado e fonte de false negatives para o audit | Template + pipeline | Next (jan/2027) | ⏸ Planejado; depois do deep dive em shadow |
+| **M3** — segmentos por persona (PM, eng, liderança): 1 curadoria por dia e a linha "→" reescrita por segmento | Pipeline + Buttondown pago | Later | ⏸ Gate de personalização (250 engaged subs, 90 dias) |
+| **M4** — "isso me interessa" vira memória por leitor | Agente | Later | ⏸ Depende de M1, M2 e M3 |
+| **M5** — hiper-personalização 1:1 (LinkedIn, hobbies, área): só com interesse autodeclarado e consentimento (LGPD), sem scraping | Aposta | Later | ⏸ Gate de personalização + API do Buttondown (free só até 100 assinantes) |
 
 ### Diagnóstico de concentração por fonte
 
@@ -108,7 +125,7 @@ Estes itens vêm do `docs/historico/ROADMAP.md` (maio/2026) e dependem de config
 
 ## Later — apostas de médio/longo prazo
 
-Sem mudança desde o `docs/historico/ROADMAP.md`: monetização (500+ subs ativos, open rate > 40%), weekly digest para leitores inativos, personalização por persona (dev vs. PM — parcialmente endereçada pelo recorte de 15/11), API/dados abertos, edição multi-idioma. Nenhuma tem trabalho iniciado.
+Sem mudança desde o `docs/historico/ROADMAP.md`: monetização (500+ subs ativos, open rate > 40%), weekly digest para leitores inativos, personalização por persona (dev vs. PM — parcialmente endereçada pelo recorte de 15/11; desde 09/12 detalhada em M3–M5, "Feedback de leitor da ed. 262"), API/dados abertos, edição multi-idioma. Nenhuma tem trabalho iniciado.
 
 ## O que não está no roadmap (e por quê)
 
