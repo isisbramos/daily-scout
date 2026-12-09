@@ -53,7 +53,7 @@ Depois que a curadoria monta a edição, uma segunda chamada de LLM (curta, `pro
 
 - **PODE/NÃO PODE + regra de certeza**: a mesma restrição de base (só título/metadados) aplicada à escrita — pode explicar o que uma coisa É, não pode inventar reação/consequência, e tem que preservar "may/reportedly/pergunta" como incerteza, nunca convertendo em afirmação.
 - **Voz**: frases curtas, verbos factuais, tom de colunista — existe pra diferenciar a AYA de um agregador robótico sem cair em hype (o oposto do problema que o v3 corrigiu).
-- **"→ No seu trabalho:"**: linha obrigatória em todo achado desde 15/11 (passo 1 do recorte PM, PR #51; renomeada de "No seu produto" em 17/11, passo 1.1) — resposta concreta a "o que isso muda no produto de quem lê", nunca genérica ("fique atento às tendências" é exemplo inválido no próprio prompt).
+- **"→ No seu trabalho:"**: linha obrigatória em todo achado desde 15/11 (passo 1 do recorte PM, PR #51; renomeada de "No seu produto" em 17/11, passo 1.1) — resposta concreta a "o que isso muda no produto de quem lê", nunca genérica ("fique atento às tendências" é exemplo inválido no próprio prompt). Exceção aceita pela Isis em 09/12: quick find que sobe do radar no preenchimento (`refill_quick_finds`, PR #84) sai sem a linha.
 - **Regra de idioma (PT-BR)**: glossário de o que fica em inglês (jargão técnico consagrado, nomes próprios) vs. o que é traduzido (gírias anglófonas evitáveis) — existe porque o público é brasileiro e a voz da AYA não é a de quem traduz literalmente do inglês, mas também não força tradução de termos que o leitor técnico já usa em inglês no dia a dia.
 
 ## Calibração v5.5 (17/11/2026) — leitor que usa IA
