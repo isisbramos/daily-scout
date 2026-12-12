@@ -1,0 +1,101 @@
+{
+  "edition": "264",
+  "audited_at": "2026-12-12T18:25:34.962068-03:00",
+  "editorial_alignment": {
+    "score": 3,
+    "rationale": "O main_find (Claude Duet) passa no AI Gate e é acionável, mas o corpo descreve funcionalidades (brief matinal, computador e navegador na nuvem, Opus 5.5) que não constam no input — o item entrou sem summary. O quick_find da OpenAI em Xangai é sinal de mercado forte, mas o próprio texto admite 'sem decisão imediata', o que enfraquece o critério de acionabilidade. O quick_find do ASTRA-bench é pesquisa de benchmark sem produto ou decisão de empresa por trás, e o critério 'afeta workflows' é esticado.",
+    "issues": [
+      "main_find: o input traz apenas o título 'Work has a new rhythm with Claude Duet', sem summary; o corpo detalha brief diário, Opus 5.5, computador e navegador na nuvem — informação não presente no input.",
+      "quick_find OpenAI Xangai: o próprio signal diz 'sem decisão imediata para quem usa ChatGPT', contrariando o critério de acionabilidade.",
+      "quick_find ASTRA-bench: benchmark de pesquisa sem lançamento de produto ou mudança de processo concreta; 'afeta workflows' é inferência, não evento."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 2,
+    "rationale": "O tom é contido e sem hype explícito, mas há informação inventada no main_find: o input não contém summary nem detalhes sobre Opus 5.5, brief matinal ou navegador na nuvem. O texto apresenta esses detalhes como fato reportado pelo Claude Blog, o que não é verificável a partir do input. O quick_find da OpenAI também acrescenta 'capital de 500 mil yuans' e '12 de outubro' que estão no summary, então esse está ok.",
+    "issues": [
+      "main_find.body: 'roda por padrão no Claude Opus 5.5', 'computador e navegador próprios na nuvem', 'brief toda manhã' — nenhum desses detalhes está no input (item sem summary).",
+      "main_find.bullets: 'A Anthropic é a empresa por trás do Claude' é explicação correta, mas o bullet seguinte projeta ganho potencial sem base no input.",
+      "Não há palavras de hype proibidas, mas a certeza sobre funcionalidades não sustentadas pelo input é uma falha de acurácia."
+    ]
+  },
+  "diversity": {
+    "score": 4,
+    "rationale": "As fontes são variadas: Claude Blog, Figma, Google AI Blog, Apple ML Research, TechNode, SCMP, HackerNews — nenhuma repetida mais de uma vez entre main_find e quick_finds. A audiência também varia (product managers, desenvolvedores, todos, executivos). A geografia tem dois itens da China (OpenAI Xangai e Nvidia Vera Rubin no radar), o que está no limite aceitável.",
+    "issues": [
+      "Dois itens com foco China (OpenAI Xangai no quick_find e Nvidia Vera Rubin no radar) — não ultrapassa o limite de 3, mas concentra atenção geográfica."
+    ]
+  },
+  "correspondent_intro_quality": {
+    "score": 3,
+    "rationale": "A intro dá um recorte específico ('agentes deixam de ser uma aba e viram software com rotina própria') e não reconta o título do main_find. Porém, a segunda metade ('o que acontece quando a plataforma onde eles vivem decide fechar a porta') antecipa um tema — Instinct/WhatsApp — que não está no main_find nem nos quick_finds, e sim apenas mencionado no reasoning como item preterido. Isso cria uma promessa que a edição não entrega.",
+    "issues": [
+      "A intro menciona 'plataforma que decide fechar a porta', mas nenhum item do output cobre Instinct/WhatsApp; o tema aparece só no reasoning como descartado.",
+      "A frase de volume ('346 posts') está completa, mas o número não bate com o input (40 itens listados) — pode ser contagem interna, mas gera dúvida."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 2,
+    "rationale": "O reasoning lista 'Instinct sai do WhatsApp' como candidato relevante e chega a colocá-lo na distribuição epistêmica em 'regulação/crítica', mas o item não aparece em quick_finds nem no radar. Também cita 'audit de triagem de currículos' como preterido por limite, mas não explica por que Instinct foi cortado. O main_find_rationale não está explicitamente separado, e a justificativa para escolher Duet sobre Figma ou SynthID é fraca.",
+    "issues": [
+      "Contradição: reasoning inclui Instinct/WhatsApp em epistemic_distribution como 'regulação/crítica', mas o item não está no output.",
+      "O reasoning diz que o audit de currículos foi 'preterido por limite de itens', mas não justifica por que Instinct também ficou de fora.",
+      "Não há rationale explícito comparando Duet com Figma ou SynthID para justificar por que Duet é o main_find."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "AI agent Instinct rolls out its own app ahead of WhatsApp removal",
+      "source": "TechCrunch",
+      "why_should_include": "É um evento singular de uma empresa de AI (agente Instinct) que muda de plataforma por remoção do WhatsApp, com implicação de regulação em Brasil/Europa/Turquia e sinal de mercado sobre dependência de plataforma. O próprio reasoning da Aya o reconhece como relevante, mas não o inclui.",
+      "missed_criteria": [
+        "AI Gate",
+        "Sinal de mercado",
+        "Afeta workflows"
+      ]
+    },
+    {
+      "title": "Are Evaluation Outcomes Artifacts of Design Choices? Lessons from Audit Studies of Generative AI Resume Screening",
+      "source": "arXiv (CS.AI)",
+      "why_should_include": "Estudo com resultado concreto: 40 papers sobre viés em triagem de currículos por IA divergem por escolhas de design. Afeta workflows de RH e avaliação de modelos, e é dado acionável para quem contrata ou audita IA.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "Afeta workflows"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "ASTRA-bench: Evaluating Tool-Use Agent Reasoning and Action Planning with Personal User Context",
+      "field": "quick_finds",
+      "why_should_discard": "É benchmark de pesquisa sem lançamento de produto, mudança de processo ou decisão de empresa; o critério 'afeta workflows' é inferido, não demonstrado. Não satisfaz 2 dos 3 critérios de forma clara.",
+      "violated_rule": "Critérios de seleção — precisa de pelo menos 2 de 3 (Acionável, Sinal de mercado, Afeta workflows)"
+    },
+    {
+      "title": "OpenAI establishes first China subsidiary in Shanghai for supply chain and hardware business",
+      "field": "quick_finds",
+      "why_should_discard": "O próprio signal admite 'sem decisão imediata para quem usa ChatGPT'; é sinal de mercado, mas não acionável nem afeta workflows de tech/AI no dia a dia. Fica no limite do anti-signal de movimento estratégico sem consequência prática.",
+      "violated_rule": "Critérios de seleção — acionabilidade e efeito em workflow não demonstrados"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "O STEP de seleção não exige que o corpo do item seja sustentado pelo input; a Aya pode ter usado conhecimento externo para preencher o main_find sem summary.",
+      "evidence": "main_find.body descreve Opus 5.5, brief matinal e navegador na nuvem, detalhes ausentes do input.",
+      "suggested_fix": "Adicionar regra explícita: 'não incluir detalhes que não estejam no título, summary ou URL do input; se faltar summary, limitar o corpo ao que o título permite'."
+    },
+    {
+      "hypothesis": "O reasoning permite listar itens como 'candidatos' e depois descartá-los sem justificativa, e a distribuição epistêmica pode incluir itens não selecionados, gerando contradição.",
+      "evidence": "Instinct/WhatsApp aparece em epistemic_distribution como 'regulação/crítica', mas não está no output.",
+      "suggested_fix": "Exigir que epistemic_distribution liste apenas itens efetivamente publicados, e que todo item citado como candidato tenha uma linha de descarte explícita."
+    },
+    {
+      "hypothesis": "O prompt não penaliza quick_finds que o próprio texto admite não ter consequência prática ('sem decisão imediata'), permitindo que sinal de mercado fraco passe como achado.",
+      "evidence": "quick_find OpenAI Xangai diz 'sem decisão imediata para quem usa ChatGPT' e ainda assim entra.",
+      "suggested_fix": "Adicionar regra: 'se o próprio signal conclui que não há ação ou mudança de workflow, o item vai para radar, não para quick_finds'."
+    }
+  ],
+  "overall_score": 2,
+  "top_issues_summary": "O main_find contém informação não sustentada pelo input (item sem summary), o reasoning se contradiz ao citar Instinct/WhatsApp como relevante mas não publicá-lo, e a intro promete um tema que a edição não entrega. Há ainda um quick_find de benchmark de pesquisa sem consequência prática e um de sinal de mercado que o próprio texto admite não ser acionável."
+}

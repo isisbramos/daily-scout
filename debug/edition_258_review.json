@@ -1,0 +1,60 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\"idx\": 0, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Lançamento de produto concreto (Claude Managed Agents no Bedrock em preview público), evento singular e datado, com fonte primária da Anthropic.\"},\n    {\"idx\": 1, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Dado concreto e datado (200 milhões de vulnerabilidades detectadas em 2026) publicado pelo próprio GitHub, com ângulo claro de segurança em código gerado por IA.\"},\n    {\"idx\": 2, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Acordo específico entre OpenAI e o estado da Califórnia com modelo de precificação diferenciado, evento singular e verificável.\"},\n    {\"idx\": 3, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Reportagem do Rest of World sobre transferência de dados de usuários na venda da Character.AI, evento singular com implicação concreta de privacidade.\"},\n    {\"idx\": 4, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Atualização de produto concreta e datada (anexar vídeos de até 50 MB ao agente do Figma), com fonte primária nas release notes.\"},\n    {\"idx\": 5, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Item marcado como especulativo e apresentado com tom de especulação, ancorado em pesquisa em discussão no HackerNews, sem violar a regra de unverified por não ser alegação anônima isolada.\"}\n  ],\n  \"missed\": [\n    {\"candidate\": \"C19\", \"why\": \"Tesla inicia rollout de direção assistida baseada em FSD na China: evento singular, datado, de empresa específica e relevante para tech/AI, mais forte que o item especulativo do HackerNews.\"},\n    {\"candidate\": \"C14\", \"why\": \"Google anuncia instruções em meio à conversa na API Gemini: lançamento de produto concreto e verificável, com fonte primária, mais forte que o item especulativo publicado.\"}\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento de produto concreto (Claude Managed Agents no Bedrock em preview público), evento singular e datado, com fonte primária da Anthropic."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Dado concreto e datado (200 milhões de vulnerabilidades detectadas em 2026) publicado pelo próprio GitHub, com ângulo claro de segurança em código gerado por IA."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Acordo específico entre OpenAI e o estado da Califórnia com modelo de precificação diferenciado, evento singular e verificável."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Reportagem do Rest of World sobre transferência de dados de usuários na venda da Character.AI, evento singular com implicação concreta de privacidade."
+    },
+    {
+      "idx": 4,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Atualização de produto concreta e datada (anexar vídeos de até 50 MB ao agente do Figma), com fonte primária nas release notes."
+    },
+    {
+      "idx": 5,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Item marcado como especulativo e apresentado com tom de especulação, ancorado em pesquisa em discussão no HackerNews, sem violar a regra de unverified por não ser alegação anônima isolada."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C19",
+      "title": "Tesla begins FSD-based assisted-driving rollout in China",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/12/04/tesla-begins-fsd-based-assisted-driving-rollout-in-china/",
+      "why": "Tesla inicia rollout de direção assistida baseada em FSD na China: evento singular, datado, de empresa específica e relevante para tech/AI, mais forte que o item especulativo do HackerNews."
+    },
+    {
+      "candidate": "C14",
+      "title": "Introducing mid-conversation instructions in the Gemini API",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+      "why": "Google anuncia instruções em meio à conversa na API Gemini: lançamento de produto concreto e verificável, com fonte primária, mais forte que o item especulativo publicado."
+    }
+  ]
+}

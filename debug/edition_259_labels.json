@@ -1,0 +1,43 @@
+{
+  "edition": "259",
+  "labeled_at": "2026-12-12T18:26:03.003900-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Mistral lança Vibe, agente de código para bases grandes",
+      "label": "P",
+      "decision": "Quem lidera times de engenharia com bases de código grandes avalia adotar o Vibe da Mistral como agente de código para o time."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Microsoft lança MAI Transcribe 2.5 para reconhecimento de fala",
+      "label": "P",
+      "decision": "Quem paga por transcrição de reuniões ou legenda via API revisa fornecedor e custo com a nova versão do MAI Transcribe."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "YouTube corta faixas 'totalmente de IA' do repasse de assinatura",
+      "label": "P",
+      "decision": "Quem publica conteúdo gerado por IA em plataformas de assinatura revisa a estratégia de monetização diante da nova regra do YouTube."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Datasette Agent: assistente de IA para analisar dados em SQLite",
+      "label": "P",
+      "decision": "Quem tem dados em planilha ou SQLite avalia usar o Datasette Agent para consultar dados em linguagem natural."
+    },
+    {
+      "field": "quick_finds[3]",
+      "title": "Apple propõe FastFrames para gerar vídeo com latência interativa",
+      "label": "T",
+      "decision": ""
+    },
+    {
+      "field": "radar[0]",
+      "title": "Apple propõe HyperTransport para controlar atributos em geração de imagem",
+      "label": "T",
+      "decision": ""
+    }
+  ]
+}

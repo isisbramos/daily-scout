@@ -1,0 +1,60 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\"idx\": 0, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Lançamento de modelo aberto com pesos baixáveis, evento singular e datado de uma empresa, com fonte primária (HuggingFace) e relevância clara para o leitor de tech/AI.\"},\n    {\"idx\": 1, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Novo recurso concreto da API do Gemini anunciado pelo Google, evento singular e verificável, sem violar regras.\"},\n    {\"idx\": 2, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Lançamento de produto (Notetaker) pelo Notion, evento datado e concreto, relevante para produtividade com AI.\"},\n    {\"idx\": 3, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Integração concreta entre Figma e Codex/ChatGPT anunciada nas notas de versão, evento singular e verificável.\"},\n    {\"idx\": 4, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Paper de pesquisa propondo benchmark específico, tipo desejado, com fonte primária (arXiv) e relevância para agentes bancários.\"},\n    {\"idx\": 5, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Publicação de política de segurança pela DeepSeek, evento datado e concreto, com fonte primária (TechNode) e ângulo relevante de AI.\"}\n  ],\n  \"missed\": [\n    {\"candidate\": \"C34\", \"why\": \"Lançamento do modelo MiniMax M4 com contexto de milhão de tokens e suporte a chips domésticos é evento singular e verificável, potencialmente mais forte que itens como o Notion Notetaker (idx 2) por trazer avanço técnico relevante.\"},\n    {\"candidate\": \"C35\", \"why\": \"Lançamento do Molmo 3, modelo vision-language aberto com entendimento 3D, é evento concreto e relevante para o leitor de AI, podendo superar itens de menor impacto técnico.\"}\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento de modelo aberto com pesos baixáveis, evento singular e datado de uma empresa, com fonte primária (HuggingFace) e relevância clara para o leitor de tech/AI."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Novo recurso concreto da API do Gemini anunciado pelo Google, evento singular e verificável, sem violar regras."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento de produto (Notetaker) pelo Notion, evento datado e concreto, relevante para produtividade com AI."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Integração concreta entre Figma e Codex/ChatGPT anunciada nas notas de versão, evento singular e verificável."
+    },
+    {
+      "idx": 4,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Paper de pesquisa propondo benchmark específico, tipo desejado, com fonte primária (arXiv) e relevância para agentes bancários."
+    },
+    {
+      "idx": 5,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Publicação de política de segurança pela DeepSeek, evento datado e concreto, com fonte primária (TechNode) e ângulo relevante de AI."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C34",
+      "title": "MiniMax launches M4 flagship model with million-token context and domestic chip support",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/12/04/minimax-launches-m4-flagship-model-with-million-token-context-and-domestic-chip-support/",
+      "why": "Lançamento do modelo MiniMax M4 com contexto de milhão de tokens e suporte a chips domésticos é evento singular e verificável, potencialmente mais forte que itens como o Notion Notetaker (idx 2) por trazer avanço técnico relevante."
+    },
+    {
+      "candidate": "C35",
+      "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+      "source": "HuggingFace Blog",
+      "url": "https://huggingface.co/blog/allenai/molmo3",
+      "why": "Lançamento do Molmo 3, modelo vision-language aberto com entendimento 3D, é evento concreto e relevante para o leitor de AI, podendo superar itens de menor impacto técnico."
+    }
+  ]
+}

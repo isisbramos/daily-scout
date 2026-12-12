@@ -1,0 +1,31 @@
+{
+  "edition": "265",
+  "labeled_at": "2026-12-12T18:26:10.862662-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "OpenAI lança GPT-6.3 Astra com 3x mais uso e 25% mais velocidade na API",
+      "label": "P",
+      "decision": "Quem paga ChatGPT Plus/Pro/Business ou usa a API decide se migra para o Astra, já que o limite de uso triplica e a API fica 25% mais rápida."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Estudo mostra que conclusões sobre viés em triagem de currículos por IA divergem entre papers",
+      "label": "C",
+      "decision": ""
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Meta lança Muse for Small Business na Austrália com ferramentas de negócio conectadas",
+      "label": "C",
+      "decision": ""
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Google desenvolve com policymakers da África do Sul um assistente de pesquisa para políticas públicas",
+      "label": "C",
+      "decision": ""
+    }
+  ]
+}

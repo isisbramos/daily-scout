@@ -1,0 +1,54 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\"verdicts\":[{\"idx\":0,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Evento de produto concreto (agente proativo com app próprio e brief diário) de fonte primária, relevante e verificável.\"},{\"idx\":1,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Atualização de produto datada com funcionalidade concreta (agente no canvas e suporte a MCP) nas notas de versão oficiais.\"},{\"idx\":2,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Novidade concreta de produto (checagem C2PA e API de verificação) anunciada no blog oficial do Google.\"},{\"idx\":3,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Pesquisa com benchmark específico e detalhado (ASTRA-bench, 2.413 cenários) de fonte primária da Apple.\"},{\"idx\":4,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Evento singular e datado (subsidiária registrada em Xangai) com detalhes concretos, ainda que a fonte secundária cite outro veículo.\"}],\"missed\":[{\"candidate\":\"C37\",\"why\":\"Lançamento de produto concreto (Nano Banana 3 no Search) de fonte primária, mais forte e verificável que itens de pesquisa/benchmark publicados.\"},{\"candidate\":\"C28\",\"why\":\"Evento singular e datado de estratégia de negócios da Nvidia (leasing em vez de venda de Vera Rubin) com ângulo claro de tech/AI e fonte verificável.\"}]}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento de produto concreto (agente proativo com app próprio e brief diário) de fonte primária, relevante e verificável."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Atualização de produto datada com funcionalidade concreta (agente no canvas e suporte a MCP) nas notas de versão oficiais."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Novidade concreta de produto (checagem C2PA e API de verificação) anunciada no blog oficial do Google."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Pesquisa com benchmark específico e detalhado (ASTRA-bench, 2.413 cenários) de fonte primária da Apple."
+    },
+    {
+      "idx": 4,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado (subsidiária registrada em Xangai) com detalhes concretos, ainda que a fonte secundária cite outro veículo."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C37",
+      "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+      "why": "Lançamento de produto concreto (Nano Banana 3 no Search) de fonte primária, mais forte e verificável que itens de pesquisa/benchmark publicados."
+    },
+    {
+      "candidate": "C28",
+      "title": "Nvidia to lease, not sell, Vera Rubin AI systems to curb chip diversion to China",
+      "source": "SCMP Tech",
+      "url": "https://www.scmp.com/tech/big-tech/article/3377691/nvidia-lease-not-sell-vera-rubin-ai-systems-curb-chip-diversion-china",
+      "why": "Evento singular e datado de estratégia de negócios da Nvidia (leasing em vez de venda de Vera Rubin) com ângulo claro de tech/AI e fonte verificável."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "edition": "255",
+  "labeled_at": "2026-12-12T18:25:56.669731-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Amazon lança Ergo, modelo de pesos abertos que promete custo baixo",
+      "label": "P",
+      "decision": "Quem precisa rodar IA sem enviar dados de clientes a APIs de terceiros ou prever custo de inferência avalia o Ergo de pesos abertos como alternativa ao fornecedor atual."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "ty 1.0: verificador de tipos para Python chega à versão estável",
+      "label": "P",
+      "decision": "Times de engenharia decidem adotar o ty 1.0 como verificador de tipos padrão no lugar da ferramenta atual, com base no ganho de velocidade e memória."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Mistral lança Voxtral Transcribe 3 com diarização em mais de 50 idiomas",
+      "label": "P",
+      "decision": "Quem paga por ferramenta de transcrição de reunião avalia trocar para o Voxtral Transcribe 3, que cobre mais idiomas e diarização."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "ByteDance lança Seed Audio 1.5 com referência de vídeo e faixas separadas",
+      "label": "P",
+      "decision": "Quem produz conteúdo em áudio ou vídeo avalia o Seed Audio 1.5 como opção de geração de diálogo, música e efeitos com faixas separadas."
+    },
+    {
+      "field": "quick_finds[3]",
+      "title": "DeepSeek abre vagas para times de agentes de escritório e de uso de computador",
+      "label": "C",
+      "decision": "Sinal de investimento futuro da DeepSeek em agentes, sem produto disponível nem decisão imediata."
+    },
+    {
+      "field": "quick_finds[4]",
+      "title": "Pesquisa mostra por que cache de 4 bits é mais lento que FP8 em GPUs Hopper",
+      "label": "T",
+      "decision": "Análise de desempenho de kernel e formato de cache em GPUs, sem decisão acionável para quem usa IA no negócio."
+    },
+    {
+      "field": "radar[0]",
+      "title": "OpenAI e AWS ampliam parceria para levar IA a produção em empresas",
+      "label": "C",
+      "decision": "Parceria genérica sem preço, disponibilidade ou termos de dados públicos, apenas para acompanhar."
+    },
+    {
+      "field": "radar[1]",
+      "title": "Google DeepMind cria customizações para transformar artigos científicos em datasets",
+      "label": "T",
+      "decision": "Recurso experimental de pesquisa para converter papers em datasets, sem decisão para usuários de negócio."
+    }
+  ]
+}

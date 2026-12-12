@@ -1,0 +1,109 @@
+{
+  "edition": "265",
+  "audited_at": "2026-12-12T18:25:44.257919-03:00",
+  "editorial_alignment": {
+    "score": 3,
+    "rationale": "O main_find (GPT-6.3 Astra) passa no AI Gate e é acionável, mas o quick_find da Meta (Muse for Small Business) é um anúncio de produto consumer/SMB sem detalhe de preço, disponibilidade ou mecanismo — falha nos critérios de acionabilidade e sinal de mercado específico. O quick_find do Policy Compass é um projeto em co-design sem disponibilidade, o que o torna borderline como 'sinal de mercado' e não acionável hoje.",
+    "issues": [
+      "Muse for Small Business (Meta): anúncio geográfico sem preço, limites ou mecanismo concreto — não é acionável nem revela shift estratégico específico; deveria ser radar ou descartado.",
+      "Policy Compass (Google): projeto em co-design sem ferramenta disponível — acionabilidade zero; sinal de mercado fraco (não é mudança de categoria nem M&A)."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 4,
+    "rationale": "O texto do main_find é factual e preserva a incerteza da Artificial Analysis ('coloca a Astra 1 ponto atrás'). Não há hype explícito. Porém, o título do main_find ('3x mais uso e 25% mais velocidade') é uma afirmação direta que não aparece no título original da OpenAI ('Introducing GPT-6.3 Astra') — os números vêm do corpo do anúncio, o que é aceitável, mas o título editorial não sinaliza que são dados auto-reportados pela OpenAI.",
+    "issues": [
+      "Título do main_find apresenta '3x mais uso e 25% mais velocidade' como fato, sem indicar que são números do anúncio da própria OpenAI (fonte primária interessada).",
+      "Quick_find da Meta usa 'lança' no título, mas o corpo diz 'anunciou' — pequena inconsistência de certeza entre título e corpo."
+    ]
+  },
+  "diversity": {
+    "score": 3,
+    "rationale": "Fontes: OpenAI (main), arXiv, Meta, Google — sem repetição excessiva. Audiência: todos os primary_audience são 'product managers e fundadores', o que viola a exigência de pelo menos 1 diferente. Geografia: Meta (Austrália) e Google (África do Sul) — ok, mas o main_find é global/EUA e não há item asiático apesar de candidatos fortes no input (Huawei, Ant Group).",
+    "issues": [
+      "Todos os primary_audience são 'product managers e fundadores' — falta pelo menos um 'developers' ou outra audiência.",
+      "Nenhum item da Ásia no output, apesar de Huawei Ascend e Ant Group estarem no input com sinal de mercado específico."
+    ]
+  },
+  "correspondent_intro_quality": {
+    "score": 2,
+    "rationale": "O intro recontra o main_find ao falar em 'qual modelo usar sem estourar o orçamento' e 'custo por tarefa decide' — repete o recorte do achado principal. Além disso, a frase 'ferramentas que prometem fazer mais com menos intervenção humana' é genérica e não conecta os quick_finds (Meta SMB, Policy Compass, meta-análise de viés).",
+    "issues": [
+      "Reconta o main_find: 'qual modelo usar sem estourar o orçamento' e 'custo por tarefa decide' repetem o título e o corpo do main_find.",
+      "Genérica: 'ferramentas que prometem fazer mais com menos intervenção humana' poderia servir para qualquer edição e não descreve os quick_finds selecionados."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 3,
+    "rationale": "O reasoning é detalhado e lista descartes coerentes, mas há contradições: diz que 'Muse for Small Business' fica como quick 'com ressalva' apesar de reconhecer falta de preço/disponibilidade; diz que 'CANOS' é infraestrutura sem efeito e o descarta, mas mantém Policy Compass (também sem efeito prático) como quick. O main_find_rationale explica por que GPT-6.3 Astra, mas não compara com o candidato mais forte alternativo (Claude async tools ou ASTRA-bench) de forma explícita.",
+    "issues": [
+      "Contradição: reasoning reconhece que Muse não tem preço/disponibilidade mas o mantém como quick_find em vez de radar.",
+      "Contradição: descarta CANOS por ser infraestrutura sem efeito para o leitor, mas mantém Policy Compass (co-design sem ferramenta) como quick_find.",
+      "O reasoning menciona 'Claude async tools' como candidato e 'Datasette' como quick, mas o output final não inclui nenhum dos dois — a seleção não corresponde ao que o reasoning descreve como escolhido."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "Keep agents working while they wait for tools",
+      "source": "Claude Blog",
+      "why_should_include": "Feature de agentes assíncronos que permite ao agente continuar trabalhando enquanto espera ferramentas — acionável para quem constrói agentes e afeta workflow de desenvolvimento.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "Afeta workflows"
+      ]
+    },
+    {
+      "title": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11)",
+      "source": "Simon Willison",
+      "why_should_include": "Ferramenta testável (plugin datasette-graphql + Datasette Agent) que permite assistência de IA na construção de queries GraphQL — acionável e afeta workflow de devs.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "Afeta workflows"
+      ]
+    },
+    {
+      "title": "Huawei projects tenfold surge in Ascend AI chip shipments despite US export controls",
+      "source": "SCMP Tech",
+      "why_should_include": "Movimento estratégico específico de um player (Huawei) com projeção de 10x em chips de IA e receita >US$150B — sinal de mercado concreto sobre fornecimento de infraestrutura de IA, não apenas resultado financeiro isolado.",
+      "missed_criteria": [
+        "AI Gate",
+        "Sinal de mercado"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "Less busywork, more room to grow: Muse for Small Business launches in Australia",
+      "field": "quick_finds",
+      "why_should_discard": "Anúncio de produto SMB sem preço, limites, mecanismo ou disponibilidade além da Austrália — não é acionável, não revela shift estratégico específico e não afeta workflow de tech/AI.",
+      "violated_rule": "Critérios de seleção — precisa de pelo menos 2 de 3 (Acionável, Sinal de mercado, Afeta workflows)"
+    },
+    {
+      "title": "We’re co-designing an AI research assistant for policymakers.",
+      "field": "quick_finds",
+      "why_should_discard": "Projeto em co-design sem ferramenta disponível, sem data de lançamento e sem detalhe de mecanismo — não é acionável e o sinal de mercado é fraco (não é mudança de categoria nem M&A).",
+      "violated_rule": "Critérios de seleção — Acionável e Sinal de mercado não satisfeitos"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "STEP de seleção de quick_finds não exige explicitamente que o item seja acionável HOJE (ferramenta disponível, preço, mecanismo) — permite anúncios vagos de produto.",
+      "evidence": "Muse for Small Business e Policy Compass entraram como quick_finds apesar de não terem preço, disponibilidade ou mecanismo concreto.",
+      "suggested_fix": "Adicionar regra: quick_find só entra se o leitor puder agir hoje (testar, decidir, mudar processo) ou se houver evento singular de mercado com detalhe específico."
+    },
+    {
+      "hypothesis": "Regra de diversidade de audiência não está sendo aplicada como restrição dura — o prompt permite todos os itens com a mesma primary_audience.",
+      "evidence": "Todos os primary_audience no output são 'product managers e fundadores'.",
+      "suggested_fix": "Tornar obrigatório pelo menos 1 item com primary_audience diferente (ex: developers) entre main_find + quick_finds."
+    },
+    {
+      "hypothesis": "O reasoning é gerado antes da seleção final e não é reconciliado com o output — itens descritos como escolhidos (Datasette, Claude async) não aparecem no output.",
+      "evidence": "Reasoning menciona Datasette e Claude async como quick_finds, mas o output final não os inclui; em vez disso inclui Muse e Policy Compass.",
+      "suggested_fix": "Exigir que o reasoning liste explicitamente os títulos finais selecionados e que o output seja validado contra essa lista."
+    }
+  ],
+  "overall_score": 3,
+  "top_issues_summary": "A edição acerta no main_find (GPT-6.3 Astra é acionável e relevante), mas inclui dois quick_finds que não passam nos critérios (Muse SMB e Policy Compass) e deixa de fora candidatos mais fortes (Claude async tools, Datasette GraphQL, Huawei Ascend). O correspondent_intro reconta o main_find e é genérico, e o reasoning contradiz a seleção final ao mencionar itens que não entraram."
+}

@@ -1,0 +1,48 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\"verdicts\":[{\"idx\":0,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Evento de produto concreto e datado (página Explore para artefatos compartilhados) com fonte primária da Anthropic.\"},{\"idx\":1,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Integração de produto específica e verificável (QuickBooks dentro do Claude), com uso concreto para o leitor.\"},{\"idx\":2,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Mudança de produto datada e singular (plano AI Ultra elegível em agentes de código de terceiros) com fonte primária do Google.\"},{\"idx\":3,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Lançamento de modelo de mundo específico (HWM-0) com detalhes de treinamento, evento singular e datado.\"}],\"missed\":[{\"candidate\":\"C11\",\"why\":\"Já é o idx 3 publicado; não é candidato de fora.\"},{\"candidate\":\"C27\",\"why\":\"World Mechanics com US$30 mi e tese concreta de inspeção de IA para robôs é evento singular e verificável, mais forte que itens de baixo impacto.\"}]}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento de produto concreto e datado (página Explore para artefatos compartilhados) com fonte primária da Anthropic."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Integração de produto específica e verificável (QuickBooks dentro do Claude), com uso concreto para o leitor."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Mudança de produto datada e singular (plano AI Ultra elegível em agentes de código de terceiros) com fonte primária do Google."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento de modelo de mundo específico (HWM-0) com detalhes de treinamento, evento singular e datado."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C11",
+      "title": "Horizon Robotics unveils HWM-0 world model trained largely on human video",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/12/10/horizon-robotics-unveils-hwm-0-world-model-trained-largely-on-human-video/",
+      "why": "Já é o idx 3 publicado; não é candidato de fora."
+    },
+    {
+      "candidate": "C27",
+      "title": "World Mechanics launches with $30 million to peer inside the AI that powers robots",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/09/world-mechanics-launches-with-30-million-to-peer-inside-the-ai-that-powers-robots/",
+      "why": "World Mechanics com US$30 mi e tese concreta de inspeção de IA para robôs é evento singular e verificável, mais forte que itens de baixo impacto."
+    }
+  ]
+}

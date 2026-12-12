@@ -1,0 +1,54 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\"idx\": 0, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Lançamento de produto concreto (agente de código Vibe da Mistral) com fonte primária e tração no HackerNews, adequado como main_find.\"},\n    {\"idx\": 1, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Lançamento de versão de modelo de transcrição de fala da Microsoft, evento singular e datado com fonte primária.\"},\n    {\"idx\": 2, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Mudança de política concreta e datada do YouTube sobre repasse de receita de faixas de IA, com ângulo real de tech/IA.\"},\n    {\"idx\": 3, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Ferramenta concreta (Datasette Agent) lançada em preview por Simon Willison, com fonte primária e relevância para o leitor.\"},\n    {\"idx\": 4, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Pesquisa concreta da Apple (FastFrames) com método e objetivo claros, tipo desejado e fonte verificável.\"}\n  ],\n  \"missed\": [\n    {\"candidate\": \"C7\", \"why\": \"Declaração conjunta de OpenAI e Anthropic sobre vulnerabilidades criptográficas é evento singular, datado e de fonte primária, mais forte que itens de pesquisa incremental.\"},\n    {\"candidate\": \"C10\", \"why\": \"Anúncio de recurso concreto na API Gemini (instruções em meio à conversa) é evento de produto datado e verificável, com ângulo direto de IA para desenvolvedores.\"}\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento de produto concreto (agente de código Vibe da Mistral) com fonte primária e tração no HackerNews, adequado como main_find."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento de versão de modelo de transcrição de fala da Microsoft, evento singular e datado com fonte primária."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Mudança de política concreta e datada do YouTube sobre repasse de receita de faixas de IA, com ângulo real de tech/IA."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Ferramenta concreta (Datasette Agent) lançada em preview por Simon Willison, com fonte primária e relevância para o leitor."
+    },
+    {
+      "idx": 4,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Pesquisa concreta da Apple (FastFrames) com método e objetivo claros, tipo desejado e fonte verificável."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C7",
+      "title": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+      "why": "Declaração conjunta de OpenAI e Anthropic sobre vulnerabilidades criptográficas é evento singular, datado e de fonte primária, mais forte que itens de pesquisa incremental."
+    },
+    {
+      "candidate": "C10",
+      "title": "Introducing mid-conversation instructions in the Gemini API",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+      "why": "Anúncio de recurso concreto na API Gemini (instruções em meio à conversa) é evento de produto datado e verificável, com ângulo direto de IA para desenvolvedores."
+    }
+  ]
+}

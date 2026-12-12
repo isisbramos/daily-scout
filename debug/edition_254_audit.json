@@ -1,0 +1,110 @@
+{
+  "edition": "254",
+  "audited_at": "2026-12-12T18:24:01.990862-03:00",
+  "editorial_alignment": {
+    "score": 3,
+    "rationale": "A maioria dos itens passa no AI Gate e tem conexão real com AI/ML. Porém, o main_find (Hetzner Inference API) é um lançamento de infraestrutura de inferência sem evidência de novidade de produto além do preço — o título e a URL não trazem detalhes sobre modelos, preços ou termos de retenção; a Aya preencheu com informações que não estão no input. Além disso, o quick_find do GitHub Copilot code review é um blog corporativo explicando um recurso já existente, sem novidade concreta (anti-signal de thought-leadership técnico).",
+    "issues": [
+      "main_find: Hetzner Inference API — o input traz apenas título e URL, sem summary. A Aya afirma 'cobrança por milhão de tokens', 'sem retenção de histórico', 'compatível com OpenAI e Anthropic', 'GDPR e ISO 27001' e 'teto de gasto' sem que esses dados estejam no input. Isso é informação inventada ou não verificável a partir do material fornecido.",
+      "quick_find: GitHub Copilot code review — blog do GitHub que descreve o funcionamento interno de um recurso já lançado, sem anúncio de mudança de produto, preço ou política. É anti-signal de blog corporativo sem novidade concreta.",
+      "quick_find: UK cyberattack 'AI-enabled' — atribuição oficial de uso de IA em ataque, mas sem decisão de ferramenta ou mudança de processo para o leitor; o próprio texto admite 'não há decisão de ferramenta de IA a tomar só por esta notícia'. Isso enfraquece o critério de acionabilidade.",
+      "quick_find: Google + Molecule.one — descoberta científica com IA, mas sem produto, API ou mudança de workflow disponível; o texto diz 'por ora não muda fornecedor nem orçamento'. Sinal de mercado fraco para a audiência de tech."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 2,
+    "rationale": "O tom é contido e sem hype, mas há problemas graves de acurácia: o main_find atribui à Hetzner detalhes operacionais (preço por token, retenção zero, compatibilidade, certificações) que não constam no input. O quick_find da Mistral também acrescenta 'pesos abertos' e '1,2 bilhão de parâmetros' que estão no summary, mas o nome 'Clipstral' não aparece no input — foi inventado ou importado de conhecimento externo não verificado.",
+    "issues": [
+      "main_find.body: 'cobrança por milhão de tokens de entrada e de saída', 'históricos de chat e saídas geradas não são armazenados nem usados para treino', 'compatível com o formato da OpenAI e da Anthropic', 'GDPR e ISO 27001', 'teto de gasto' — nenhum desses detalhes está no input (que só tem título e URL).",
+      "quick_find Mistral: o nome 'Clipstral' não aparece no summary do input; o summary diz apenas 'Mistral's 1.2B open-weight multimodal embedding model'. A Aya nomeou o modelo sem fonte.",
+      "quick_find China export controls: o texto afirma 'limites técnicos de peso, temperatura de operação, comunicação, velocidade e alcance' — o summary menciona 'hardware thresholds covering weight, operating temperatures, communications, speed, range', então está OK, mas a formulação 'rodas-pernas' é uma tradução inventada de 'wheel-legged'.",
+      "Não há palavras de hype explícitas, mas a precisão factual está comprometida por detalhes não presentes no input."
+    ]
+  },
+  "diversity": {
+    "score": 4,
+    "rationale": "As fontes estão razoavelmente distribuídas: TechCrunch aparece 2× (Google+Molecule.one e UK cyberattack), o que é aceitável. A audiência tem 'desenvolvedores' (Hetzner, Mistral, GitHub) e 'executivos de negócio' (China, Google) e 'todos' (UK), então há variedade. Geografia: China aparece 1×, UK 1×, UE 2×, EUA 2× — sem dominância excessiva.",
+    "issues": [
+      "TechCrunch aparece 2× entre quick_finds, mas não é excessivo.",
+      "A audiência 'desenvolvedores' aparece 3× em 6 itens, o que é aceitável dado o perfil da newsletter."
+    ]
+  },
+  "correspondent_intro_quality": {
+    "score": 2,
+    "rationale": "A intro tenta dar um recorte ('quem hospeda o modelo, quem guarda o dado, quem pode exportar o robô'), mas ela antecipa e quase recontа o main_find ao mencionar 'quem hospeda o modelo' e 'quem guarda o dado', que são exatamente os pontos do Hetzner. Além disso, a frase 'Juntei os quatro achados que mexem nessa conta' é imprecisa: são 6 itens no total (1 main + 5 quick), não 4. A menção a '312 posts' é volume, não recorte.",
+    "issues": [
+      "A intro diz 'Juntei os quatro achados' mas o output tem 6 itens (main_find + 5 quick_finds). Contagem errada.",
+      "A frase 'quem hospeda o modelo, quem guarda o dado' antecipa o main_find (Hetzner) e o quick_find da Mistral, funcionando como anúncio do achado em vez de recorte editorial.",
+      "A intro é genérica o suficiente para servir a qualquer edição sobre infraestrutura de IA; não nomeia entidades específicas além do conceito."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 2,
+    "rationale": "O reasoning lista muitos itens descartados com justificativas, mas há contradições: a Aya diz que Aries Global $500M é 'rodada de investimento: anti-signal, descarte', mas o critério de anti-signal para funding round exige 'sem info nova (feature, produto, shift de estratégia)'; o summary diz que a Aries 'planeja usar o capital para buscar negócios muito maiores', o que é um shift de estratégia. A Aya descartou corretamente, mas a justificativa é incompleta. Mais grave: o reasoning afirma que o main_find é Hetzner por ser 'o item mais acionável', mas não explica por que Hetzner é mais acionável que Mistral Multimodal Embed, que tem summary detalhado e é um lançamento de modelo aberto. Além disso, o reasoning diz que 'Mistral entra como main_find' em um trecho e depois escolhe Hetzner como main_find — contradição direta.",
+    "issues": [
+      "Contradição explícita: o reasoning afirma 'Mistral entra como main_find por ser lançamento com detalhe concreto' e logo depois 'Main_find escolhido: Hetzner Inference API'. São duas escolhas diferentes para o mesmo campo.",
+      "O reasoning não justifica por que Hetzner (sem summary no input) é mais acionável que Mistral (com summary detalhado de modelo aberto).",
+      "O reasoning diz que 'de 312 posts' foram analisados, mas o input tem 40 itens; o número 312 não é verificável e parece inventado.",
+      "A perspectiva de diversidade menciona 'China aparece em 1 item, UK em 1, UE em 2' — mas a UE aparece em Hetzner (Alemanha) e Mistral (França), o que é correto, mas não há menção a fontes como SCMP ou MIT Tech Review que foram descartadas."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "Anthropic’s bombshell cryptography breakthrough is kind of fine, actually",
+      "source": "MIT Technology Review",
+      "why_should_include": "É um resultado concreto publicado por um laboratório de fronteira (Anthropic) sobre criptografia pós-quântica, com implicações para segurança de dados. Passa no AI Gate (decisão de empresa de AI) e tem sinal de mercado (shift de pesquisa da Anthropic). O próprio reasoning admite que é 'resultado concreto publicado', mas descarta por redundância com o explicador — o que é uma decisão editorial válida, mas o item tem mais substância que o quick_find do GitHub Copilot.",
+      "missed_criteria": [
+        "AI Gate",
+        "Sinal de mercado"
+      ]
+    },
+    {
+      "title": "AI rollup startup Aries Global lands $500M in non-dilutive funding from General Catalyst",
+      "source": "TechCrunch",
+      "why_should_include": "O summary diz que a Aries 'compra empresas de software estabelecidas e as reformula com IA' e 'planeja usar o capital para buscar negócios muito maiores'. Isso é um shift de estratégia concreto (M&A com IA) e não apenas 'levanta $Y'. O critério de anti-signal para funding round exige 'sem info nova (feature, produto, shift de estratégia)' — aqui há shift de estratégia. A Aya descartou como 'rodada de investimento: anti-signal', mas a régua não foi aplicada corretamente.",
+      "missed_criteria": [
+        "AI Gate",
+        "Sinal de mercado"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "Hetzner Inference API",
+      "field": "main_find",
+      "why_should_discard": "O input traz apenas título e URL, sem summary. A Aya preencheu o body com detalhes operacionais (preço por token, retenção zero, compatibilidade, certificações) que não estão no material fornecido. Sem esses detalhes, o item é apenas 'mais um provedor lançou API de inferência' — não é o mais acionável nem o de maior sinal de mercado. Além disso, a escolha como main_find contradiz o próprio reasoning da Aya.",
+      "violated_rule": "STEP 1 - AI Gate / acionabilidade não comprovada; informação inventada"
+    },
+    {
+      "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
+      "field": "quick_finds",
+      "why_should_discard": "É um blog corporativo do GitHub explicando o funcionamento interno de um recurso já existente, sem anúncio de mudança de produto, preço ou política. É anti-signal de blog corporativo sem novidade concreta. O texto da Aya admite que 'é a explicação do funcionamento por trás de um recurso que já existe no produto'.",
+      "violated_rule": "Anti-signal: blog corporativo de thought-leadership sem novidade concreta"
+    },
+    {
+      "title": "UK says cyberattack on pensions department was ‘AI-enabled’",
+      "field": "quick_finds",
+      "why_should_discard": "Atribuição oficial de uso de IA em ataque, mas sem decisão de ferramenta ou mudança de processo para o leitor. O próprio texto da Aya diz 'não há decisão de ferramenta de IA a tomar só por esta notícia'. Não satisfaz o critério de acionabilidade nem o de sinal de mercado específico de um player de AI.",
+      "violated_rule": "Critério de seleção: não é acionável nem sinal de mercado de player de AI"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "O STEP de seleção do main_find não exige que o item tenha summary ou detalhes verificáveis no input; a Aya pode ter usado conhecimento externo para preencher lacunas.",
+      "evidence": "O main_find Hetzner tem body cheio de detalhes (preço, retenção, certificações) que não estão no input, que só tem título e URL.",
+      "suggested_fix": "Adicionar regra: 'Se o item não tiver summary ou detalhes no input, não invente detalhes operacionais; use apenas o que está no título/URL ou descarte.'"
+    },
+    {
+      "hypothesis": "O critério de anti-signal para funding round não deixa claro que 'shift de estratégia' inclui planos de M&A ou mudança de foco declarados no summary; a Aya descartou Aries Global como rodada genérica.",
+      "evidence": "Aries Global tem summary com 'planeja usar o capital para buscar negócios muito maiores' e foi descartada como 'rodada de investimento: anti-signal'.",
+      "suggested_fix": "Explicitar no anti-signal: 'Funding round com plano declarado de M&A, mudança de categoria ou shift de estratégia conta como info nova e não é anti-signal.'"
+    },
+    {
+      "hypothesis": "O STEP de reasoning não exige consistência interna entre a justificativa e a escolha final; a Aya pode escrever 'Mistral entra como main_find' e depois escolher Hetzner sem corrigir.",
+      "evidence": "O reasoning tem a frase 'Mistral entra como main_find' seguida de 'Main_find escolhido: Hetzner Inference API'.",
+      "suggested_fix": "Adicionar verificação: 'O reasoning deve ser consistente com o output final; se houver mudança de escolha, reescrever a justificativa.'"
+    }
+  ],
+  "overall_score": 2,
+  "top_issues_summary": "A edição tem problemas graves de acurácia: o main_find (Hetzner) é construído com detalhes inventados que não estão no input, e o reasoning se contradiz sobre qual deveria ser o main_find. Há também false positives (GitHub Copilot blog, UK cyberattack) e false negatives (Anthropic criptografia, Aries Global) que revelam aplicação inconsistente dos critérios. O tom é contido, mas a falta de verificabilidade compromete a confiança na edição."
+}

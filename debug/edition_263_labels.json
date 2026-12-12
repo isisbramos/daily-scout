@@ -1,0 +1,37 @@
+{
+  "edition": "263",
+  "labeled_at": "2026-12-12T18:26:08.418056-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Claude ganha página Explore para times compartilharem artefatos prontos",
+      "label": "P",
+      "decision": "Times nos planos Team e Enterprise decidem se adotam a página Explore para compartilhar artefatos internamente, revisando governança de acesso a dados."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "QuickBooks entra no Claude para consultas financeiras",
+      "label": "P",
+      "decision": "Quem usa QuickBooks decide se conecta os dados financeiros ao Claude para consultas em linguagem natural, avaliando exposição de dados contábeis."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Google libera plano AI Ultra dentro de agentes de código de terceiros",
+      "label": "P",
+      "decision": "Times que pagam o Google AI Ultra decidem se passam a usar a assinatura em agentes de código de terceiros como Amp Code e OpenCode."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Horizon Robotics apresenta modelo de mundo treinado com 98 mil horas de vídeo humano",
+      "label": "T",
+      "decision": ""
+    },
+    {
+      "field": "radar[0]",
+      "title": "Obras de data centers no Sudeste Asiático param após novas restrições dos EUA a chips",
+      "label": "C",
+      "decision": ""
+    }
+  ]
+}

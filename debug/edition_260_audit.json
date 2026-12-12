@@ -1,0 +1,96 @@
+{
+  "edition": "260",
+  "audited_at": "2026-12-12T18:24:58.296063-03:00",
+  "editorial_alignment": {
+    "score": 3,
+    "rationale": "O main_find (LLM UI smells) passa no AI Gate e é acionável, mas é um guia de terceiro num Gist — não é evento singular de empresa nem sinal de mercado, e o critério 'sinal de mercado' não se aplica. O quick_find do XPeng é lançamento de serviço sem decisão para o leitor fora da China, e o próprio texto admite 'sem decisão imediata' — sinal fraco. O DeepSeek é o item mais forte da edição e está rebaixado a quick_find.",
+    "issues": [
+      "main_find 'LLM UI smells' é um Gist de terceiro, não um evento singular de empresa; atende só 'acionável' e 'afeta workflows', sem sinal de mercado — no limite dos 2 de 3.",
+      "quick_find XPeng: o próprio signal diz 'sem decisão imediata para quem opera fora da China' — sinal de mercado fraco e acionabilidade nula para a audiência.",
+      "quick_find Anything: 'avaliação de US$ 100 milhões' é resultado financeiro citado como contexto, o que é aceitável, mas o evento (shutdown) é o que sustenta — ok, porém o enquadramento 'vibe-coding' é genérico."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 3,
+    "rationale": "O tom é contido, sem hype explícito. Mas há informação adicionada que não estava no input: o main_find afirma que modelos injetam 'parallax e brilhos' e compara com 'diretor de cinema' — nada disso está no summary fornecido. O quick_find XPeng afirma que o serviço 'usa modelos, dados de direção e computação de bordo desenvolvidos para os sistemas de assistência à direção da marca' — detalhe inventado, ausente do input.",
+    "issues": [
+      "main_find.body: 'parallax e brilhos' e a analogia do 'diretor de cinema' não constam do summary do Gist — detalhe inventado.",
+      "quick_find XPeng: 'usa modelos, dados de direção e computação de bordo desenvolvidos para os sistemas de assistência à direção da marca' — não está no input; inferência apresentada como fato.",
+      "quick_find DeepSeek: 'muita gente usa' é afirmação não sustentada pelo input."
+    ]
+  },
+  "diversity": {
+    "score": 3,
+    "rationale": "Fontes: HackerNews, HuggingFace Papers, TechCrunch, SCMP Tech, TechNode — cinco fontes distintas, sem repetição. Audiência: product managers/fundadores (2), desenvolvedores (1), executivos de negócio (1), todos (1) — variedade ok. Geografia: DeepSeek e XPeng são China (2 itens), no limite aceitável; Anything e ORGWorld são ocidentais.",
+    "issues": [
+      "Dois dos cinco itens são da China (DeepSeek, XPeng) — no limite, mas não viola.",
+      "Nenhum item dos EUA/Europa além do Anything e ORGWorld — cobertura geográfica concentrada em China + pesquisa ocidental."
+    ]
+  },
+  "correspondent_intro_quality": {
+    "score": 2,
+    "rationale": "A intro antecipa o recorte do main_find ('interfaces que parecem todas iguais') e menciona 'agentes que precisam tocar um dia inteiro de trabalho' (ORGWorld) e 'fornecedor de modelos que muda as regras de download' (DeepSeek). Isso é recontar os achados, não dar o recorte. A frase de volume está completa, mas a intro funciona como sumário dos três primeiros itens.",
+    "issues": [
+      "A intro recontra o main_find ('interfaces que parecem todas iguais') e antecipa dois quick_finds (ORGWorld, DeepSeek) — vira sumário, não recorte.",
+      "Não há uma tese que ligue os achados além de 'olhar para o que a IA produz quando ninguém revisa' — genérica o suficiente para qualquer edição sobre IA."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 3,
+    "rationale": "O reasoning lista corretamente os descartes por memória (Figma, Notion, GitHub, Datasette) e justifica o main_find por acionabilidade e tração. Mas há contradição: o reasoning diz que o DeepSeek é 'mudança de política de fornecedor, afeta quem usa modelos abertos chineses' — o item mais forte de sinal de mercado — e mesmo assim o coloca em quick_find, enquanto o main_find é um Gist. O reasoning também afirma que 'LLM UI smells' tem 'tração (979 pts)' como se fosse critério, quando a regra diz que tração é tiebreaker, nunca critério principal.",
+    "issues": [
+      "Contradição: o reasoning reconhece o DeepSeek como mudança de política de fornecedor (sinal de mercado forte) mas o rebaixa a quick_find, mantendo um Gist como main_find.",
+      "O reasoning usa 'tração (979 pts)' como argumento para o main_find, violando a regra de que tração é tiebreaker, nunca critério principal.",
+      "O reasoning não explica por que o DeepSeek não é o main_find, apesar de ser o item com maior sinal de mercado da edição."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "China’s quant funds face tighter scrutiny under new CSRC non-public data rules",
+      "source": "SCMP Tech",
+      "why_should_include": "Regulação governamental com parâmetros de modelo citados explicitamente (factor model parameters, algorithmic trading logic) — afeta workflows de quem opera modelos quantitativos e é evento singular de regulação.",
+      "missed_criteria": [
+        "AI Gate",
+        "Sinal de mercado",
+        "Afeta workflows"
+      ]
+    },
+    {
+      "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
+      "source": "The GitHub Blog",
+      "why_should_include": "Mudança concreta de produto (revisão de código multiagente) que afeta workflow de desenvolvedores; o reasoning descartou por 'já coberto na ed.254', mas o input não confirma que a cobertura anterior era o mesmo evento — se for feature nova, é false negative.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "Afeta workflows"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "XPeng to open YOYO robotaxi service to the public this month",
+      "field": "quick_finds",
+      "why_should_discard": "Lançamento de serviço geograficamente restrito à China, sem decisão acionável para a audiência; o próprio signal admite 'sem decisão imediata'. Sinal de mercado fraco e acionabilidade nula.",
+      "violated_rule": "Critérios de seleção — não satisfaz 2 de 3 (só 'sinal de mercado' fraco)"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "A regra de ranking ('main_find = mais acionável OU maior sinal de mercado') está sendo lida como 'mais acionável primeiro', ignorando o 'OU' — o que favorece guias práticos sobre eventos de mercado.",
+      "evidence": "main_find é um Gist acionável, enquanto o DeepSeek (sinal de mercado forte) foi para quick_find.",
+      "suggested_fix": "Reforçar no prompt que 'sinal de mercado' é critério de primeira classe para main_find, não desempate."
+    },
+    {
+      "hypothesis": "O STEP de tom não proíbe explicitamente adicionar detalhes plausíveis ausentes do input; a Aya preenche lacunas com inferência.",
+      "evidence": "main_find cita 'parallax e brilhos' e 'diretor de cinema'; XPeng cita 'pilha de assistência à direção' — nada disso está no input.",
+      "suggested_fix": "Adicionar regra: 'não adicione detalhes técnicos ou exemplos que não constem do título/summary do input'."
+    },
+    {
+      "hypothesis": "O correspondent_intro não tem instrução explícita de NÃO antecipar os achados; a Aya usa a intro como sumário.",
+      "evidence": "A intro menciona 'interfaces que parecem todas iguais', 'agentes que precisam tocar um dia inteiro' e 'fornecedor que muda regras de download' — três achados recontados.",
+      "suggested_fix": "Instruir: 'a intro deve dar o recorte/tensão do dia, sem nomear ou descrever os achados específicos'."
+    }
+  ],
+  "overall_score": 3,
+  "top_issues_summary": "A edição tem boa curadoria de descartes, mas erra o ranking: o item com maior sinal de mercado (DeepSeek) ficou em quick_find enquanto um Gist de terceiro virou main_find por tração. Há informação inventada no main_find e no quick_find XPeng, e a intro funciona como sumário dos achados em vez de recorte."
+}

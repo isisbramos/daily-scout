@@ -1,0 +1,49 @@
+{
+  "edition": "262",
+  "labeled_at": "2026-12-12T18:26:07.250122-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Nano Banana 3 chega à Busca do Google com edição de imagem passo a passo",
+      "label": "P",
+      "decision": "Quem encomenda ou usa geração/edição de imagem no trabalho deve avaliar migrar parte do fluxo para a Busca do Google, já que a edição passo a passo fica embutida sem ferramenta extra."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "GitHub diz que Copilot Fusion lidera índice de agentes de código a um terço do custo",
+      "label": "P",
+      "decision": "Quem paga por uso de agente de código deve reavaliar o fornecedor, já que o Copilot Fusion promete liderança de índice a um terço do custo."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Alibaba unifica DingTalk, QwenWork e Qoder em nova divisão de IA empresarial",
+      "label": "P",
+      "decision": "Quem compra ferramentas corporativas deve rever contratos e empacotamento de DingTalk/QwenWork/Qoder, já que a consolidação sob o Alibaba Token Hub antecede mudança de preço e pacote."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Câmara aprova urgência para PL que taxa big techs",
+      "label": "C",
+      "decision": "Aprovação de urgência do PL que taxa big techs é movimentação política sem efeito direto e imediato numa decisão de uso de IA no negócio."
+    },
+    {
+      "field": "quick_finds[3]",
+      "title": "Niantic Spatial apresenta Vega, modelo que transforma fotos e sensores em mapa 3D",
+      "label": "T",
+      "decision": "Modelo de mapeamento 3D a partir de fotos e sensores é capacidade técnica, sem decisão acionável para quem usa IA no negócio."
+    },
+    {
+      "field": "radar[0]",
+      "title": "ByteDance reorganiza times de IA e aposta em modelos próprios",
+      "label": "C",
+      "decision": "Reorganização interna de times de IA da ByteDance é notícia de empresa, sem produto ou preço novo definido."
+    },
+    {
+      "field": "radar[1]",
+      "title": "China não deve escalar produção de memória para IA antes de 2028, diz consultoria",
+      "label": "C",
+      "decision": "Projeção de consultoria sobre oferta de memória HBM na China é contexto de mercado, sem decisão direta agora."
+    }
+  ]
+}

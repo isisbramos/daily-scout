@@ -1,0 +1,49 @@
+{
+  "edition": "264",
+  "labeled_at": "2026-12-12T18:26:10.097622-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Claude Duet: agente proativo de trabalho ganha app próprio e brief diário",
+      "label": "P",
+      "decision": "Quem usa IA no trabalho decide se adota o Claude Duet como agente proativo separado do chat, avaliando o custo e o acesso a e-mail/calendário."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Figma leva o agente ao canvas e abre o MCP para agentes externos",
+      "label": "P",
+      "decision": "Times de produto decidem se passam a prototipar via agente no canvas do Figma e se conectam agentes externos via MCP ao fluxo de design."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Google amplia SynthID Detector e lança API para verificar conteúdo gerado por IA",
+      "label": "P",
+      "decision": "Quem publica ou recebe imagens/vídeos gerados por IA decide adotar o SynthID Detector e a Verify AI API para checar origem de conteúdo."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Benchmark da Apple testa agentes com contexto pessoal ao longo do tempo",
+      "label": "T",
+      "decision": "Benchmark de pesquisa sobre agentes com contexto pessoal, sem decisão acionável direta para quem usa IA no negócio."
+    },
+    {
+      "field": "quick_finds[3]",
+      "title": "OpenAI abre primeira subsidiária na China, em Xangai, para cadeia de suprimentos e hardware",
+      "label": "C",
+      "decision": "Abertura de subsidiária da OpenAI na China é notícia de mercado, sem decisão direta para usuários de IA no trabalho."
+    },
+    {
+      "field": "radar[0]",
+      "title": "Nvidia vai alugar, em vez de vender, sistemas Vera Rubin a provedores de nuvem",
+      "label": "P",
+      "decision": "Líderes que compram capacidade de nuvem para IA precisam acompanhar se o aluguel de sistemas Vera Rubin muda o custo de capacidade oferecida a empresas."
+    },
+    {
+      "field": "radar[1]",
+      "title": "Relatos apontam plano de governo dos EUA e laboratórios de ponta contra modelos de pesos abertos",
+      "label": "C",
+      "decision": "Relato não confirmado sobre restrição a modelos abertos é contexto geopolítico, sem efeito direto confirmado numa decisão."
+    }
+  ]
+}

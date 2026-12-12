@@ -1,0 +1,55 @@
+{
+  "edition": "254",
+  "labeled_at": "2026-12-12T18:25:54.929057-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Hetzner lança API de inferência com preço por token e sem guardar histórico",
+      "label": "P",
+      "decision": "Quem usa APIs de LLM pode trocar de fornecedor ou adicionar a Hetzner como opção por preço por token e sem retenção de histórico, revisando custo e risco de dados."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Mistral lança modelo de embedding multimodal aberto de 1,2 bilhão de parâmetros",
+      "label": "P",
+      "decision": "Quem mantém busca interna ou categorização de catálogo pode avaliar o Clipstral como opção de embedding multimodal rodável na própria infraestrutura."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "China passa a exigir licença de exportação para robôs com pernas a partir de 29 de dezembro",
+      "label": "P",
+      "decision": "Quem compra ou importa robôs com pernas e componentes da China precisa rever fornecedores e prazos antes da exigência de licença em 29 de dezembro."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Google e Molecule.one usam IA para descobrir reação química comercialmente relevante",
+      "label": "C",
+      "decision": "Caso de descoberta científica com IA, sem decisão direta para quem usa IA no negócio."
+    },
+    {
+      "field": "quick_finds[3]",
+      "title": "Reino Unido atribui ao uso de IA ciberataque contra departamento de previdência",
+      "label": "P",
+      "decision": "Quem trata dados de benefícios, folha ou cadastro de cidadãos deve revisar detecção e resposta a ataques habilitados por IA."
+    },
+    {
+      "field": "quick_finds[4]",
+      "title": "GitHub Copilot code review usa vários agentes independentes para reduzir ruído",
+      "label": "C",
+      "decision": "Explicação de funcionamento de recurso já existente, sem mudança acionável."
+    },
+    {
+      "field": "radar[0]",
+      "title": "Fabricantes chineses de chips ópticos investem bilhões em data centers de IA",
+      "label": "C",
+      "decision": "Investimento e possível restrição comercial, sem decisão direta para quem usa IA no negócio."
+    },
+    {
+      "field": "radar[1]",
+      "title": "Pesquisadores propõem roteadores de computação que generalizam em vez de prompts ajustados",
+      "label": "T",
+      "decision": "Pesquisa sobre roteadores de computação, sem ferramenta disponível para testar."
+    }
+  ]
+}

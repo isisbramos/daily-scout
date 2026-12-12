@@ -1,0 +1,90 @@
+{
+  "edition": "259",
+  "audited_at": "2026-12-12T18:24:50.519820-03:00",
+  "editorial_alignment": {
+    "score": 3,
+    "rationale": "O main_find (Mistral Vibe) e dois quick_finds (MAI Transcribe, Datasette Agent) passam no AI Gate e são acionáveis. Porém o quick_find do YouTube é regulação de plataforma sobre conteúdo musical gerado por IA — tangencia AI mas o critério de 'afeta workflows de tech/AI' é fraco para a audiência do Daily Scout, e o item do Pebble ring foi corretamente descartado no reasoning mas o YouTube ficou. O FastFrames é pesquisa sem produto, o que é aceitável como quick_find mas não satisfaz 'acionável' plenamente.",
+    "issues": [
+      "YouTube payouts: regulação de plataforma de música, não de tech/AI workflow — passa no AI Gate por tangência, mas o critério 'afeta workflows de tech/AI' é frágil para a audiência.",
+      "FastFrames: pesquisa sem ferramenta disponível — satisfaz 'sinal de mercado' apenas como movimento de pesquisa da Apple, não como produto testável."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 4,
+    "rationale": "O tom é contido, sem hype, e preserva condicionais onde o original tinha ('propõem', 'vale acompanhar'). Não há informação inventada detectável nos textos. Pequeno deslize: o main_find afirma 'A Mistral é a empresa francesa de modelos de IA que ficou conhecida por liberar modelos com pesos abertos' — contextualização correta mas não estava no input, é conhecimento externo adicionado.",
+    "issues": [
+      "main_find.body adiciona contexto sobre a Mistral (empresa francesa, modelos abertos) que não constava no input — não é invenção factual, mas é informação não rastreada ao input."
+    ]
+  },
+  "diversity": {
+    "score": 4,
+    "rationale": "Fontes: HackerNews (2), TechCrunch (1), Simon Willison (1), Apple ML (1) — sem saturação. Audiência: desenvolvedores (2), PMs/fundadores (2), todos (1) — variada. Geografia: Mistral (França), Microsoft (EUA), YouTube (EUA), Datasette (Reino Unido), Apple (EUA) — três dos EUA, mas dentro do limite aceitável.",
+    "issues": []
+  },
+  "correspondent_intro_quality": {
+    "score": 3,
+    "rationale": "A intro dá um recorte ('ferramentas que saem do anúncio e chegam na mão' + 'plataforma dizendo o que não paga mais'), o que é específico desta edição e não recontа o main_find.title. Porém 'Separei 5 achados de 331 posts' é frase de volume que não acrescenta recorte e a segunda metade ('a primeira plataforma grande dizendo o que não paga mais') antecipa o quick_find do YouTube de forma quase idêntica ao título dele.",
+    "issues": [
+      "A frase 'a primeira plataforma grande dizendo o que não paga mais' antecipa o quick_find do YouTube quase literalmente, funcionando como anúncio de achado secundário em vez de recorte.",
+      "Frase de volume ('5 achados de 331 posts') ocupa espaço sem contribuir para o recorte."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 3,
+    "rationale": "O reasoning é detalhado e lista descartes coerentes, mas há contradições: (1) descarta 'The bitter lesson for agent memory' como 'ensaio de blog sem benchmark' — critério que não está nas regras (blog pessoal não é anti-signal por si); (2) descarta 'I gave Claude a $100 drone' como 'relato pessoal' — mas é exatamente o tipo de item acionável/testável que a régua pede; (3) o reasoning diz que o main_find atende 'TESTE DE DECISÃO com SIM' mas não explica por que Vibe e não MAI Transcribe (242 pts) ou Datasette Agent (ferramenta testável). A perspective_check não aparece explicitamente.",
+    "issues": [
+      "Descarte de 'The bitter lesson for agent memory' usa critério ('sem benchmark próprio') que não consta nas regras de seleção.",
+      "Descarte de 'I gave Claude a $100 drone' como 'relato pessoal' contradiz o critério de acionabilidade — é exatamente um caso de uso testável.",
+      "main_find_rationale não compara Vibe com os outros candidatos aprovados (MAI Transcribe, Datasette Agent) para justificar a escolha.",
+      "Ausência de perspective_check explícito no reasoning."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "I gave Claude a $100 drone and some instructions",
+      "source": "HackerNews",
+      "why_should_include": "Caso de uso concreto e testável de agente controlando hardware — acionável (leitor pode replicar) e afeta workflow de quem trabalha com automação. 206 pontos no HN.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "Afeta workflows"
+      ]
+    },
+    {
+      "title": "The bitter lesson for agent memory",
+      "source": "HackerNews",
+      "why_should_include": "347 pontos e 116 comentários — debate técnico sobre memória de agentes, tema central de AI. Acionável para quem projeta agentes e sinal de mercado (interesse da comunidade).",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
+      "field": "quick_finds",
+      "why_should_discard": "Regulação de plataforma sobre música gerada por IA — tangencia AI mas não afeta workflow de tech/AI da audiência do Daily Scout; é notícia de indústria musical.",
+      "violated_rule": "Critério 3 (afeta workflows de tech/AI) — satisfaz apenas 1 dos 3 critérios de forma robusta"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "STEP 1.5 / anti-signal de 'blog pessoal' está sendo aplicado de forma ampla demais, descartando posts de HN com tração e argumento técnico relevante (bitter lesson, drone).",
+      "evidence": "Reasoning descarta 'The bitter lesson for agent memory' por 'ensaio de blog sem benchmark' e 'I gave Claude a $100 drone' por 'relato pessoal' — nenhum desses é anti-signal listado.",
+      "suggested_fix": "Explicitar que blog pessoal só é anti-signal quando é thought-leadership sem novidade concreta; relato de uso testável conta como acionável."
+    },
+    {
+      "hypothesis": "A régua de 'sinal de mercado' está sendo esticada para regulação de plataforma fora do escopo AI (YouTube payouts), porque o AI Gate foi lido como 'tem IA no texto' em vez de 'conexão com workflow de tech/AI'.",
+      "evidence": "YouTube payouts entrou como quick_find apesar de ser notícia de indústria musical.",
+      "suggested_fix": "Reforçar no AI Gate que 'menção a IA' não basta — precisa afetar como pessoas trabalham com tech/AI."
+    },
+    {
+      "hypothesis": "O main_find_rationale não é obrigado a comparar candidatos aprovados, então a escolha de Vibe sobre MAI Transcribe/Datasette Agent fica sem justificativa explícita.",
+      "evidence": "Reasoning lista candidatos que passam mas não explica por que Vibe é o main_find.",
+      "suggested_fix": "Exigir no reasoning uma frase comparando o main_find escolhido com o segundo colocado."
+    }
+  ],
+  "overall_score": 3,
+  "top_issues_summary": "Edição competente no tom e na diversidade, mas com dois falsos negativos claros (bitter lesson e drone) descartados por critérios que não estão nas regras, e um falso positivo (YouTube payouts) que tangencia AI sem afetar workflow de tech. O reasoning é detalhado mas não justifica a escolha do main_find frente aos outros candidatos aprovados."
+}

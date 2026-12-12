@@ -1,0 +1,60 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\"idx\": 0, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Lançamento de produto concreto (API de inferência com preço por token e sem retenção) de uma empresa identificável, com fonte primária (página do produto).\"},\n    {\"idx\": 1, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Lançamento de modelo aberto concreto (embedding multimodal de 1,2B parâmetros) com fonte primária da Mistral.\"},\n    {\"idx\": 2, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento regulatório singular e datado (controles de exportação chineses para robôs com pernas a partir de 29/12) com fonte verificável.\"},\n    {\"idx\": 3, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Descoberta científica concreta (reação química comercialmente relevante via IA) atribuída a entidades específicas, com fonte TechCrunch.\"},\n    {\"idx\": 4, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Atribuição oficial e datada de ciberataque 'habilitado por IA' pelo governo britânico, evento singular com fonte verificável.\"},\n    {\"idx\": 5, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Explicação técnica concreta do funcionamento do Copilot code review (múltiplos agentes independentes), com fonte primária do GitHub.\"}\n  ],\n  \"missed\": [\n    {\"candidate\": \"C19\", \"why\": \"Evento singular e datado (IA ajudou a resolver o problema nº 1 da matemática) com fonte MIT Technology Review, mais forte e verificável que itens como o idx 5 (explicação de produto já existente).\"},\n    {\"candidate\": \"C36\", \"why\": \"Já coberto pelo idx 4 publicado; não é um candidato adicional mais forte.\"}\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento de produto concreto (API de inferência com preço por token e sem retenção) de uma empresa identificável, com fonte primária (página do produto)."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento de modelo aberto concreto (embedding multimodal de 1,2B parâmetros) com fonte primária da Mistral."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento regulatório singular e datado (controles de exportação chineses para robôs com pernas a partir de 29/12) com fonte verificável."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Descoberta científica concreta (reação química comercialmente relevante via IA) atribuída a entidades específicas, com fonte TechCrunch."
+    },
+    {
+      "idx": 4,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Atribuição oficial e datada de ciberataque 'habilitado por IA' pelo governo britânico, evento singular com fonte verificável."
+    },
+    {
+      "idx": 5,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Explicação técnica concreta do funcionamento do Copilot code review (múltiplos agentes independentes), com fonte primária do GitHub."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C19",
+      "title": "AI has helped crack the No. 1 problem in math. What now?",
+      "source": "MIT Technology Review",
+      "url": "https://www.technologyreview.com/2026/11/30/1150179/ai-has-helped-crack-the-no-1-problem-in-math-what-now/",
+      "why": "Evento singular e datado (IA ajudou a resolver o problema nº 1 da matemática) com fonte MIT Technology Review, mais forte e verificável que itens como o idx 5 (explicação de produto já existente)."
+    },
+    {
+      "candidate": "C36",
+      "title": "UK says cyberattack on pensions department was ‘AI-enabled’",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/11/30/uk-says-cyberattack-on-welfare-department-was-ai-enabled/",
+      "why": "Já coberto pelo idx 4 publicado; não é um candidato adicional mais forte."
+    }
+  ]
+}

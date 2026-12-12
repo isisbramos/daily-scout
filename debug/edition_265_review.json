@@ -1,0 +1,48 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\"verdicts\":[{\"idx\":0,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Lançamento de produto concreto (GPT-6.3 Astra) com números verificáveis de uso e velocidade, fonte primária OpenAI.\"},{\"idx\":1,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Pesquisa com achado concreto e datado sobre divergência de conclusões em auditorias de viés, fonte arXiv verificável.\"},{\"idx\":2,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Lançamento de produto singular e datado (Muse for Small Business na Austrália), fonte primária Meta.\"},{\"idx\":3,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Iniciativa concreta de co-design com policymakers da África do Sul, evento singular com fonte primária Google.\"}],\"missed\":[{\"candidate\":\"C34\",\"why\":\"Evento singular e datado (projeção de crescimento de 10x em embarques de chips Ascend pela Huawei) com fonte verificável e alto interesse para leitores de tech/AI.\"},{\"candidate\":\"C39\",\"why\":\"Rodada de funding com uso concreto de capital (resfriamento de data centers) e evento datado, mais forte que itens de menor substância.\"}]}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento de produto concreto (GPT-6.3 Astra) com números verificáveis de uso e velocidade, fonte primária OpenAI."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Pesquisa com achado concreto e datado sobre divergência de conclusões em auditorias de viés, fonte arXiv verificável."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento de produto singular e datado (Muse for Small Business na Austrália), fonte primária Meta."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Iniciativa concreta de co-design com policymakers da África do Sul, evento singular com fonte primária Google."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C34",
+      "title": "Huawei projects tenfold surge in Ascend AI chip shipments despite US export controls",
+      "source": "SCMP Tech",
+      "url": "https://www.scmp.com/tech/big-tech/article/3377825/huawei-projects-tenfold-surge-ascend-ai-chip-shipments-despite-us-export-controls",
+      "why": "Evento singular e datado (projeção de crescimento de 10x em embarques de chips Ascend pela Huawei) com fonte verificável e alto interesse para leitores de tech/AI."
+    },
+    {
+      "candidate": "C39",
+      "title": "SpaceX-inspired heat pump startup raises $320M to cool data centers",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",
+      "why": "Rodada de funding com uso concreto de capital (resfriamento de data centers) e evento datado, mais forte que itens de menor substância."
+    }
+  ]
+}

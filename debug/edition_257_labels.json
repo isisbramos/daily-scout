@@ -1,0 +1,55 @@
+{
+  "edition": "257",
+  "labeled_at": "2026-12-12T18:25:59.850312-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Alibaba abre Qwen4-35B-A3B com entrada multimodal e contexto de 1 milhão de tokens",
+      "label": "P",
+      "decision": "Quem avalia modelos abertos para rodar na própria infraestrutura decide se testa o Qwen4-35B-A3B como alternativa à API de fornecedores pagos."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Gemini API passa a aceitar mudança de instruções no meio da conversa",
+      "label": "P",
+      "decision": "Quem opera assistentes internos sobre a API do Gemini decide se redesenha o fluxo para trocar instruções no meio da conversa em vez de exigir novo chat."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Notion lança gravador de reuniões com transcrição",
+      "label": "P",
+      "decision": "Quem paga assinatura separada de transcrição de reuniões decide se migra para o Notetaker do Notion após checar plano e tratamento de gravações."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Figma leva o canvas ao vivo para dentro do ChatGPT e do Codex",
+      "label": "P",
+      "decision": "Times que alternam entre agente de código e Figma decidem se adotam o canvas ao vivo dentro do Codex no fluxo de design."
+    },
+    {
+      "field": "quick_finds[3]",
+      "title": "Benchmark mede quando um agente bancário deve passar a decisão para um humano",
+      "label": "T",
+      "decision": "Benchmark de pesquisa sobre quando agentes devem escalar para humano, sem decisão direta de ferramenta ou fornecedor."
+    },
+    {
+      "field": "quick_finds[4]",
+      "title": "DeepSeek publica política que pode reter pesos dos modelos mais capazes",
+      "label": "P",
+      "decision": "Quem depende de pesos abertos da DeepSeek na arquitetura decide se precisa de plano alternativo caso modelos de fronteira deixem de ser baixáveis."
+    },
+    {
+      "field": "radar[0]",
+      "title": "Mistral apresenta modelo que prevê trajetória de colisão de veículos",
+      "label": "C",
+      "decision": "Anúncio de modelo sem disponibilidade, preço ou acesso definidos; apenas acompanhar."
+    },
+    {
+      "field": "radar[1]",
+      "title": "Claude Managed Agents chega em preview público ao Amazon Bedrock",
+      "label": "P",
+      "decision": "Quem usa Claude em produção na AWS decide se adota os Managed Agents no Bedrock após confirmar preço, limites e retenção de dados."
+    }
+  ]
+}

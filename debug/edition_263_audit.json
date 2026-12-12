@@ -1,0 +1,95 @@
+{
+  "edition": "263",
+  "audited_at": "2026-12-12T18:25:26.691488-03:00",
+  "editorial_alignment": {
+    "score": 3,
+    "rationale": "O main_find (Claude Explore artifacts) passa no AI Gate e é acionável, mas o critério 'sinal de mercado' é fraco: é uma feature de produto sem movimento estratégico nomeado. O quick_find do Horizon HWM-0 é pesquisa com números concretos, mas o critério 'acionável' é duvidoso para o leitor médio. O quick_find do Google AI Ultra é o mais sólido dos três.",
+    "issues": [
+      "Horizon HWM-0: pesquisa de modelo de mundo sem ferramenta testável nem decisão de empresa — satisfaz 'sinal de mercado' apenas de forma tênue (é pesquisa, não movimento estratégico de player).",
+      "Claude Explore artifacts: feature de produto sem mudança de categoria ou política — 'sinal de mercado' não se aplica; depende só de 'acionável' e 'afeta workflows', o que é aceitável mas no limite.",
+      "QuickBooks no Claude: integração de produto, acionável apenas para quem já usa QuickBooks — audiência estreita."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 4,
+    "rationale": "O tom é contido, sem hype, e os títulos preservam o nível de certeza. Há um problema factual: o main_find cita 'Klaviyo' nas entities sem que o input mencione Klaviyo em lugar nenhum — informação inventada. O bullet do main_find também afirma detalhes ('instaladas como app no Mac ou no Windows', 'Make your own') que não estão no summary do input.",
+    "issues": [
+      "main_find.entities inclui 'Klaviyo' — não aparece no input nem no summary; entidade inventada.",
+      "main_find.bullets afirma 'instaladas como app no Mac ou no Windows' e o botão 'Make your own' — detalhes não presentes no input.",
+      "main_find.body afirma 'vem desligado por padrão no Enterprise e a página pública não está disponível na UE nem no Reino Unido' — não consta no summary do input."
+    ]
+  },
+  "diversity": {
+    "score": 4,
+    "rationale": "Fontes: Claude Blog aparece 2x (main_find + QuickBooks), o que está no limite aceitável. Audiência: há 'todos', 'executivos de negócio' e 'desenvolvedores' — boa variedade. Geografia: Horizon é China, SCMP é Ásia, os demais são EUA — distribuição razoável.",
+    "issues": [
+      "Claude Blog usado 2 vezes entre main_find e quick_finds — no limite, mas concentra a edição em um fornecedor."
+    ]
+  },
+  "correspondent_intro_quality": {
+    "score": 3,
+    "rationale": "A intro dá um recorte temático ('IA como camada de trabalho em equipe') que conecta os achados sem recontar o main_find.title. Porém, a segunda metade ('as salvaguardas que os fornecedores estão colocando no caminho') promete um item de regulação/salvaguarda que NÃO está no output — o OpenAI/Moonshot foi descartado no reasoning. A intro anuncia algo que o leitor não encontra.",
+    "issues": [
+      "A intro menciona 'salvaguardas que os fornecedores estão colocando no caminho', mas nenhum item do output cobre isso — o OpenAI/Moonshot foi descartado.",
+      "A frase 'o que entra no seu ERP' antecipa o QuickBooks, mas o main_find é sobre artefatos compartilhados — a ligação é frouxa."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 3,
+    "rationale": "O reasoning lista corretamente os descartes e justifica o main_find, mas há contradições: (1) descarta OpenAI/Moonshot como 'regulação/segurança' e depois inclui 'regulação/crítica: 1' na epistemic_distribution sem que nenhum item do output seja de regulação; (2) o reasoning diz que Horizon é 'pesquisa/dado' mas o quick_find o trata como produto; (3) a perspective_check não existe como campo — o reasoning termina com 'Epistemic: produto... OK', que é preenchimento.",
+    "issues": [
+      "epistemic_distribution declara 'regulação/crítica: 1', mas nenhum item do output é de regulação — o OpenAI/Moonshot foi descartado.",
+      "O reasoning classifica Horizon como 'pesquisa/dado', mas o quick_find o apresenta como lançamento de produto ('apresenta modelo de mundo').",
+      "Não há perspective_check real; o campo termina com uma lista de categorias sem observação crítica."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
+      "source": "OpenAI Blog",
+      "why_should_include": "É decisão de política de produto de um player de AI (OpenAI) com efeito em workflow de moderação e segurança — passa no AI Gate e em 'sinal de mercado' (shift de política) e 'afeta workflows'. O reasoning o descartou como 'regulação/segurança', mas a própria intro prometeu esse tipo de item.",
+      "missed_criteria": [
+        "AI Gate",
+        "Sinal de mercado",
+        "Afeta workflows"
+      ]
+    },
+    {
+      "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+      "source": "The GitHub Blog",
+      "why_should_include": "É lançamento de produto com mudança de estratégia (roteamento de modelos por turno) e resultado de ranking — acionável para quem usa agentes de código e sinal de mercado específico do GitHub. O reasoning o descartou por 'já saiu na ed.262', mas a memória não é critério de seleção e o item tem novidade concreta.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "Sinal de mercado"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "Horizon Robotics unveils HWM-0 world model trained largely on human video",
+      "field": "quick_finds",
+      "why_should_discard": "É pesquisa de modelo de mundo sem ferramenta testável nem decisão de empresa nomeada; 'acionável' é fraco e 'sinal de mercado' não se aplica a um paper/apresentação de pesquisa. Deveria estar no radar, não como quick find.",
+      "violated_rule": "Critérios de seleção — precisa de 2 de 3; só 'afeta workflows' de forma indireta"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "O STEP de seleção não exige que 'sinal de mercado' seja um movimento estratégico nomeado; features de produto e papers de pesquisa passam como se fossem sinal.",
+      "evidence": "Horizon HWM-0 entrou como quick_find apesar de ser pesquisa sem decisão de empresa; Claude Explore entrou como main_find sem mudança de categoria ou política.",
+      "suggested_fix": "Explicitar que 'sinal de mercado' exige evento singular de UMA empresa com mudança de categoria, política ou M&A — não feature de produto nem paper."
+    },
+    {
+      "hypothesis": "O prompt não instrui a AYA a não inventar entidades ou detalhes além do summary do input.",
+      "evidence": "main_find.entities inclui 'Klaviyo' e o body afirma detalhes (app Mac/Windows, 'Make your own', indisponibilidade na UE/UK) ausentes do input.",
+      "suggested_fix": "Adicionar regra: 'Não inclua entidades ou detalhes que não estejam no título ou summary do input; se o summary for insuficiente, marque claim_status como não confirmado.'"
+    },
+    {
+      "hypothesis": "O campo correspondent_intro não é validado contra os itens efetivamente selecionados; a AYA pode prometer temas que descartou.",
+      "evidence": "A intro menciona 'salvaguardas dos fornecedores', mas o OpenAI/Moonshot foi descartado e nenhum item cobre o tema.",
+      "suggested_fix": "Instruir: 'A intro deve referenciar apenas temas cobertos pelos itens do output; não antecipe itens descartados.'"
+    }
+  ],
+  "overall_score": 3,
+  "top_issues_summary": "A edição tem um main_find defensável, mas sofre de informação inventada (Klaviyo, detalhes de produto), intro que promete um tema não entregue (salvaguardas) e reasoning com contradição na distribuição epistêmica. O Horizon HWM-0 é um quick_find fraco (pesquisa, não produto) e o OpenAI/Moonshot foi um false negative relevante dado o recorte da intro."
+}

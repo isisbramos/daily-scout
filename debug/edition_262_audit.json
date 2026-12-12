@@ -1,0 +1,105 @@
+{
+  "edition": "262",
+  "audited_at": "2026-12-12T18:25:17.213807-03:00",
+  "editorial_alignment": {
+    "score": 2,
+    "rationale": "O main_find (Nano Banana 3) passa no AI Gate e é acionável, mas o reasoning declarou WAG como main_find e o output entregou Nano Banana — contradição direta. Além disso, o quick_find do PL 6155/2026 (taxação de big techs) não tem conexão com AI/ML nem automação inteligente; é regulação fiscal genérica, e a exceção de 'regulação governamental' no AI Gate exige que a regulação seja sobre AI, não sobre tributação de plataformas. O quick_find do Alibaba é válido (reestruturação com produto nomeado), Copilot Fusion e Niantic Vega também.",
+    "issues": [
+      "PL 6155/2026 (Câmara) não passa no AI Gate: é pacote fiscal/taxação de big techs, sem conexão com AI/ML ou decisão de empresa de AI. A exceção de 'regulação governamental' não se aplica porque a regulação não é sobre AI.",
+      "O reasoning declara main_find = WAG (Anthropic), mas o output entrega Nano Banana 3 como main_find. Incoerência entre decisão e entrega.",
+      "O reasoning lista WAG como 'produto/lançamento' no epistemic_distribution, mas WAG não aparece em nenhum campo do output — item selecionado no raciocínio e descartado na prática sem justificativa."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 3,
+    "rationale": "O tom é contido, sem hype explícito ('revolucionário', 'incrível' etc. ausentes). Porém há um problema de certeza: o título original do quick_find da Câmara é factual ('Câmara aprova urgência'), mas o corpo do signal diz 'O projeto trata de taxação de big techs, tema que no Brasil costuma vir junto de discussões sobre serviços digitais' — inferência não sustentada pelo texto-fonte, que fala apenas de pacote fiscal. Também há repetição literal: o primeiro bullet do main_find repete quase palavra por palavra o body.",
+    "issues": [
+      "Quick_find PL 6155: 'tema que no Brasil costuma vir junto de discussões sobre serviços digitais' é generalização inventada, não presente no resumo da Agência Brasil.",
+      "main_find.bullets[0] duplica o body quase integralmente ('O anúncio apareceu em três fontes ao mesmo tempo — blog do Google, blog do DeepMind e HackerNews, onde somou 1.085 pontos...'), gerando redundância em vez de bullets informativos.",
+      "main_find.body atribui 'três fontes' ao anúncio, mas o input mostra cross_source_count=1 para o item HN e itens separados do Google/DeepMind — a contagem 'três fontes' é uma inferência editorial não confirmada pelo campo cross_source_count."
+    ]
+  },
+  "diversity": {
+    "score": 4,
+    "rationale": "Fontes bem distribuídas: HN, GitHub Blog, SCMP, Agência Brasil, MIT TR — nenhuma repetida mais de uma vez entre main_find + quick_finds. Audiência variada (todos, desenvolvedores, executivos de negócio). Geografia: um item chinês (Alibaba), um brasileiro (PL 6155), dois globais/EUA — dentro do limite.",
+    "issues": []
+  },
+  "correspondent_intro_quality": {
+    "score": 2,
+    "rationale": "A intro é genérica ('as grandes empresas estão colocando IA cada vez mais perto do trabalho real') e poderia servir para quase qualquer edição. Pior: ela anuncia 'quatro achados que tocam essa mesma disputa por espaço', mas o main_find entregue (Nano Banana 3) não é sobre 'disputa por espaço' — é sobre edição de imagem na Busca. A intro não dá recorte específico desta edição e ainda cria expectativa que o conteúdo não cumpre.",
+    "issues": [
+      "Frase genérica: 'as grandes empresas estão colocando IA cada vez mais perto do trabalho real' — aplicável a qualquer edição de tech.",
+      "Promete 'quatro achados que tocam essa mesma disputa por espaço', mas os quatro itens (Nano Banana, Copilot Fusion, Alibaba, PL 6155, Vega) não compartilham uma disputa comum — a moldura é artificial.",
+      "Não nomeia nenhuma entidade nem decisão concreta que ligue os achados; o recorte do dia fica vago."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 2,
+    "rationale": "O reasoning é detalhado, mas contradiz o output em pontos centrais: declara WAG como main_find e entrega Nano Banana; lista WAG em epistemic_distribution sem que ele exista no output; e afirma que 'Notion Notetaker e Figma vídeo já saíram (ed.257/258)' — justificativa de memória que não é verificável no input e não aparece no output como swap. O main_swaps registra a troca de WAG por Nano Banana com motivo 'repetição de edição recente', mas WAG nunca foi publicado antes segundo o próprio reasoning — a justificativa é incoerente.",
+    "issues": [
+      "reasoning.main_find = WAG; output.main_find = Nano Banana 3. Contradição direta.",
+      "main_swaps.from = 'Anthropic apresenta padrão aberto...' com reason 'repetição de edição recente' — mas o reasoning não afirma que WAG já saiu antes; a justificativa do swap não se sustenta.",
+      "reasoning lista WAG em epistemic_distribution como produto/lançamento, mas WAG não está em main_find nem quick_finds.",
+      "reasoning afirma que Notion Notetaker e Figma vídeo 'já saíram (ed.257/258)' — checagem de memória não evidenciada no input, usada como justificativa de descarte."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "Workload Authorization Grant: an open standard for secure agent access",
+      "source": "Claude Blog",
+      "why_should_include": "Padrão aberto co-autorado pela Anthropic para autorização de agentes, com caso real (CVS Health) e beta no Claude Tag/Managed Agents — acionável para quem opera agentes e sinal de mercado específico (shift de política de identidade para agentes).",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "Sinal de mercado"
+      ]
+    },
+    {
+      "title": "Bringing QuickBooks Financial Platform into Claude",
+      "source": "Claude Blog",
+      "why_should_include": "Integração de produto nomeado (Intuit QuickBooks) no Claude — sinal de mercado específico de expansão de plataforma e acionável para quem usa Claude em fluxo financeiro.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "Sinal de mercado"
+      ]
+    },
+    {
+      "title": "Canva launches Cora, a new AI assistant, after layoffs and slowing growth",
+      "source": "TechCrunch",
+      "why_should_include": "Lançamento de produto de AI nomeado (Cora) por player relevante, com contexto de reestruturação — acionável para usuários de Canva e sinal de mercado específico.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "Sinal de mercado"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "Pacote fiscal: Câmara aprova urgência para PL que taxa big techs",
+      "field": "quick_finds",
+      "why_should_discard": "Regulação fiscal/tributação de big techs sem conexão com AI/ML, automação inteligente ou decisão de empresa de AI. A exceção de 'regulação governamental' do AI Gate exige que a regulação seja sobre AI.",
+      "violated_rule": "AI Gate — exceção de regulação governamental não se aplica a tributação genérica"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "A exceção do AI Gate ('regulação governamental') está sendo lida como 'qualquer regulação que afete big techs', sem exigir que o objeto da regulação seja AI/ML.",
+      "evidence": "PL 6155/2026 entrou como quick_find mesmo sendo pacote fiscal/taxação de plataformas, sem menção a AI no resumo.",
+      "suggested_fix": "Explicitar no AI Gate que a exceção de regulação só vale quando a regulação trata diretamente de AI/ML ou de empresas de AI."
+    },
+    {
+      "hypothesis": "O STEP de ranking/main_find não está sendo aplicado de forma consistente entre reasoning e output — o reasoning escolhe WAG, mas o output entrega Nano Banana, sugerindo que a etapa de seleção final não reconcilia com o raciocínio.",
+      "evidence": "reasoning.main_find = WAG; output.main_find = Nano Banana 3; main_swaps registra troca com motivo 'repetição de edição recente' não sustentado.",
+      "suggested_fix": "Adicionar verificação obrigatória de que o main_find do output é idêntico ao declarado no reasoning, ou que o swap tem justificativa factual verificável."
+    },
+    {
+      "hypothesis": "A regra de 'preservar nível de certeza' não cobre inferências contextuais adicionadas ao signal, permitindo que o modelo acrescente generalizações ('tema que costuma vir junto...') não presentes na fonte.",
+      "evidence": "Quick_find PL 6155 acrescenta 'tema que no Brasil costuma vir junto de discussões sobre serviços digitais', ausente do resumo da Agência Brasil.",
+      "suggested_fix": "Instruir explicitamente que o signal não pode adicionar contexto inferido além do que está no título/resumo da fonte."
+    }
+  ],
+  "overall_score": 2,
+  "top_issues_summary": "A edição tem um false positive claro (PL 6155/2026, sem conexão com AI) e uma contradição grave entre reasoning e output: o reasoning declara WAG como main_find, mas o output entrega Nano Banana 3, com swap justificado por 'repetição' não sustentada. A intro é genérica e promete uma moldura ('disputa por espaço') que os itens não cumprem. Diversidade e tom são os pontos menos problemáticos, mas a coerência geral está comprometida."
+}

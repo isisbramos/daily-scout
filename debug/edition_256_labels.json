@@ -1,0 +1,43 @@
+{
+  "edition": "256",
+  "labeled_at": "2026-12-12T18:25:58.019003-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Manifest, startup jurídica de IA, compra escritório de advocacia em Nova York",
+      "label": "C",
+      "decision": "Notícia de mercado sobre aquisição de startup, sem decisão direta para quem usa IA no trabalho."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Xiaomi abre modelo de robótica que edita cenas de treino em várias câmeras",
+      "label": "T",
+      "decision": "Modelo de robótica e método de treino, sem decisão acionável para quem usa IA no negócio."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "ByteDance abre agentes de IA do Doubao Work para empresas, com teste de 14 dias",
+      "label": "P",
+      "decision": "Quem avalia ferramentas de trabalho com agentes de IA pode testar o Doubao Work durante os 14 dias gratuitos e decidir adoção."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "OpenAI reverte corte do Cursor após novo acordo com a SpaceX",
+      "label": "P",
+      "decision": "Quem depende do Cursor precisa avaliar o risco de fornecedor e ter plano alternativo caso o acesso ao modelo seja cortado."
+    },
+    {
+      "field": "quick_finds[3]",
+      "title": "IDC prevê smartphones mais caros em 2027 com a demanda de IA por memória",
+      "label": "P",
+      "decision": "Quem planeja renovar frota de smartphones pode antecipar compras ou rever orçamento diante da alta de preços prevista para 2027."
+    },
+    {
+      "field": "radar[0]",
+      "title": "CXMT planeja investir US$ 135 milhões em design de chips de IA para dispositivos",
+      "label": "C",
+      "decision": "Anúncio de investimento em chips de IA de borda, sem decisão direta para quem usa IA no negócio."
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "edition": "256",
+  "audited_at": "2026-12-12T18:24:23.024728-03:00",
+  "editorial_alignment": {
+    "score": 3,
+    "rationale": "O main_find (Manifest) passa no AI Gate e satisfaz sinal de mercado + acionável. Os quick_finds de Xiaomi e ByteDance são sólidos. Porém o item do Cursor/OpenAI/SpaceX é frágil: o summary não menciona IA explicitamente e o 'acordo com SpaceX' é detalhe não verificado no input — o sinal de mercado é sobre dependência de fornecedor, não sobre movimento de IA. O item IDC é dado de mercado de hardware, sem evento singular de uma empresa de IA, beirando anti-signal de panorama.",
+    "issues": [
+      "Quick_find 'OpenAI reverte corte do Cursor após novo acordo com SpaceX': o input só diz 'OpenAI has decided not to ditch Cursor after all' — o 'acordo com SpaceX' não está no summary e a conexão com IA é indireta (Cursor usa modelos de terceiros).",
+      "Quick_find IDC/SCMP: é previsão de mercado de hardware (queda de 12,6% em embarques) sem evento singular de uma empresa de IA — se aproxima do anti-signal 'panorama/tendência de mercado sem evento singular'.",
+      "Main_find Manifest: o body afirma 'Série A de US$ 60 milhões em abril' e 'compra por cerca de US$ 5 milhões, majoritariamente em ações' — valores não presentes no input (summary só diz 'raised a Series A in April')."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 2,
+    "rationale": "O tom geral é contido, mas há informação inventada no main_find e em quick_finds: valores de aquisição, nomes de fundos (Menlo Ventures, Kleiner Perkins) e o 'acordo com SpaceX' não constam no input. Isso viola a regra de não inventar detalhes.",
+    "issues": [
+      "main_find.body: 'Série A de US$ 60 milhões', 'compra por cerca de US$ 5 milhões — majoritariamente em ações', 'oferta de oito dígitos de um fundo de private equity' — nenhum desses números está no summary do TechCrunch fornecido.",
+      "main_find.entities lista 'Menlo Ventures' e 'Kleiner Perkins' — não aparecem no input.",
+      "quick_find Cursor: 'acordo com a SpaceX' está no título do input, mas o body trata como fato consumado sem o 'reportedly' que o título original não traz — o summary só confirma que a OpenAI decidiu não cortar o Cursor.",
+      "quick_find Xiaomi: 'licença Apache 2.0' e '34 bilhões de parâmetros' — o summary menciona 34B, mas Apache 2.0 não está no input."
+    ]
+  },
+  "diversity": {
+    "score": 3,
+    "rationale": "Fontes: TechNode aparece 2x (Xiaomi, ByteDance) entre quick_finds — no limite. Geografia: 2 China (Xiaomi, ByteDance), 2 EUA (Manifest, Cursor), 1 Ásia (IDC) — aceitável. Audiência: main_find é 'executivos de negócio', mas os 4 quick_finds não têm primary_audience declarado, o que impede verificar diversidade real.",
+    "issues": [
+      "TechNode usado 2x em quick_finds (Xiaomi e ByteDance) — no limite do cap de 2 por source.",
+      "Quick_finds não declaram primary_audience, impossibilitando checar se todos são 'developers'.",
+      "Categoria regulação/crítica vazia — a Aya reconhece, mas o PL das Big Techs (Agência Brasil) poderia ter sido avaliado com mais cuidado: é regulação de plataformas digitais, tangencial a IA, mas o critério de exceção por 'regulação governamental' poderia se aplicar."
+    ]
+  },
+  "correspondent_intro_quality": {
+    "score": 2,
+    "rationale": "A intro recontа o main_find ('escritório que compra escritório') e antecipa os quick_finds ('agente com crachá e chefe', 'modelo aberto que treina robô'). Funciona como sumário dos achados, não como recorte editorial do dia. Além disso, '313 posts' não é verificável a partir do input (que tem ~40 itens).",
+    "issues": [
+      "Reconta o main_find: 'escritório que compra escritório' é paráfrase direta do título do Manifest.",
+      "Antecipa quick_finds: 'agente com crachá e chefe' (ByteDance) e 'modelo aberto que treina robô' (Xiaomi) — a intro vira índice, não recorte.",
+      "Número '313 posts' não é sustentado pelo input fornecido (~40 itens) — possível inconsistência com total_analyzed."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 3,
+    "rationale": "O reasoning é detalhado e lista descartes coerentes, mas há contradições: diz que o item NSA/post-quantum é 'tangencial a AI' e descarta, mas o mesmo critério aplicaria ao Cursor/SpaceX (que passa). Também afirma que o PL das Big Techs é 'tangencial a AI' sem considerar a exceção de regulação governamental. O main_find_rationale não explica por que Manifest venceu Xiaomi (que tem resultado concreto 11,1%→82,2%).",
+    "issues": [
+      "Reasoning descarta NSA/post-quantum como 'tangencial a AI', mas aceita Cursor/SpaceX cuja conexão com IA é igualmente indireta — critério inconsistente.",
+      "Reasoning diz que PL das Big Techs é 'tangencial a AI (mercados digitais, sem menção a IA no summary)' — ignora a exceção de 'regulação governamental' do AI Gate.",
+      "Não há main_find_rationale explícito comparando Manifest vs. Xiaomi (que tem número concreto e é acionável para devs).",
+      "Reasoning menciona '313 posts' e '5 achados de 313 posts' — o input tem ~40 itens; número não rastreável."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "What to Make of the NSA Advisory",
+      "source": "HackerNews",
+      "why_should_include": "Advisory de segurança com implicação direta em criptografia pós-quântica e sistemas de IA — o item citado por Matthew Prince (Cloudflare) conecta explicitamente 'post-quantum (maybe more appropriately called post-AI) standards'. É regulação/governo com impacto em workflows de segurança.",
+      "missed_criteria": [
+        "AI Gate (exceção regulação governamental)",
+        "Sinal de mercado",
+        "Afeta workflows"
+      ]
+    },
+    {
+      "title": "Anthropic and OpenAI should release their secret internal models",
+      "source": "HackerNews",
+      "why_should_include": "Ensaio de Dwarkesh com 696 pontos e 447 comentários sobre a lacuna entre modelos internos e externos de Anthropic/OpenAI — é sinal de mercado específico sobre política de release das duas empresas líderes, com debate acionável sobre transparência.",
+      "missed_criteria": [
+        "AI Gate",
+        "Sinal de mercado",
+        "Afeta workflows"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "IDC prevê smartphones mais caros em 2027 com a demanda de IA por memória",
+      "field": "quick_finds",
+      "why_should_discard": "É previsão de mercado de hardware (embarques de smartphones) sem evento singular de uma empresa de IA — se enquadra no anti-signal 'panorama/tendência de mercado sem evento singular de UMA empresa'.",
+      "violated_rule": "Anti-signal: panorama de mercado sem evento singular de empresa de IA"
+    },
+    {
+      "title": "OpenAI reverte corte do Cursor após novo acordo com a SpaceX",
+      "field": "quick_finds",
+      "why_should_discard": "O summary não confirma o 'acordo com SpaceX' nem detalha a conexão com IA; o sinal de mercado é sobre dependência de fornecedor de software, não sobre movimento estratégico de IA. Passa no AI Gate apenas por tangência.",
+      "violated_rule": "Critério 2 (sinal de mercado) — evento não é movimento estratégico específico de player de IA"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "STEP de seleção não exige que o body seja estritamente derivado do input — a Aya preencheu valores (US$ 60M, US$ 5M, Menlo, Kleiner) que não estão no summary.",
+      "evidence": "main_find.body e entities contêm números e nomes ausentes do input do TechCrunch.",
+      "suggested_fix": "Adicionar regra explícita: 'todo número, valor ou entidade no body deve aparecer no título ou summary do input; caso contrário, omitir'."
+    },
+    {
+      "hypothesis": "A exceção de 'regulação governamental' no AI Gate não é aplicada de forma consistente — a Aya descartou NSA advisory e PL das Big Techs como 'tangenciais' sem considerar a exceção.",
+      "evidence": "Reasoning descarta ambos como 'tangencial a AI', mas aceita Cursor/SpaceX com conexão igualmente indireta.",
+      "suggested_fix": "Reforçar no prompt: 'se o item é regulação/governo com impacto em tecnologia, aplicar a exceção de magnitude excepcional antes de descartar por tangência'."
+    },
+    {
+      "hypothesis": "A correspondent_intro não tem instrução clara de NÃO antecipar quick_finds — a Aya usou a intro como índice dos achados.",
+      "evidence": "Intro menciona 'agente com crachá e chefe' e 'modelo aberto que treina robô', que são os quick_finds ByteDance e Xiaomi.",
+      "suggested_fix": "Adicionar ao prompt: 'a intro deve dar o recorte/ângulo do dia, não listar ou parafrasear os achados individuais'."
+    }
+  ],
+  "overall_score": 2,
+  "top_issues_summary": "A edição tem um main_find forte (Manifest) e dois quick_finds sólidos (Xiaomi, ByteDance), mas contém informação inventada no body (valores de aquisição, fundos) e aceita itens frágeis (Cursor/SpaceX, IDC) que beiram anti-signal. A intro funciona como índice em vez de recorte, e o reasoning é inconsistente ao descartar NSA/PL das Big Techs como tangenciais enquanto aceita Cursor com conexão igualmente indireta."
+}

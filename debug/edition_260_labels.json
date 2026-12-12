@@ -1,0 +1,43 @@
+{
+  "edition": "260",
+  "labeled_at": "2026-12-12T18:26:03.964755-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Guia cataloga os vícios visuais de interfaces geradas por LLM",
+      "label": "C",
+      "decision": ""
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Benchmark simula um dia de trabalho em 56 empresas para testar agentes",
+      "label": "T",
+      "decision": ""
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Startup de vibe-coding Anything fecha o construtor de apps e indica Replit",
+      "label": "P",
+      "decision": "Quem usa ou avalia ferramentas de vibe-coding precisa rever a dependência do fornecedor e planejar migração, já que a Anything encerra o construtor e redireciona clientes à Replit."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "DeepSeek publica framework de risco e sinaliza restringir download de modelos",
+      "label": "P",
+      "decision": "Quem depende de modelos abertos da DeepSeek precisa revisar o risco de o download público ser restringido por avaliação de risco do fornecedor."
+    },
+    {
+      "field": "quick_finds[3]",
+      "title": "XPeng abre serviço de robotaxi YOYO ao público neste mês",
+      "label": "C",
+      "decision": ""
+    },
+    {
+      "field": "radar[0]",
+      "title": "Tencent publica pesquisa sobre modelos abertos como assistentes de matemática",
+      "label": "T",
+      "decision": ""
+    }
+  ]
+}

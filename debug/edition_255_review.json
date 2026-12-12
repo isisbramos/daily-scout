@@ -1,0 +1,60 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\"idx\": 0, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Lançamento de modelo de pesos abertos da Amazon é evento singular e verificável, com ângulo concreto de produto.\"},\n    {\"idx\": 1, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Chegada do ty 1.0 à versão estável é evento datado e concreto de ferramenta, relevante para devs.\"},\n    {\"idx\": 2, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Lançamento do Voxtral Transcribe 3 com diarização multilíngue é novidade de produto concreta.\"},\n    {\"idx\": 3, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Lançamento do Seed Audio 1.5 com referência de vídeo e faixas separadas é evento de produto singular.\"},\n    {\"idx\": 4, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Abertura de vagas para times de agentes na DeepSeek é evento datado e concreto de estratégia.\"},\n    {\"idx\": 5, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Pesquisa com medição concreta sobre cache de 4 bits em Hopper é achado técnico verificável.\"}\n  ],\n  \"missed\": [\n    {\"candidate\": \"C16\", \"why\": \"Controles de exportação da China sobre robôs são evento regulatório singular e datado, com impacto real em tech.\"},\n    {\"candidate\": \"C14\", \"why\": \"Expansão da parceria OpenAI-AWS no re:Invent é evento corporativo concreto e verificável, mais forte que itens de recrutamento.\"}\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento de modelo de pesos abertos da Amazon é evento singular e verificável, com ângulo concreto de produto."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Chegada do ty 1.0 à versão estável é evento datado e concreto de ferramenta, relevante para devs."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento do Voxtral Transcribe 3 com diarização multilíngue é novidade de produto concreta."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento do Seed Audio 1.5 com referência de vídeo e faixas separadas é evento de produto singular."
+    },
+    {
+      "idx": 4,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Abertura de vagas para times de agentes na DeepSeek é evento datado e concreto de estratégia."
+    },
+    {
+      "idx": 5,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Pesquisa com medição concreta sobre cache de 4 bits em Hopper é achado técnico verificável."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C16",
+      "title": "China introduces export controls on certain robots and related technology",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/12/01/china-introduces-export-controls-on-certain-robots-and-related-technology/",
+      "why": "Controles de exportação da China sobre robôs são evento regulatório singular e datado, com impacto real em tech."
+    },
+    {
+      "candidate": "C14",
+      "title": "OpenAI and AWS expand partnership at re:Invent",
+      "source": "OpenAI Blog",
+      "url": "https://openai.com/index/openai-aws-reinvent-2026",
+      "why": "Expansão da parceria OpenAI-AWS no re:Invent é evento corporativo concreto e verificável, mais forte que itens de recrutamento."
+    }
+  ]
+}

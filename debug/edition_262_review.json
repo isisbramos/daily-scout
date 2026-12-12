@@ -1,0 +1,54 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\"idx\": 0, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Anúncio de produto singular e datado (Nano Banana 3 na Busca do Google), corroborado por três fontes primárias, com ângulo claro de AI.\"},\n    {\"idx\": 1, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento de produto concreto (roteador Copilot Fusion) com alegação de desempenho/custo verificável, não é só funding ou panorama.\"},\n    {\"idx\": 2, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Reestruturação empresarial singular e datada da Alibaba com produto/estratégia de IA concreta, não é roundup.\"},\n    {\"idx\": 3, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento legislativo datado e singular (aprovação de urgência do PL 6155/2026) com ângulo tech relevante (taxação de big techs).\"},\n    {\"idx\": 4, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Apresentação de modelo concreto (Vega, da Niantic Spatial) com evento singular e fonte verificável, ângulo real de AI.\"}\n  ],\n  \"missed\": [\n    {\"candidate\": \"C12\", \"why\": \"Anúncio oficial do Google sobre Nano Banana 3 na Busca é fonte primária do main_find e poderia reforçar a verificação.\"},\n    {\"candidate\": \"C31\", \"why\": \"Rodada de captação de centenas de milhões de yuans para chips neuromórficos e BCI é evento singular e datado com uso concreto de capital, mais forte que itens de menor impacto.\"}\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Anúncio de produto singular e datado (Nano Banana 3 na Busca do Google), corroborado por três fontes primárias, com ângulo claro de AI."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento de produto concreto (roteador Copilot Fusion) com alegação de desempenho/custo verificável, não é só funding ou panorama."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Reestruturação empresarial singular e datada da Alibaba com produto/estratégia de IA concreta, não é roundup."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento legislativo datado e singular (aprovação de urgência do PL 6155/2026) com ângulo tech relevante (taxação de big techs)."
+    },
+    {
+      "idx": 4,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Apresentação de modelo concreto (Vega, da Niantic Spatial) com evento singular e fonte verificável, ângulo real de AI."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C12",
+      "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+      "why": "Anúncio oficial do Google sobre Nano Banana 3 na Busca é fonte primária do main_find e poderia reforçar a verificação."
+    },
+    {
+      "candidate": "C31",
+      "title": "SynSense raises hundreds of millions of yuan for neuromorphic chips and brain-computer interfaces",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/12/09/synsense-raises-hundreds-of-millions-of-yuan-for-neuromorphic-chips-and-brain-computer-interfaces/",
+      "why": "Rodada de captação de centenas de milhões de yuans para chips neuromórficos e BCI é evento singular e datado com uso concreto de capital, mais forte que itens de menor impacto."
+    }
+  ]
+}

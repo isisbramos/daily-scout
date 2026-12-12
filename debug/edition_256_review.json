@@ -1,0 +1,54 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\"verdicts\":[{\"idx\":0,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Evento singular e datado (aquisição de escritório de advocacia pela Manifest) com uso concreto de capital e estratégia, não é só funding.\"},{\"idx\":1,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Lançamento de modelo aberto de robótica com pesos, código e licença, evento concreto e relevante de AI.\"},{\"idx\":2,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Abertura de agentes de IA do Doubao Work para empresas é produto/estratégia concreta e datada.\"},{\"idx\":3,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Episódio singular (reversão do corte do Cursor após acordo) com ângulo de risco de fornecedor em AI.\"},{\"idx\":4,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Previsão da IDC com números concretos sobre impacto da demanda de IA em memória e preços, evento datado de uma entidade.\"}],\"missed\":[{\"candidate\":\"C22\",\"why\":\"Notícia concreta sobre a CXMT apostando em design doméstico de chips de IA sob restrições dos EUA, evento singular e relevante de tech/AI.\"},{\"candidate\":\"C15\",\"why\":\"Parecer do PL das big techs limitando fiscalização é regulação concreta e datada, relevante para o leitor brasileiro.\"}]}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado (aquisição de escritório de advocacia pela Manifest) com uso concreto de capital e estratégia, não é só funding."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento de modelo aberto de robótica com pesos, código e licença, evento concreto e relevante de AI."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Abertura de agentes de IA do Doubao Work para empresas é produto/estratégia concreta e datada."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Episódio singular (reversão do corte do Cursor após acordo) com ângulo de risco de fornecedor em AI."
+    },
+    {
+      "idx": 4,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Previsão da IDC com números concretos sobre impacto da demanda de IA em memória e preços, evento datado de uma entidade."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C22",
+      "title": "China’s memory giant CXMT bets on domestic AI chip design as US tightens curbs",
+      "source": "SCMP Tech",
+      "url": "https://www.scmp.com/tech/tech-war/article/3376671/chinas-memory-giant-cxmt-bets-domestic-ai-chip-design-us-tightens-curbs",
+      "why": "Notícia concreta sobre a CXMT apostando em design doméstico de chips de IA sob restrições dos EUA, evento singular e relevante de tech/AI."
+    },
+    {
+      "candidate": "C15",
+      "title": "Novo parecer do PL das big techs limita alcance de fiscalização",
+      "source": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/novo-parecer-do-pl-das-big-techs-limita-alcance-de-fiscalizacao",
+      "why": "Parecer do PL das big techs limitando fiscalização é regulação concreta e datada, relevante para o leitor brasileiro."
+    }
+  ]
+}

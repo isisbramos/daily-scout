@@ -1,0 +1,54 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\"verdicts\":[{\"idx\":0,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Evento singular e datado de uma empresa (Alibaba lança HappyWan), com novidade concreta de produto e fonte verificável.\"},{\"idx\":1,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Lançamento concreto de modelos abertos (Transcribe 2 e nano, Apache 2.0) com detalhe de uso, não é funding nem opinião.\"},{\"idx\":2,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Pesquisa com método e artefato concreto (app Android on-device) em fonte primária arXiv, relevante para tech/AI.\"},{\"idx\":3,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Alegação atribuída à própria DeepSeek e reportada pelo TechCrunch, com evento e fonte nomeada, não é post anônimo.\"},{\"idx\":4,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Anúncio de recurso concreto de produto (Scam Alert no WhatsApp) pela Meta, evento singular e datado.\"}],\"missed\":[{\"candidate\":\"C8\",\"why\":\"Parceria concreta entre Instinct e DoorDash para entregas com agentes, evento singular e datado com fonte verificável, mais forte que o item de menor peso publicado (idx 4).\"},{\"candidate\":\"C36\",\"why\":\"Vazamento de dados do DoorDash afetando 273M usuários é evento singular, datado e de alto impacto, com fonte verificável, superando o item de menor peso publicado.\"}]}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado de uma empresa (Alibaba lança HappyWan), com novidade concreta de produto e fonte verificável."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento concreto de modelos abertos (Transcribe 2 e nano, Apache 2.0) com detalhe de uso, não é funding nem opinião."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Pesquisa com método e artefato concreto (app Android on-device) em fonte primária arXiv, relevante para tech/AI."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Alegação atribuída à própria DeepSeek e reportada pelo TechCrunch, com evento e fonte nomeada, não é post anônimo."
+    },
+    {
+      "idx": 4,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Anúncio de recurso concreto de produto (Scam Alert no WhatsApp) pela Meta, evento singular e datado."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C8",
+      "title": "Instinct and DoorDash team up for agent-led deliveries",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/",
+      "why": "Parceria concreta entre Instinct e DoorDash para entregas com agentes, evento singular e datado com fonte verificável, mais forte que o item de menor peso publicado (idx 4)."
+    },
+    {
+      "candidate": "C36",
+      "title": "DoorDash data breach leaks over 273M users’ addresses",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/07/doordash-data-breach-leaks-over-273m-users-addresses/",
+      "why": "Vazamento de dados do DoorDash afetando 273M usuários é evento singular, datado e de alto impacto, com fonte verificável, superando o item de menor peso publicado."
+    }
+  ]
+}

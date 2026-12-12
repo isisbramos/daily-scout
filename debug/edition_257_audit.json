@@ -1,0 +1,93 @@
+{
+  "edition": "257",
+  "audited_at": "2026-12-12T18:24:32.794498-03:00",
+  "editorial_alignment": {
+    "score": 3,
+    "rationale": "O main_find (Qwen4) passa no AI Gate e é acionável, mas o critério 'sinal de mercado' é fraco: é lançamento de modelo aberto, tema já coberto nas edições 254 e 255, sem movimento estratégico singular novo. O quick_find do Notion Notetaker é o mais frágil: release de feature de transcrição sem detalhe de diferenciação, e o texto admite que não se sabe o plano/preço — sinal de que o item não sustenta 'acionável' nem 'sinal de mercado' com a informação disponível.",
+    "issues": [
+      "Notion Notetaker: release de feature sem informação de disponibilidade, preço ou diferenciação; o próprio signal pede para 'checar em que plano está incluído', o que indica que o leitor não pode agir com o que foi publicado.",
+      "Qwen4 como main_find: é o terceiro item de 'modelos abertos' em três edições consecutivas (254, 255, 257), o que enfraquece o critério de sinal de mercado — não há evento estratégico singular novo, apenas mais um lançamento da mesma família.",
+      "Figma no Codex: release de integração de produto, mas o signal não informa se está em GA ou preview, nem limites — acionabilidade parcial."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 4,
+    "rationale": "O tom é contido e factual na maior parte. Há um deslize de certeza no main_find: o título original do TechNode diz 'opens' (abre), mas o corpo afirma 'publicada com pesos abertos' como fato consumado, o que é consistente com o título — não é inflação. O problema está na frase 'o número do anúncio nem sempre é o que se obtém na prática', que introduz uma ressalva genérica não ancorada em fonte.",
+    "issues": [
+      "main_find.bullet 3: 'o número do anúncio nem sempre é o que se obtém na prática' é uma ressalva editorial sem fonte — não estava no material de origem e soa como opinião insertada.",
+      "main_find.body: '733 pontos no HackerNews' é tratado como validação de qualidade, quando é apenas tração de plataforma; o texto não problematiza isso."
+    ]
+  },
+  "diversity": {
+    "score": 4,
+    "rationale": "Fontes bem distribuídas: HackerNews, Google AI Blog, Notion, Figma, arXiv, TechNode — nenhuma repetida mais de uma vez entre main_find e quick_finds. Audiência tem 'desenvolvedores' (3), 'product managers e fundadores' (2) e 'executivos de negócio' (1), o que é razoável. Geografia: China aparece em Qwen4 e DeepSeek (2 itens), no limite aceitável.",
+    "issues": [
+      "Dois itens da China (Qwen4 e DeepSeek) entre seis — no limite, mas não viola a regra de 'mais de 2'."
+    ]
+  },
+  "correspondent_intro_quality": {
+    "score": 2,
+    "rationale": "A intro tenta dar recorte ('quem decide o que um modelo pode fazer, quem audita o que um agente fez'), mas escorrega ao anunciar o achado: 'um deles é um modelo que você pode baixar agora' recontа o main_find (Qwen4, pesos abertos) antes do título. Além disso, 'Separei 5 achados de 346 posts' é frase de volume que não conta a favor nem contra, mas a construção 'e um deles é...' transforma a intro em teaser do main_find, não em recorte editorial.",
+    "issues": [
+      "A frase 'um deles é um modelo que você pode baixar agora' antecipa e recontа o main_find (Qwen4 com pesos abertos), violando a regra de não anunciar o achado na intro.",
+      "O recorte 'quem decide, quem audita, quanto dá pra colocar em produção' é genérico o suficiente para servir a várias edições sobre agentes e modelos abertos — não é específico desta edição."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 3,
+    "rationale": "O reasoning lista corretamente os descartes e justifica a escolha do main_find por acionabilidade, mas há contradição: afirma que 'Qwen4 é tema saturado (ed.254, ed.255)' e ainda assim o mantém como main_find sem explicar por que a saturação não pesa. Também diz que 'no máximo 2 de desenvolvedores' e a contagem real é 3 (Qwen4, Gemini API, BankGateBench). O campo 'perspective_check' citado nas instruções não existe no reasoning — a auditoria de perspectiva é substituída por uma frase sobre diversidade que não se sustenta.",
+    "issues": [
+      "Contradição: o reasoning reconhece que Qwen4 é tema saturado (ed.254, ed.255) mas o mantém como main_find sem justificar por que a saturação não é desqualificante.",
+      "Contagem de audiência errada: o reasoning diz 'no máximo 2 de desenvolvedores', mas Qwen4, Gemini API e BankGateBench somam 3.",
+      "O reasoning cita 'Intuit NightFalcon (87% dos achados confirmados)' como candidato forte, mas o item não aparece no output nem é explicado o descarte — inconsistência entre raciocínio e seleção."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "Nvidia CEO Jensen Huang’s credibility takes a beating in the Senate",
+      "source": "TechCrunch",
+      "why_should_include": "Evento singular de regulação/governança de AI: CEO da Nvidia depõe ao Senado sobre smuggling de chips de AI para a China, com consequências regulatórias concretas para o setor. Passa no AI Gate (decisão de empresa de AI) e tem sinal de mercado forte (shift de política dos EUA sobre exportação de chips).",
+      "missed_criteria": [
+        "AI Gate",
+        "Sinal de mercado"
+      ]
+    },
+    {
+      "title": "MiniMax launches M4 flagship model with million-token context and domestic chip support",
+      "source": "TechNode",
+      "why_should_include": "Lançamento de modelo flagship com 2,74T parâmetros, contexto de 1M e suporte a chips domésticos chineses — o 'suporte a chips domésticos' é sinal de mercado específico (shift de infraestrutura), não apenas mais um modelo. Acionável para quem avalia alternativas de API.",
+      "missed_criteria": [
+        "AI Gate",
+        "Sinal de mercado",
+        "Acionável"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "Notion lança gravador de reuniões com transcrição",
+      "field": "quick_finds",
+      "why_should_discard": "Release de feature sem informação de disponibilidade, preço ou diferenciação; o próprio signal admite que o leitor precisa 'checar em que plano está incluído' — não é acionável com o que foi publicado e não revela movimento estratégico específico.",
+      "violated_rule": "Critérios de seleção — não satisfaz 2 de 3 (acionável e sinal de mercado ausentes)"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "A regra de anti-signal para 'funding round' e 'resultado financeiro' não cobre explicitamente 'lançamento de modelo aberto recorrente' — o prompt não instrui a tratar saturação de tema como anti-signal.",
+      "evidence": "Qwen4 foi mantido como main_find apesar de o próprio reasoning reconhecer saturação (ed.254, ed.255).",
+      "suggested_fix": "Adicionar anti-signal: 'lançamento de modelo aberto da mesma família já coberto nas últimas 3 edições, sem mudança de categoria ou política'."
+    },
+    {
+      "hypothesis": "O critério de 'acionável' não exige que a informação publicada permita ação imediata — releases sem preço/disponibilidade passam como acionáveis.",
+      "evidence": "Notion Notetaker entrou como quick_find mesmo com o signal pedindo para 'checar em que plano está incluído'.",
+      "suggested_fix": "Exigir que 'acionável' signifique: o leitor consegue agir hoje com a informação publicada (link, preço, disponibilidade ou passo concreto)."
+    },
+    {
+      "hypothesis": "A instrução da correspondent_intro não proíbe explicitamente teaser do main_find ('um deles é...'), permitindo que a intro anuncie o achado.",
+      "evidence": "Intro diz 'um deles é um modelo que você pode baixar agora', recontando o Qwen4 antes do título.",
+      "suggested_fix": "Adicionar à regra da intro: 'não usar construções de teaser (um deles é..., o destaque de hoje é...) que antecipem o main_find'."
+    }
+  ],
+  "overall_score": 3,
+  "top_issues_summary": "A edição tem boa diversidade de fontes e tom contido, mas falha em dois pontos: o main_find (Qwen4) é tema saturado mantido sem justificativa convincente, e a intro recontа o achado em vez de dar recorte. Há ainda um false positive claro (Notion Notetaker) e dois false negatives relevantes (depoimento de Jensen Huang ao Senado e MiniMax M4 com chips domésticos)."
+}

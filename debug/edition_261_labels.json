@@ -1,0 +1,43 @@
+{
+  "edition": "261",
+  "labeled_at": "2026-12-12T18:26:05.468681-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Alibaba lança HappyWan, que gera vídeo de 45 segundos em uma tomada",
+      "label": "P",
+      "decision": "Quem produz vídeo com IA para marketing ou conteúdo decide se migra do Wan 3.0 para o HappyWan para reduzir cortes e inconsistência de personagem em peças de até 45 segundos."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Cohere lança Transcribe 2 em versão completa e nano sob licença Apache 2.0",
+      "label": "P",
+      "decision": "Quem precisa de transcrição de áudio decide se adota o Transcribe 2 auto-hospedado (Apache 2.0) em vez de API de terceiros, pesando custo e privacidade contra os 4,32 GB do modelo completo."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Pesquisa propõe triagem de currículos com IA rodando só no celular",
+      "label": "T",
+      "decision": "Método de pesquisa sobre inferência local em Android, sem decisão acionável imediata para quem usa IA no negócio."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "DeepSeek diz ter treinado modelo com tecnologia de acordo secreto entre Nvidia e Pequim",
+      "label": "C",
+      "decision": "Notícia sobre acesso a hardware e regras de exportação, sem decisão direta de ferramenta ou compliance para o profissional."
+    },
+    {
+      "field": "quick_finds[3]",
+      "title": "WhatsApp ganha alerta de golpe em mensagens suspeitas",
+      "label": "C",
+      "decision": "Recurso voltado ao usuário final do WhatsApp, sem decisão de ferramenta a tomar agora."
+    },
+    {
+      "field": "radar[0]",
+      "title": "Instinct e DoorDash fecham parceria para agente fazer pedidos de entrega",
+      "label": "C",
+      "decision": "Parceria genérica em estágio inicial, sem decisão acionável para quem usa IA no trabalho."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\"verdicts\":[{\"idx\":0,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Guia concreto e verificável sobre vícios visuais de UIs geradas por LLM, com tração no HackerNews e corroboração de Simon Willison, adequado como main_find.\"},{\"idx\":1,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Pesquisa concreta com benchmark de agentes em ambientes empresariais simulados, tipo desejado e com fonte primária (HuggingFace Papers).\"},{\"idx\":2,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Evento singular e datado (encerramento do construtor de apps da Anything e migração para Replit), com fonte TechCrunch verificável.\"},{\"idx\":3,\"verdict\":\"FAIL\",\"rule\":\"other\",\"why\":\"A URL publicada aponta para a matéria do SCMP sobre cibersegurança de IA (C2), não para o conteúdo sobre DeepSeek, indicando divergência entre título/resumo e fonte citada.\"},{\"idx\":4,\"verdict\":\"PASS\",\"rule\":\"none\",\"why\":\"Anúncio singular e datado de abertura do robotaxi YOYO ao público pela XPeng, com fonte TechNode verificável.\"}],\"missed\":[{\"candidate\":\"C36\",\"why\":\"Evento singular e datado (primeiros padrões de foguetes reutilizáveis da China), fonte verificável e ângulo tech relevante, mais forte que o item idx 3 com fonte inconsistente.\"},{\"candidate\":\"C28\",\"why\":\"Investimento estratégico datado da Mutua na Didi Autonomous Driving para expansão europeia, com entidade e uso de capital concretos, mais verificável que o item idx 3.\"}]}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Guia concreto e verificável sobre vícios visuais de UIs geradas por LLM, com tração no HackerNews e corroboração de Simon Willison, adequado como main_find."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Pesquisa concreta com benchmark de agentes em ambientes empresariais simulados, tipo desejado e com fonte primária (HuggingFace Papers)."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado (encerramento do construtor de apps da Anything e migração para Replit), com fonte TechCrunch verificável."
+    },
+    {
+      "idx": 3,
+      "verdict": "FAIL",
+      "rule": "other",
+      "why": "A URL publicada aponta para a matéria do SCMP sobre cibersegurança de IA (C2), não para o conteúdo sobre DeepSeek, indicando divergência entre título/resumo e fonte citada."
+    },
+    {
+      "idx": 4,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Anúncio singular e datado de abertura do robotaxi YOYO ao público pela XPeng, com fonte TechNode verificável."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C36",
+      "title": "China sets its first reusable rocket standards in race to catch up with SpaceX",
+      "source": "SCMP Tech",
+      "url": "https://www.scmp.com/tech/tech-trends/article/3377069/china-sets-its-first-reusable-rocket-standards-race-catch-spacex",
+      "why": "Evento singular e datado (primeiros padrões de foguetes reutilizáveis da China), fonte verificável e ângulo tech relevante, mais forte que o item idx 3 com fonte inconsistente."
+    },
+    {
+      "candidate": "C28",
+      "title": "Didi Autonomous Driving to receive Mutua investment for European expansion",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/12/07/didi-autonomous-driving-to-receive-mutua-investment-for-european-expansion/",
+      "why": "Investimento estratégico datado da Mutua na Didi Autonomous Driving para expansão europeia, com entidade e uso de capital concretos, mais verificável que o item idx 3."
+    }
+  ]
+}

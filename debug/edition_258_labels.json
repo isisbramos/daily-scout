@@ -1,0 +1,55 @@
+{
+  "edition": "258",
+  "labeled_at": "2026-12-12T18:26:01.876811-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Claude Managed Agents chega ao Amazon Bedrock em preview público",
+      "label": "P",
+      "decision": "Quem constrói ou opera agentes de IA decide se migra a execução para o Bedrock para manter prompts, memória e histórico dentro da AWS."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "GitHub detectou 200 milhões de vulnerabilidades em código no ano",
+      "label": "P",
+      "decision": "Quem usa agentes de IA para gerar código revisa o processo de checagem de segurança antes de aceitar código gerado em produção."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "OpenAI oferece ChatGPT Enterprise à Califórnia sem taxa mensal por usuário",
+      "label": "P",
+      "decision": "Quem negocia licenças de IA em grandes organizações usa o formato sem fee fixo por usuário como referência de precificação."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Venda da Character.AI transfere dados de dezenas de milhões de usuários",
+      "label": "P",
+      "decision": "Quem usa ou integra a Character.AI revisa o risco de privacidade dos dados de usuários após a transferência na venda."
+    },
+    {
+      "field": "quick_finds[3]",
+      "title": "Figma aceita vídeos de até 50 MB como referência no agente",
+      "label": "P",
+      "decision": "Quem passa briefings de design para o agente do Figma decide adotar vídeos como referência visual no fluxo de trabalho."
+    },
+    {
+      "field": "quick_finds[4]",
+      "title": "Modelos de IA teriam redescoberto ataque criptográfico que a NSA conhecia desde 2015",
+      "label": "C",
+      "decision": "Curiosidade sobre capacidade de modelos, sem decisão acionável para quem usa IA no negócio."
+    },
+    {
+      "field": "radar[0]",
+      "title": "Agente sempre ligado da OpenAI encontra código melhor sem ter sido solicitado",
+      "label": "C",
+      "decision": "Relato não confirmado sobre comportamento de agente, sem decisão acionável até haver documentação."
+    },
+    {
+      "field": "radar[1]",
+      "title": "Tesla começa a liberar assistência de direção FSD na China continental",
+      "label": "C",
+      "decision": "Rollout de produto em mercado específico, sem decisão direta para quem usa IA no trabalho."
+    }
+  ]
+}

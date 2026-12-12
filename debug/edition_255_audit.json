@@ -1,0 +1,97 @@
+{
+  "edition": "255",
+  "audited_at": "2026-12-12T18:24:13.996650-03:00",
+  "editorial_alignment": {
+    "score": 3,
+    "rationale": "A maioria dos itens passa no AI Gate e satisfaz critérios, mas o main_find (Amazon Ergo) é escolha fraca: o input só tem título e URL, sem summary, e a Aya inventou detalhes ('rápido e de custo baixo', 'pesos abertos') que não estão no input. Além disso, o paper de KV-cache 4-bit é pesquisa de implementação sem capacidade nomeada clara para o leitor não-dev, e o DeepSeek recruiting é sinal de mercado fraco (vagas, não produto).",
+    "issues": [
+      "main_find 'Amazon Ergo': o input não traz summary nem descrição; a Aya afirma 'modelo de pesos abertos', 'rápido e de custo baixo' e 'a Amazon já opera serviços de nuvem e modelos próprios' sem base no input — viola a exigência de não inventar informação.",
+      "quick_find 'DeepSeek recruta times de agentes': vagas de emprego são sinal de mercado fraco; não há produto, mudança de categoria ou shift de política concreto — no máximo 'sinal de para onde vai investir', o que é panorama, não evento singular.",
+      "quick_find 'Paper KV-cache 4-bit': é resultado de pesquisa de implementação (kernel), sem capacidade nomeada clara para quem usa; acionável apenas para engenheiros de inferência, e mesmo assim de forma indireta ('perguntar ao fornecedor qual formato de cache usa')."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 2,
+    "rationale": "O main_find.body contém informação inventada sobre o Ergo (pesos abertos, custo baixo, catálogo Amazon) que não está no input — o input só tem título e URL. O quick_find do ty 1.0 também afirma 'virou o verificador padrão na OpenAI' e '24x/73%' com base no summary do Simon Willison, o que é aceitável, mas o main_find é o problema grave.",
+    "issues": [
+      "main_find.body: 'O Ergo é um modelo de pesos abertos... apresentado pela Amazon' — o input não diz 'pesos abertos'; o título diz 'open-weights model', então essa parte é ok, mas 'rápido e de custo baixo' e 'a Amazon já opera serviços de nuvem e modelos próprios' são inferências não sustentadas pelo input.",
+      "main_find.bullets: 'A Amazon já opera serviços de nuvem e modelos próprios; o Ergo entra como mais uma opção no catálogo' — detalhe inventado, não está no input.",
+      "main_find.body: 'os números de desempenho e a licença de uso precisam ser conferidos na página oficial' — correto em cautela, mas contradiz a afirmação anterior de 'custo baixo' como fato."
+    ]
+  },
+  "diversity": {
+    "score": 4,
+    "rationale": "Fontes: TechNode aparece 2x (Seed Audio e DeepSeek), Simon Willison 1x, Mistral 1x, HuggingFace Papers 1x, HackerNews 1x — dentro do limite. Audiência: há 'desenvolvedores' (ty, paper), 'product managers e fundadores' (main), 'todos' (Voxtral, Seed Audio), 'executivos de negócio' (DeepSeek) — boa variedade. Geografia: 2 itens chineses (ByteDance, DeepSeek) no limite, ok.",
+    "issues": []
+  },
+  "correspondent_intro_quality": {
+    "score": 2,
+    "rationale": "A intro recontа o main_find ('um modelo aberto novo') e lista os quick_finds ('um transcritor que promete 50 idiomas e um type checker que a OpenAI já usa em produção'), funcionando como sumário do achado em vez de recorte editorial. Além disso, 'Separei 5 achados de 312 posts' é frase de volume que não dá recorte.",
+    "issues": [
+      "A intro antecipa o main_find ('um modelo aberto novo') e os quick_finds ('transcritor que promete 50 idiomas', 'type checker que a OpenAI já usa em produção') — recontagem, não recorte.",
+      "A frase 'Separei 5 achados de 312 posts para você não precisar vasculhar tudo sozinho' é genérica e poderia servir para qualquer edição."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 3,
+    "rationale": "O reasoning lista corretamente os descartes e justifica o main_find por tração (1092 pontos), mas a régua diz que tração é tiebreaker, nunca critério principal. Além disso, o reasoning afirma que o Ergo é 'modelo aberto com tração alta e decisão concreta de fornecedor/custo', mas o input não traz summary — a decisão de escolha é inferida, não sustentada. Há contradição: o reasoning diz que 'export controls chineses repetem ed.254' e 'Copilot code review repetem ed.254', mas não menciona que o main_find também carece de summary.",
+    "issues": [
+      "main_find_rationale usa tração (1092 pontos, 447 comentários) como justificativa principal, violando a regra 'tração é tiebreaker, nunca critério principal'.",
+      "O reasoning não reconhece que o input do Ergo não tem summary, e portanto a decisão de 'modelo aberto com custo baixo' é inferência não sustentada.",
+      "O reasoning diz 'Categorias epistêmicas: produto (Ergo, ty, Voxtral, Seed Audio), pesquisa/dado (paper KV-cache), regulação/crítica — não há candidato forte hoje' — coerente, mas não explica por que o paper KV-cache entra como quick_find apesar de ser pesquisa de implementação sem capacidade nomeada clara."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "US chip curbs could help China’s Huawei, Nvidia’s Jensen Huang warns in 11-hour hearing",
+      "source": "SCMP Tech",
+      "why_should_include": "Evento singular de regulação/geopolítica de chips com declaração específica de um player (Nvidia) sobre política de exportação — sinal de mercado forte e afeta workflows de quem compra chips. O reasoning descartou como 'tangencial', mas o item tem conexão direta com decisão de empresa de AI (Nvidia) e regulação governamental.",
+      "missed_criteria": [
+        "AI Gate (exceção: regulação governamental)",
+        "Sinal de mercado"
+      ]
+    },
+    {
+      "title": "China introduces export controls on certain robots and related technology",
+      "source": "TechNode",
+      "why_should_include": "Regulação governamental explícita (controles de exportação sobre robôs com pernas, componentes e software) com data de vigência e thresholds técnicos — evento singular, não repetição. O reasoning diz que 'já coberto na ed.254', mas o input não confirma isso; se for novo, é false negative.",
+      "missed_criteria": [
+        "AI Gate (exceção: regulação governamental)",
+        "Sinal de mercado"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "DeepSeek recruits for office and computer-use AI agent teams",
+      "field": "quick_finds",
+      "why_should_discard": "Vagas de emprego são sinal de mercado fraco; não há produto, mudança de categoria ou shift de política concreto — é panorama de intenção, não evento singular com decisão possível.",
+      "violated_rule": "Critério 2 (sinal de mercado exige movimento estratégico específico, não intenção de contratação)"
+    },
+    {
+      "title": "Fast 4-bit KV-Cache Decoding on Hopper GPUs Without FP4 Hardware",
+      "field": "quick_finds",
+      "why_should_discard": "Pesquisa de implementação de kernel sem capacidade nomeada clara para o leitor não-especialista; acionável apenas de forma indireta ('perguntar ao fornecedor qual formato de cache usa'), o que não muda workflow de forma concreta.",
+      "violated_rule": "Critério 1 (acionável) e Critério 3 (afeta workflows) — falha em ambos para audiência ampla"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "STEP de seleção do main_find pode estar priorizando tração (score/comments) como desempate forte, apesar da regra 'tração é tiebreaker, nunca critério principal'.",
+      "evidence": "main_find_rationale cita '1092 pontos, 447 comentários' como justificativa principal para escolher o Ergo.",
+      "suggested_fix": "Reforçar no prompt que tração só entra após decisão por acionabilidade/sinal de mercado, e nunca como razão primária."
+    },
+    {
+      "hypothesis": "O prompt não exige que o LLM verifique se o input tem summary suficiente antes de escrever body/bullets; a Aya preencheu lacunas com inferência.",
+      "evidence": "main_find.body e bullets afirmam 'rápido e de custo baixo' e 'a Amazon já opera serviços de nuvem' sem base no input (que só tem título e URL).",
+      "suggested_fix": "Adicionar regra: se o input não tiver summary, o body deve se limitar ao que o título afirma e declarar explicitamente a ausência de detalhes."
+    },
+    {
+      "hypothesis": "O prompt de correspondent_intro não deixa claro que a intro não deve listar os quick_finds nem recontar o main_find; a Aya tratou como sumário.",
+      "evidence": "correspondent_intro lista 'modelo aberto novo', 'transcritor que promete 50 idiomas' e 'type checker que a OpenAI já usa em produção' — recontagem dos achados.",
+      "suggested_fix": "Explicitar no prompt: a intro deve dar o recorte (o que liga os achados ou que tipo de decisão a edição toca), sem nomear os achados individuais."
+    }
+  ],
+  "overall_score": 3,
+  "top_issues_summary": "O main_find (Amazon Ergo) foi escolhido por tração e contém informação inventada sobre o modelo (custo baixo, catálogo Amazon) que não está no input. A intro recontа os achados em vez de dar recorte. Há dois false positives (DeepSeek recruiting e paper KV-cache) que não satisfazem critérios de forma robusta, e dois false negatives de regulação (Huawei/chips e export controls de robôs) que passariam pela exceção de magnitude."
+}
