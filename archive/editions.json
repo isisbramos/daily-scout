@@ -1,7 +1,14 @@
 {
  "source": "https://buttondown.com/ramosdisis/archive/",
- "count": 262,
+ "count": 263,
  "editions": [
+  {
+   "num": 265,
+   "title": "OpenAI lança GPT-6.3 Astra com 3x mais uso e 25% mais velocidade na API",
+   "url": "https://buttondown.com/ramosdisis/archive/aya-265-openai-lanca-gpt-63-astra-com-3x-mais-uso/",
+   "date": "2026-12-12",
+   "excerpt": ""
+  },
   {
    "num": 264,
    "title": "Agentes saem do chat e ganham app, canvas e contrato próprio",
