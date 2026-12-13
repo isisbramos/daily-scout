@@ -1,7 +1,14 @@
 {
  "source": "https://buttondown.com/ramosdisis/archive/",
- "count": 263,
+ "count": 264,
  "editions": [
+  {
+   "num": 266,
+   "title": "O custo real da IA generativa aparece na conta",
+   "url": "https://buttondown.com/ramosdisis/archive/aya-266-o-custo-real-da-ia-generativa-aparece-na/",
+   "date": "2026-12-13",
+   "excerpt": ""
+  },
   {
    "num": 265,
    "title": "OpenAI lança GPT-6.3 Astra com 3x mais uso e 25% mais velocidade na API",
