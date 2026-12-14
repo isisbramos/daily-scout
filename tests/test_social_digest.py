@@ -73,15 +73,77 @@ def test_parse_insight_swaps_internal_marker():
     assert "Temas" not in parsed["text"]
 
 
-def test_build_material_uses_insight_text(tmp_path):
+def test_candidates_use_insight_text_and_takeaway(tmp_path):
     (tmp_path / "n.md").write_text(NOTE, encoding="utf-8")
     insights = digest.load_insights(tmp_path)
-    mat = digest.build_material([_rec("266", "2026-12-13")], insights)
-    assert mat[0]["dia"] == "domingo 13/12"
-    assert "por tentativa" in mat[0]["achado_do_dia"]["texto"]
-    assert "O que muda" not in mat[0]["achado_do_dia"]["texto"]
-    assert mat[0]["achado_do_dia"]["o_que_muda_pra_voce"] == "meça as tentativas num piloto."
-    assert mat[0]["outros_achados"] == ["Outro"]
+    items = digest.candidates([_rec("266", "2026-12-13")], insights)
+    main, other = items
+    assert main["kind"] == "achado do dia" and main["dia"] == "domingo 13/12"
+    assert "por tentativa" in main["text"] and "O que muda" not in main["text"]
+    assert main["takeaway"] == "meça as tentativas num piloto."
+    assert other["kind"] == "outro achado" and other["title"] == "Outro"
+
+
+def _item(ed, title, kind="outro achado", label="", src="", day="2026-12-14", takeaway="", decision=""):
+    return {"edition": ed, "date": day, "dia": "x", "kind": kind, "title": title, "source": src,
+            "text": "", "takeaway": takeaway, "label": label, "decision": decision}
+
+
+def test_score_weights():
+    assert digest.score(_item("1", "a", "achado do dia", "P")) == 5
+    assert digest.score(_item("1", "a", "outro achado", "P")) == 3
+    assert digest.score(_item("1", "a", "achado do dia", "T")) == 0
+    assert digest.score(_item("1", "a", "outro achado", "C")) == 0
+    assert digest.score(_item("1", "a", "outro achado", "")) == 0
+
+
+def test_select_ranks_and_caps_per_edition_and_source():
+    items = [
+        _item("264", "main 264", "achado do dia", "C", "a", "2026-12-11"),   # 2
+        _item("264", "qf P 264", "outro achado", "P", "b", "2026-12-11"),    # 3
+        _item("264", "qf P2 264", "outro achado", "P", "c", "2026-12-11"),   # 3, mas 264 já tem 2
+        _item("265", "main 265", "achado do dia", "P", "d", "2026-12-12"),   # 5
+        _item("266", "qf T", "outro achado", "T", "e", "2026-12-13"),        # -2
+        _item("267", "main 267", "achado do dia", "P", "d", "2026-12-14"),   # 5, mesma fonte da 265
+        _item("267", "qf C 267", "outro achado", "C", "f", "2026-12-14"),    # 0
+    ]
+    chosen = [it["title"] for it in digest.select_items(items, k=4)]
+    # main 265 sai (fonte "d" já usada pela 267, mais recente); main 264 sai (264 já tem 2)
+    assert chosen == ["main 267", "qf P 264", "qf P2 264", "qf C 267"]
+
+
+def test_attach_labels_uses_saved_then_labels_missing(tmp_path, monkeypatch):
+    (tmp_path / "edition_265_labels.json").write_text(json.dumps(
+        {"items": [{"title": "A", "label": "P", "decision": "migra"}]}), encoding="utf-8")
+    monkeypatch.setattr(digest, "LABELS_DIR", tmp_path)
+    items = [_item("265", "A"), _item("265", "B")]
+    for it in items:
+        it.pop("label"); it.pop("decision")
+    calls = []
+    def fake(payload):
+        calls.append([p["title"] for p in payload])
+        return [{"label": "T", "decision": ""} for _ in payload]
+    out = digest.attach_labels(items, labeler=fake)
+    assert calls == [["B"]]
+    assert [(i["label"], i["decision"]) for i in out] == [("P", "migra"), ("T", "")]
+
+
+def test_attach_labels_survives_labeler_failure(tmp_path, monkeypatch):
+    monkeypatch.setattr(digest, "LABELS_DIR", tmp_path)
+    items = [{k: v for k, v in _item("1", "A").items() if k not in ("label", "decision")}]
+    def boom(payload):
+        raise RuntimeError("sem rede")
+    assert digest.attach_labels(items, labeler=boom)[0]["label"] == ""
+
+
+def test_build_material_takeaway_or_decision():
+    mat = digest.build_material([
+        _item("1", "a", "achado do dia", "P", takeaway="teste o clone"),
+        _item("2", "b", "outro achado", "P", decision="quem usa revisa"),
+        _item("3", "c", "outro achado", "C", decision="não há decisão"),
+    ])
+    assert [m["ordem"] for m in mat] == [1, 2, 3]
+    assert [m["o_que_muda_pra_voce"] for m in mat] == ["teste o clone", "quem usa revisa", ""]
 
 
 def test_prompt_renders_with_material():
@@ -171,6 +233,10 @@ def isolated(tmp_path, monkeypatch):
     monkeypatch.setattr(digest, "DIGESTS_PATH", tmp_path / "d.jsonl")
     monkeypatch.setattr(digest, "INSIGHTS_DIR", tmp_path / "none")
     monkeypatch.setattr(digest, "ARCHIVE_PATH", tmp_path / "none.json")
+    monkeypatch.setattr(digest, "LABELS_DIR", tmp_path)
+    real_attach = digest.attach_labels
+    monkeypatch.setattr(digest, "attach_labels", lambda items: real_attach(
+        items, labeler=lambda payload: [{"label": "P", "decision": "d"} for _ in payload]))
     monkeypatch.setattr(digest, "generate_body",
                         lambda prompt: {"body": GOOD, "hashtags": ["IA"], "editions_used": ["267"]})
     sent = []
@@ -187,6 +253,8 @@ def test_run_sends_once_on_monday(isolated):
     assert "As principais notícias de IA para Product Managers | 11 a 14 de dezembro" in text
     rec = json.loads((tmp_path / "d.jsonl").read_text(encoding="utf-8").splitlines()[0])
     assert rec["status"] == "emailed" and rec["editions"] == ["264", "267"]
+    assert rec["chosen"][0]["title"] == "Achado" and rec["chosen"][0]["score"] == 5
+    assert "Notícias escolhidas" in text
     # segundo run no mesmo dia (ex.: cron nativo depois do disparo externo) não reenvia
     assert social_digest.run(date(2026, 12, 14)) == 0
     assert len(sent) == 1

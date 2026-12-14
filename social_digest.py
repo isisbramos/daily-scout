@@ -58,8 +58,12 @@ def run(day: date, preview: bool = False, force: bool = False) -> int:
         logger.error("Nenhuma edição no período.")
         return 1
 
-    material = digest.build_material(editions, digest.load_insights())
-    prompt = digest.build_prompt(material, label)
+    pool = digest.attach_labels(digest.candidates(editions, digest.load_insights()))
+    chosen = digest.select_items(pool)
+    if len(chosen) < 2:
+        logger.error("Menos de 2 notícias elegíveis no período.")
+        return 1
+    prompt = digest.build_prompt(digest.build_material(chosen), label)
     result = digest.generate_body(prompt)
     if not result:
         _summary("Post do LinkedIn: o LLM não gerou um texto válido.")
@@ -78,13 +82,14 @@ def run(day: date, preview: bool = False, force: bool = False) -> int:
 
     first, last = nums[0], nums[-1]
     subject = f"Post do LinkedIn da AYA — {digest._WEEKDAYS_PT[day.weekday()]} {day:%d/%m} (#{first} a #{last})"
-    text = digest.email_text(post, label, editions, digest.load_archive_urls())
+    text = digest.email_text(post, label, editions, digest.load_archive_urls(), chosen)
     sent = digest.send_email(subject, text)
     digest.record_digest({
         "date": day.isoformat(),
         "window": [start.isoformat(), end.isoformat()],
         "editions": nums,
-        "editions_used": [str(e) for e in (result.get("editions_used") or [])],
+        "chosen": [{"edition": it["edition"], "title": it["title"], "label": it["label"],
+                    "score": digest.score(it)} for it in chosen],
         "post": post,
         "char_count": len(post),
         "status": "emailed" if sent else "email_failed",

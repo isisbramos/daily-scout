@@ -34,6 +34,7 @@ EDITIONS_PATH = ROOT / "memory" / "editions.jsonl"
 DIGESTS_PATH = ROOT / "memory" / "social_digests.jsonl"
 INSIGHTS_DIR = ROOT / "vault-outbox" / "03-insights"
 ARCHIVE_PATH = ROOT / "archive" / "editions.json"
+LABELS_DIR = ROOT / "debug"
 PROMPT_PATH = Path(__file__).resolve().parent / "prompts" / "linkedin_digest.txt"
 
 BRT = timezone(timedelta(hours=-3))
@@ -195,33 +196,127 @@ def load_archive_urls(path: Path | None = None) -> dict[str, str]:
     return {str(e.get("num")): e.get("url", "") for e in items if e.get("num")}
 
 
-def build_material(window_editions: list[dict], insights: dict[str, dict],
-                   main_text_chars: int = 1200) -> list[dict]:
-    """O que o LLM recebe por edição: achado do dia (com texto, quando houver) e quick finds."""
-    material = []
+# ── Escolha das notícias (ranking em código, antes do LLM) ──────────────
+#
+# Decisão de 14/12: o código escolhe e ordena as notícias; o LLM só escreve.
+# Pontos por item (somados):
+#   achado do dia          +2   (já foi o destaque da edição)
+#   rótulo P (decisão)     +3   (muda uma decisão de quem usa IA no trabalho)
+#   rótulo C (contexto)     0
+#   rótulo T (técnico)     -2   (como a IA funciona por dentro; pesa pouco para PM)
+#   sem rótulo              0
+# Empate: mais recente primeiro. Máximo de 2 itens por edição e 1 por fonte.
+# Cliques e feedback de leitor ainda não entram: os cliques não ficam no repo e o
+# feedback só existe por edição inteira, uma vez por semana.
+
+SCORE_MAIN_FIND = 2
+SCORE_BY_LABEL = {"P": 3, "C": 0, "T": -2}
+MAX_ITEMS = 4
+MAX_PER_EDITION = 2
+MAX_PER_SOURCE = 1
+
+
+def load_saved_labels(edition: str, directory: Path | None = None) -> dict[str, dict]:
+    """Rótulos P/T/C já gravados pelo decision_labels.py (debug/edition_N_labels.json), por título."""
+    path = (directory or LABELS_DIR) / f"edition_{edition}_labels.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return {it.get("title", ""): {"label": it.get("label", ""), "decision": it.get("decision", "")}
+            for it in data.get("items", []) if it.get("title")}
+
+
+def candidates(window_editions: list[dict], insights: dict[str, dict]) -> list[dict]:
+    """Achado do dia e quick finds de cada edição do período, como lista plana."""
+    out = []
     for rec in window_editions:
         num = str(rec.get("edition", ""))
-        mf = rec.get("main_find") or {}
-        insight = insights.get(num.lstrip("0") or "0") or {}
         d = date.fromisoformat(rec["date"])
-        text = insight.get("text") or ""
-        takeaway = ""
-        m = re.search(r"O que muda pra você:\s*(.+)", text)
-        if m:
-            takeaway = m.group(1).strip()
-            text = text[:m.start()].strip()
-        material.append({
-            "edicao": num,
-            "dia": f"{_WEEKDAYS_PT[d.weekday()]} {d:%d/%m}",
-            "achado_do_dia": {
-                "titulo": mf.get("title", ""),
-                "texto": text[:main_text_chars],
-                "o_que_muda_pra_voce": takeaway,
-            },
-            "outros_achados": [q.get("title", "") for q in rec.get("quick_finds", []) if q.get("title")],
-            "temas": rec.get("themes", []),
-        })
-    return material
+        dia = f"{_WEEKDAYS_PT[d.weekday()]} {d:%d/%m}"
+        mf = rec.get("main_find") or {}
+        if mf.get("title"):
+            insight = insights.get(num.lstrip("0") or "0") or {}
+            text = insight.get("text") or ""
+            takeaway = ""
+            m = re.search(r"O que muda pra você:\s*(.+)", text)
+            if m:
+                takeaway = m.group(1).strip()
+                text = text[:m.start()].strip()
+            out.append({"edition": num, "date": rec["date"], "dia": dia, "kind": "achado do dia",
+                        "title": mf["title"], "source": mf.get("source", ""),
+                        "text": text, "takeaway": takeaway})
+        for qf in rec.get("quick_finds") or []:
+            if qf.get("title"):
+                out.append({"edition": num, "date": rec["date"], "dia": dia, "kind": "outro achado",
+                            "title": qf["title"], "source": qf.get("source", ""),
+                            "text": "", "takeaway": ""})
+    return out
+
+
+def attach_labels(items: list[dict], labeler=None) -> list[dict]:
+    """Põe label/decision em cada item: primeiro o que já está gravado; o que faltar,
+    rotula agora com o mesmo juiz do Content Report (decision_labels.py), sem gravar."""
+    saved: dict[str, dict[str, dict]] = {}
+    for it in items:
+        if it["edition"] not in saved:
+            saved[it["edition"]] = load_saved_labels(it["edition"])
+        hit = saved[it["edition"]].get(it["title"])
+        if hit:
+            it.update(label=hit["label"], decision=hit["decision"])
+    missing = [it for it in items if not it.get("label")]
+    if missing:
+        try:
+            if labeler is None:
+                from decision_labels import label_items as labeler
+            payload = [{"field": it["kind"], "title": it["title"], "text": it["text"]} for it in missing]
+            for it, lab in zip(missing, labeler(payload)):
+                it.update(label=lab.get("label", ""), decision=lab.get("decision", ""))
+        except Exception as exc:  # sem rótulo, o ranking ainda funciona pelo achado do dia
+            logger.warning(f"[RANK] rotulagem falhou, seguindo sem rótulo: {exc}")
+    for it in items:
+        it.setdefault("label", "")
+        it.setdefault("decision", "")
+    return items
+
+
+def score(item: dict) -> int:
+    base = SCORE_MAIN_FIND if item["kind"] == "achado do dia" else 0
+    return base + SCORE_BY_LABEL.get(item.get("label", ""), 0)
+
+
+def select_items(items: list[dict], k: int = MAX_ITEMS) -> list[dict]:
+    """Os k melhores por pontos, com teto por edição e por fonte. Mais recente desempata."""
+    ranked = sorted(items, key=lambda it: (score(it), it["date"]), reverse=True)
+    chosen, per_ed, per_src = [], {}, {}
+    for it in ranked:
+        src = it.get("source") or ""
+        if per_ed.get(it["edition"], 0) >= MAX_PER_EDITION:
+            continue
+        if src and per_src.get(src, 0) >= MAX_PER_SOURCE:
+            continue
+        chosen.append(it)
+        per_ed[it["edition"]] = per_ed.get(it["edition"], 0) + 1
+        if src:
+            per_src[src] = per_src.get(src, 0) + 1
+        if len(chosen) == k:
+            break
+    for it in chosen:
+        logger.info(f"[RANK] {score(it):+d} {it['label'] or '-'} #{it['edition']} {it['kind']}: {it['title'][:80]}")
+    return chosen
+
+
+def build_material(chosen: list[dict], main_text_chars: int = 1200) -> list[dict]:
+    """O que o LLM recebe: só os itens escolhidos, já na ordem de importância."""
+    return [{
+        "ordem": i + 1,
+        "edicao": it["edition"],
+        "dia": it["dia"],
+        "tipo": it["kind"],
+        "titulo": it["title"],
+        "texto": it["text"][:main_text_chars],
+        "o_que_muda_pra_voce": it["takeaway"] or (it.get("decision", "") if it.get("label") == "P" else ""),
+    } for i, it in enumerate(chosen)]
 
 
 # ── Geração ──────────────────────────────────────────────────────────────
@@ -320,7 +415,8 @@ def generate_body(prompt: str, max_retries: int = 3) -> dict | None:
 # ── Entrega e registro ───────────────────────────────────────────────────
 
 
-def email_text(post: str, label: str, window_editions: list[dict], urls: dict[str, str]) -> str:
+def email_text(post: str, label: str, window_editions: list[dict], urls: dict[str, str],
+               chosen: list[dict] | None = None) -> str:
     lines = [
         f"Post da AYA para o LinkedIn, {label}.",
         "Revise, ajuste se quiser e publique.",
@@ -331,8 +427,11 @@ def email_text(post: str, label: str, window_editions: list[dict], urls: dict[st
         "",
         f"{len(post)} caracteres.",
         "",
-        "Edições do período:",
+        "Notícias escolhidas (pontos: achado do dia +2, decisão P +3, técnico T -2):",
     ]
+    for it in chosen or []:
+        lines.append(f"- {score(it):+d} [{it.get('label') or '-'}] #{it['edition']} {it['kind']}: {it['title']}")
+    lines += ["", "Edições do período:"]
     for rec in window_editions:
         num = str(rec.get("edition"))
         title = (rec.get("main_find") or {}).get("title", "")
