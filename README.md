@@ -32,7 +32,7 @@ Jinja2 (render_email)  →  Buttondown (delivery.py)
     │
     ▼
 memory_store.py (memória editorial) + vault_bridge.py (nota pro vault pessoal)
-    + social_post.py (post social opcional)
+    + social_digest.py (post do LinkedIn, seg e qui, workflow separado)
 ```
 
 Em paralelo, três sistemas auxiliares fecham o loop de qualidade:
@@ -53,7 +53,8 @@ llm_config.py         # modelo DeepSeek centralizado (1 lugar pra trocar)
 delivery.py           # envio via Buttondown
 memory_store.py       # memória editorial entre edições
 vault_bridge.py       # ponte pro vault pessoal
-social_post.py        # gera post social a partir da edição
+social_digest.py      # post do LinkedIn 2x/semana, na voz da AYA, por e-mail (social/digest.py)
+social_post.py        # publicação direta antiga no LinkedIn (desligada)
 audit_agent.py        # LLM-as-judge por edição
 content_report.py     # relatório semanal através das edições
 feedback_join.py      # junta feedback dos leitores à memória

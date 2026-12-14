@@ -4,7 +4,7 @@
 
 ## Regra de marca (vale pra qualquer texto ou asset)
 
-**AYA é uma entidade editorial autônoma — a marca não orbita a fundadora.** Toda comunicação pública (site, e-mail, social) opera com a AYA como sujeito, nunca com a pessoa por trás dela em primeiro plano. Isso significa: nunca coloque história pessoal, biografia ou a origem do nome "AYA" em nada versionado neste repo, que é público. Se precisar desse contexto, ele vive só no vault.
+**AYA é uma entidade editorial autônoma — a marca não orbita a fundadora.** Toda comunicação pública (site, e-mail, social) opera com a AYA como sujeito, nunca com a pessoa por trás dela em primeiro plano. Isso significa: nunca coloque história pessoal, biografia ou a origem do nome "AYA" em nada versionado neste repo, que é público. Se precisar desse contexto, ele vive só no vault. [2026-12-14] Vale também para o post do LinkedIn: escrito na voz da AYA, nunca na da Isis, mesmo quando é a Isis quem publica.
 
 ## Naming
 

@@ -119,7 +119,7 @@ Métricas de leitor (open rate, CTR) continuam em `data/metricas.md`.
 - O guard confia em `memory/editions.jsonl` e `memory/fallbacks.jsonl`, não no Buttondown. Ver as linhas de timeout e `persist` na tabela acima.
 - Não há watchdog: se o scheduler externo inteiro cair sem avisar, a primeira pista é o envio sair tarde pelo cron nativo.
 - O cron nativo continua custando um run curto por dia (o guard pula em ~10s).
-- `social-post.yml` e `content-report.yml` também usam o cron nativo e não foram tocados.
+- `content-report.yml` também usa o cron nativo e não foi tocado. [2026-12-14] `social-post.yml` perdeu o agendamento; o post do LinkedIn (`social-digest.yml`) roda por `workflow_run`, logo depois do pipeline, então sai no horário do disparo externo.
 - O vault sync local (`scripts/README.md`) roda "~30 min depois do cron da newsletter". Se o seu launchd está agendado para depois de 7h55, nada muda. Se estiver agendado para antes, ele passa a rodar antes de a nota existir e pega a de ontem.
 
 ## Próximas iterações

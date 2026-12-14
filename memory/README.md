@@ -42,3 +42,7 @@ Uso de tokens e latência por edição (passo 0 do marco agente, ver `data/roadm
 Uma linha por edição: totais e quebra por etapa (`curation`, com cada tentativa de retry;
 `final_review`; `coherence`). O detalhe chamada a chamada fica em `debug/edition_N_usage.json`
 (artifact do run). Não tem preço em dólar: custo = tokens × preço vigente, conferido na análise.
+
+## `social_digests.jsonl`
+
+Um registro por post do LinkedIn (segunda e quinta), escrito por [`social_digest.py`](../social_digest.py) e commitado pelo workflow [`social-digest.yml`](../.github/workflows/social-digest.yml): data, período, edições, notícias escolhidas (com rótulo P/T/C e pontos), o texto do post e o status (`emailed` | `email_failed`). Serve para não mandar o mesmo post duas vezes no dia e para comparar, depois, o que foi escolhido com o que deu resultado. Guarda só o post, que é público; nunca o e-mail de destino. Não é lido pela curadoria.
