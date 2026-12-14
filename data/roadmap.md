@@ -46,7 +46,7 @@ Leitor real (ed. 257 e 260) e LLM-as-a-judge; detalhe em `data/fila-editorial.md
 | --- | --- | --- |
 | **C** — regra no prompt: a Transmissão só nomeia tema que tenha item publicado (o guard `[INTRO]` em código pegava 1 de 4 casos) | Editorial (prompt, replay) | ⏸ Regra de prompt decidida em 07/12. Desbloqueado: o PR do C já roda o replay sozinho (#112) contra a main atual |
 | **E** — linha do link mostra o título original da peça | Higiene (template) | ✅ Mergeado em 07/12 (#101) |
-| **A** — `audit_agent.py` usa o TESTE DE DECISÃO na dimensão Editorial e nos false negatives; re-auditar 245+ | Tooling | ⏸ Planejado |
+| **A** — `audit_agent.py` usa o TESTE DE DECISÃO na dimensão Editorial e nos false negatives; re-auditar 245+ | Tooling | 🔄 PR aberto em 14/12 (régua `v2`; o Content Report seguinte re-audita 245+ sozinho via `--skip-existing`). Notas Editorial/overall de v1 e v2 não são comparáveis |
 | **G** — separar o voto da Isis do voto de leitor no feedback | Tooling | ⏸ Planejado |
 | **D** — quick finds com a mesma régua do achado do dia | Editorial (prompt, replay) | ⏸ Depois do C medido |
 | **B** — revisor final: calibrar contra o audit realinhado (hoje aprova tudo) | Tooling | ⏸ Depois do A |
