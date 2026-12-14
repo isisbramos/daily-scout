@@ -67,7 +67,7 @@ Os números reais ficam fora deste repo, que é público.
 
 São três mudanças editoriais. Pela regra de uma por vez, cada uma entra, é medida no Content Report e só então vem a próxima:
 
-1. **Escrita:** a linha "→ No seu trabalho:" em cada achado. ✅ Implementada em 15/11 (PR #51); revisada em 17/11 (passo 1.1, abaixo), em `prompts/system_instruction.txt`, `schemas.py` e `prompts/curation_template.txt` — em produção, com medição no Content Report até ~13/12 antes do passo 2.
+1. **Escrita:** a linha "O que muda pra você?" em cada achado (o LLM escreve o marcador "→ No seu trabalho:"; o leitor vê "O que muda pra você?" desde 09/12, aprovado de vez em 14/12). ✅ Implementada em 15/11 (PR #51); revisada em 17/11 (passo 1.1, abaixo), em `prompts/system_instruction.txt`, `schemas.py` e `prompts/curation_template.txt` — em produção, com medição no Content Report até ~13/12 antes do passo 2.
 2. **Curadoria:** o critério "muda uma decisão de produto" no STEP 2. ✅ Entrou em 17/11 como TESTE DE DECISÃO, na calibração v5.5, com a redação do leitor "quem usa IA no trabalho" (ver `context/editorial.md`).
 3. **Pilar 5.** Vem por último porque tem uma tensão a resolver (abaixo).
 

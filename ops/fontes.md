@@ -8,7 +8,7 @@ Uma mudança de fonte só está pronta quando quatro coisas estão em dia: **có
 
 | Mudança | Exemplo | Passos |
 | --- | --- | --- |
-| **Fonte nova** | `tecnoblog` | 1 a 9 |
+| **Fonte nova** | `tecnoblog` | 1, 1b, 2 a 9 |
 | **Trocar o feed** de uma fonte | Meta: `research.facebook.com` → Meta Newsroom | 2, 3, 7, 8, 9 |
 | **Desligar** uma fonte | `qwen_blog` (feed sumiu) | 3 (`enabled: false` + motivo e data no `_comment`), 6, 7, 8 |
 | **Ajustar parâmetro** (`weight`, `recency_hours`, `limit`, `region`) | blogs oficiais de 0,8 para 1,2 | 3, 7, 8, 9 (e 6, se mexer em `region`) |
@@ -18,6 +18,7 @@ Mudança de fonte é **parâmetro**, não prompt: não quebra o freeze editorial
 ## Checklist
 
 1. **Por quê.** Qual lacuna a fonte fecha? Pode ser um false negative do audit, um lançamento que ficou fora do pool (seção de cobertura do Content Report), uma região sub-representada ou um tipo de item que falta (P/T/C da seção 2b). Escreva uma linha em `data/fila-editorial.md`.
+1b. **Encaixe (amostra).** [2026-12-14] Antes de mexer em código, pegue os últimos ~30 itens do feed (ou o que ele tiver) e classifique cada um: está na zona AYA ou não? Zona AYA = lançamento ou mudança que muda uma decisão de quem usa IA no trabalho (o TESTE DE DECISÃO), ou caso de alguém aplicando IA com problema, alavanca e resultado. Tutorial, oferta, opinião solta e notícia sem efeito nomeado ficam fora. **Passa com 20% ou mais na zona AYA.** Abaixo disso, procure um feed mais estreito (categoria ou tema do mesmo site) ou um filtro de keyword (passo 4); se nem assim passar, a fonte não entra. Anote a conta no `_comment` e em `data/fila-editorial.md`. Origem: avaliação do AWS Builder Center (05/12, descartado por ser tutorial demais); primeira aplicação: `tecnoblog` (14/12).
 2. **Feed vivo.** Rode `python scripts/check_feed.py <url>`. O resultado precisa ser `OK`. A contagem de 24h, 72h e 7 dias define o `recency_hours`: se quase nada cai em 24h, use 72h ou 168h, como em `claude_blog` e `figma_releases`.
 3. **Config.** Crie a entrada em `sources_config.json` com `enabled`, `weight`, `limit`, `rss_url`, `recency_hours` (se for diferente de 24h), `region` (se for fonte fora do eixo US-EU) e um `_comment` com o porquê e a data.
    - `weight`: o intervalo atual vai de 0,7 a 1,2. Fonte primária de lançamento fica em 1,2; firehose genérico com filtro, em 0,8.
