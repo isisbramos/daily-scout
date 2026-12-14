@@ -118,7 +118,7 @@ Estes itens vêm do `docs/historico/ROADMAP.md` (maio/2026) e dependem de config
 
 - Sequência de welcome email no Buttondown (copy já escrito, segundo o roadmap antigo).
 - Ativar analytics do Buttondown (open rate / CTR) — pré-requisito para medir as métricas em `data/metricas.md`.
-- Reativar social posting: verificar secrets `LINKEDIN_ACCESS_TOKEN`/`LINKEDIN_PERSON_URN` e trocar `SOCIAL_ENABLED` para `true` em `daily-scout.yml` (hoje é `false` — confirmado no código).
+- [2026-12-14] Social: post bissemanal do LinkedIn por e-mail entrou (`social-digest.yml`, ver `data/estado-atual.md`). Próximo passo, depois de algumas semanas com o texto estável: a AYA publicar sozinha, numa página dela no LinkedIn (precisa de aprovação de produto da API). O caminho antigo (`SOCIAL_ENABLED`, `social-post.yml`) segue desligado.
 
 ### Achado da revisão dos PRs #17/#18 (Dependabot)
 

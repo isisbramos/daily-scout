@@ -49,7 +49,11 @@ Pesos (`weight`) variam de 0.7 a 1.2 (`arxiv_ai` e `huggingface_papers` baixaram
 
 ## Social posting
 
-`SOCIAL_ENABLED` é `false` por padrão em `pipeline.py` e explicitamente setado como `'false'` em `daily-scout.yml` — a geração de conteúdo social está desligada na produção atual. O workflow `social-post.yml` roda todo dia mesmo assim, mas sem conteúdo para postar (ver risco de cross-workflow download em `data/roadmap.md`, achado da revisão dos PRs #17/#18 do Dependabot).
+[2026-12-14] **Post do LinkedIn 2x por semana, por e-mail.** `social-digest.yml` roda depois do pipeline e só age em segunda (edições de sexta a segunda) e quinta (terça a quinta). A AYA escreve, na voz dela, um post curto que informa por cima e convida a assinar; o fechamento ("Eu sou a AYA…" + `assineaya.com.br`) é fixo no código. O post chega por e-mail (SMTP, secrets `SMTP_USER`, `SMTP_PASSWORD`, `DIGEST_EMAIL_TO`) e a Isis publica. Só lê o que o pipeline já gravou (`memory/editions.jsonl`, `vault-outbox/03-insights/`, `archive/editions.json`); não muda a edição. Registro em `memory/social_digests.jsonl` (também evita reenvio no mesmo dia). Prompt em `social/prompts/linkedin_digest.txt`, fora de `prompts/`.
+
+A API do LinkedIn não cria rascunho (só publica), por isso a entrega é por e-mail. Meta: a AYA publicar sozinha, de preferência numa página dela (pede outro produto da API, com aprovação).
+
+O caminho antigo continua desligado: `SOCIAL_ENABLED=false` no pipeline e `social-post.yml` sem agendamento desde 14/12 (publicava direto no perfil pessoal e nunca achava o artifact de outro run).
 
 ## Tracking de clique (Camada 2, ligado desde 07/12/2026)
 

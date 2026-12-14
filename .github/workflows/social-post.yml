@@ -1,11 +1,10 @@
 name: Daily Scout — Social Posting (Delayed)
 
+# DESLIGADO desde 14/12/2026: o agendamento diário saiu. Publicava direto no perfil
+# pessoal, nunca funcionou (não achava o artifact de outro run) e foi substituído pelo
+# post bissemanal na voz da AYA, entregue por e-mail (social-digest.yml). O código de
+# publicação fica para a fase de publicar sozinho. Só roda à mão.
 on:
-  schedule:
-    # 11:00 AM BRT = 14:00 UTC (3h after newsletter at 7:55 BRT)
-    - cron: '0 14 * * *'
-
-  # Manual trigger for testing / re-posting
   workflow_dispatch:
     inputs:
       edition_number:
