@@ -182,6 +182,14 @@
       "region": "latam",
       "rss_url": "https://mittechreview.com.br/feed/"
     },
+    "tecnoblog": {
+      "enabled": true,
+      "_comment": "Tecnoblog, editoria de IA (feed do tema, não o geral). Adicionado em 14/12/2026 (ops/fontes.md, 1ª fonte a seguir o checklist): a AYA perdeu o lançamento do Muse da Meta no Brasil (03/12) porque nenhuma fonte BR cobre lançamento de produto. O feed geral (tecnoblog.net/feed/) é firehose de ofertas, tutoriais e telecom (1 de 8 itens era IA na amostra de 11/12); o feed do tema IA trouxe 3 a 4 de 8 itens na zona AYA (lançamento ou efeito para quem usa IA) na amostra de 07-09/12. Peso 0,9, igual ao MIT TR Brasil: imprensa de segunda mão, não fonte primária.",
+      "weight": 0.9,
+      "limit": 10,
+      "region": "latam",
+      "rss_url": "https://tecnoblog.net/tema/inteligencia-artificial/feed/"
+    },
 
     "_comment_geographic": "Geographic Diversity — fontes não-ocidentais para quebrar echo chamber. Weights reduzidos v5.2 para evitar over-representation",
     "scmp_tech": {

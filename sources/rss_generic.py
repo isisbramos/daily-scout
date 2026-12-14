@@ -530,6 +530,10 @@ FigmaReleasesSource = _release_source(
     "FigmaReleasesSource", "figma_releases", "Figma Release Notes", "https://www.figma.com/release-notes/feed/atom.xml", "dev")
 NotionReleasesSource = _release_source(
     "NotionReleasesSource", "notion_releases", "Notion Releases", "https://www.notion.com/releases/rss.xml", "dev")
+# Imprensa tech BR, só a editoria de IA (14/12/2026). Não é release note, mas
+# usa o mesmo molde: RSS simples, sem filtro de keyword (o feed do tema já filtra).
+TecnoblogSource = _release_source(
+    "TecnoblogSource", "tecnoblog", "Tecnoblog", "https://tecnoblog.net/tema/inteligencia-artificial/feed/", "ai")
 
 
 # ── Shared RSS fetch logic ───────────────────────────────────────────
