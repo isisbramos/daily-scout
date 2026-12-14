@@ -1,7 +1,14 @@
 {
  "source": "https://buttondown.com/ramosdisis/archive/",
- "count": 264,
+ "count": 265,
  "editions": [
+  {
+   "num": 267,
+   "title": "Farmacêuticas pagam startups para entrevistar clones de IA de médicos",
+   "url": "https://buttondown.com/ramosdisis/archive/aya-267-farmaceuticas-pagam-startups-para/",
+   "date": "2026-12-14",
+   "excerpt": ""
+  },
   {
    "num": 266,
    "title": "O custo real da IA generativa aparece na conta",
