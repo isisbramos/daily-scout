@@ -79,6 +79,8 @@ def test_build_material_uses_insight_text(tmp_path):
     mat = digest.build_material([_rec("266", "2026-12-13")], insights)
     assert mat[0]["dia"] == "domingo 13/12"
     assert "por tentativa" in mat[0]["achado_do_dia"]["texto"]
+    assert "O que muda" not in mat[0]["achado_do_dia"]["texto"]
+    assert mat[0]["achado_do_dia"]["o_que_muda_pra_voce"] == "meça as tentativas num piloto."
     assert mat[0]["outros_achados"] == ["Outro"]
 
 
@@ -95,7 +97,7 @@ GOOD = (
     "→ Startups treinam clones de especialistas e vendem as respostas. Antes de trocar entrevista real, teste o clone com o que você já sabe.\n"
     "→ A ByteDance vai desligar o recurso que deixava o assistente operar apps no celular. Feature de agente pode sumir.\n"
     "→ Uma extensão maliciosa do VS Code roubou credenciais. Vale revisar as extensões do time.\n\n"
-    "O contexto de cada um está nas edições."
+    "Como saber se um clone de IA pode substituir uma entrevista real? Mostrei um teste simples na edição de segunda."
 )
 
 
@@ -110,15 +112,25 @@ def test_validate_accepts_good_body():
     (GOOD + " assineaya.com.br", "link de assinatura"),
     (GOOD.replace("→", "-"), "menos de 2 assuntos"),
     ("**" + GOOD, "markdown"),
+    (GOOD + "\nTem mais contexto nas edições.", "convite final genérico"),
+    (GOOD + "\nConfira as edições.", "convite final genérico"),
+    ("As principais notícias de IA para Product Managers\n" + GOOD, "repete a abertura"),
     (GOOD + " x" * 600, "longo demais"),
 ])
 def test_validate_rejects(bad, expected):
     assert any(expected in p for p in digest.validate_body(bad))
 
 
-def test_compose_post_appends_fixed_closing_and_hashtags():
-    post = digest.compose_post(GOOD, digest.clean_hashtags(["IA", "#IA", "#Product Management!", "#x", "#y"]))
-    assert post.startswith("Farmacêuticas")
+def test_header_same_month_and_across_months():
+    assert digest.header(date(2026, 12, 11), date(2026, 12, 14)) == (
+        "As principais notícias de IA para Product Managers | 11 a 14 de dezembro")
+    assert digest.header(date(2026, 12, 29), date(2027, 1, 1)).endswith("29 de dezembro a 1 de janeiro")
+
+
+def test_compose_post_opens_with_header_and_ends_with_closing():
+    opening = digest.header(date(2026, 12, 11), date(2026, 12, 14))
+    post = digest.compose_post(GOOD, digest.clean_hashtags(["IA", "#IA", "#Product Management!", "#x", "#y"]), opening)
+    assert post.startswith(opening + "\n\nFarmacêuticas")
     assert "Eu sou a AYA" in post and "Assine grátis: assineaya.com.br" in post
     assert post.endswith("#IA #ProductManagement #x")
 
@@ -172,6 +184,7 @@ def test_run_sends_once_on_monday(isolated):
     assert len(sent) == 1
     subject, text = sent[0]
     assert "#264 a #267" in subject and "Eu sou a AYA" in text
+    assert "As principais notícias de IA para Product Managers | 11 a 14 de dezembro" in text
     rec = json.loads((tmp_path / "d.jsonl").read_text(encoding="utf-8").splitlines()[0])
     assert rec["status"] == "emailed" and rec["editions"] == ["264", "267"]
     # segundo run no mesmo dia (ex.: cron nativo depois do disparo externo) não reenvia

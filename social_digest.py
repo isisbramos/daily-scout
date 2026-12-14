@@ -65,7 +65,8 @@ def run(day: date, preview: bool = False, force: bool = False) -> int:
         _summary("Post do LinkedIn: o LLM não gerou um texto válido.")
         return 1
 
-    post = digest.compose_post(result["body"], digest.clean_hashtags(result.get("hashtags")))
+    post = digest.compose_post(result["body"], digest.clean_hashtags(result.get("hashtags")),
+                               digest.header(start, end))
     logger.info(f"Post gerado: {len(post)} caracteres")
     print("\n" + "=" * 60 + f"\nPOST DO LINKEDIN — {label}\n" + "=" * 60)
     print(post)

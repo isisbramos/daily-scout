@@ -48,6 +48,9 @@ CLOSING = (
     f"Assine grátis: {SITE_URL}"
 )
 
+_MONTHS_PT = ("janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
+              "agosto", "setembro", "outubro", "novembro", "dezembro")
+
 DEFAULT_HASHTAGS = ["#IA", "#ProductManagement", "#InteligenciaArtificial"]
 
 BODY_MIN_CHARS = 350
@@ -62,6 +65,15 @@ FORBIDDEN_TERMS = (
     "isis",
     "título",
     "input",
+)
+
+# Convite final sem valor (pedido da Isis em 14/12: "pouco chamativo").
+GENERIC_INVITES = (
+    "mais contexto",
+    "leia mais",
+    "saiba mais",
+    "confira",
+    "vale a leitura",
 )
 
 _WEEKDAYS_PT = ("segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo")
@@ -87,6 +99,15 @@ def period_label(start: date, end: date) -> str:
         f"de {_WEEKDAYS_PT[start.weekday()]} {start:%d/%m} "
         f"a {_WEEKDAYS_PT[end.weekday()]} {end:%d/%m}"
     )
+
+
+def header(start: date, end: date) -> str:
+    """Abertura fixa: diz ao leitor do LinkedIn o que ele vai ler, para quem e de quando."""
+    if start.month == end.month:
+        span = f"{start.day} a {end.day} de {_MONTHS_PT[end.month - 1]}"
+    else:
+        span = f"{start.day} de {_MONTHS_PT[start.month - 1]} a {end.day} de {_MONTHS_PT[end.month - 1]}"
+    return f"As principais notícias de IA para Product Managers | {span}"
 
 
 # ── Leitura do que o pipeline já gravou ──────────────────────────────────
@@ -175,7 +196,7 @@ def load_archive_urls(path: Path | None = None) -> dict[str, str]:
 
 
 def build_material(window_editions: list[dict], insights: dict[str, dict],
-                   main_text_chars: int = 900) -> list[dict]:
+                   main_text_chars: int = 1200) -> list[dict]:
     """O que o LLM recebe por edição: achado do dia (com texto, quando houver) e quick finds."""
     material = []
     for rec in window_editions:
@@ -183,12 +204,19 @@ def build_material(window_editions: list[dict], insights: dict[str, dict],
         mf = rec.get("main_find") or {}
         insight = insights.get(num.lstrip("0") or "0") or {}
         d = date.fromisoformat(rec["date"])
+        text = insight.get("text") or ""
+        takeaway = ""
+        m = re.search(r"O que muda pra você:\s*(.+)", text)
+        if m:
+            takeaway = m.group(1).strip()
+            text = text[:m.start()].strip()
         material.append({
             "edicao": num,
             "dia": f"{_WEEKDAYS_PT[d.weekday()]} {d:%d/%m}",
             "achado_do_dia": {
                 "titulo": mf.get("title", ""),
-                "texto": (insight.get("text") or "")[:main_text_chars],
+                "texto": text[:main_text_chars],
+                "o_que_muda_pra_voce": takeaway,
             },
             "outros_achados": [q.get("title", "") for q in rec.get("quick_finds", []) if q.get("title")],
             "temas": rec.get("themes", []),
@@ -225,6 +253,12 @@ def validate_body(body: str) -> list[str]:
         problems.append("menos de 2 assuntos (linhas com →)")
     if SITE_URL in low:
         problems.append("link de assinatura no corpo (o fechamento fixo já traz)")
+    if "product manager" in low.split("\n", 1)[0]:
+        problems.append("repete a abertura fixa")
+    last = body.strip().rsplit("\n", 1)[-1].lower()
+    for phrase in GENERIC_INVITES:
+        if phrase in last:
+            problems.append(f"convite final genérico: {phrase!r}")
     return problems
 
 
@@ -237,8 +271,9 @@ def clean_hashtags(tags) -> list[str]:
     return out[:3] or list(DEFAULT_HASHTAGS)
 
 
-def compose_post(body: str, hashtags: list[str]) -> str:
-    return f"{body.strip()}\n\n{CLOSING}\n\n{' '.join(hashtags)}"
+def compose_post(body: str, hashtags: list[str], opening: str = "") -> str:
+    head = f"{opening}\n\n" if opening else ""
+    return f"{head}{body.strip()}\n\n{CLOSING}\n\n{' '.join(hashtags)}"
 
 
 def generate_body(prompt: str, max_retries: int = 3) -> dict | None:
