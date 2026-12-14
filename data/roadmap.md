@@ -112,17 +112,38 @@ A AYA para assim que a função fecha. Se a primeira busca já acha o anúncio o
 4. Alguns dias de shadow lendo o decision log, depois a decisão de ir para `enforce`.
 5. Registrar como marco editorial: changelog do produto e, se fizer sentido, uma nota para os leitores na própria edição.
 
-## Next — backlog não verificável só pelo código
+## Next — distribuição: post do LinkedIn (decidido em 14/12)
+
+**O que é.** Duas vezes por semana a AYA escreve um post curto para o LinkedIn com as notícias de IA mais importantes para PMs no período. Segunda cobre as edições de sexta a segunda; quinta cobre de terça a quinta. É uma vitrine: informa por cima, abre o apetite e convida a assinar. Não muda nada nas edições. Como funciona hoje: `data/estado-atual.md` → Social posting.
+
+**Decisões da Isis (14/12).**
+- A voz é sempre da AYA. O post nunca se passa pela Isis (`context/marca.md`: a marca não orbita a fundadora).
+- Por enquanto o post chega por e-mail e a Isis publica. A meta é publicar automaticamente.
+- Abre com uma linha fixa que fala com o público e dá a data: "As principais notícias de IA para Product Managers | <datas>".
+- O convite final precisa ter valor: promete uma resposta prática que está numa edição. "Cada um tem mais contexto nas edições" foi rejeitado (pouco chamativo).
+- Fecha com uma linha sobre a AYA e o convite para assinar (fixo no código).
+- Quem escolhe as notícias é o código (ranking P/T/C), não o LLM.
+
+**Por que e-mail e não rascunho.** A API do LinkedIn para perfil pessoal só publica; não cria rascunho visível no app. Token de 60 dias sem renovação automática para quem não é parceiro. Estudo completo no Claude Doc "Estudo: post no LinkedIn a cada edição da AYA".
+
+**Ordem.**
+0. Isis cria os secrets `SMTP_USER` e `SMTP_PASSWORD` (senha de app do Gmail), mergeia o PR #118 e roda o workflow em preview com a data 2026-12-14.
+1. Primeiros 4 a 5 posts: a Isis anota o que muda antes de publicar. As notas viram ajuste do prompt (`social/prompts/linkedin_digest.txt`) e do ranking.
+2. Cliques por notícia no ranking. Os cliques já são gravados na aba `clicks` da planilha (PR #102), mas não chegam ao repo. Puxar para o repo (como o `feedback_join.py` faz com os votos) e dar peso no ranking.
+3. Medir o canal: link do post com `utm_source=linkedin` e conferir no Buttondown se os assinantes novos vêm do LinkedIn (métrica de Growth em `context/produto.md`).
+4. Página da AYA no LinkedIn e publicação automática: pesquisar o produto da API para páginas (pede aprovação) ou uma ferramenta de agendamento com API (ex.: Typefully). Só depois de o texto estar estável.
+
+
 
 Estes itens vêm do `docs/historico/ROADMAP.md` (maio/2026) e dependem de configuração fora do repo (Buttondown, secrets do GitHub) — o código não confirma se já foram feitos. Confirmar com a Isis antes de assumir o status:
 
 - Sequência de welcome email no Buttondown (copy já escrito, segundo o roadmap antigo).
 - Ativar analytics do Buttondown (open rate / CTR) — pré-requisito para medir as métricas em `data/metricas.md`.
-- Reativar social posting: verificar secrets `LINKEDIN_ACCESS_TOKEN`/`LINKEDIN_PERSON_URN` e trocar `SOCIAL_ENABLED` para `true` em `daily-scout.yml` (hoje é `false` — confirmado no código).
+- [2026-12-14] Social: substituído pelo post bissemanal do LinkedIn (seção "Next — distribuição" acima). O caminho antigo (`SOCIAL_ENABLED`, `social-post.yml`) segue desligado.
 
 ### Achado da revisão dos PRs #17/#18 (Dependabot)
 
-`social-post.yml` usa `actions/download-artifact` sem `run-id`, então só procura artifacts do próprio run — nunca vai encontrar o artifact `edition-N` que o `daily-scout.yml` subiu num run diferente. Isso já falha hoje (confirmado no log do run de 14/11: "Artifact not found for name: edition-237") e é independente da versão da action — não é um risco introduzido pelo bump, mas o motivo real de o social posting nunca ter saído do papel mesmo com `SOCIAL_ENABLED=true` em algum teste futuro. Precisa de `run-id` + `github-token` (ou outra estratégia) para funcionar entre workflows.
+`social-post.yml` usa `actions/download-artifact` sem `run-id`, então só procura artifacts do próprio run — nunca vai encontrar o artifact `edition-N` que o `daily-scout.yml` subiu num run diferente. Isso já falha hoje (confirmado no log do run de 14/11: "Artifact not found for name: edition-237") e é independente da versão da action — não é um risco introduzido pelo bump, mas o motivo real de o social posting nunca ter saído do papel mesmo com `SOCIAL_ENABLED=true` em algum teste futuro. Precisa de `run-id` + `github-token` (ou outra estratégia) para funcionar entre workflows. [2026-12-14] Resolvido por outra estratégia: o `social-digest.yml` não baixa artifact, lê o que o pipeline já commitou (`memory/editions.jsonl`, `vault-outbox/`), e o `social-post.yml` perdeu o agendamento.
 
 ## Later — apostas de médio/longo prazo
 

@@ -1,0 +1,73 @@
+name: "AYA — Post do LinkedIn (segunda e quinta)"
+
+# Depois da edição de segunda e de quinta, a AYA escreve um post curto para o
+# LinkedIn com o que mais importou no período e manda por e-mail para revisão.
+# Só lê o que o pipeline já gravou: não muda a edição e, se falhar, a edição não sente.
+# O script decide se hoje é dia de post (BRT) e não envia duas vezes no mesmo dia.
+
+on:
+  workflow_run:
+    workflows: ["Daily Scout Pipeline"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Data do post (AAAA-MM-DD, segunda ou quinta). Vazio = hoje.'
+        required: false
+        default: ''
+      preview:
+        description: 'Só mostrar o post (não envia e-mail nem registra)'
+        type: boolean
+        required: false
+        default: true
+      force:
+        description: 'Enviar mesmo se já saiu nesta data ou se falta a edição do dia'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: social-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Gera e envia o post
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          DIGEST_EMAIL_TO: ${{ secrets.DIGEST_EMAIL_TO }}
+          IN_DATE: ${{ github.event.inputs.date }}
+          IN_PREVIEW: ${{ github.event.inputs.preview }}
+          IN_FORCE: ${{ github.event.inputs.force }}
+        run: |
+          ARGS=()
+          if [ -n "$IN_DATE" ]; then ARGS+=(--date "$IN_DATE"); fi
+          if [ "$IN_PREVIEW" = "true" ]; then ARGS+=(--preview); fi
+          if [ "$IN_FORCE" = "true" ]; then ARGS+=(--force); fi
+          python social_digest.py "${ARGS[@]}"
+
+      - name: Persiste o registro do post
+        # Isolado: o e-mail já saiu; falha de git aqui não pode virar reenvio.
+        if: always() && github.event.inputs.preview != 'true'
+        continue-on-error: true
+        run: 'scripts/persist_to_git.sh memory/social_digests.jsonl "chore(social): registra post do LinkedIn"'
