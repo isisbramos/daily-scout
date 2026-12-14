@@ -1,5 +1,5 @@
 """
-Daily Scout — Audit Agent v1.0
+AYA — Audit Agent (régua v2: TESTE DE DECISÃO)
 LLM-as-Judge para PE study do prompt de curadoria da AYA.
 
 Avalia 3 dimensões:
@@ -45,6 +45,13 @@ logger = logging.getLogger("audit-agent")
 DEEPSEEK_API_KEY = os.environ.get("AUDIT_API_KEY") or os.environ.get("DEEPSEEK_API_KEY")
 DEBUG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "debug")
 
+# Versão da régua do audit. [2026-12-14] v2: Dimensão 1 e false negatives usam o TESTE DE
+# DECISÃO e o recorte PM do prompt de curadoria (item A de data/roadmap.md). Notas de
+# Editorial (e o overall) de v1 e v2 NÃO são comparáveis. --skip-existing re-audita, uma
+# vez, os audits v1 a partir de REAUDIT_FROM (a 1ª edição da revisão de 07/12).
+AUDIT_VERSION = "v2"
+REAUDIT_FROM = 245
+
 # ── Audit Schema (structured output) ─────────────────────────────────
 
 class DimensionScore(BaseModel):
@@ -89,6 +96,7 @@ class PromptHypothesis(BaseModel):
 class AuditReport(BaseModel):
     edition: str = Field(description="Número da edição auditada")
     audited_at: str = Field(description="Timestamp ISO da auditoria")
+    audit_version: str = Field(default="v1", description="Régua do audit (preenchida pelo sistema)")
 
     # Dimensão 1: Editorial Alignment
     editorial_alignment: DimensionScore = Field(
@@ -150,12 +158,14 @@ AUDIT_DIMENSIONS: list[tuple[str, str, str]] = [
 ]
 
 # ── Audit System Prompt ────────────────────────────────────────────────
-AUDIT_SYSTEM = """Você é um editor sênior exigente de newsletters de tech. Seu papel é auditar as decisões editoriais da AYA — a correspondente de AI do Daily Scout.
+AUDIT_SYSTEM = """Você é um editor sênior exigente de newsletters de tech. Seu papel é auditar as decisões editoriais da AYA, newsletter diária de IA.
 
 MISSÃO: Encontrar falhas, não validar acertos. Seja crítico e específico.
 - Se não encontrou problemas numa dimensão, diga isso claramente (score 5) e siga em frente.
 - Se encontrou, descreva com precisão: qual item, qual trecho, qual regra foi violada.
 - Não invente problemas. Não exagere. Não seja condescendente.
+
+LEITOR DA AYA: quem USA IA no trabalho para tocar um negócio ou um produto (product managers, operadores, fundadores) — NÃO quem constrói IA. A pergunta do leitor é "o que essa notícia muda no meu trabalho?". Audite com os olhos desse leitor: um item tecnicamente interessante para pesquisadores ou devs pode ser um erro editorial para a AYA.
 
 CRITÉRIOS QUE A AYA DEVERIA SEGUIR (resumo):
 
@@ -167,6 +177,15 @@ CRITÉRIOS DE SELEÇÃO (precisa de pelo menos 2 de 3):
 2. Sinal de mercado — revela movimento estratégico ESPECÍFICO de um player: mudança de categoria, shift de política, M&A. NÃO conta: resultado financeiro (receita, lucro, valuation) sem novidade de produto/estratégia junto, nem panorama/tendência de mercado sem evento singular de UMA empresa.
 3. Afeta workflows — muda como pessoas trabalham com tech/AI no dia a dia
 
+TESTE DE DECISÃO (régua central desde 17/11): "um profissional que usa IA no dia a dia consegue tomar, rever ou adiar uma decisão por causa deste item?" — decisão de ferramenta, fluxo de trabalho, fornecedor, custo, risco ou compliance.
+→ SIM: item legítimo.
+→ NÃO, mas é regulação ou crítica relevante: passa, se o texto disser com honestidade que não há decisão direta e o que acompanhar.
+→ PESQUISA (paper, relatório técnico, benchmark): só passa se título ou summary nomeiam uma CAPACIDADE CONCRETA que um produto ou time poderia usar, ou trazem resultado explícito. Teoria sem aplicação, relatório de modelo sem resultado, ou "foi publicado" = descarte (nem radar).
+→ INFRAESTRUTURA de IA (chips, data centers, treino) sem efeito visível para quem usa (preço, disponibilidade, regra, fornecedor): NÃO é quick_find.
+→ MOVIMENTO DE NEGÓCIO (aquisição, parceria, acordo, contratação, rodada) sem efeito nomeado para quem usa: NUNCA é main_find; só é quick_find se o efeito estiver no título ou summary.
+O main_find PRECISA passar com SIM (algo que a pessoa pode testar, adotar, trocar ou evitar); entre os que passam, o ideal é lançamento ou mudança numa ferramenta que quem usa IA já usa.
+LIMITES DA EDIÇÃO: no máximo 2 itens com primary_audience "desenvolvedores"; no máximo 2 itens de pesquisa (quick_finds + radar).
+
 ANTI-SIGNALS (descartar):
 - Preço/assinatura consumer (Netflix, Spotify)
 - Funding round sem info nova (feature, produto, shift de estratégia) — mesmo sendo >$5B ou OpenAI/Anthropic/DeepMind: esses casos pedem MENOS novidade pra passar, não dispensam a exigência. "Levanta $Y" sozinho é anti-signal mesmo sendo empresa de referência.
@@ -176,7 +195,7 @@ ANTI-SIGNALS (descartar):
 - Rehashed news (evento já reportado sem info nova)
 - Blog corporativo de thought-leadership sem novidade concreta
 
-RANKING: main_find = mais acionável OU maior sinal de mercado. Tração (score) é tiebreaker NUNCA critério principal.
+RANKING: main_find = mais acionável OU maior sinal de mercado, e passa o TESTE DE DECISÃO com SIM. Tração (score) é tiebreaker NUNCA critério principal.
 main_find deve ser sobre UM evento singular (não roundup/compilação).
 
 TOM: frases curtas, verbos factuais, zero hype. Preservar nível de certeza do título original (may/might → condicional)."""
@@ -196,7 +215,7 @@ def build_audit_prompt(edition: str, curation_output: dict, input_items: list[di
             "avaliável por ausência do campo'); em issues registre 'campo reasoning ausente\n"
             "(observability, não editorial)'; e NÃO rebaixe o overall_score por causa disso.\n"
         )
-    return f"""Audite a edição #{edition} do Daily Scout.
+    return f"""Audite a edição #{edition} da AYA.
 {reasoning_note}
 ═══ INPUT (itens que entraram no LLM) ═══
 {json.dumps(input_items, ensure_ascii=False, indent=2)}
@@ -213,6 +232,9 @@ Para cada item no output (main_find + quick_finds), verifique:
 - Passa no AI Gate?
 - Satisfaz pelo menos 2 dos 3 critérios?
 - Não é anti-signal?
+- Passa no TESTE DE DECISÃO (SIM, ou regulação/crítica com implicação honesta)? Pesquisa só com capacidade concreta ou resultado; infraestrutura sem efeito para quem usa não é quick_find.
+- O main_find passa no TESTE DE DECISÃO com SIM? Movimento de negócio sem efeito nomeado como main_find é falha: score no máximo 3.
+- Mais de 2 itens para "desenvolvedores" ou mais de 2 de pesquisa? É falha.
 Identifique qualquer item que não deveria ter sido selecionado (false positive).
 
 DIMENSÃO 2 — TOM E ACURÁCIA (score 1-5)
@@ -246,10 +268,17 @@ Leia o campo reasoning.
 FALSE NEGATIVES (até 3):
 Olhe os itens do INPUT que NÃO aparecem no output.
 Só conta como false negative um item que PASSARIA no AI Gate E satisfaria pelo menos 2 dos 3
-CRITÉRIOS DE SELEÇÃO E não é anti-signal — a MESMA régua da DIMENSÃO 1, aplicada ao contrário.
-Tração/score alto (Reddit, HackerNews) NÃO substitui isso: se o item não tem conexão real com
-AI/ML, ou só teria "sinal de mercado" de tech geral sem ligação com AI, NÃO é false negative,
-mesmo com tração alta ou sendo "acionável" para algo fora do escopo AI.
+CRITÉRIOS DE SELEÇÃO E não é anti-signal E passaria no TESTE DE DECISÃO — a MESMA régua da
+DIMENSÃO 1, aplicada ao contrário. Pergunte: o leitor (quem USA IA no trabalho) perdeu uma
+decisão por este item ter ficado de fora?
+NÃO são false negatives, mesmo com tração alta:
+- paper, benchmark ou relatório técnico sem capacidade concreta nem resultado (mesmo se o tema for
+  interessante para pesquisadores);
+- item de ferramenta de desenvolvedor, quando a edição já tem 2 itens para "desenvolvedores";
+- infraestrutura de IA sem efeito para quem usa; movimento de negócio sem efeito nomeado;
+- item sem conexão real com AI/ML, ou com "sinal de mercado" de tech geral sem ligação com AI.
+Tração/score alto (Reddit, HackerNews) NÃO substitui nada disso. Em missed_criteria, inclua
+"TESTE DE DECISÃO" e diga em why_should_include qual decisão o leitor poderia tomar.
 Identifique até 3 que deveriam ter sido selecionados mas ficaram de fora.
 
 FALSE POSITIVES (até 3):
@@ -366,6 +395,7 @@ def run_audit(edition: str, curation_output: dict, input_items: list[dict]) -> A
             # Injeta edition e timestamp (não vêm do modelo, por design)
             raw["edition"] = edition
             raw["audited_at"] = audited_at
+            raw["audit_version"] = AUDIT_VERSION
             return AuditReport(**raw)
         except (json.JSONDecodeError, ValidationError) as e:
             last_err = e
@@ -413,9 +443,9 @@ def score_emoji(score: int) -> str:
 
 def build_markdown_report(edition: str, r: AuditReport) -> str:
     lines = [
-        f"# Daily Scout — Audit Report — Edição #{edition}",
+        f"# AYA — Audit Report — Edição #{edition}",
         f"",
-        f"**Auditado em:** {r.audited_at}  ",
+        f"**Auditado em:** {r.audited_at} (régua {r.audit_version})  ",
         f"**Overall Score:** {score_emoji(r.overall_score)} {r.overall_score}/5",
         f"",
         f"> {r.top_issues_summary}",
@@ -508,10 +538,29 @@ def build_markdown_report(edition: str, r: AuditReport) -> str:
     lines += [
         f"---",
         f"",
-        f"*Generated by Daily Scout Audit Agent v1.0*",
+        f"*Generated by AYA Audit Agent (régua {r.audit_version})*",
     ]
 
     return "\n".join(lines)
+
+
+def needs_audit(edition: str, debug_dir: str | None = None) -> bool:
+    """Para --skip-existing: audita se não há audit, ou se o audit é de régua antiga e a
+    edição é >= REAUDIT_FROM. Edições antigas ficam com o audit v1 (custo e histórico)."""
+    path = os.path.join(debug_dir or DEBUG_DIR, f"edition_{edition}_audit.json")
+    if not os.path.exists(path):
+        return True
+    try:
+        with open(path, encoding="utf-8") as f:
+            version = json.load(f).get("audit_version", "v1")
+    except Exception:
+        return True
+    if version == AUDIT_VERSION:
+        return False
+    try:
+        return int(edition) >= REAUDIT_FROM
+    except ValueError:
+        return False
 
 
 # ── List available editions ────────────────────────────────────────────
@@ -583,7 +632,7 @@ def print_summary(edition: str, report: AuditReport, verbose: bool = False):
 # ── Main ───────────────────────────────────────────────────────────────
 def main():
     parser = argparse.ArgumentParser(
-        description="Daily Scout — Audit Agent. Avalia o output da AYA como LLM-as-Judge."
+        description="AYA — Audit Agent. Avalia o output da AYA como LLM-as-Judge."
     )
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--edition", type=str, help="Número da edição a auditar (ex: 001)")
@@ -619,10 +668,8 @@ def main():
 
     results = []
     for edition in editions_to_audit:
-        if args.skip_existing and os.path.exists(
-            os.path.join(DEBUG_DIR, f"edition_{edition}_audit.json")
-        ):
-            logger.info(f"#{edition} já tem audit — pulando (--skip-existing)")
+        if args.skip_existing and not needs_audit(edition):
+            logger.info(f"#{edition} já tem audit {AUDIT_VERSION} (ou é anterior a {REAUDIT_FROM}) — pulando (--skip-existing)")
             continue
 
         logger.info(f"\n{'=' * 50}")
