@@ -1,7 +1,14 @@
 {
  "source": "https://buttondown.com/ramosdisis/archive/",
- "count": 265,
+ "count": 266,
  "editions": [
+  {
+   "num": 268,
+   "title": "Agentes de IA saem do chat e passam a operar o computador",
+   "url": "https://buttondown.com/ramosdisis/archive/aya-268-agentes-de-ia-saem-do-chat-e-passam-a/",
+   "date": "2026-12-14",
+   "excerpt": ""
+  },
   {
    "num": 267,
    "title": "Farmacêuticas pagam startups para entrevistar clones de IA de médicos",
