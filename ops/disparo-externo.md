@@ -96,6 +96,7 @@ O disparo só funciona com o workflow já no `main`. Ordem importa.
 | Buttondown recusa (`DeliveryError`) | Job verde, nada registrado. O cron nativo tenta de novo. | Warning no log. | Ver erro no log; checar o painel do Buttondown. |
 | Buttondown aceita mas a resposta dá timeout | Edição enviada e não registrada. O cron nativo **reenvia: duplicidade**. | Leitores avisam. | Raro. Fecha com a iteração 2. |
 | `persist_to_git` falha depois do envio | Edição enviada e não registrada. Mesmo risco de duplicidade. | Warning "Falha ao persistir" no step summary. | Commitar o registro à mão em `memory/editions.jsonl` antes do cron nativo disparar, ou disparar com `force` só se for reenvio desejado. |
+| Cron nativo atrasa e passa da meia-noite UTC (21h BRT) | [2026-12-15] Antes da correção: o guard contava a edição pela data UTC do início e mandava a edição do dia seguinte à noite (ed. 268 saiu às 23h33 BRT de 14/12); o disparo externo das 7h55 pulava. Agora o run de cron conta pelo dia em que estava agendado e o pipeline usa o número decidido pelo guard. | Run `schedule` começando entre 00:00Z e 06:37Z; duas edições com o mesmo `date` em `editions.jsonl`. | Nada, se o guard pulou. Atraso de mais de 24h ainda não é coberto. |
 | Os dois disparos chegam juntos | `concurrency` serializa. O segundo passa pelo guard com o `main` já atualizado e pula. | Guard em PULAR no segundo run. | Nada. |
 | Reenvio deliberado de uma edição | O guard bloquearia. | n/a | `gh workflow run daily-scout.yml -f edition_number=239 -f force=true` |
 

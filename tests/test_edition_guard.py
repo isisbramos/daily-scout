@@ -213,6 +213,47 @@ def test_main_late_start_emits_warning(monkeypatch, tmp_path, capsys):
     assert "::warning::Envio atrasado" in capsys.readouterr().out
 
 
+def test_main_native_cron_after_utc_midnight_counts_as_previous_day(monkeypatch, tmp_path):
+    """Caso real de 15/12/2026: o cron de 14/12 só começou às 02:33Z de 15/12.
+
+    Antes o guard contava pela data UTC do início (#268, de 15/12), achava que não
+    tinha saído e mandava a edição de amanhã às 23h33 BRT. Agora é a #267, já enviada: pula.
+    """
+    now = datetime(2026, 12, 15, 2, 33, 8, tzinfo=timezone.utc)
+    outputs, summary = _run_main(
+        monkeypatch, tmp_path, env={"EVENT_NAME": "schedule"}, editions=["266", "267"], now=now,
+    )
+    assert outputs["edition"] == "267"
+    assert outputs["skip"] == "true"
+    assert float(outputs["delay_min"]) > 0  # atraso contado contra 7h55 de 14/12
+
+
+def test_main_external_trigger_uses_utc_day(monkeypatch, tmp_path):
+    """O disparo externo das 7h55 de 15/12 continua sendo a #268."""
+    now = datetime(2026, 12, 15, 10, 55, 8, tzinfo=timezone.utc)
+    outputs, _ = _run_main(
+        monkeypatch, tmp_path, env={"TRIGGER": "external", "EVENT_NAME": "workflow_dispatch"},
+        editions=["267"], now=now,
+    )
+    assert outputs["edition"] == "268"
+    assert outputs["skip"] == "false"
+
+
+@pytest.mark.parametrize(
+    "now, event, expected",
+    [
+        (datetime(2026, 12, 15, 2, 33, tzinfo=timezone.utc), "schedule", date(2026, 12, 14)),
+        (datetime(2026, 12, 15, 6, 36, 59, tzinfo=timezone.utc), "schedule", date(2026, 12, 14)),
+        (datetime(2026, 12, 15, 6, 37, tzinfo=timezone.utc), "schedule", date(2026, 12, 15)),
+        (datetime(2026, 12, 15, 23, 50, tzinfo=timezone.utc), "schedule", date(2026, 12, 15)),
+        (datetime(2026, 12, 15, 2, 33, tzinfo=timezone.utc), "workflow_dispatch", date(2026, 12, 15)),
+        (datetime(2026, 12, 15, 2, 33, tzinfo=timezone.utc), "", date(2026, 12, 15)),
+    ],
+)
+def test_intended_date(now, event, expected):
+    assert guard.intended_date(now, event) == expected
+
+
 # ── 5. Contrato com o workflow ───────────────────────────────────────────────
 
 
@@ -259,6 +300,18 @@ def test_workflow_guard_checks_out_branch_tip(workflow):
 
 def test_workflow_native_cron_is_still_there_as_fallback(workflow):
     assert _triggers(workflow)["schedule"] == [{"cron": "37 6 * * *"}]
+
+
+def test_guard_cron_time_matches_workflow(workflow):
+    minute, hour = _triggers(workflow)["schedule"][0]["cron"].split()[:2]
+    assert (guard.CRON_UTC.hour, guard.CRON_UTC.minute) == (int(hour), int(minute))
+
+
+def test_workflow_pipeline_uses_edition_decided_by_guard(workflow):
+    """O pipeline tem que mandar a mesma edição que o guard checou, não recalcular pela data."""
+    steps = workflow["jobs"]["run-pipeline"]["steps"]
+    calc = next(s for s in steps if s.get("id") == "edition")
+    assert "needs.guard.outputs.edition" in calc["run"]
 
 
 # ── 6. "Transmissão parcial": sem segundo e-mail ─────────────────────────────
