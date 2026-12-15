@@ -41,10 +41,32 @@ EDITION_EPOCH = date(2026, 3, 22)
 TARGET_UTC = time(10, 55)
 LATE_WARNING_MIN = 30
 
+# Horário do cron nativo (fallback) no workflow: '37 6 * * *'. Um teste trava a igualdade.
+# [2026-12-15] O cron do Actions chegou a atrasar ~20h: o cron de 14/12 só rodou às
+# 02:33Z de 15/12. Contando pela data UTC do início, o guard achou que era a edição de
+# 15/12 (#268), que ainda não tinha saído, e mandou às 23h33 BRT de 14/12. O disparo
+# externo das 7h55 de 15/12 então pulou. Agora o run de cron conta pela data em que
+# ele estava agendado, não pela data em que começou.
+CRON_UTC = time(6, 37)
+
 
 def edition_number(today_utc: date) -> str:
     """Mesma conta do workflow: dias desde 2026-03-22 (UTC), com 3 dígitos."""
     return f"{(today_utc - EDITION_EPOCH).days:03d}"
+
+
+def intended_date(now_utc: datetime, event_name: str) -> date:
+    """Dia da edição que este run deveria mandar.
+
+    - Disparo externo, manual ou teste: o dia UTC do início (7h55 BRT = 10h55 UTC).
+    - Cron nativo (`schedule`): o dia em que o cron estava agendado. O GitHub nunca
+      dispara antes do horário, então um run que começa antes de 06:37 UTC é o cron
+      do dia anterior que atrasou e passou da meia-noite UTC (21h BRT).
+      Limite: um atraso de mais de 24h ainda seria contado como o dia seguinte.
+    """
+    if event_name == "schedule" and now_utc.time() < CRON_UTC:
+        return now_utc.date() - timedelta(days=1)
+    return now_utc.date()
 
 
 def already_sent(edition: str, path: Path = EDITIONS_PATH) -> bool:
@@ -78,9 +100,9 @@ def _recorded(edition: str, path: Path) -> bool:
     return False
 
 
-def delay_minutes(now_utc: datetime) -> float:
-    """Minutos entre o alvo de hoje (7h55 BRT) e `now_utc`. Negativo = adiantado."""
-    target = datetime.combine(now_utc.date(), TARGET_UTC, tzinfo=timezone.utc)
+def delay_minutes(now_utc: datetime, day: date | None = None) -> float:
+    """Minutos entre o alvo do dia `day` (7h55 BRT; padrão: hoje UTC) e `now_utc`. Negativo = adiantado."""
+    target = datetime.combine(day or now_utc.date(), TARGET_UTC, tzinfo=timezone.utc)
     return round((now_utc - target) / timedelta(minutes=1), 1)
 
 
@@ -123,9 +145,11 @@ def _append(env_var: str, text: str) -> None:
 
 def main(now_utc: datetime | None = None) -> int:
     now = now_utc or datetime.now(timezone.utc)
-    edition = os.environ.get("EDITION_NUMBER", "").strip() or edition_number(now.date())
-    trigger = os.environ.get("TRIGGER", "").strip() or os.environ.get("EVENT_NAME", "").strip() or "desconhecido"
-    delay = delay_minutes(now)
+    event_name = os.environ.get("EVENT_NAME", "").strip()
+    day = intended_date(now, event_name)
+    edition = os.environ.get("EDITION_NUMBER", "").strip() or edition_number(day)
+    trigger = os.environ.get("TRIGGER", "").strip() or event_name or "desconhecido"
+    delay = delay_minutes(now, day)
 
     skip, reason = decide(edition, dry_run=_flag("DRY_RUN"), force=_flag("FORCE"))
 

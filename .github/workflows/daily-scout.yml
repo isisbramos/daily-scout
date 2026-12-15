@@ -93,9 +93,13 @@ jobs:
       - name: Calculate edition number
         id: edition
         run: |
-          # Calculate days since first run (or use input)
+          # Ordem: input manual > número decidido pelo guard > conta pela data (só se o guard quebrou).
+          # O guard é a fonte: um cron nativo atrasado depois da meia-noite UTC pertence ao dia
+          # anterior, e a conta pela data de agora daria o número de amanhã (ver edition_guard.py).
           if [ -n "${{ github.event.inputs.edition_number }}" ]; then
             echo "number=${{ github.event.inputs.edition_number }}" >> $GITHUB_OUTPUT
+          elif [ -n "${{ needs.guard.outputs.edition }}" ]; then
+            echo "number=${{ needs.guard.outputs.edition }}" >> $GITHUB_OUTPUT
           else
             # Days since launch (2026-03-23 = edition #001)
             DAYS=$(( ($(date +%s) - $(date -d "2026-03-22" +%s)) / 86400 ))
