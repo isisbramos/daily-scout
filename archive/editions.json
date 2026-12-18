@@ -1,7 +1,14 @@
 {
  "source": "https://buttondown.com/ramosdisis/archive/",
- "count": 268,
+ "count": 269,
  "editions": [
+  {
+   "num": 271,
+   "title": "A IA sai do chat e entra no atendimento, no código e no contrato",
+   "url": "https://buttondown.com/ramosdisis/archive/aya-271-a-ia-sai-do-chat-e-entra-no-atendimento-no/",
+   "date": "2026-12-18",
+   "excerpt": ""
+  },
   {
    "num": 270,
    "title": "Figma leva o agente de design para dentro do Slack",
