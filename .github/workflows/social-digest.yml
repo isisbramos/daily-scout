@@ -1,7 +1,7 @@
 name: "AYA — Leitura para post pessoal no LinkedIn (segunda e quinta)"
 
-# Depois da edição de segunda e de quinta, a AYA prepara por e-mail uma leitura
-# envia por e-mail uma leitura inicial para apoiar um post pessoal da Isis, sem escrever o post.
+# Depois das edições de segunda e de quinta, envia por e-mail uma leitura inicial
+# para apoiar um post pessoal da Isis; o workflow não escreve o post.
 # Só lê o que o pipeline já gravou: não muda a edição e, se falhar, a edição não sente.
 # O script decide se hoje é dia de post (BRT) e não envia duas vezes no mesmo dia.
 
