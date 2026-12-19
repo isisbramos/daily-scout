@@ -95,7 +95,7 @@ pytest tests/
 |---|---|---|
 | `daily-scout.yml` | disparo externo às 7h55 BRT (`workflow_dispatch`) + cron nativo 06:37 UTC como fallback | job `guard` (pula se a edição já saiu) + pipeline completo — busca, cura, envia a edição. Runbook: `ops/disparo-externo.md` |
 | `content-report.yml` | semanal (sábado, 06:00 UTC) | gera o relatório de conteúdo em `reports/` |
-| `social-digest.yml` | depois do pipeline (`workflow_run`); só age em segunda e quinta (BRT) | a AYA envia uma leitura estruturada (fato, implicação, tensão e perguntas) para apoiar um post pessoal da Isis; não gera o post nem muda a edição (`social_digest.py`, `social/digest.py`) |
+| `social-digest.yml` | depois do pipeline (`workflow_run`); só age em segunda e quinta (BRT) | a AYA envia uma leitura estruturada em e-mail HTML responsivo (com fallback em texto simples) para apoiar um post pessoal da Isis; não gera o post nem muda a edição (`social_digest.py`, `social/digest.py`) |
 | `social-post.yml` | só manual (agendamento desligado em 14/12/2026) | publicação direta antiga no LinkedIn, guardada para a fase de publicar sozinho |
 | `security.yml` | semanal + PRs que tocam deps | `pip-audit` nas dependências |
 | `codeql.yml` | semanal + push/PR em `.py` | análise estática (CodeQL) do código Python |
