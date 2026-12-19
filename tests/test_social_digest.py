@@ -241,7 +241,7 @@ def test_run_sends_once_on_monday(isolated):
     assert social_digest.run(date(2026, 12, 14)) == 0
     assert len(sent) == 1
     subject, text = sent[0]
-    assert "#264 a #267" in subject and "Leitura da AYA" in text
+    assert "#264 a #267" in subject and "Leitura inicial da AYA" in text
     assert "não um rascunho de post" in text
     assert "O que me chamou atenção:" in text
     rec = json.loads((tmp_path / "d.jsonl").read_text(encoding="utf-8").splitlines()[0])
