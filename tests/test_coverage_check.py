@@ -21,7 +21,8 @@ def test_similarity_crosses_languages_on_names():
     assert cc.similarity("Meta lança Muse no Brasil", "Google releases Gemini 4") == 0.0
 
 
-def test_check_lists_only_what_pool_missed_and_clusters_outlets():
+def test_check_lists_only_what_pool_missed_and_clusters_outlets(monkeypatch):
+    monkeypatch.setattr(cc, "MIN_OUTLETS", 1)
     refs = [
         {"title": "Meta lança Muse, agente pessoal, no Brasil", "outlet": "Tecnoblog", "url": "u1"},
         {"title": "Meta lança agente pessoal Muse no Brasil", "outlet": "g1", "url": "u2"},
@@ -58,7 +59,8 @@ def test_load_window_filters_by_date(tmp_path):
     assert [e["edition"] for e in cc.load_window(str(path), 7, now)] == ["266", "272"]
 
 
-def test_offline_run_and_report_block(tmp_path):
+def test_offline_run_and_report_block(tmp_path, monkeypatch):
+    monkeypatch.setattr(cc, "MIN_OUTLETS", 1)
     refs = tmp_path / "refs.json"
     refs.write_text(json.dumps([{"title": "Meta lança Muse no Brasil", "outlet": "Tecnoblog", "url": "u"}]))
     eds = tmp_path / "editions.jsonl"
@@ -72,7 +74,7 @@ def test_offline_run_and_report_block(tmp_path):
         json.dump(result, f)
     cov = load_coverage(str(tmp_path))
     md = "\n".join(_coverage_block(cov))
-    assert "2c. Cobertura" in md and "Meta lança Muse no Brasil" in md and "**Fora:** 1" in md
+    assert "2c. Cobertura" in md and "Meta lança Muse no Brasil" in md and "**Não chegaram:** 1" in md
     assert "#999" in md   # edição sem arquivo de itens é avisada
 
 
@@ -81,3 +83,20 @@ def test_old_coverage_file_is_ignored(tmp_path):
     (tmp_path / f"coverage_{old.strftime('%Y%m%d')}.json").write_text("{}")
     assert load_coverage(str(tmp_path)) is None
     assert "Sem checagem de cobertura" in "\n".join(_coverage_block(None))
+
+
+def test_not_launch_words_and_min_outlets():
+    assert not cc.is_launch("New York Attorney General Launches Investigation Into Nvidia")
+    refs = [{"title": "Anthropic launches Claude Quick Write", "outlet": o} for o in ("A", "B", "C")]
+    refs += [{"title": "Apple lança macOS 27.3", "outlet": "Só um"}]
+    r = cc.check(refs, [])
+    assert r["n_relevant_launches"] == 1 and [m["title"] for m in r["missed"]] == ["Anthropic launches Claude Quick Write"]
+    assert r["n_missed_single"] == 1
+
+
+def test_real_case_from_first_run_matches_pool():
+    # 1ª execução (19/12): a manchete curta não casava com o título do pool (0,4 < 0,5)
+    assert cc.similarity("OpenAI lança Skydive para controlar computadores por voz",
+                         "OpenAI lança Skydive, agente que vê e opera o Mac em tempo real") >= cc.MATCH_THRESHOLD
+    assert cc.similarity("Apple Intelligence chega oficialmente aos utilizadores na China, com suporte ao modelo Qwen para melhorar a Siri",
+                         "Apple Intelligence Finally Launches in China With iOS 27.3") >= cc.CLUSTER_THRESHOLD

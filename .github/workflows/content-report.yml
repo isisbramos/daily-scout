@@ -49,6 +49,10 @@ jobs:
       # Baixa os artifacts debug (curation+items) das edições recentes que ainda não
       # têm audit na régua atual (audit_agent.needs_audit), roda o audit_agent (LLM-as-judge) e popula o Scorecard de Qualidade.
       # Idempotente (--skip-existing) e não-fatal: falha aqui nunca bloqueia o relatório.
+      # O artifact debug-NNN leva a pasta debug/ inteira do dia, inclusive cópias dos
+      # audits e rótulos commitados até ali. Extrair o zip todo sobrescrevia os audits
+      # novos (v2) com cópias velhas (v1): aconteceu na execução de 19/12 13h49 BRT.
+      # Por isso os unzip abaixo extraem só os arquivos da própria edição.
       - name: Audit recent editions (artifacts → audit)
         continue-on-error: true
         env:
@@ -73,7 +77,8 @@ jobs:
                  --jq ".artifacts[] | select(.name==\"debug-$n\") | .id" | head -1)
             if [ -n "$id" ]; then
               gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > "/tmp/debug-$n.zip" \
-                && unzip -o -q "/tmp/debug-$n.zip" -d debug/ && echo "baixado debug-$n"
+                && unzip -o -q "/tmp/debug-$n.zip" "edition_${n}_*" -d debug/ \
+                && echo "baixado debug-$n"
             else
               echo "sem artifact debug-$n (expirado?)"
             fi
@@ -108,7 +113,7 @@ jobs:
                  --jq ".artifacts[] | select(.name==\"debug-$n\") | .id" | head -1)
             if [ -n "$id" ]; then
               gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > "/tmp/debug-$n.zip" \
-                && unzip -o -q "/tmp/debug-$n.zip" -d debug/ && echo "baixado debug-$n"
+                && unzip -n -q "/tmp/debug-$n.zip" "edition_${n}_items.json" -d debug/ && echo "baixado itens de debug-$n"
             fi
           done
           python coverage_check.py --days 7 || echo "cobertura falhou — seguindo para o relatório"

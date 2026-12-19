@@ -469,13 +469,18 @@ def _coverage_block(cov: dict | None) -> list[str]:
         L += ["_Sem checagem de cobertura desta semana._ Rode `python coverage_check.py --days 7`.", ""]
         return L
     missed = cov.get("missed") or []
+    min_out = cov.get("min_outlets", 1)
+    n_rel = cov.get("n_relevant_launches", cov.get("n_launches", 0))
     L += [
-        f"Base: {cov.get('n_launches', 0)} lançamentos de big tech ou de ferramenta nos agregadores "
-        f"(Google News pt-BR e en-US, HackerNews) nos últimos {cov.get('days', 7)} dias, "
-        f"comparados com {cov.get('n_pool_titles', 0)} títulos que a curadoria recebeu ou publicou "
-        f"em {len(cov.get('editions') or [])} edições.",
+        f"Base: lançamentos de big tech ou de ferramenta nos agregadores (Google News pt-BR e en-US, "
+        f"HackerNews) nos últimos {cov.get('days', 7)} dias. Contam só os que saíram em pelo menos "
+        f"{min_out} veículos: **{n_rel}** na semana. Comparados com {cov.get('n_pool_titles', 0)} títulos "
+        f"que a curadoria recebeu ou publicou em {len(cov.get('editions') or [])} edições.",
         "",
-        f"**Cobertos:** {cov.get('n_covered', 0)} · **Fora:** {len(missed)}",
+        f"**Chegaram à curadoria:** {cov.get('n_relevant_covered', cov.get('n_covered', 0))} · "
+        f"**Não chegaram:** {len(missed)}"
+        + (f" _(e {cov['n_missed_single']} notas de menos de {min_out} veículos, fora da conta)_"
+           if cov.get("n_missed_single") else ""),
         "",
     ]
     if cov.get("editions_without_items"):
@@ -487,7 +492,7 @@ def _coverage_block(cov: dict | None) -> list[str]:
               "| Manchete | Empresa | Veículos | Mais parecido no pool |", "|---|---|---|---|"]
         for m in missed[:15]:
             title = m["title"].replace("|", "/")
-            link = f"[{title}]({m['url']})" if m.get("url") else title
+            link = title
             closest = (m.get("closest_in_pool") or "—").replace("|", "/")
             if m.get("closest_in_pool"):
                 closest = f"{closest} ({m.get('closest_score')})"
