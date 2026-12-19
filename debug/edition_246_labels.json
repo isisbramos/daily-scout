@@ -1,0 +1,49 @@
+{
+  "edition": "246",
+  "labeled_at": "2026-12-19T13:53:47.628231-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "MiniMax publica ataques criptográficos descobertos por IA, com papers e código",
+      "label": "T",
+      "decision": "Pesquisa de criptoanálise com IA; sem decisão acionável para quem usa IA no negócio."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Clover-35B-A3B-Preview: modelo de difusão com resultado de 73,6 no SWE-bench Verified",
+      "label": "T",
+      "decision": "Benchmark e arquitetura de modelo; sem decisão acionável para usuários de negócio."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Pesquisa propõe benchmark e método para evitar que objetos se atravessem em world models de vídeo",
+      "label": "T",
+      "decision": "Benchmark e método de pesquisa em world models; sem decisão para quem usa IA no negócio."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Ant Group lança anel e pulseira de saúde com IA sob a marca Afu",
+      "label": "C",
+      "decision": "Lançamento de hardware de saúde; notícia de produto sem decisão direta para usuários de IA no trabalho."
+    },
+    {
+      "field": "quick_finds[3]",
+      "title": "ChatAtom: sistema multiagente de IA que executa simulações de dinâmica molecular a partir de pedido em linguagem natural",
+      "label": "T",
+      "decision": "Sistema de pesquisa para simulação molecular; sem decisão acionável para quem usa IA no negócio."
+    },
+    {
+      "field": "radar[0]",
+      "title": "Ant Group lidera rodada de US$ 100 milhões na humanoid Simplexity Robotics",
+      "label": "C",
+      "decision": "Investimento em robótica; notícia de mercado sem decisão direta."
+    },
+    {
+      "field": "radar[1]",
+      "title": "China cria força-tarefa para definir padrões de interface cérebro-computador",
+      "label": "C",
+      "decision": "Força-tarefa de padronização sem efeito direto em decisão de quem usa IA no trabalho."
+    }
+  ]
+}

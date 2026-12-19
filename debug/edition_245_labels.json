@@ -1,0 +1,37 @@
+{
+  "edition": "245",
+  "labeled_at": "2026-12-19T13:53:46.254717-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Signal bloqueia screenshots no celular por causa de agentes de IA nos sistemas operacionais",
+      "label": "P",
+      "decision": "Quem usa Signal para trabalho ou dados sensíveis precisa rever a premissa de que screenshots e conteúdo em tela estão protegidos quando agentes de IA do sistema operacional podem capturá-los."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Pesquisadores plantam 2 milhões de iscas e encontram vazamento de dados na cadeia de IA",
+      "label": "P",
+      "decision": "Quem envia dados sensíveis a modelos via roteadores de IA (OpenRouter, Vercel e revendedores) precisa revisar o fluxo e os fornecedores intermediários à luz do risco de vazamento."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "TechCrunch lista agentes de IA que vivem dentro do aplicativo de mensagens",
+      "label": "P",
+      "decision": "Quem avalia um assistente de IA para atendimento ou uso interno pode comparar os agentes listados por canal de entrada e destino dos dados antes de escolher."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Modelo Inkling-2-Mini roda em 5,4 GB de memória, segundo projeto no GitHub",
+      "label": "T",
+      "decision": ""
+    },
+    {
+      "field": "radar[0]",
+      "title": "Levantamento aponta que 87% da energia da Anthropic virá de gás e 11% de carvão em 2028",
+      "label": "C",
+      "decision": ""
+    }
+  ]
+}

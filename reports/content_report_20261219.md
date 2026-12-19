@@ -1,6 +1,6 @@
 # AYA — Relatório de Conteúdo
 
-**Gerado:** 2026-12-19 08:20 BRT  
+**Gerado:** 2026-12-19 13:54 BRT  
 **Janela:** 30 edições (2026-11-20 → 2026-12-19)
 
 > Avaliação editorial da AYA *através das edições*: o que cobre, com qual diversidade, como o feedback responde e como a qualidade evolui.
@@ -68,7 +68,7 @@ Base: 30 edições com fonte registrada por item. Nenhuma edição com ≥3 iten
 
 ### Feedback coletado
 
-👍 9 · 🔥 7 · 😐 1  (14 edições com rating)
+👍 10 · 🔥 7 · 😐 1  (15 edições com rating)
 
 
 _Média de feedback por tema:_
@@ -93,8 +93,8 @@ _Média de feedback por tema:_
 - regulação de robôs e privacidade: **2.0**
 - custo de infraestrutura: **2.0**
 - segurança e confiança em IA: **1.5**
-- agentes de IA: **1.33**
 - modelos abertos: **1.29**
+- agentes de IA: **1.25**
 - monetização de produtos de IA: **1.0**
 - agentes de desktop: **1.0**
 - custo de inferência: **1.0**
@@ -116,6 +116,9 @@ _Média de feedback por tema:_
 - modelos de vídeo e avatar: **1.0**
 - ferramentas de trabalho: **1.0**
 - adoção governamental: **1.0**
+- segurança e criptografia: **1.0**
+- modelos de IA: **1.0**
+- regulação e comércio: **1.0**
 - fornecedor de inferência: **0.0**
 - controle de exportação: **0.0**
 - segurança de IA: **0.0**
@@ -182,14 +185,14 @@ _Média de feedback por tema:_
 
 ### Juiz × leitor (nota do audit vs feedback)
 
-Base: 14 edições com audit e feedback (17 votos; ed. ≥169). Amostra pequena: leitura indicativa.
+Base: 15 edições com audit e feedback (18 votos; ed. ≥169). Amostra pequena: leitura indicativa.
 
 | Nota do juiz | Edições | Feedback médio do leitor (0–2) |
 |---|---|---|
 | 2/5 | 5 | 1.0 |
-| 3/5 | 9 | 1.56 |
+| 3/5 | 10 | 1.5 |
 
-**Correlação (Pearson):** 0.44 (perto de 0 = a nota do juiz não prevê o que o leitor sente)
+**Correlação (Pearson):** 0.4 (perto de 0 = a nota do juiz não prevê o que o leitor sente)
 
 ### Revisor final × audit (Rec. 1)
 
@@ -227,20 +230,22 @@ Base: 30 edições com review e audit.
 
 ## 2b. Relevância para PM (P/T/C)
 
-Base: 26 edições, 127 itens (achado do dia + quick finds; radar à parte). Rótulos do juiz sobre o TESTE DE DECISÃO; ainda sem calibração contra leitura humana (`python decision_labels.py --calibrate`).
+Base: 28 edições, 136 itens (achado do dia + quick finds; radar à parte). Rótulos do juiz sobre o TESTE DE DECISÃO; ainda sem calibração contra leitura humana (`python decision_labels.py --calibrate`).
 
 | Rótulo | Itens | % |
 |---|---|---|
-| P — muda uma decisão | 73 | 57% |
-| T — técnico | 24 | 19% |
-| C — contexto sem decisão | 30 | 24% |
+| P — muda uma decisão | 76 | 56% |
+| T — técnico | 29 | 21% |
+| C — contexto sem decisão | 31 | 23% |
 
-**Achado do dia em P:** 21 de 26 edições. **Edições com mais de 1 item T:** 3 de 26 (#248, #253, #271).
+**Achado do dia em P:** 22 de 28 edições. **Edições com mais de 1 item T:** 4 de 28 (#246, #248, #253, #271).
 
 _Alvos de partida (hipótese, a calibrar): ≥ 60% em P, achado do dia sempre P, no máximo 1 item T por edição._
 
 | Edição | P | T | C | Achado do dia |
 |---|---|---|---|---|
+| #245 | 3 | 1 | 0 | P |
+| #246 | 0 | 4 | 1 | T |
 | #247 | 2 | 1 | 1 | P |
 | #248 | 3 | 2 | 1 | T |
 | #249 | 3 | 1 | 2 | P |
@@ -270,6 +275,34 @@ _Alvos de partida (hipótese, a calibrar): ≥ 60% em P, achado do dia sempre P,
 
 ---
 
+## 2c. Cobertura — o que aconteceu e não chegou à curadoria
+
+Base: 422 lançamentos de big tech ou de ferramenta nos agregadores (Google News pt-BR e en-US, HackerNews) nos últimos 7 dias, comparados com 310 títulos que a curadoria recebeu ou publicou em 7 edições.
+
+**Cobertos:** 73 · **Fora:** 349
+
+_Casamento por palavras do título: é lista de candidatos a conferir, não veredito. Manchete em outra língua ou com outras palavras pode aparecer aqui mesmo tendo entrado._
+
+| Manchete | Empresa | Veículos | Mais parecido no pool |
+|---|---|---|---|
+| [OpenAI lança Skydive para controlar computadores por voz](https://news.google.com/rss/articles/CBMijAFBVV95cUxOYVVGX3BUOXZFRmlGd0JIS080S3g1dzd2T2NaTlFvZFIxQmFzTXZ6aVFJcWdRUHRWbWVKOWJudS1LektUWVBacldPMEF2TzdBa3RYSEtTMDZPUnpMdWhyMjBUVXNvRTZjTlo4azd3dU9qQ3dWOTctaW5QSy1HcXAtOW5ZYW1lRVYxVEJZUg?oc=5) | OpenAI | 11 | OpenAI lança Skydive, agente que vê e opera o Mac em tempo real (0.4) |
+| [Anthropic Launches Claude Quick Write and Live Translation in Beta](https://news.google.com/rss/articles/CBMikgFBVV95cUxOeGVlNG91d1pqNkNVbHgwQkxSLXlGVEE4OHJaWDEzZDRQSEk5V3JHZlJPYlRKWFFIYXV6NVdHWDR5V0dySllYd0xuYXZvVExrcWtnQkxQUTZEby1mM2h6NHVCOHhwNmZoLUV3bE1vTFdyUURwTHVTdlFXZTN3bnE1amFtMTkyS0k5TkRPOWZCMndIQQ?oc=5) | Anthropic | 10 | — |
+| [A Apple Intelligence chega oficialmente aos utilizadores na China, com suporte ao modelo Qwen para melhorar a Siri](https://news.google.com/rss/articles/CBMib0FVX3lxTFA3SVFELUFWdW1zN1F0NTRKZDUzVnBobDFyblhQNWNpZHQ4RThwUGFrVWNZUGEtNzNQLWJHZUdSc1RfaUNSZlBRSktjYm5HWGRDaURYd0c5Y3EyTFpOLWRTUHFMMV9Ic1l5aEdFWmJORQ?oc=5) | Apple | 8 | Apple apresenta Knack, método para modelo pequeno aprender no trabalho sem rótulos humanos (0.2) |
+| [Apple lança iOS 27.3 com Siri mais inteligente, Saúde reformulado e novos recursos para o iPhone](https://news.google.com/rss/articles/CBMi0wFBVV95cUxPTWU0a3ZiaWFCcEZTOWZCd1ZrMDdwV1hycU5qN004YXRaOWRjRG95VVZIV1ppdDU0QTFEQldhTHRyTFlueTZmTFdzWUFnWklOLUY3Ykh4NHo0eFlIRDJJSEl2ZDJxem4yT0NsblQ1U1pndERsa0ZxMWZ1VGdMN3JkZUlCQ1QzU2k0LU4xbUVra2lUTGNXclVaN3Vhc09fa1JPZ2ZLanRTWkNQTGdaV0dZREhGV3JldmNteTB3YnJjY2NINXoxR2xoRnc4SjZRVkRWdTh3?oc=5) | Apple | 8 | — |
+| [Gemini Live Duplex 1: Google lança IA que vê, fala e ouve ao mesmo tempo](https://news.google.com/rss/articles/CBMinwFBVV95cUxQeGctQ1ctV1V0UC1FVGlCdnNFSDNtMW1wV1pWTmVPbGVSUzNjOHFaSEwxVXFkZ1Nlc3VDcWZ0dzZNOTQ2YllGeWRVVmdIRUQxT05WQmx4Tl9iR3pRLWxnOVpaMlRPUFlfTXctSXdQX1Vrc2czQUM1c2syNzVTVURmaTh6ZmRRUHZWXy1SRzFqSWxZcUhQQ2RDdWRjM3FIVGc?oc=5) | Google | 8 | OpenAI lança Skydive, agente que vê e opera o Mac em tempo real (0.25) |
+| [New York AG James Launches Probe of Nvidia and Huang Scandal](https://news.google.com/rss/articles/CBMisAFBVV95cUxNQUY0TVBBelo4WXBwU09BN2ZBUk1oN09mdk5sNDFiRUhBVGh6VkZGMG9pV09LSlY4UTZTSm8wYUJySDNialZhQUcwQ1dkQjMxS0VuWGNlWmcxMlQwRi03S21feFlhLUY3QjNEckhmSDR5OEVLbVBiOUUzVEdwM3NpZjUyMS1RVlV6WmtEWkhHazEyMzE5SlZQS1F2dWY1ZThwQ2ZDQlp4VjBOdGxhN09aWA?oc=5) | Nvidia | 8 | DeepSeek reveals new AI model trained on both Huawei and Nvidia chips (0.25) |
+| [New York Attorney General Launches Investigation Into Nvidia](https://news.google.com/rss/articles/CBMixwFBVV95cUxOZUJ6aURobURQWXhLUTd5WVNLTmpEV0w1amY1b2RRcndrMFBIYVhRa2F0RWJNa1RyWXozb1pzaUlFTlRBbzNuS0pVOVhUWDRXWlRtTUUyNzNrVUR1OEpJQzVudXBvZDNoY096WWVmWV9BNk12M0QwbVhzRXIxdWJMb1MwVHZtYUVxS1hlNTNlMWhBWlBjaVk2NW9WYnlwY0hGV2paZ2hMczRaRXJSS3BGR1hVbDlBLUVvcnNNRjJydkpfTTVDRnFj?oc=5) | Nvidia | 8 | DeepSeek reveals new AI model trained on both Huawei and Nvidia chips (0.29) |
+| [Anthropic launches Claude Conjectures biology catalog with up to $100M in grants](https://news.google.com/rss/articles/CBMitwFBVV95cUxQdFlnSlgzeVBKUEhIMFl3X3paODJodjNqWlVadmV5cjFFUlNyRUEtN2FCY2g5WlFzT1VKd2JzRjNWZmpGV0wxUEFXekZUZWk2T0pfQkxoaEVyWjc2YUdqeC13Q3RPMTZNc3NIWm5rdWN5aTU3STZ5X1doMkZGNWFIcnBWcjdEQ2ppNUE4SGlNMnB2XzZyeTl5aDFrV256N3hNcEVVUEdiZ0pTakpaUUo4RDZoSGVGZGM?oc=5) | Anthropic | 7 | — |
+| [Apple lança macOS Golden Gate 27.3](https://news.google.com/rss/articles/CBMiekFVX3lxTE5lWXR5RWl6emU0a0dZX29XYVpzM3Jmc1QxYjN4eGNmVFhjLUFXdFN5UEZTdmpGcFNfczR4N3pxaEttSHJRV3ZrTTRVVGg4MHJOdkcyQThOWWd1NHRLdDBMWHZENFl5RGdHODh2TEktRzVZVDZ1d084Rkhn?oc=5) | Apple | 7 | — |
+| [NVIDIA Releases Nemotron 3.5 Decision, an Open 8B Model for AI Agents](https://news.google.com/rss/articles/CBMiiwFBVV95cUxQb0haMGw2bkE3cWtRZEg5LUpMSHdTeC1OQThmbXJaWUlzaFp5YzFuSXVhbFdDQm4tU2FoZjVleFdlM3daUDRCT3BuRS1nRVNWT1RNM2FraFp2emZobUJ5UHlvejNvUWN2dVdlWUVvdDNjeFJUVlJtUW1fNUxVX1dFLXVaQ3RINkNNbDdF0gGLAUFVX3lxTFBvSFowbDZuQTdxa1FkSDktSkxId1N4LU5BOGZtclpZSXNoWnljMW5JdWFsV0NCbi1TYWhmNWV4V2Uzd1pQNEJPcG5FLWdFU1ZPVE0zYWtoWnZ6ZmhtQnlQeW96M29RY3Z1V2VZRW90M2N4UlRWUm1RbV81TFVfV0UtdVpDdEg2Q01sN0U?oc=5) | Nvidia | 6 | Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters (0.38) |
+| [NVIDIA lança Nemotron 3.5 Decision para escolhas estruturadas de agentes](https://news.google.com/rss/articles/CBMilgFBVV95cUxNdlhad3VmbDFJRzdMMXhVMURjWFIwQXlGbmU5ZFM0MTVhLW1US2FZTTZZWGJVdmxMMC04YXl5ZDBZanlnQ2lnel9HMzYzY3RMSmVBYUtnUnJHSkxfclRXczF4QzZfM1dIc0NyaUtfWXNvQThKOGc1UVAxWXRvd3VIeUlkdW1taXY3OUJJTW55OTdIWXZnZGc?oc=5) | Nvidia | 6 | Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters (0.43) |
+| [Você fala, a IA faz: OpenAI lança ferramenta que controla o computador por voz e promete ser 26 vezes mais rápida que o ChatGPT](https://news.google.com/rss/articles/CBMijwJBVV95cUxPZk56d1VORGc3Y3BXNzdieUw1SXhjY2lVNVdKMF9uS0FMZ1pNTzMyWTJrSDRkR1ZPb1B6c1AxT1pWNDlpY3hIa0cxUTZIOHItRmV3ZWlsa2NzNUZrRVllVk1sbWViLUZNcXVSRTFCNTFNRzdMdFVXRkR4Sk5WVGRoM3RHc19oMWJKdHViU0NoVjZfNW1KYm5oQ2NjMU16a3VGenliUzNTemw0RlNvWlZIOG5fbEFuR1RiTmRLbnM2TXRaaEJHaDVHUTVxMENWczN1eVlVYkd4eHVzQXlBeXJuUFc5Qm1Dd3JpZ0lxbjN5RHhKY3J2MmJHUXB3RUoxSFdSYUU2alZPTTZsZTVmM01r0gGeAkFVX3lxTFBITjNSTWpGOUVYZHdYTENfclo1eXZ5VV9RSzh3czIyck54TVRpSEc3ZjhHWkJ6X21QSVdESWtWVVNwSDY2NGhKRG01bVVMWU9FLXdTWlJmdXc5VnNPcW1nSVNNNjdOdVI5anJiVUt2dk9UWGMyRUJHVWVWV1diaXh1ZTBqNlFUek4tMGpYb2V1OF9qMmY3WVFTQU9ocUpHRXZqcnB5eTBaM1NPR3VfaUNmbHoyY0ZzRExwU2tHaTZtTEdMZnNSRldqNko1dVVLblpHVFFTVHlaUlFTQ04xQVhDcnZFTlZXOWF4dWlaODhYTW5WOWZwWllfTjYzLXVlZzVSMUdNZGo0X1N2b09lUkhFS1NWZl90T0ZLbGpWZEE?oc=5) | OpenAI | 6 | — |
+| [Apple Intelligence Finally Launches in China With iOS 27.3](https://news.google.com/rss/articles/CBMifkFVX3lxTE9pYTdub0kyczMtc2hzTmFydWF0cG1KTW1vRWJ5Mi0yNzNJQ1Z5RFlEcTFSUnRLb3cyY2dnMWtlblZpZlVUZlRKNjdfLWpXWF9xTGNZZ3lzTm5aWExYX1ROa3gxWkdkZUhkbTYxamdWbnBSSFBVaS1sdFZzZ1N4dw?oc=5) | Apple | 5 | Apple imposes 90-day waiting period on account region changes involving mainland China (0.33) |
+| [Apple Launches Completely Redesigned Apple Health App For iPhone And More](https://news.google.com/rss/articles/CBMixAFBVV95cUxNR0pyR1BPaGZtaUJNNHhqREhCUmR5blNNa00tT2tFNXpTU21nd1FGR0hTWnZEZ3BGWTkyMzZZSUxUYjZoN19fQWhLcUo5M2I4Y0o3Z3JQR1RrSWl6eUJiQk85dXBvVFRrX0VKVWR5NWV6eE9hSndDTndVdlg1MDhmR3NmMkhvNlotTktQd2JFMGdhVXh5andtTERTUmMwelZTNlVWZ2ozeGk5UXdIbmNyOVpVbWxuUWRQck1ORzJ1XzI2aUlD?oc=5) | Apple | 5 | — |
+| [Google lança agente de IA que responde e-mails, organiza agenda e faz compras](https://news.google.com/rss/articles/CBMitgFBVV95cUxPNmNJV24xTVBPMklfbjRlZkxsUndycW5JUFh1cmY5OXFXZ1RHc1pqQ01KUGp6N0VsVzRnelo1NHFIaGVCMnI5YWRSdW05cmNEYlh4WlpEY1BINFhHSllRN0J5RzU0T2FhUjhXZms0SkNfYm5LY00xWUlJdDRwVlVRaVdMdl9vX3hjWFZMUDVXcnZYcEhaMDQ4Ri1DNGdSdTZNNlNfQW9WM1lrVzBuZWRObzBGZHEyUdIBuwFBVV95cUxPbUdJbXB5WlJqa1hua3hXcFI1eGxVaEwwUmZNX3JPcmZBQ1pZazRMRVFfX1NRbHlKZi0tcEgxMTl5Wk00QnJydTU3aS1wYjZpampuTlIzLThrdkRINWNnY1F5N25BUWhOWnczOGpTYjFydzIxdk96MGZ0SDNJSlU5aWNFOFgxZ1VVWjgtX3pYS1ViSFFINVpLRXhHUjlEcXN3aVpwWHAtNmppNVRwUjQ1S0d2OTd0LVVZRExZ?oc=5) | Google | 5 | — |
+
+---
+
 ## 3. Insights — Como Melhorar a AYA
 
 ### Diagnóstico determinístico
@@ -285,29 +318,49 @@ _Alvos de partida (hipótese, a calibrar): ≥ 60% em P, achado do dia sempre P,
 
 ## Diagnóstico
 
-A AYA tem feedback saudável (16 de 17 reações entre "solid" e "fire") e está melhorando (2,47 → 2,80), mas a qualidade interna está travada em 2,63/5 com dois pontos frágeis claros: `reasoning_coherence` (2,53) e `editorial_alignment` (2,83) — ou seja, o texto final agrada, mas o raciocínio que o sustenta não fecha. O padrão dominante nas 67 hipóteses recorrentes é o mesmo em quase todas: **o prompt define critérios, mas não exige que o output os comprove** (ranking sem comparação de candidatos, quick_finds sem passar pelo mesmo gate do main_find, intro não validada contra os itens selecionados, reasoning não reconciliado após swaps/refills). Em paralelo, há desperdício de cobertura: 13 falsos negativos em HackerNews, 8 em TechCrunch, 8 em TechNode, 8 no Claude Blog e 7 em SCMP Tech, enquanto 5 fontes cadastradas nunca foram usadas.
+A AYA tem boa base de feedback (17 de 18 reações positivas) e melhora consistente ao longo do tempo (+0,33), mas a qualidade geral está em 2,63/5 e o teto é baixo: `reasoning_coherence` (2,53) e `editorial_alignment` (2,83) são os piores eixos, enquanto `diversity` (3,57) e `tone_accuracy` (3,47) vão bem. O padrão dominante nos dados é **inconsistência entre raciocínio e output**: 67 repetições e ~90 hipóteses de prompt apontam quase todas para o mesmo defeito — regras existem no prompt mas não são aplicadas como restrição dura (AI Gate, anti-signals, diversidade, seleção de quick_finds, ranking do main_find). Em paralelo, há **cegueira de fontes**: 13 falsos negativos em HackerNews, 8 em TechNode, 8 em TechCrunch, 8 no Claude Blog, 7 em SCMP, enquanto 5 fontes nunca foram usadas (incluindo `anthropic_blog`, `stratechery`, `ethan_mollick`).
 
-## Recomendações
+---
 
-### P0 — Tornar o reasoning auditável contra o output final
-**Alavanca:** adicionar ao prompt um STEP de reconciliação obrigatório antes da emissão: o modelo deve listar os candidatos aprovados no reasoning, marcar explicitamente qual virou `main_find`, quais viraram `quick_finds` e quais foram descartados, e **justificar cada descarte com o critério do prompt que o reprovou**. Proibir `main_swaps`/`quick_refills` sem essa linha de justificativa.
-**Por quê:** `reasoning_coherence` é a pior dimensão (2,53) e as hipóteses recorrentes apontam exatamente isso — "reasoning não é reconciliado com o output final após swaps/refills", "reasoning permite listar candidatos e depois descartá-los sem justificativa", "reasoning é gerado antes da seleção final". Sem esse passo, o reasoning vira decoração e a nota não sobe.
+## Recomendações priorizadas
 
-### P0 — Aplicar o mesmo gate ao `main_find` e aos `quick_finds`
-**Alavanca:** unificar o STEP de seleção: todo item — main ou quick — deve passar por (a) AI Gate, (b) teste de concretude (feature/resultado/capacidade nomeada), (c) `claim_status` confirmado, (d) summary obrigatório. Criar um campo `gate_passed: true/false` por item no reasoning. Eliminar a exceção frouxa de "regulação governamental" no AI Gate, substituindo por teste explícito: "a regulação nomeia obrigação, prazo ou entidade afetada?".
-**Por quê:** as hipóteses recorrentes mostram o mesmo furo em 6+ variações ("quick_finds não exige summary nem claim_status confirmado", "não exige concretude", "não exige que o item seja um fato", "AI Gate interpretado de forma frouxa", "exceção de regulação governamental aplicada a qualquer coisa"). É a causa provável de `editorial_alignment` em 2,83.
+### P0 — Tornar o reasoning auditável contra o output final (ataca `reasoning_coherence` 2,53 e as 67 repetições)
 
-### P1 — Fechar o vazamento de falsos negativos nas fontes de maior volume
-**Alavanca:** instruir o STEP de false negatives a **varrer explicitamente** HackerNews, TechCrunch, TechNode, SCMP Tech, Claude Blog e GitHub Blog com uma pergunta fixa por fonte ("houve item com capacidade/resultado nomeado que não entrou?"). Adicionar `source_caps` numérico explícito no prompt (ex.: máx. 2 por fonte, máx. 2 por região) e fazer o reasoning declarar o cap atingido quando descartar por saturação.
-**Por quê:** 13 FN em HackerNews, 8 em TechCrunch, 8 em TechNode, 8 em Claude Blog, 7 em SCMP Tech — juntos, 44 dos ~70 falsos negativos. As hipóteses confirmam que a regra de diversidade de fontes e a de região "não estão sendo aplicadas como restrição dura" e que `source_caps` é usado de forma inconsistente.
+**O quê:** adicionar ao prompt um STEP obrigatório de **reconciliação pós-seleção**: o LLM deve emitir, antes do output, uma tabela `candidato → decisão (main_find / quick_find / radar / descartado) → regra do prompt que justifica`. Nenhum item pode aparecer no reasoning como "candidato forte" e sumir sem linha de descarte. Proibir `main_swaps` e `quick_refills` sem justificativa explícita citando a regra violada pelo item substituído.
 
-### P1 — Ancorar a `correspondent_intro` nos itens efetivamente selecionados
-**Alavanca:** adicionar validação obrigatória: a intro deve (a) citar nominalmente o `main_find` ou seu efeito concreto, (b) **não** antecipar quick_finds, (c) não conter números/entidades ausentes do input. Proibir teaser ("um deles...") e exigir que a primeira frase ancore o recorte do dia em um fato do input.
-**Por quê:** `correspondent_intro_quality` está em 3,07 e as hipóteses recorrentes são específicas: "intro não é validada contra os itens efetivamente selecionados", "não proíbe teaser do main_find", "não instrui a não antecipar quick_finds", "não valida números contra o input real".
+**Por quê:** as hipóteses recorrentes ("reasoning não é reconciliado com o output", "main_swaps usado para trocar por repetição", "quick_refills promove item do radar sem critério") aparecem dezenas de vezes e explicam por que `reasoning_coherence` é o pior eixo. Sem essa âncora, cada regra nova no prompt vira sugestão, não restrição.
 
-### P2 — Ativar as 5 fontes nunca usadas e reduzir repetição
-**Alavanca:** incluir `anthropic_blog`, `stratechery`, `ethan_mollick`, `reddit` e `rest_of_world` no pipeline com cota mínima de 1 item por edição entre elas (rotativa), e adicionar ao STEP de memória a regra: "item que repete tema de edição anterior só entra se trouxer **fato novo nomeável** (número, release, decisão); caso contrário, descarte e registre no reasoning".
-**Por quê:** 5 fontes cadastradas com zero uso, `n_repeats` em 67 e hipóteses recorrentes sobre "memória editorial permite descartar sem checar" e "regra de repetição não é critério válido". `diversity` está em 3,57 — é a dimensão mais alta, mas ainda há espaço claro de ganho com fontes ociosas e repetição alta.
+---
+
+### P0 — Fechar o vazamento de falsos negativos em HackerNews, TechNode, TechCrunch e Claude Blog
+
+**O quê:** (a) adicionar um STEP de **varredura obrigatória de false negatives** que force o LLM a listar, por fonte, os 2–3 itens de maior score que foram rejeitados e a regra exata que os rejeitou; (b) revisar o AI Gate e o anti-signal de "blog pessoal"/"resultado financeiro" — as hipóteses indicam que estão sendo aplicados de forma frouxa ou esticada; (c) ativar `anthropic_blog` (hoje nunca usada, apesar de `Claude Blog` ter 8 falsos negativos e `Anthropic` ser a 5ª entidade mais citada) e `stratechery` para dar contrapeso analítico.
+
+**Por quê:** 13 FN em HackerNews e 8 em TechNode/TechCrunch/Claude Blog significam que a AYA está deixando na mesa exatamente o tipo de sinal que alimenta "agentes de código" (feedback 2,0) e "modelos abertos" (1,29, tema nº 1). O desequilíbrio de fontes (techcrunch 15, hackernews 15, technode 14 vs. anthropic_blog 0) também explica `editorial_alignment` baixo.
+
+---
+
+### P1 — Endurecer a seleção de `quick_finds` com um teste único e explícito
+
+**O quê:** unificar os critérios de `quick_finds` num **checklist booleano obrigatório por item** no output do reasoning: (1) fato concreto (feature, número, release, resultado nomeado); (2) `claim_status = confirmado`; (3) summary presente; (4) não é release note de baixo impacto; (5) não duplica edição recente. Item que falhar em qualquer caixa não entra — e o `quick_refill` só pode promover item do radar que passe nas 5 caixas.
+
+**Por quê:** as hipóteses sobre quick_finds são as mais numerosas do JSON ("não exige summary nem claim_status", "não exige concretude", "permite especulativo", "quick_refills preenche com release note"). Com `epistemic_pct` em 94% confirmado, o problema não é o corpus — é a régua de entrada.
+
+---
+
+### P1 — Aplicar diversidade de fontes e região como restrição dura, não como preferência
+
+**O quê:** transformar `source_caps` e o limite regional em **validação pós-geração**: se o output violar (ex.: >2 itens da mesma fonte, >2 da mesma região), o LLM deve reescrever antes de emitir. Explicitar o número no prompt (as hipóteses mostram que "máximo 2 por região" não tem limite numérico claro e que `source_caps` é usado de forma inconsistente).
+
+**Por quê:** `diversity` é o melhor eixo (3,57), mas as hipóteses de "regra de diversidade não aplicada como restrição dura" e "source_caps inconsistente" indicam que o ganho é frágil. Endurecer protege o único eixo acima da média e libera espaço para as fontes subutilizadas do P0.
+
+---
+
+### P2 — Corrigir `correspondent_intro` com validação contra os itens selecionados
+
+**O quê:** adicionar duas regras explícitas: (a) a intro **não pode antecipar nem teaser** o `main_find` nem os `quick_finds`; (b) todo número/entidade citado na intro deve existir no input — proibir detalhes plausíveis inventados. Validar a intro contra a lista final de itens antes de emitir.
+
+**Por quê:** `correspondent_intro_quality` está em 3,07 (abaixo de `tone_accuracy` 3,47) e as hipóteses apontam teaser do main_find
 
 ---
 
