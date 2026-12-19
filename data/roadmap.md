@@ -64,6 +64,7 @@ Leitor real (ed. 257 e 260) e LLM-as-a-judge; detalhe em `data/fila-editorial.md
 | **D** — quick finds com a mesma régua do achado do dia | Editorial (prompt, replay) | ⏸ Depois do C medido |
 | **B** — revisor final: calibrar contra o audit realinhado (hoje aprova tudo) | Tooling | ⏸ Depois do A |
 | **F** — preço e comparativo em lançamento de modelo | Feature | ⏸ Dentro do deep dive (marco agente) |
+| **H** — checagem de cobertura: lançamentos da semana nos agregadores (Google News pt-BR/en-US, HN) que não chegaram à curadoria; seção 2c do Content Report (`coverage_check.py`) | Tooling | 🔄 PR aberto em 19/12 (aprovada em 06/12). Sem LLM, não muda a edição. Casamento por palavras do título: lista de candidatos a conferir. Limite: só os ~40 itens pré-filtrados de cada edição ficam guardados, então não distingue "nunca entrou no pool" de "cortado no pré-filtro" |
 
 ### Feedback de leitor da ed. 262 (09/12/2026)
 

@@ -89,6 +89,30 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: python decision_labels.py --all --skip-existing || echo "rótulos parciais — seguindo para o relatório"
 
+      # Checagem de cobertura: lançamentos da semana nos agregadores (Google News, HN)
+      # que não chegaram à curadoria. Sem LLM, não muda a edição, não-fatal.
+      # Baixa os itens das edições dos últimos 7 dias que o passo do audit pulou
+      # (edição já auditada na régua atual não tem os arquivos baixados).
+      - name: Coverage check (o que não chegou à curadoria)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p debug
+          RECENT=$(python -c "import coverage_check as c; \
+          print(' '.join(str(e.get('edition')) for e in c.load_window(c.EDITIONS_PATH, 7)))")
+          echo "Edições da semana: $RECENT"
+          for n in $RECENT; do
+            if [ -f "debug/edition_${n}_items.json" ]; then continue; fi
+            id=$(gh api "repos/${{ github.repository }}/actions/artifacts" --paginate \
+                 --jq ".artifacts[] | select(.name==\"debug-$n\") | .id" | head -1)
+            if [ -n "$id" ]; then
+              gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > "/tmp/debug-$n.zip" \
+                && unzip -o -q "/tmp/debug-$n.zip" -d debug/ && echo "baixado debug-$n"
+            fi
+          done
+          python coverage_check.py --days 7 || echo "cobertura falhou — seguindo para o relatório"
+
       - name: Generate content report
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
