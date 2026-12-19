@@ -248,6 +248,8 @@ Item **F** (preço e comparativo em lançamento de modelo) entra aqui, dentro do
 
 **Por que mudou (19/12).** Antes (#118, 14/12), a AYA escrevia um post curto na voz dela, com abertura e fechamento fixos, para a Isis publicar. A decisão nova põe a voz da Isis no perfil pessoal e deixa a AYA como fonte; uma página própria da AYA continua possível no futuro.
 
+**Apresentação do e-mail (PR #132, em revisão).** O código da branch envia o brief como e-mail multipart com HTML responsivo, cards, pergunta principal destacada e links compactos; a versão texto simples segue como fallback. Após a integração, conferir o primeiro envio real em desktop e mobile antes de considerar a apresentação validada.
+
 **Etapa atual.** Validar o formato com publicações reais. O fluxo não captura respostas aos e-mails nem métricas de publicação; reflexões pessoais ficam fora do repo. Primeiro brief no formato novo: registrado em `memory/social_digests.jsonl` em 19/12. Publicação no LinkedIn: a confirmar pela Isis.
 
 **Próximos passos.**
