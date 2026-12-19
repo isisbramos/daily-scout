@@ -87,6 +87,14 @@ class TestSanitize:
         sanitize_launches(c, ITEMS, SETTINGS)
         assert [li["line"] for li in c["launches"]] == ["", ""]
 
+    def test_partnership_program_and_guide_are_not_launches(self):
+        titles = ["OpenAI anuncia programa para o Chile", "OpenAI e OTAN reforçam defesas cibernéticas com IA",
+                  "GitHub publica guia para criar agent skills"]
+        c = _content([_launch(u, t) for u, t in zip(["https://notion.com/r/1", "https://notion.com/r/2",
+                                                     "https://figma.com/r/1"], titles)])
+        sanitize_launches(c, ITEMS, SETTINGS)
+        assert c["launches"] == []
+
     def test_section_off_empties_list(self):
         c = _content([_launch("https://notion.com/r/1")])
         sanitize_launches(c, ITEMS, dict(SETTINGS, ids=frozenset()))

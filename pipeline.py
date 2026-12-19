@@ -433,6 +433,15 @@ LAUNCH_FILLER_PATTERNS = re.compile(
 )
 
 
+# O que não é lançamento, mesmo vindo de blog oficial: no replay do #122 o LLM listou "OpenAI e
+# OTAN reforçam defesas…", "OpenAI anuncia programa para o Chile" e guias do GitHub, apesar da
+# regra do prompt. Sinal de título, determinístico; o item só sai da seção (não volta como achado).
+LAUNCH_NOT_PRODUCT_PATTERNS = re.compile(
+    r"\b(?:guia|tutorial|parceria|programa|acordo|aliança|investe|investimento|contrata|governo|OTAN|NATO)\b",
+    re.IGNORECASE,
+)
+
+
 def launch_settings(config: dict | None = None) -> dict:
     """{"ids": frozenset de source_id, "max_items", "max_per_source"}; ids vazio = seção desligada."""
     try:
@@ -482,6 +491,9 @@ def sanitize_launches(content: dict, items_by_url: dict | None, settings: dict,
             continue
         if src_item.source_id not in ids:
             dropped.append(f"{src_item.source_id} não é fonte de lançamento: '{title}'")
+            continue
+        if LAUNCH_NOT_PRODUCT_PATTERNS.search(str(it.get("title") or "")):
+            dropped.append(f"não é lançamento de produto (guia, parceria, programa…): '{title}'")
             continue
         if url in used:
             dropped.append(f"já está na edição: '{title}'")
