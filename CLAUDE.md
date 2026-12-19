@@ -10,7 +10,7 @@ Newsletter diária de tech & IA, curada e escrita por uma persona de IA. O pipel
 
 ## Estado em 1 minuto
 
-> last-reviewed: 2026-12-14. Atualize esta seção sempre que algo aqui mudar.
+> last-reviewed: 2026-12-19. Atualize esta seção sempre que algo aqui mudar.
 
 - **Disparo do envio:** o cron nativo do Actions (06:37 UTC) atrasa 4,5–10h (média 7h nas 40 execuções de out-nov/2026), então a edição não chega às 7h55. Solução mergeada (PR #59): disparo externo (cron-job.org → `workflow_dispatch`) às 7h55 BRT, com o cron nativo só como fallback e um job `guard` contra envio duplicado e contra segundo e-mail depois de um "transmissão parcial". **Setup feito em 16/11** (job no cron-job.org, 7h55 BRT; teste em dry run OK). **Validado em 18/11:** o disparo externo rodou às 7h55 BRT (ed. 241) e o cron nativo do mesmo dia foi pulado pelo `guard`. Detalhes e falhas em `ops/disparo-externo.md`. Token `aya-dispatch` vence em 15/11/2027: renovar até meados de out/2027. [2026-12-15] O cron nativo de 14/12 atrasou ~20h, passou da meia-noite UTC e mandou a ed. 268 às 23h33 BRT de 14/12 (a das 7h55 de 15/12 pulou). Correção: o guard conta o run de cron pelo dia agendado e o pipeline usa o número do guard (detalhe em `ops/disparo-externo.md`).
 - **Modelo:** `deepseek-v4-flash`. Fonte da verdade: `llm_config.py`.
