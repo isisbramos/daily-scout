@@ -53,8 +53,19 @@ def note_main_swap(content: dict, old_main: dict, reason: str) -> None:
 
 
 # ── 2. Reescrita da introdução ────────────────────────────────────────
+_STOP = {"para", "mais", "como", "pelo", "pela", "isso", "essa", "esse", "este", "esta", "sobre",
+         "entre", "agora", "ainda", "cada", "todo", "toda", "seus", "suas", "dela", "dele", "onde",
+         "quem", "qual", "quando", "muda", "mudam", "hoje", "with", "from", "that", "this", "your"}
+
+
 def _tokens(title: str) -> set[str]:
-    return {w for w in re.findall(r"\w+", title.lower()) if len(w) >= 5}
+    """Palavras significativas (4+ letras, sem as vazias), no singular simples: robôs ≈ robô."""
+    out = set()
+    for w in re.findall(r"\w+", title.lower()):
+        if len(w) < 4 or w in _STOP:
+            continue
+        out.add(w[:-1] if len(w) > 4 and w.endswith("s") else w)
+    return out
 
 
 def _mentions_old(text: str, old_title: str) -> bool:
@@ -62,8 +73,38 @@ def _mentions_old(text: str, old_title: str) -> bool:
     return len(_tokens(text) & _tokens(old_title)) >= 2
 
 
-def _fallback_intro(content: dict, old_intro: str, old_title: str) -> str:
-    """Introdução determinística: destaque novo + a última frase da antiga, se não falar do destaque antigo."""
+def _mentions_any(text: str, titles: list[str]) -> bool:
+    return any(_mentions_old(text, t) for t in titles if t)
+
+
+# ── 1b. Itens que saíram da edição depois da curadoria (19/12/2026) ──────
+# A Transmissão e a chamada são escritas junto com os achados; os filtros que vêm depois (trava
+# de repetição, barra do destaque, diversidade por fonte, revisor final) podem tirar um quick find
+# ou trocar o destaque. A troca do destaque já reescrevia a Transmissão; o quick find removido e a
+# chamada ficavam de fora (dry run de 19/12: chamada sobre criptografia, destaque já trocado).
+def snapshot_items(content: dict) -> None:
+    """Guarda os títulos que a curadoria escreveu, antes de qualquer filtro."""
+    items = [content.get("main_find") or {}] + list(content.get("quick_finds") or [])
+    content["_curated_titles"] = [str(it.get("title") or "") for it in items if isinstance(it, dict) and it.get("title")]
+
+
+def removed_titles(content: dict) -> list[str]:
+    """Títulos que a curadoria escreveu e que não estão mais em nenhuma seção da edição."""
+    current = set()
+    for key in ("quick_finds", "radar", "launches"):
+        current |= {str(it.get("title") or "") for it in content.get(key) or [] if isinstance(it, dict)}
+    current.add(str((content.get("main_find") or {}).get("title") or ""))
+    removed = [t for t in content.get("_curated_titles") or [] if t not in current]
+    for s in content.get("main_swaps") or []:
+        if s.get("from") and s["from"] not in current and s["from"] not in removed:
+            removed.append(s["from"])
+    return removed
+
+
+def _fallback_intro(content: dict, old_intro: str, old_titles) -> str:
+    """Introdução determinística: destaque novo + a última frase da antiga, se não falar do que saiu."""
+    if isinstance(old_titles, str):
+        old_titles = [old_titles]
     # Não repete o título do destaque (ele aparece logo abaixo da introdução): nomeia as
     # entidades da edição. Sem entidades, uma frase neutra.
     names: list[str] = []
@@ -78,22 +119,25 @@ def _fallback_intro(content: dict, old_intro: str, old_title: str) -> str:
     else:
         first = "Separei os achados de hoje abaixo."
     sentences = [s for s in re.split(r"(?<=[.!?])\s+", (old_intro or "").strip()) if s]
-    tail = sentences[-1] if len(sentences) > 1 and not _mentions_old(sentences[-1], old_title) else ""
+    tail = sentences[-1] if len(sentences) > 1 and not _mentions_any(sentences[-1], old_titles) else ""
     return f"{first} {tail}".strip()
 
 
-def _build_prompt(content: dict, old_intro: str, old_title: str) -> str:
+def _build_prompt(content: dict, old_intro: str, removed: list[str], recent_headlines=None) -> str:
     with open(PROMPT_PATH, encoding="utf-8") as f:
         template = f.read()
     main = content.get("main_find", {})
     summary = (main.get("body") or main.get("signal") or "")[:400].replace("\n", " ")
     others = "\n".join(f"- {qf.get('title', '')}" for qf in content.get("quick_finds", [])) or "(nenhum)"
+    recent = "\n".join(f"- {h.get('headline', '')}" for h in (recent_headlines or [])) or "(nenhuma)"
     return (
         template.replace("{{NEW_TITLE}}", main.get("title", ""))
         .replace("{{NEW_SUMMARY}}", summary or "(sem resumo)")
         .replace("{{OTHERS}}", others)
         .replace("{{OLD_INTRO}}", old_intro or "(vazia)")
-        .replace("{{OLD_TITLE}}", old_title or "(desconhecido)")
+        .replace("{{OLD_HEADLINE}}", str(content.get("edition_headline") or "(vazia)"))
+        .replace("{{REMOVED}}", "\n".join(f"- {t}" for t in removed) or "(nenhum)")
+        .replace("{{RECENT_HEADLINES}}", recent)
     )
 
 
@@ -115,60 +159,91 @@ def _call_llm(prompt: str, client=None) -> str:
     return resp.choices[0].message.content
 
 
-def _valid_intro(intro, old_intro: str, old_title: str, tone_check=None) -> str | None:
+def _valid_intro(intro, old_intro: str, old_titles, tone_check=None) -> str | None:
     """Devolve o texto limpo se a nova introdução passar nas validações, senão None."""
+    if isinstance(old_titles, str):
+        old_titles = [old_titles]
     if not isinstance(intro, str):
         return None
     intro = intro.strip()
     if not MIN_INTRO_CHARS <= len(intro) <= MAX_INTRO_CHARS:
         return None
-    if intro == (old_intro or "").strip() or _mentions_old(intro, old_title):
+    if intro == (old_intro or "").strip() or _mentions_any(intro, old_titles):
         return None
     if tone_check is not None and tone_check(intro):
         return None
     return intro
 
 
-def refresh_after_swaps(content: dict, tone_check=None, client=None) -> dict | None:
-    """Reescreve a correspondent_intro se o destaque foi trocado. Retorna um resumo (ou None).
+def _valid_headline(headline, removed: list[str], headline_check=None) -> str | None:
+    if not isinstance(headline, str):
+        return None
+    h = headline.strip().strip('"').rstrip(".").strip()
+    if not h or _mentions_any(h, removed):
+        return None
+    if headline_check is not None and headline_check(h):
+        return None
+    return h
 
-    `tone_check(texto) -> bool` (True = reprovado) é injetado pelo pipeline para reaproveitar o
-    detector de sensacionalismo sem import circular. Nunca levanta exceção: se a chamada ao LLM
-    falhar ou a resposta não passar na validação, usa a introdução determinística de fallback.
+
+def refresh_after_swaps(content: dict, tone_check=None, client=None,
+                        headline_check=None, recent_headlines=None) -> dict | None:
+    """Deixa a Transmissão e a chamada coerentes com o que ficou na edição. Retorna um resumo (ou None).
+
+    Roda quando o destaque foi trocado, ou quando a Transmissão ou a chamada citam um item que um
+    filtro tirou depois da curadoria. Uma chamada curta de LLM reescreve as duas; cada uma só é
+    trocada se precisava e se a nova passa na validação.
+
+    `tone_check(texto) -> bool` e `headline_check(chamada) -> motivo|None` são injetados pelo
+    pipeline (sem import circular). Nunca levanta exceção: falha do LLM → introdução determinística
+    e chamada descartada se ainda fala do que saiu (o assunto cai no título do achado).
     """
     swaps = content.get("main_swaps") or []
     pending = [s for s in swaps if not s.get("intro_refreshed")]
-    if not pending:
+    removed = removed_titles(content)
+    old_intro = str(content.get("correspondent_intro") or "")
+    old_headline = str(content.get("edition_headline") or "")
+    fix_intro = bool(pending) or _mentions_any(old_intro, removed)
+    fix_headline = bool(old_headline) and (bool(pending) or _mentions_any(old_headline, removed))
+    if not (fix_intro or fix_headline):
         return None
 
-    old_intro = str(content.get("correspondent_intro") or "")
-    old_title = pending[0].get("from", "")
-    result = {"swaps": len(pending), "method": "fallback", "old_intro": old_intro}
-    new_intro = None
+    reason = "troca do destaque" if pending else "item removido depois da curadoria"
+    result = {"swaps": len(pending), "reason": reason, "removed": removed, "method": "fallback",
+              "old_intro": old_intro}
+    new_intro = new_headline = None
     try:
-        raw = _call_llm(_build_prompt(content, old_intro, old_title), client)
+        raw = _call_llm(_build_prompt(content, old_intro, removed, recent_headlines), client)
         data = json.loads(raw)
-        new_intro = _valid_intro(data.get("correspondent_intro") if isinstance(data, dict) else None,
-                                 old_intro, old_title, tone_check)
-        if new_intro:
+        data = data if isinstance(data, dict) else {}
+        if fix_intro:
+            new_intro = _valid_intro(data.get("correspondent_intro"), old_intro, removed, tone_check)
+        if fix_headline:
+            new_headline = _valid_headline(data.get("edition_headline"), removed, headline_check)
+        if (not fix_intro or new_intro) and (not fix_headline or new_headline):
             result["method"] = "llm"
         else:
             result["note"] = "resposta do LLM reprovada na validação"
     except Exception as err:  # falha aberta
         result["note"] = f"LLM falhou: {str(err)[:200]}"
-        logger.warning(f"Coerência: reescrita da introdução falhou, usando fallback: {err}")
+        logger.warning(f"Coerência: reescrita falhou, usando fallback: {err}")
 
-    if not new_intro:
-        new_intro = _fallback_intro(content, old_intro, old_title)
-    content["correspondent_intro"] = new_intro
-    # O assunto (edition_headline) foi escrito junto com o destaque antigo: se ainda fala dele,
-    # descarta — o assunto cai no título do novo destaque.
-    headline = str(content.get("edition_headline") or "")
-    if headline and _mentions_old(headline, old_title):
-        content["edition_headline"] = ""
-        result["headline_dropped"] = headline
+    if fix_intro:
+        content["correspondent_intro"] = new_intro or _fallback_intro(content, old_intro, removed)
+        result["new_intro"] = content["correspondent_intro"]
+    if fix_headline:
+        if new_headline:
+            content["edition_headline"] = new_headline
+            result["new_headline"] = new_headline
+        elif _mentions_any(old_headline, removed):
+            # Sem chamada nova válida: a antiga só fica se não fala do que saiu.
+            content["edition_headline"] = ""
+            result["headline_dropped"] = old_headline
     for s in pending:
         s["intro_refreshed"] = True
-    result["new_intro"] = new_intro
-    logger.info(f"Coerência: introdução reescrita após troca do destaque ({result['method']}): {new_intro[:120]}")
+    logger.info(
+        f"Coerência ({reason}, {result['method']}): "
+        f"Transmissão {'reescrita' if fix_intro else 'mantida'}; "
+        f"chamada {'nova: ' + new_headline if new_headline else ('descartada' if 'headline_dropped' in result else 'mantida')}"
+    )
     return result

@@ -20,6 +20,11 @@ apague a entrada daqui — este arquivo é só a fila de coisas ainda não trata
 ---
 
 <!--
+## 2026-12-19 — chamada e Transmissão falando de notícia que saiu da edição
+Tema/achado: no dry run de 19/12, a trava de repetição trocou o achado (GPT-6.3 e criptografia → PhotoPeel da Apple), a Transmissão foi reescrita, mas a chamada continuou falando de criptografia. Só não saiu errada porque a memória da chamada a barrou por outro motivo. O audit já tinha apontado Transmissão citando quick find removido (ed. 246, 252, 253).
+Por que não bateu: a IA escreve achados, Transmissão e chamada de uma vez; os filtros vêm depois. `coherence.py` (Rec. 6) só reescrevia a Transmissão, e só quando o achado do dia era trocado.
+Critério novo (código, sem mudar o prompt da curadoria): depois de todos os filtros, o código compara a Transmissão e a chamada com o que saiu da edição (achado trocado ou quick find removido). Se alguma cita o que saiu, uma chamada curta à IA reescreve as duas (`prompts/intro_rewrite_prompt.txt`), com as mesmas travas da chamada (memória das 14 últimas). Se falhar: Transmissão no fallback de sempre; a chamada antiga só fica se não cita o que saiu, senão o assunto vira o título do achado. Log: `Coerência (motivo, método)`.
+
 ## AAAA-MM-DD — edição #NNN
 Tema/achado: o que foi selecionado que não deveria, ou o que ficou de fora e deveria ter entrado
 Por que não bateu: sua intuição, mesmo que ainda não esteja articulada como critério

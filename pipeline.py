@@ -37,7 +37,7 @@ from pre_filter import run_pre_filter
 from article_fetch import enrich_with_excerpts
 from schemas import Reasoning, MainFind, QuickFind, RadarItem, Meta, CurationOutput
 from delivery import send_via_buttondown, send_fallback
-from coherence import note_main_swap, refresh_after_swaps
+from coherence import note_main_swap, refresh_after_swaps, snapshot_items
 from final_reviewer import run_final_review
 from exceptions import FetchError, CurationError, DeliveryError
 from memory_store import (
@@ -824,6 +824,9 @@ def curate_and_write(
                 qf.setdefault("entities", [])
 
             content.setdefault("themes", [])
+            # Títulos como a curadoria escreveu, antes dos filtros: a coerência compara com o que
+            # sobrou para saber se a Transmissão ou a chamada citam um item que saiu (19/12/2026).
+            snapshot_items(content)
 
             # Validação: quick_finds não pode estar vazio (mas aceita na última tentativa)
             if not content.get("quick_finds"):
@@ -1289,7 +1292,13 @@ def run_pipeline():
         # ── Step 3a-bis: Coerência (Rec. 6) — se algum guard trocou o destaque, a introdução
         # (que o leitor vê) é reescrita pro novo destaque. Falha aberta: nunca bloqueia o envio.
         try:
-            refresh_after_swaps(content, tone_check=lambda t: intro_problems(t, content))
+            recent_headlines = load_recent_headlines()
+            refresh_after_swaps(
+                content,
+                tone_check=lambda t: intro_problems(t, content),
+                headline_check=lambda h: headline_problem(h, content, recent_headlines),
+                recent_headlines=recent_headlines,
+            )
         except Exception as coh_err:
             logger.warning(f"Coerência falhou (não-bloqueante): {coh_err}")
 

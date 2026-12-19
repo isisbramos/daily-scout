@@ -139,3 +139,82 @@ def test_swap_mantem_headline_que_nao_fala_do_antigo():
         raise RuntimeError("API fora")
     co.refresh_after_swaps(c, client=SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=boom))))
     assert c["edition_headline"].startswith("Busca na web")
+
+
+# ── 19/12/2026: item removido depois da curadoria + chamada reescrita ──
+def _counting_client(payload):
+    calls = []
+    text = payload if isinstance(payload, str) else json.dumps(payload, ensure_ascii=False)
+
+    def create(**kw):
+        calls.append(kw)
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=text))])
+    return SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create))), calls
+
+
+def _edition():
+    c = {
+        "correspondent_intro": "Separei o pacote de voz da Mistral e a identidade digital que a China vai exigir de robôs. Analisei 300 posts.",
+        "edition_headline": "Voz aberta e robôs com identidade mudam o que dá para lançar",
+        "main_find": {"title": "Apple apresenta PhotoPeel para separar fotos em camadas", "body": "Corpo."},
+        "quick_finds": [{"title": "Mistral lança pacote de voz aberto para transcrição"},
+                        {"title": "China exige identidade digital para cada robô"}],
+    }
+    co.snapshot_items(c)
+    return c
+
+
+def test_quick_find_removido_citado_dispara_reescrita():
+    c = _edition()
+    c["quick_finds"].pop(1)  # a trava de repetição tirou o item dos robôs
+    assert co.removed_titles(c) == ["China exige identidade digital para cada robô"]
+    client, calls = _counting_client({
+        "correspondent_intro": "Hoje a edição junta imagem editável e voz aberta. Analisei 300 posts.",
+        "edition_headline": "Imagem e voz abertas encurtam o caminho do protótipo",
+    })
+    res = co.refresh_after_swaps(c, client=client)
+    assert len(calls) == 1 and res["reason"] == "item removido depois da curadoria"
+    assert "robô" not in c["correspondent_intro"]
+    assert c["edition_headline"] == "Imagem e voz abertas encurtam o caminho do protótipo"
+    assert "SAÍRAM DA EDIÇÃO" in calls[0]["messages"][1]["content"]
+    assert "China exige identidade digital" in calls[0]["messages"][1]["content"]
+
+
+def test_nada_removido_nao_chama_llm():
+    c = _edition()
+    client, calls = _counting_client({})
+    assert co.refresh_after_swaps(c, client=client) is None and calls == []
+
+
+def test_item_removido_que_ninguem_cita_nao_chama_llm():
+    c = _edition()
+    c["correspondent_intro"] = "Separei três achados para quem decide produto. Analisei 300 posts."
+    c["edition_headline"] = "O que muda para quem desenha produto esta semana"
+    c["quick_finds"].pop(1)
+    client, calls = _counting_client({})
+    assert co.refresh_after_swaps(c, client=client) is None and calls == []
+
+
+def test_troca_do_destaque_reescreve_a_chamada_validada():
+    """Dry run de 19/12: destaque sobre criptografia trocado, chamada ainda falava dele."""
+    c = _content()
+    c["edition_headline"] = "A IA quebra a criptografia e a defesa ainda está no escuro"
+    co.snapshot_items(c)
+    co.note_main_swap(c, OLD, "repetição de edição recente")
+    client, _ = _counting_client({
+        "correspondent_intro": "Hoje a edição junta busca na web e o que muda para quem monta agentes.",
+        "edition_headline": "Busca na web vira peça padrão para quem monta agentes",
+    })
+    res = co.refresh_after_swaps(c, client=client, headline_check=lambda h: None)
+    assert res["method"] == "llm"
+    assert c["edition_headline"] == "Busca na web vira peça padrão para quem monta agentes"
+
+
+def test_chamada_nova_reprovada_cai_no_titulo_so_se_a_antiga_cita_o_que_saiu():
+    c = _content()
+    c["edition_headline"] = "Frota de agentes chinesa mostra o tamanho da corrida"
+    co.note_main_swap(c, OLD, "x")
+    client, _ = _counting_client({"correspondent_intro": "Hoje a edição junta busca na web e agentes.",
+                                  "edition_headline": "A IA sai do chat"})
+    res = co.refresh_after_swaps(c, client=client, headline_check=lambda h: "repete chamada")
+    assert c["edition_headline"] == "" and res["headline_dropped"].startswith("Frota")
