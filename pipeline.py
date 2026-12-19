@@ -42,6 +42,8 @@ from final_reviewer import run_final_review
 from exceptions import FetchError, CurationError, DeliveryError
 from memory_store import (
     load_recent_editions,
+    load_recent_headlines,
+    repeated_headline_expression,
     follow_up_exemptions,
     format_memory_block,
     build_memory_record,
@@ -288,8 +290,11 @@ HEADLINE_MAX_CHARS = 70  # [2026-12-09] alinhado ao prompt (até 70); era 90. De
 HEADLINE_MIN_CHARS = 20
 
 
-def headline_problem(headline: str, content: dict) -> str | None:
-    """Motivo para rejeitar a edition_headline, ou None se ela serve de assunto."""
+def headline_problem(headline: str, content: dict, previous: list[dict] | None = None) -> str | None:
+    """Motivo para rejeitar a edition_headline, ou None se ela serve de assunto.
+
+    `previous`: chamadas recentes ([{"edition", "headline"}], ver load_recent_headlines).
+    Desde 19/12/2026 a chamada que repete uma expressão delas também é rejeitada."""
     h = (headline or "").strip()
     if not HEADLINE_MIN_CHARS <= len(h) <= HEADLINE_MAX_CHARS:
         return f"tamanho {len(h)} fora de {HEADLINE_MIN_CHARS}-{HEADLINE_MAX_CHARS}"
@@ -308,13 +313,16 @@ def headline_problem(headline: str, content: dict) -> str | None:
     low = h.lower()
     if any(o in low for o in known_outlets | sources):
         return "cita fonte/veículo"
+    repeated = repeated_headline_expression(h, previous or [])
+    if repeated:
+        return repeated
     return None
 
 
-def build_subject(edition_number, content: dict) -> str:
+def build_subject(edition_number, content: dict, previous: list[dict] | None = None) -> str:
     """Assunto do e-mail: edition_headline validada; senão, o título do achado (comportamento antigo)."""
     headline = str(content.get("edition_headline", "") or "").strip().strip('"').rstrip(".").strip()
-    problem = headline_problem(headline, content) if headline else "ausente"
+    problem = headline_problem(headline, content, previous) if headline else "ausente"
     if problem is None:
         return f"AYA #{edition_number} — {headline}"
     logger.warning(f"[HEADLINE] edition_headline descartada ({problem}); assunto usa o título do achado")
@@ -628,7 +636,7 @@ def curate_and_write(
     # Blindado: qualquer erro na memória degrada para "sem memória", NUNCA quebra a curadoria.
     try:
         recent_editions = load_recent_editions(n=7)
-        memory_block = format_memory_block(recent_editions)
+        memory_block = format_memory_block(recent_editions, load_recent_headlines())
         if recent_editions:
             logger.info(f"Memória editorial: {len(recent_editions)} edições recentes injetadas")
         else:
@@ -1212,7 +1220,7 @@ def run_pipeline():
         logger.info(f"HTML saved: {output_path}")
 
         # ── Step 6: Send newsletter ──
-        subject = build_subject(EDITION_NUMBER, content)
+        subject = build_subject(EDITION_NUMBER, content, load_recent_headlines())
         if DRY_RUN:
             logger.info("DRY_RUN=true — skipping Buttondown send")
             success = True
@@ -1240,7 +1248,9 @@ def run_pipeline():
                 # Índice url→source_id pra registrar as fontes reais de forma
                 # determinística (o LLM não preenche meta.sources_used de forma confiável).
                 source_index = {it.url: it.source_id for it in filtered_items}
-                record = build_memory_record(EDITION_NUMBER, content, source_index)
+                # Chamada que o leitor viu (sem o "AYA #N — "): alimenta a trava de chamada repetida.
+                headline = subject.split(" — ", 1)[1] if " — " in subject else subject
+                record = build_memory_record(EDITION_NUMBER, content, source_index, headline=headline)
                 append_edition(record)
             except Exception as mem_err:
                 logger.warning(f"Memória editorial: falha ao registrar edição (não-bloqueante): {mem_err}")

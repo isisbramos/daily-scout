@@ -18,6 +18,8 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
+import unicodedata
 from collections import defaultdict
 from datetime import datetime, timezone, timedelta
 from difflib import SequenceMatcher
@@ -26,6 +28,9 @@ logger = logging.getLogger("daily-scout")
 
 MEMORY_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "memory")
 EDITIONS_PATH = os.path.join(MEMORY_DIR, "editions.jsonl")
+# Lista de edições do site (assunto real de cada e-mail). Fallback para as chamadas das
+# edições registradas antes de o editions.jsonl guardar o campo `headline` (19/12/2026).
+ARCHIVE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "archive", "editions.json")
 
 # Brasília (UTC-3) — mesma referência de fuso usada no render do email.
 _BRT = timezone(timedelta(hours=-3))
@@ -80,7 +85,8 @@ def _resolve_sources_used(content: dict, source_index: dict | None) -> list:
     return meta_sources if isinstance(meta_sources, list) else []
 
 
-def build_memory_record(edition: str, content: dict, source_index: dict | None = None) -> dict:
+def build_memory_record(edition: str, content: dict, source_index: dict | None = None,
+                        headline: str = "") -> dict:
     """Monta o registro leve de uma edição a partir do output de curadoria.
 
     Mantém só o necessário para detectar repetição e conectar follow-ups —
@@ -89,6 +95,9 @@ def build_memory_record(edition: str, content: dict, source_index: dict | None =
 
     `source_index` ({url: source_id}) vem do pipeline (filtered_items) e permite
     registrar as fontes reais de forma determinística — ver _resolve_sources_used.
+
+    `headline` é a chamada que o leitor viu no assunto do e-mail (sem o "AYA #N — ").
+    Guardada para a curadoria não repetir a mesma expressão em dias seguidos (19/12/2026).
     """
     mf = content.get("main_find", {})
 
@@ -109,6 +118,7 @@ def build_memory_record(edition: str, content: dict, source_index: dict | None =
     return {
         "edition": edition,
         "date": datetime.now(_BRT).strftime("%Y-%m-%d"),
+        "headline": headline or "",
         "main_find": {
             "title": mf.get("title", ""),
             "entities": _entities(mf),
@@ -134,6 +144,97 @@ def build_memory_record(edition: str, content: dict, source_index: dict | None =
         # servir de base a uma geração automática de posts a partir do histórico.
         "social": None,
     }
+
+
+# ── Chamadas recentes (19/12/2026) ──────────────────────────────────────────────
+# As edições 263, 264, 268 e 271 abriram com a mesma imagem ("a IA sai do chat"), e a
+# 261 repetiu "vira decisão de custo" da 254. Nenhuma trava via a chamada: ela não era
+# guardada. Agora a curadoria recebe as últimas chamadas no prompt e o código descarta
+# a chamada que repete uma expressão de duas palavras de conteúdo de uma delas.
+HEADLINE_HISTORY = 14  # a imagem "sai do chat" voltou 10 edições depois (253 → 263)
+
+_HEADLINE_STOP = set(
+    "a o as os e de do da dos das em no na nos nas um uma uns umas que para pra com por "
+    "pelo pela pelos pelas ao aos à às se sua seu suas seus mais já ou sem sobre entre até "
+    "ate isso".split()
+)
+# Formas do mesmo verbo contam como a mesma palavra ("sai do chat" = "saem do chat").
+_HEADLINE_CANON = {
+    "saem": "sai", "sair": "sai", "saindo": "sai", "saiu": "sai",
+    "entram": "entra", "entrar": "entra", "entrou": "entra",
+    "viram": "vira", "virar": "vira", "virou": "vira",
+    "ganham": "ganha", "ganhou": "ganha", "chegam": "chega", "chegou": "chega",
+    "passam": "passa", "passou": "passa", "começam": "começa", "começou": "começa",
+}
+# Palavras do assunto da AYA, não da imagem: "agentes de IA" ou "modelos abertos" podem
+# voltar; o que não pode voltar é o jeito de dizer.
+_HEADLINE_GENERIC = {"ia", "ai", "agente", "modelo", "ferramenta", "lanca", "anuncia"}
+
+
+def _plain(word: str) -> str:
+    w = unicodedata.normalize("NFKD", word.lower())
+    return "".join(c for c in w if not unicodedata.combining(c))
+
+
+def headline_expressions(headline: str) -> set[tuple[str, str]]:
+    """Pares de palavras de conteúdo seguidas da chamada, normalizados (sem acento,
+    sem plural simples, verbo na forma canônica, sem artigo e preposição)."""
+    toks = []
+    for w in re.findall(r"\w+", (headline or "").lower()):
+        if w in _HEADLINE_STOP:
+            continue
+        w = _plain(_HEADLINE_CANON.get(w, w))
+        if len(w) > 4 and w.endswith("s"):
+            w = w[:-1]
+        toks.append(w)
+    pairs = {(toks[i], toks[i + 1]) for i in range(len(toks) - 1)}
+    return {p for p in pairs if not (set(p) & _HEADLINE_GENERIC)}
+
+
+def repeated_headline_expression(headline: str, previous: list[dict]) -> str | None:
+    """Motivo se a chamada repete uma expressão de uma chamada recente, ou None.
+
+    `previous`: [{"edition", "headline"}] como em load_recent_headlines()."""
+    mine = headline_expressions(headline)
+    if not mine:
+        return None
+    for prev in reversed(previous or []):
+        shared = mine & headline_expressions(prev.get("headline", ""))
+        if shared:
+            expr = ", ".join(" ".join(pair) for pair in sorted(shared))
+            return f"repete '{expr}' da chamada da ed.{prev.get('edition', '?')}"
+    return None
+
+
+def _archive_titles() -> dict[str, str]:
+    try:
+        with open(ARCHIVE_PATH, encoding="utf-8") as f:
+            data = json.load(f)
+        return {str(e.get("num")): e.get("title", "") for e in data.get("editions", [])}
+    except Exception:
+        return {}
+
+
+def load_recent_headlines(n: int = HEADLINE_HISTORY) -> list[dict]:
+    """Chamadas (assunto do e-mail) das últimas n edições, da mais antiga para a mais
+    recente. Usa o campo `headline` do registro; para edições anteriores a ele, o título
+    publicado em archive/editions.json. Nunca levanta: sem dado, devolve []."""
+    try:
+        records = load_recent_editions(n)
+        archive = None
+        out = []
+        for r in records:
+            h = (r.get("headline") or "").strip()
+            if not h:
+                if archive is None:
+                    archive = _archive_titles()
+                h = (archive.get(str(r.get("edition", ""))) or "").strip()
+            if h:
+                out.append({"edition": r.get("edition", "?"), "headline": h})
+        return out
+    except Exception as err:
+        logger.warning(f"memory: falha ao ler chamadas recentes (segue sem): {err}")
+        return []
 
 
 def append_edition(record: dict) -> None:
@@ -414,7 +515,7 @@ def _theme_saturation(records: list[dict], min_count: int = 2) -> list[tuple[str
     return saturated
 
 
-def format_memory_block(records: list[dict]) -> str:
+def format_memory_block(records: list[dict], headlines: list[dict] | None = None) -> str:
     """Formata as edições recentes como bloco de texto para o prompt de curadoria.
 
     Retorna string vazia quando não há histórico (primeiras edições) — nesse caso
@@ -447,6 +548,18 @@ def format_memory_block(records: list[dict]) -> str:
         if qf_titles:
             lines.append("    também cobriu: " + " | ".join(qf_titles))
     lines.append("")
+
+    if headlines:
+        lines.append("═══ CHAMADAS RECENTES (assunto do e-mail, da mais antiga à mais recente) ═══")
+        lines.append(
+            "Regra para edition_headline: NÃO reuse a imagem nem as expressões destas chamadas "
+            "(ex.: se uma delas diz que a IA \"sai do chat\", a de hoje não diz de novo, nem com outro "
+            "sujeito). Ache outro ângulo. O sistema descarta a chamada que repetir duas palavras "
+            "seguidas de uma delas e usa o título do achado no lugar."
+        )
+        for h in headlines:
+            lines.append(f"- ed.{h.get('edition', '?')}: {h.get('headline', '')}")
+        lines.append("")
 
     saturated = _theme_saturation(records)
     if saturated:
