@@ -27,7 +27,7 @@ Pós-processamento: `validate_tone()` (hype detector léxico).
 
 **Revisor final** (`final_reviewer.py`, Rec. 1 do plano de melhoria editorial): modo `shadow` em `sources_config.json` → `final_review.mode` — roda e só registra o veredito em `debug/edition_N_review.json`, não altera a edição. Promoção para `enforce` depende de medição (ver `data/roadmap.md`).
 
-**Coerência de troca de destaque** (`coherence.py`): toda vez que um guard troca o main_find (repetição, barra do Reddit, revisor em enforce), reescreve o reasoning e a introdução para não contradizer a edição publicada.
+**Coerência depois dos filtros** (`coherence.py`): depois de todos os guards, se a Transmissão ou a chamada citam o que saiu da edição (main_find trocado pela repetição, barra do Reddit ou revisor em enforce, ou quick find removido), uma chamada curta ao LLM reescreve as duas, com as travas da chamada. Falha aberta: Transmissão no fallback; chamada que cita o que saiu é descartada e o assunto vira o título do achado. (19/12: antes só a Transmissão, e só na troca do destaque.)
 
 **Memória editorial** (`memory_store.py` + `memory/editions.jsonl`): injeta as últimas edições no prompt e bloqueia quick_finds repetidos (overlap ≥2 entidades) e temas saturados.
 
