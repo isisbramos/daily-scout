@@ -1,6 +1,6 @@
 # Produto — AYA
 
-> last-reviewed: 2026-11-17 · Fonte da verdade de produto, público e métricas. Veio da Product Spec v0.2 (travada em 12/05/2026 no vault) e substitui `docs/historico/PRODUCT-2026-04.md`.
+> last-reviewed: 2026-12-19 · Fonte da verdade de produto, público e métricas. Veio da Product Spec v0.2 (travada em 12/05/2026 no vault) e substitui `docs/historico/PRODUCT-2026-04.md`.
 
 ## O que é
 
@@ -47,7 +47,7 @@ Diária, 7h55 BRT, todos os dias, inclusive fim de semana e feriado. Revisar só
 
 **Gate:** referral e personalização só depois de 250 engaged subs e 90 dias de dados.
 
-Os números reais ficam fora deste repo, que é público.
+Os números reais ficam fora deste repo, que é público. Onde medir cada uma, o que dá para verificar no repo e o que depende do Buttondown: `data/metricas.md`. Avaliação de juiz de IA (audit, P/T/C) é qualidade editorial estimada, não substitui nenhuma destas métricas.
 
 ## Recorte para PMs (decidido em 15/11/2026)
 
@@ -61,13 +61,13 @@ Os números reais ficam fora deste repo, que é público.
 | Pilar 5 | **IA, consciência/mente e cultura** entra como pilar editorial (ex.: estudos sobre "dor" em modelos, Anthropic e o Vaticano). |
 | Sucesso | Mais 🔥 no feedback por edição e mais assinantes novos por semana. |
 
-**Passo 1 já está no prompt; passos 2 e 3, ainda não.**
+**Passos 1 e 2 estão no prompt; o passo 3 (pilar 5), ainda não.** Estado e medição de cada passo: `data/roadmap.md` → "Recorte PM".
 
 ### Ordem de implementação
 
 São três mudanças editoriais. Pela regra de uma por vez, cada uma entra, é medida no Content Report e só então vem a próxima:
 
-1. **Escrita:** a linha "O que muda pra você?" em cada achado (o LLM escreve o marcador "→ No seu trabalho:"; o leitor vê "O que muda pra você?" desde 09/12, aprovado de vez em 14/12). ✅ Implementada em 15/11 (PR #51); revisada em 17/11 (passo 1.1, abaixo), em `prompts/system_instruction.txt`, `schemas.py` e `prompts/curation_template.txt` — em produção, com medição no Content Report até ~13/12 antes do passo 2.
+1. **Escrita:** a linha "O que muda pra você?" em cada achado (o LLM escreve o marcador "→ No seu trabalho:"; o leitor vê "O que muda pra você?" desde 09/12, aprovado de vez em 14/12). ✅ Implementada em 15/11 (PR #51); revisada em 17/11 (passo 1.1, abaixo), em `prompts/system_instruction.txt`, `schemas.py` e `prompts/curation_template.txt` — em produção e em medição (a leitura planejada para ~13/12 não foi fechada; ver `data/roadmap.md`).
 2. **Curadoria:** o critério "muda uma decisão de produto" no STEP 2. ✅ Entrou em 17/11 como TESTE DE DECISÃO, na calibração v5.5, com a redação do leitor "quem usa IA no trabalho" (ver `context/editorial.md`).
 3. **Pilar 5.** Vem por último porque tem uma tensão a resolver (abaixo).
 

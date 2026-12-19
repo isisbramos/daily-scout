@@ -1,105 +1,216 @@
-# Roadmap
+# Roadmap da AYA
 
-> last-reviewed: 2026-12-19 · Junta `docs/ROADMAP.md` e `docs/EDITORIAL_IMPROVEMENT_PLAN.md` no que ainda vale; os originais foram para `docs/historico/` como registro. Para o histórico completo de como cada coisa foi construída → `docs/historico/ROADMAP.md`, `docs/historico/EDITORIAL_IMPROVEMENT_PLAN.md`, `docs/EDITORIAL_RETROSPECTIVE.md`, `docs/DOC_PROCESSO_DAILY_SCOUT.md`.
+> last-reviewed: 2026-12-19 · **Fonte da verdade da evolução do produto**: o que a AYA é hoje, o que está mudando, o que vem depois e o que já foi entregue. O detalhe técnico fica nos arquivos de cada área, linkados em cada item: estado do pipeline em `data/estado-atual.md`, métricas em `data/metricas.md`, regras editoriais em `prompts/` (o porquê em `context/editorial.md`), fila editorial em `data/fila-editorial.md`. O `CLAUDE.md` só resume. Histórico anterior a nov/2026: `docs/historico/ROADMAP.md`, `docs/historico/EDITORIAL_IMPROVEMENT_PLAN.md`, `docs/EDITORIAL_RETROSPECTIVE.md`, `docs/DOC_PROCESSO_DAILY_SCOUT.md`.
 
-## Shipped — o que já está rodando
+## Como ler
 
-- **Pipeline v5.5.3 + passo 2.6** em produção (AI Gate + anti-hype + anti-opinion + TESTE DE DECISÃO + revisor final em shadow) — detalhe completo em `data/estado-atual.md`.
-- **28 fontes ativas** (contagem real: `python scripts/source_stats.py`), em 3 ondas de expansão + ajustes pontuais (Apple ML Research e GitHub Blog entraram, Qwen Blog saiu — ver abaixo; 4 fontes de lançamento de produto entraram em 03/12; `meta_ai_blog` trocou de feed em 06/12). Processo para mexer em fonte: `ops/fontes.md`.
-- **Migração DeepSeek** (de Gemini, abr/2026) — concluída, sem plano de reavaliar sem degradação documentada.
-- **Memória editorial** (`memory_store.py`, jun/2026) — pipeline deixou de ser stateless; evita repetição de quick_finds e temas saturados.
-- **Plano de melhoria editorial de out/2026** — as 6 recomendações (fonte por item, barra do main_find, funding penalty, revisor final em shadow, coerência na troca de destaque, investigação de fontes ociosas) estão **todas implementadas**. Detalhe de cada uma, incluindo o que ficou pendente de decisão, em `docs/historico/EDITORIAL_IMPROVEMENT_PLAN.md`.
-- **Rebrand AYA como entidade autônoma** (decidido 20/05) — concluído: avatar e paleta (verde neon `#22C55E` + charcoal `#0F172A`) estão em `templates/email.html`; naming consolidado em "AYA" só.
-- **Nunca expor o modelo de LLM em comunicação pública** — regra aplicada em todo o texto voltado ao leitor.
-- **Vault sync para `07-sinais/`** (PR #46) — notícias da edição passam a seguir a taxonomia do vault.
+Cada iniciativa tem **um** estado. Os 7 estados seguem o ciclo de vida usado no projeto (ideia → em avaliação → decidida → em implementação → em revisão → em produção → em medição → concluída ou reconsiderada):
 
-### Correção: Qwen Blog não é mais "fonte que nunca entra"
-
-O `docs/historico/EDITORIAL_IMPROVEMENT_PLAN.md` (Rec. 5) lista `qwen_blog` como fonte que raramente entra por causa da janela de ranking de 24h, com `recency_hours: 72` como ajuste. Isso ficou obsoleto: desde o PR #46, `qwen_blog` está **desabilitado** em `sources_config.json` — o feed parou de existir (o blog migrou para um site sem RSS em set/2025). Não é mais uma questão de critério, é fonte morta.
-
-## Now — frente editorial PM (recorte decidido em 15/11)
-
-Uma mudança por vez, medida no Content Report seguinte (regra de produção em `CLAUDE.md`). Detalhe da decisão, critério e tensão do pilar 5 em `context/produto.md`.
-
-| Data | Passo | Status |
+| Estado | Quer dizer | Etapas do ciclo |
 | --- | --- | --- |
-| 15/11/2026 | **Passo 1** — linha "→ No seu produto:" em cada achado (PR #51) | ✅ Em produção, em medição |
-| 17/11/2026 | **Passo 1.1** — linha "→ No seu produto:" vira "→ No seu trabalho:" + proibição de inventar contexto (ver `context/produto.md`). **Reinicia a medição do passo 1** | ✅ Em produção (PR #63), em medição desde 18/11 |
-| ~13/12/2026 | Fim da medição dos passos 1.1 + 2 + 2.1 + 2.2 (contada da 1ª edição com a v5.5.3, 18/11) | 🔜 Agendado |
-| 17/11/2026 | **Passo 2** — TESTE DE DECISÃO no STEP 2 + calibração v5.5 do prompt (ver `context/editorial.md`) | ✅ Em produção (PR #66; ajuste do RADAR v5.5.1 no PR #67), em medição desde 18/11 |
-| 17/11/2026 | **Passo 2.1 (v5.5.2)** — papers com resumo no input e regra por capacidade concreta (ver `context/editorial.md`) | ✅ Em produção (PR #68), em medição desde 18/11 |
-| 17/11/2026 | **Passo 2.2 (v5.5.3)** — follow-up controlado no guard de repetição (ver `context/editorial.md`) | ✅ Em produção (PR #69), em medição desde 18/11 |
-| 17/11/2026 | **Passo 2.3** — replay e lint de prompt (`scripts/prompt_replay.py`, `scripts/prompt_lint.py`), guard do radar sem link e resumo de ~650 caracteres. Sem texto de prompt alterado | ✅ Em produção (PR #71), desde 19/11 (ed. 242); a ed. 241 saiu com resumo de 320 caracteres e sem o guard do radar |
-| 24/11/2026 | **Passo 1.2** — medição de relevância para PM: `decision_labels.py` rotula P/T/C e o Content Report ganha a seção 2b. Tooling: não muda a edição. Linha de base #234–#247 (42% P) | ✅ Mergeado em 24/11 (#85); falta calibrar o juiz |
-| 01/12/2026 | **Passo 2 (pesos)** — `arxiv_ai` e `huggingface_papers` de 1,3 para 0,9 em `sources_config.json`. Parâmetro, não muda o prompt. Dry run do pool: pesquisa 8 → 5, top 10 sem paper | ✅ Mergeado em 01/12 (#88); medir 3 a 5 edições na seção 2b |
-| 03/12/2026 | **Passo 2.5 (fontes)** — blogs oficiais de 0,8 para 1,2 e 4 fontes de lançamento (`claude_blog`, `google_ai_blog`, `figma_releases`, `notion_releases`). Parâmetro e fonte, não muda o prompt | ✅ Mergeado em 03/12 (#90); medir 3 a 5 edições na seção 2b |
-| 09/12/2026 | **Passo 2.3.1** — replay automático em PR que toca `prompts/` ou `schemas.py` (`.github/workflows/prompt-replay.yml`): main × PR, 2 execuções por entrada, comentário único no PR com veredito e tabela. Revisor, não bloqueia o merge. Calibração no próprio PR (mesmo prompt dos dois lados): variação abaixo de ~1 por execução é ruído | ✅ Mergeado em 09/12 (#112) |
-| 03/12/2026 | **Passo 2.6 (prompt)** — achado do dia exige TESTE DE DECISÃO com SIM; movimento de negócio sem efeito nomeado não é main_find (2 linhas em `curation_template.txt`). Sem replay | ✅ Mergeado em 03/12 (#91), em produção desde a edição de 04/12; **entrou sem replay** (`scripts/prompt_replay.py`); replay retroativo opcional desde o #112 (precisaria de uma base anterior ao #91, que o workflow ainda não aceita) |
-| 19/12/2026 | **Passo 2.7 (seção)** — seção LANÇAMENTOS antes do Radar: itens dos blogs oficiais de produto (`sources_config.json` → `launches`) chegam ao LLM com `"launch": true` e vão para a seção (até 4, uma linha cada); só viram achado se mudam uma decisão já tomada (preço, plano, limite, descontinuação, política de dados, Brasil). Decisão da Isis em 19/12, no lugar de limitar essas fontes (fatia nos achados foi de 8% para 33% depois do 2.5). Prompt + código + template; PR separado da memória da chamada. Complemento (#123, código, sem prompt): trava por título tira guia, tutorial, parceria, programa, acordo, investimento, contratação e governo da seção | ✅ Mergeado em 19/12 (#122 + #123), em produção desde a edição de 20/12; medir a fatia dos blogs oficiais nos achados e `[LANÇAMENTO]` no log |
-| 19/12/2026 | **Passo 2.8 (chamada)** — memória da chamada: `editions.jsonl` guarda a `headline` que o leitor viu; o bloco de memória mostra as últimas 14 chamadas com a regra de não reusar imagem nem expressão (regra 6 do `edition_headline`); `headline_problem` descarta chamada que repete duas palavras de conteúdo seguidas de uma chamada recente. Motivo: 5 de 20 chamadas usavam "sai/saem do chat" | ✅ Mergeado em 19/12 (#121), em produção desde a edição de 20/12; medir chamadas repetidas e `[HEADLINE]` no log |
-| 19/12/2026 | **Passo 2.9 (coerência)** — chamada e Transmissão reescritas quando citam notícia que saiu depois da curadoria (achado trocado ou quick find removido). Só código em `coherence.py` + `prompts/intro_rewrite_prompt.txt` (prompt da reescrita, não o da curadoria) | ✅ Mergeado em 19/12 (#125), em produção desde a edição de 20/12; medir `Coerência` no log |
-| 20/12/2026 | Contagem do freeze recomeça: #121 e #122 mudam `prompts/` e entram juntos com #123 e #125 (este só no prompt da reescrita), então são medidos juntos. 5 edições medidas = ed. de 20/12 a 24/12 | 🔜 Em medição |
-| após 5 edições reais | **Passo 2.4** — limpeza do prompt (voltar ao tamanho de antes de 17/11, 4,5 mil palavras no `curation_template`), validada no replay contra a base. **Editorial congelado até lá** | ⏸ Planejado |
-| jan/2027 | **Passo 3** — pilar 5 (IA, consciência e cultura), com exceção de evento âncora e máximo 1 item por edição | ⏸ Planejado |
+| 📋 **Planejado** | Priorizado, ainda sem trabalho iniciado. | decidida |
+| 🔨 **Em andamento** | Há trabalho ativo e um próximo passo definido. | em implementação → em revisão |
+| 🚢 **Mergeado, aguardando publicação** | Código aprovado na `main`, mas ainda não confirmado numa edição real (ou num envio real, fora da edição). | entre revisão e produção |
+| 📏 **Em produção, em medição** | Publicado; o efeito ainda não foi avaliado. | em produção → em medição |
+| 🎯 **Avaliado** | Resultado analisado com evidência e próxima decisão registrada. | concluída |
+| ⏳ **Aguardando decisão ou dependência** | Falta uma escolha da Isis ou uma confirmação externa (Buttondown, secrets, planilha). | em avaliação (ou bloqueada) |
+| 💤 **Pausado** / ❌ **Descartado** | Não é uma frente ativa. | reconsiderada |
 
-### Pauta repetida entre edições (19/12/2026)
+Regras:
 
-- **Mudança desejada:** edições seguidas não podem soar iguais na chamada nem no ângulo dos achados, e a chamada e a Transmissão só falam do que está na edição.
-- **Motivo / hipótese:** a Isis achou a 270 e a 271 iguais ("agentes dentro dos softwares"). Causas: a chamada não era guardada (5 de 20 usavam "sai do chat", e o próprio prompt ensinava esse exemplo); os blogs oficiais foram de 8% para 33% dos achados depois do passo 2.5; os filtros que rodam depois da IA tiravam notícias sem refazer a chamada. Agrupar temas por família foi descartado: "agentes" ficaria saturado em 15 de 16 edições.
-- **Estado atual:** em produção desde a edição de 20/12, em medição (passos 2.7, 2.8 e 2.9 na tabela acima).
-- **Próximo passo:** conferir a edição de 20/12 (`[HEADLINE]`, `[LANÇAMENTO]`, `Coerência` no log) e medir as 5 edições de 20 a 24/12 no Content Report de 26/12.
-- **Critério de conclusão:** nenhuma chamada repetindo expressão das 14 anteriores; fatia dos blogs oficiais nos achados bem abaixo dos 33% (meta a validar com a Isis), com os lançamentos na seção própria; nenhuma Transmissão ou chamada citando item que saiu. Se a seção virar lista sem curadoria, reconsiderar o teto de 4.
+- **Mergeado não é publicado, e publicado não é avaliado.** A data da 1ª publicação real é a da primeira edição (ou envio) em que a mudança apareceu, conferida em log, edição ou arquivo do repo. Sem essa conferência, a data fica "prevista" ou "a confirmar".
+- 🎯 só com evidência citada (relatório, log, edição). Para tooling e higiene, a evidência é o mecanismo rodando como esperado.
+- Quando falta evidência, o item diz "sem evidência" ou "a confirmar" em vez de supor.
+
+---
+
+## Painel — a AYA em 19/12/2026
+
+**O que está rodando hoje.** Uma newsletter diária de IA para quem constrói **com** IA, com foco em Product Managers (recorte decidido em 15/11). Uma persona de IA escolhe e escreve a edição sem curadoria humana. O pipeline roda sozinho às 7h55 BRT: 28 fontes → pre-filter → curadoria por LLM com o TESTE DE DECISÃO → travas em código → envio pelo Buttondown. Duas vezes por semana a AYA escreve um post de LinkedIn, que chega por e-mail para a Isis publicar. Todo sábado o Content Report avalia as últimas 30 edições. Detalhe técnico: `data/estado-atual.md`.
+
+**O que ainda não se sabe.** Se a AYA entrega valor para o leitor. Abertura, CTR (taxa de clique), retenção e engaged subs **não existem hoje**: o plano free do Buttondown não tem analytics (confirmado pela Isis em 19/12). Sobram o voto 🔥/👍/😐 (que ainda mistura votos da Isis e de leitores) e o clique por achado (gravado na planilha, fora do repo). Os juízes de IA (audit e P/T/C) ainda não foram calibrados.
+
+### Quadro por estado
+
+| Estado | Iniciativa | 1ª publicação real | Próximo passo / condição para avançar |
+| --- | --- | --- | --- |
+| 🚢 Mergeado, aguardando publicação | [Pauta repetida entre edições](#pauta-repetida-entre-edições): memória da chamada (#121), seção Lançamentos (#122, #123), coerência (#125) | Prevista: ed. de 20/12 (a confirmar no log) | Conferir `[HEADLINE]`, `[LANÇAMENTO]` e `Coerência` no log de 20/12; aí passa a 📏 |
+| 🔨 Em andamento | [Calibrar os instrumentos de avaliação](#calibrar-os-instrumentos-de-avaliação): judge v2 (#119), reauditoria (#127), P/T/C, revisor final | Audit v2 desde a ed. 266 | Confirmar por que as ed. 245–265 seguem em v1 depois do #127; rodar `decision_labels.py --calibrate` |
+| 📏 Em produção, em medição | [Recorte PM: escrita e critério de curadoria](#recorte-pm-escrita-e-critério-de-curadoria) | Passo 1: 15/11 · passos 1.1 e 2: ed. 241 (18/11) | Leitura nunca fechada; medir o conjunto depois da calibração |
+| 📏 Em produção, em medição | [Mix de fontes e pesos](#mix-de-fontes-e-pesos): pesos (#88, #90), Meta (#92), `tecnoblog` (#117) | 02/12 a 15/12 (`tecnoblog`: ed. 268) | Ler junto com a seção Lançamentos no Content Report de 26/12 |
+| 📏 Em produção, em medição | [Feedback de leitor da ed. 262](#feedback-de-leitor-da-ed-262): B1, Q1, Q2 | Ed. de 10/12 (ed. 263) | Contam junto com o recorte PM |
+| 📏 Em produção, em medição | [Post do LinkedIn](#distribuição-post-do-linkedin) (#118) | 1º e-mail: 19/12 (post de 17/12, reenviado à mão); publicação no LinkedIn a confirmar | Isis compara 4 a 5 posts publicados com o original (até ~31/12) |
+| 📏 Em produção, em medição | Checagem de cobertura, seção 2c do Content Report (#128) | Content Report de 19/12, 13h54 BRT | Lista de candidatos por palavras do título, sem veredito: conferir à mão se os casos são reais |
+| 📏 Em produção, em medição | Clique por achado (#102) | Ed. de 08/12 | Cliques reais na aba `clicks` a confirmar; não chegam ao repo |
+| ⏳ Aguardando decisão | [Como medir o leitor sem analytics](#passo-2-confirmar-quais-métricas-de-produto-existem) | — | Isis escolhe: plano pago, proxy com o clique por achado, ou só voto + cliques |
+| ⏳ Aguardando confirmação | Sequência de welcome no Buttondown | — | Isis confere no Buttondown (Q4 depende disso) |
+| ⏳ Aguardando decisão | Q3 (explicação de termo no rodapé) | — | Resolver a tensão entre `system_instruction.txt` e a anti-persona de `context/produto.md` |
+| 📋 Planejado | C → D → passo 2.4 → pilar 5 (uma mudança editorial por vez) | — | Fim do freeze (5 edições a partir da 1ª publicação da pauta repetida) |
+| 📋 Planejado, sem prazo | [Deep dive autônomo](#marco-agente-deep-dive-autônomo) | — | É um agente: com calma, só depois da calibração (decisão da Isis, 19/12) |
+| 🎯 Avaliado | Envio às 7h55 BRT com disparo externo e guard (#59, #60, #120) | Ed. 241 (18/11) | Renovar o token `aya-dispatch` até meados de out/2027 |
+| 🎯 Avaliado | Diversidade por fonte na saída (#84) | Edição seguinte ao merge de 23/11 | Content Report de 19/12: nenhuma edição com 3 ou mais itens da mesma fonte. Manter |
+| 🎯 Avaliado | Replay automático em PR que toca `prompts/` (#112) | 1º comentário conferido: PR #121 (19/12) | Roda e comenta (conferido nos PRs #121 e #122). Manter |
+| 🎯 Avaliado | Tokens e latência por chamada de LLM (#95) | Ed. de 08/12 | 12 edições em `memory/llm_usage.jsonl`. Usar quando o deep dive voltar |
+
+### Próxima decisão
+
+1. **Como medir o leitor**, já que o plano free do Buttondown não tem analytics. Sem isso, nenhuma mudança editorial tem métrica de leitor além do voto e do clique por achado.
+2. **Confirmar a reauditoria:** o #127 entrou e o Content Report rodou de novo às 13h54 BRT de 19/12, mas no repo as ed. 245 a 265 continuam com audit v1 (campo `audit_version`) e a média segue em **2,63/5**. Até isso fechar, esse número mistura duas réguas e não serve como linha de base. Causa a confirmar (uma hipótese é que os artifacts dessas edições já tenham expirado).
+3. **Depois de 24/12:** qual é a próxima hipótese editorial (C é a candidata já decidida em 07/12).
+
+### Ciclo de medição: quando cada mudança pode ser avaliada
+
+| Mudança | Está no Content Report de 19/12? | Quando dá para avaliar |
+| --- | --- | --- |
+| Pauta repetida (#121, #122, #123, #125) | Não. A janela vai até a ed. 272 (19/12) e a 1ª publicação é a de 20/12 | Content Report de 26/12, com as ed. de 20 a 24/12 (5 edições) |
+| Recorte PM + Q1/Q2 + fontes | Sim, mas misturados entre si e com mudanças posteriores | Só como conjunto, depois da calibração do P/T/C e da reauditoria |
+| Post do LinkedIn | Não (fica fora da edição) | Depois de 4 a 5 posts publicados (~31/12); canal só com UTM e dado de inscrição, a confirmar no Buttondown |
+| Cobertura (2c) | Sim, 1ª vez | Depois de 2 ou 3 relatórios, conferindo à mão se os casos "fora" são reais |
+
+### O que mudou recentemente (últimos 14 dias)
+
+| Data | Mudança | Estado | Ref. |
+| --- | --- | --- | --- |
+| 19/12 | Checagem de cobertura (seção 2c) | 📏 | #128 |
+| 19/12 | Reauditoria 245+ na régua v2 (correção do download) | 🔨 ed. 245–265 ainda em v1 no repo | #127 |
+| 19/12 | Coerência: chamada e Transmissão reescritas quando citam notícia que saiu | 🚢 | #125 |
+| 19/12 | Seção LANÇAMENTOS antes do Radar + trava por título | 🚢 | #122, #123 |
+| 19/12 | Memória da chamada (não repetir expressão das 14 últimas) | 🚢 | #121 |
+| 19/12 | Post do LinkedIn: secrets SMTP criados, post de 17/12 chegou por e-mail | 📏 | #118 |
+| 14/12 | Cron nativo atrasado depois da meia-noite UTC não manda a edição do dia seguinte | 🎯 | #120 |
+| 14/12 | Judge com régua v2 (TESTE DE DECISÃO) | 🔨 | #119 |
+| 14/12 | Fonte `tecnoblog` (imprensa tech BR, tema IA) | 📏 2 quick finds na ed. 268 | #117 |
+| 09/12 | Replay automático em PR que toca `prompts/` | 🎯 | #112 |
+| 09/12 | Feedback da ed. 262: duplicação (B1), score fora do texto (Q1), rótulo (Q2) | 📏 | #108, #109, #110 |
+| 07/12 | Tokens e latência por chamada de LLM | 🎯 | #95 |
+| 07/12 | Clique por achado via `assineaya.com.br/r/` | 📏 | #102 |
+| 06/12 | Meta lida pelo Newsroom (feed antigo morto desde mai/2023) | 📏 2 usos em 30 edições | #92 |
+
+Lista completa e mais antiga: [Histórico de entregas](#4-histórico-de-entregas-e-aprendizados).
+
+---
+
+## 1. Estado atual e mudanças em curso
+
+Regra de produção (`CLAUDE.md`): uma mudança editorial por vez, medida no Content Report seguinte. **Editorial congelado até 5 edições reais medidas**: a contagem prevista vai da ed. de 20/12 à de 24/12, a confirmar quando a 1ª publicação for conferida (#121 e #122 mudam `prompts/` e entram juntos com #123 e #125, então são medidos juntos).
+
+### Pauta repetida entre edições
+
+🚢 **Mergeado, aguardando publicação.** Mergeado em 19/12; 1ª publicação real prevista para a edição de 20/12 (a confirmar no log). Passa a 📏 quando o log de 20/12 mostrar as travas rodando.
+
+- **Problema:** edições seguidas soavam iguais. A Isis achou a 270 e a 271 iguais ("agentes dentro dos softwares").
+- **Decisão e motivo:** guardar a chamada e travar expressão repetida (#121); dar uma seção própria aos blogs oficiais de produto em vez de limitá-los (#122, decisão da Isis em 19/12); reescrever chamada e Transmissão quando um filtro tira uma notícia (#125). Evidência que levou à decisão: 5 de 20 chamadas usavam "sai do chat" (e o próprio prompt ensinava esse exemplo); a fatia dos blogs oficiais nos achados foi de 8% para 33% depois do passo 2.5; os filtros que rodam depois da IA tiravam notícias sem refazer a chamada.
+- **O que já foi implementado:** passos 2.7 (Lançamentos), 2.8 (memória da chamada) e 2.9 (coerência), todos mergeados em 19/12. Detalhe em [Histórico](#frente-editorial-pm-tabela-de-passos).
+- **Evidência disponível:** só o dry run de 19/12 e o replay dos PRs. Nenhuma edição real ainda. O Content Report de 19/12 não inclui estas mudanças.
+- **Critério de avaliação:** nenhuma chamada repetindo expressão das 14 anteriores; fatia dos blogs oficiais nos achados bem abaixo dos 33% (meta a validar com a Isis), com os lançamentos na seção própria; nenhuma Transmissão ou chamada citando item que saiu. Onde ver: `[HEADLINE]`, `[LANÇAMENTO]` e `Coerência` no log do run.
+- **Próximo passo:** conferir a edição de 20/12 no log; ler as 5 edições de 20 a 24/12 no Content Report de 26/12.
+- **Condição para reconsiderar:** se a seção Lançamentos virar lista sem curadoria, rever o teto de 4.
+- ❌ **Descartado no caminho:** agrupar temas por família antes de contar a saturação ("agentes" ficaria saturado em 15 de 16 edições).
 - **Referências:** PRs #121, #122, #123, #125; `data/fila-editorial.md` (entradas de 19/12).
 
-### Revisão de feedback das ed. 245–260 (07/12/2026)
+### Recorte PM: escrita e critério de curadoria
 
-Leitor real (ed. 257 e 260) e LLM-as-a-judge; detalhe em `data/fila-editorial.md`. Higiene e tooling andam em paralelo; a mudança editorial entra na fila, uma por vez.
+📏 **Em produção, em medição.** 1ª publicação: passo 1 em 15/11; passos 1.1 e 2 na ed. 241 (18/11). A medição planejada para fechar em ~13/12 **não tem registro de fechamento**.
 
-| Item | Tipo | Status |
+- **Problema:** a AYA estava "muito dev". Faltava conteúdo que um PM consiga usar. JTBD: "me diz o que essa notícia de IA muda no meu roadmap".
+- **Decisão e motivo:** recorte decidido em 15/11 (`context/produto.md`). Escrita: cada achado ganha a linha "O que muda pra você?". Curadoria: o item precisa mudar uma decisão (TESTE DE DECISÃO).
+- **O que já foi implementado:** passos 1, 1.1, 2, 2.1, 2.2, 2.3 e 2.6 (tabela no [Histórico](#frente-editorial-pm-tabela-de-passos)).
+- **O que está mudando agora:** nada no recorte em si. Mas o prompt mudou em 03/12 (#91), 09/12 (#109) e 19/12 (#121, #122), e cada mudança reinicia a contagem de 5 edições. Na prática, a leitura isolada do passo 1.1 + 2 já não é possível; o que se mede é o conjunto.
+- **Evidência disponível:** seção 2b do Content Report de 19/12 (versão das 13h54 BRT) mostra 56% dos itens em P e o achado do dia em P em 22 de 28 edições. **Sinal inicial, não conclusão:** o juiz P/T/C ainda não foi calibrado contra a leitura humana. Linha de base humana (#234–#247): 42% em P.
+- **Critério de avaliação (hipóteses a calibrar):** ≥ 60% dos itens em P; achado do dia sempre P; no máximo 1 item T por edição; mais votos 🔥 e mais assinantes novos por semana (4 semanas antes × 4 depois, `context/produto.md`).
+- **Próximo passo:** calibrar o juiz P/T/C (passo 3 da ordem) e fechar a leitura do conjunto no Content Report de 26/12.
+- **Dependência:** uma forma de medir o leitor (passo 2 da ordem). O plano free do Buttondown não tem analytics; hoje sobram o voto 🔥/👍/😐 e o clique por achado.
+- **Referências:** `context/produto.md`, `context/editorial.md`, `data/metricas.md`.
+
+### Mix de fontes e pesos
+
+📏 **Em produção, em medição.** 1ª publicação: pesos de pesquisa na ed. de 02/12; blogs oficiais e fontes de lançamento na edição seguinte ao merge de 03/12; Meta na ed. de 07/12; `tecnoblog` na ed. 268 (enviada às 23h33 BRT de 14/12).
+
+- **Problema:** papers e HN dominavam; lançamentos de produto e imprensa BR faltavam (caso Muse, 03/12: a notícia nunca entrou no pool).
+- **O que já foi implementado:** pesos de `arxiv_ai` e `huggingface_papers` de 1,3 para 0,9 (#88, 01/12); blogs oficiais de 0,8 para 1,2 e 4 fontes de lançamento (#90, 03/12); `meta_ai_blog` no Meta Newsroom (#92, 06/12); `tecnoblog` (#117, 14/12). Higiene de concentração: no máximo 2 itens por fonte na edição (#84, 23/11).
+- **Evidência disponível (Content Report de 19/12, 30 edições):** nenhuma edição com 3 ou mais itens da mesma fonte; 5 das 28 fontes nunca selecionadas (`anthropic_blog`, `ethan_mollick`, `reddit`, `rest_of_world`, `stratechery`); `tecnoblog` com 3 usos. O efeito colateral do #90 (blogs oficiais em 33% dos achados) virou a iniciativa "Pauta repetida".
+- **Critério de avaliação:** % de P na seção 2b; fonte com 0 itens no pool por 2 semanas → `scripts/check_feed.py` (`ops/fontes.md`).
+- **Próximo passo:** ler junto com a seção Lançamentos no Content Report de 26/12. Decidir o que fazer com as fontes nunca usadas fica para depois da calibração.
+- **Referências:** `ops/fontes.md`, `sources_config.json`, `data/fila-editorial.md`.
+
+### Feedback de leitor da ed. 262
+
+B1, Q1 e Q2 📏 desde a edição de 10/12 (ed. 263) · Q3 ⏳ · Q4 ⏳ · M1 a M5 em [Apostas](#3-apostas-futuras-pausados-e-descartados).
+
+Leitor de fora, head de TI (Tech Operator, o público primário). Pediu texto mais direto, apontou a notícia duplicada e sugeriu personalização. Análise e RICE no artifact "Feedback Rafa, backlog" (projeto do Claude).
+
+| Item | Tipo | Estado |
 | --- | --- | --- |
-| **C** — regra no prompt: a Transmissão só nomeia tema que tenha item publicado (o guard `[INTRO]` em código pegava 1 de 4 casos) | Editorial (prompt, replay) | ⏸ Regra de prompt decidida em 07/12. Desbloqueado: o PR do C já roda o replay sozinho (#112) contra a main atual |
-| **E** — linha do link mostra o título original da peça | Higiene (template) | ✅ Mergeado em 07/12 (#101) |
-| **A** — `audit_agent.py` usa o TESTE DE DECISÃO na dimensão Editorial e nos false negatives; re-auditar 245+ | Tooling | 🔄 Régua `v2` mergeada em 14/12 (#119). A re-auditoria de 245+ **não rodou** no relatório de 19/12: o workflow pulava o download dos artifacts de toda edição que já tinha audit, então só 266–272 ficaram em v2. Correção no `content-report.yml` (19/12); rodar o relatório de novo à mão logo depois do merge, porque os artifacts `debug-NNN` duram 30 dias (245 vence em ~22/12). Notas Editorial/overall de v1 e v2 não são comparáveis |
-| **G** — separar o voto da Isis do voto de leitor no feedback | Tooling | ⏸ Planejado |
-| **D** — quick finds com a mesma régua do achado do dia | Editorial (prompt, replay) | ⏸ Depois do C medido |
-| **B** — revisor final: calibrar contra o audit realinhado (hoje aprova tudo) | Tooling | ⏸ Depois do A |
-| **F** — preço e comparativo em lançamento de modelo | Feature | ⏸ Dentro do deep dive (marco agente) |
-| **H** — checagem de cobertura: lançamentos da semana nos agregadores (Google News pt-BR/en-US, HN) que não chegaram à curadoria; seção 2c do Content Report (`coverage_check.py`) | Tooling | 🔄 PR aberto em 19/12 (aprovada em 06/12). Sem LLM, não muda a edição. Casamento por palavras do título: lista de candidatos a conferir. Limite: só os ~40 itens pré-filtrados de cada edição ficam guardados, então não distingue "nunca entrou no pool" de "cortado no pré-filtro" |
+| **B1** — destaque promovido saía com o texto duplicado (`promote_quick_find_to_main`; 17 de 97 notas do vault) | Higiene (código) | 📏 #108, 09/12; nenhuma conferência registrada de que a duplicação sumiu nas edições seguintes |
+| **Q1** — score, pontos e "apareceu em N fontes" fora do texto; guard `[SCORE]` | Editorial (prompt) | 📏 #109, 09/12. **Entrou sem replay**; replay retroativo junto com o do #91 |
+| **Q2** — rótulo do callout vira "O que muda pra você?" (só display; o marcador do LLM segue "→ No seu trabalho:") | Template | 📏 #110, 09/12; nome aprovado de vez em 14/12 |
+| **Q3** — explicação de termo sai do corpo e vira nota curta no rodapé | Editorial (prompt + schema + template, replay) | ⏳ Tensão: o `system_instruction.txt` manda explicar para quem não é da área; o `context/produto.md` põe explainer introdutório como anti-persona |
+| **Q4** — pergunta de interesse no cadastro ou no welcome (tags no Buttondown) | Buttondown, fora do repo | ⏳ Depende de confirmar se o welcome existe (passo 2) |
 
-### Feedback de leitor da ed. 262 (09/12/2026)
+### Calibrar os instrumentos de avaliação
 
-Leitor de fora, head de TI (Tech Operator, o público primário). Pediu texto mais direto, apontou a notícia duplicada e sugeriu personalização. Análise e RICE no artifact "Feedback Rafa, backlog" (projeto do Claude). Os três primeiros itens entraram no mesmo dia e valem desde a ed. de 10/12; na leitura do Content Report, eles contam juntos.
+🔨 **Em andamento.** Sem isso, nenhum número de qualidade editorial deve guiar uma decisão. 1ª publicação do audit v2: ed. 266 (Content Report de 19/12).
 
-| Item | Tipo | Horizonte | Status |
+- **Problema:** a AYA tem três avaliadores de IA (audit, P/T/C e revisor final) e nenhum está validado. Na revisão de 07/12, o audit puxava papers e HN como false negatives (desalinhado do TESTE DE DECISÃO) e o revisor final aprovou 44 de 44 itens.
+- **O que já foi implementado:** judge com régua v2 (item A, #119, mergeado em 14/12); rótulos P/T/C e seção 2b (#85, 24/11); revisor final em `shadow` (não muda a edição).
+- **Evidência disponível:** as ed. 266 a 272 estão na régua v2; as 245 a 265 continuavam na v1 porque o workflow só baixava os dados de edições ainda sem auditoria. A correção (#127) foi mergeada em 19/12 e o relatório rodou de novo às 13h54 BRT, mas no repo as 245 a 265 **seguem em v1** e as médias não mudaram (causa a confirmar; uma hipótese é que os artifacts `debug-N`, que duram 30 dias, já tenham expirado). Revisor × audit no relatório de 19/12: 2 itens reprovados pelo revisor, 53 falsos positivos apontados pelo audit, concordância em 1.
+- **Critério de conclusão:** todas as edições da janela na régua v2; concordância do juiz P/T/C com a leitura humana medida (`python decision_labels.py --from-memory 234-247`, depois `--calibrate`); voto da Isis separado do voto de leitor (G).
+- **Próximo passo e ordem:** (1) reauditoria 🔨 #127 mergeado em 19/12; falta confirmar por que as ed. 245–265 seguem em v1; (2) calibrar P/T/C 📋; (3) G — separar o voto da Isis 📋; (4) B — calibrar o revisor final contra o audit v2 📋 (depois do 1). Promover o revisor para `enforce` só com concordância alta.
+- **Referências:** `audit_agent.py` (`AUDIT_VERSION`, `REAUDIT_FROM`), `decision_labels.py`, `final_reviewer.py`, `data/metricas.md`.
+
+---
+
+## 2. Próximas mudanças priorizadas
+
+### Ordem de execução
+
+Sequência baseada em dependências (registrada em 19/12). Cada passo destrava o seguinte; o que não está aqui não é compromisso.
+
+```mermaid
+flowchart LR
+  A["1. Visão única do estado<br/>(este arquivo)"] --> B["2. Confirmar métricas<br/>de produto (Buttondown)"]
+  B --> C["3. Calibrar instrumentos<br/>(audit v2, P/T/C, voto G, revisor B)"]
+  C --> D["4. Uma hipótese editorial<br/>por vez (C → D → 2.4 → pilar 5)"]
+  D --> E["5. Ampliar: deep dive,<br/>M1/M2, personalização"]
+```
+
+| Passo | O que é | Estado | Condição para avançar |
 | --- | --- | --- | --- |
-| **B1** — destaque promovido saía com o texto duplicado no corpo e nos bullets (`promote_quick_find_to_main`; 17 de 97 notas do vault) | Higiene (código) | Shipped | ✅ #108, 09/12 |
-| **Q1** — score, pontos e "apareceu em N fontes" fora do texto do leitor; guard `[SCORE]` | Editorial (prompt) | Shipped | ✅ #109, 09/12. **Entrou sem replay**; replay retroativo junto com o do #91 |
-| **Q2** — rótulo do callout vira "O que muda pra você?" (só display, o marcador do LLM segue "→ No seu trabalho:") | Template | Shipped | ✅ #110, 09/12 |
-| **Q3** — explicação de termo ("o que é X") sai do corpo e vira nota curta no rodapé. Tensão: o `system_instruction.txt` manda explicar para quem não é da área (Builder-Adjacent); o `context/produto.md` põe explainer introdutório como anti-persona | Editorial (prompt + schema + template, replay) | Now, na fila | ⏸ A decidir; candidata a próxima mudança editorial depois do C |
-| **Q4** — pergunta de interesse no cadastro ou no welcome (tags no Buttondown) | Buttondown, fora do repo | Now | ⏸ Planejado; depende de confirmar se o welcome existe (ver "backlog não verificável") |
-| **M1** — macro-temas fixos (6 a 8) atribuídos a cada item. Hoje `themes` é livre e por edição, só para saturação | Tooling, não muda a edição | Next | ⏸ Planejado; base para M2 a M5 |
-| **M2** — "O que ficou de fora": 3 itens bem pontuados que não entraram, iguais para todos, com clique rastreado (#102). Primeiro loop de aprendizado e fonte de false negatives para o audit | Template + pipeline | Next (jan/2027) | ⏸ Planejado; depois do deep dive em shadow |
-| **M3** — segmentos por persona (PM, eng, liderança): 1 curadoria por dia e a linha "→" reescrita por segmento | Pipeline + Buttondown pago | Later | ⏸ Gate de personalização (250 engaged subs, 90 dias) |
-| **M4** — "isso me interessa" vira memória por leitor | Agente | Later | ⏸ Depende de M1, M2 e M3 |
-| **M5** — hiper-personalização 1:1 (LinkedIn, hobbies, área): só com interesse autodeclarado e consentimento (LGPD), sem scraping | Aposta | Later | ⏸ Gate de personalização + API do Buttondown (free só até 100 assinantes) |
+| 1 | Consolidar a visão do estado (este roadmap, `data/metricas.md`, navegação em `CLAUDE.md` e `README.md`) | 🔨 19/12, aguardando revisão | Isis revisa e aprova o PR |
+| 2 | Confirmar quais métricas de produto existem | ⏳ Confirmado em 19/12: sem analytics no free | Isis escolhe como medir o leitor; welcome a confirmar |
+| 3 | Calibrar os instrumentos de avaliação | 🔨 | Ed. 245+ todas em v2; `--calibrate` rodado |
+| 4 | Escolher uma hipótese editorial por vez | 📋 | Fim do freeze (5 edições depois da 1ª publicação da pauta repetida) e passo 3 com pelo menos a reauditoria |
+| 5 | Ampliar frentes (deep dive, M1/M2, personalização) | 📋 / 💤 | Passos 2 a 4 andando; gates próprios abaixo |
 
-### Diagnóstico de concentração por fonte
+**Decidido em 19/12 (Isis):** o deep dive é um agente, então vai com calma e sem pressa. Fica no passo 5, sem prazo, depois da calibração dos juízes. Isso substitui o combinado de 07/12 de rodar o shadow em paralelo às medições.
 
-**23/11/2026** — diagnóstico feito nas 8 edições de 16 a 23/11 (#239–#246), lendo o HTML enviado (artifacts `edition-N` do Actions):
+### Passo 2: confirmar quais métricas de produto existem
 
-- **Apple ML Research:** 1 item em 8 edições (quick find da #244). Os 3 de 5 do dry run de 15/11 não se repetiram.
-- **TechCrunch:** no máximo 2 por edição (#243 e #245), 7 itens no período.
-- **Mais de 2 itens da mesma fonte:** 1 edição — #246, TechNode no achado, num quick find e no radar. Em 7 de 8 edições alguma fonte teve exatamente 2.
-- **Radar com 2 itens da mesma fonte:** 0.
-- **Menos de 3 quick finds:** 1 edição — #244 (2), porque o guard de repetição promoveu um quick find a achado.
+⏳ **Aguardando decisão.** Estes itens dependem de configuração fora do repo (Buttondown, secrets, planilha).
 
-Conclusão: a concentração da Apple foi efeito do domingo; a falta de trava na saída é real e apareceu em produção (#246), e o buraco nos quick finds também (#244), pelo mesmo mecanismo do dry run (guard remove/promove e nada repõe).
+- ✅ **Confirmado em 19/12 (Isis):** o plano free do Buttondown **não tem analytics**. Abertura, CTR, unsubscribe, engaged subs e retenção não podem ser medidos hoje (`data/metricas.md`). Também não dá para medir o gate de personalização (250 engaged subs).
+- ⏳ **Decisão:** como medir o leitor. Opções: (a) plano pago do Buttondown, que também destrava a API acima de 100 assinantes; (b) usar o clique por achado como proxy de CTR, puxando a aba `clicks` para o repo; (c) ficar só com voto + cliques por enquanto e aceitar medir pouco. Sem custo, (b) é o caminho que já tem metade pronta.
+- Sequência de welcome no Buttondown existe? (O roadmap de maio dizia que o texto estava escrito.) Q4 depende disso.
+- Os cliques por achado (aba `clicks`) devem entrar no repo, como o `feedback_join.py` faz com os votos? Hoje não entram. Serve também ao ranking do post do LinkedIn.
 
-**Correção de higiene (23/11/2026, PR #84, sem mudar `prompts/`):** `pipeline.enforce_source_diversity` (no máximo 2 itens por fonte na edição e 1 por fonte no radar; prioridade achado > quick finds > radar) e `pipeline.refill_quick_finds` (completa até 3 quick finds com itens do radar, sem nova chamada de LLM). Replay nas 8 edições: mudaria só a #246 (sai o item TechNode do radar) e a #244 (o item do radar vira 3º quick find). Log: `[FONTE]` e `[PREENCHE]`. Entra separada do passo 1.1 na leitura do Content Report.
+### Planejado (decidido, ainda não começou)
 
-## Next — marco: de agentic workflow para agente (decidido em 07/12)
+| Item | Tipo | Estado | Depende de |
+| --- | --- | --- | --- |
+| **C** — regra no prompt: a Transmissão só nomeia tema que tenha item publicado (o guard `[INTRO]` pegava 1 de 4 casos). O #125 cobre só o caso de item removido por filtro depois da curadoria | Editorial (prompt, replay automático) | 📋 Decidido em 07/12 | Fim do freeze (24/12) |
+| **D** — quick finds com a mesma régua do achado do dia | Editorial (prompt, replay) | 📋 | C medido |
+| **Passo 2.4** — limpeza do prompt (voltar a ~4,5 mil palavras no `curation_template`), validada no replay. Itens P1 a P5 do backlog do projeto preparam esse passo | Editorial | 📋 | 5 edições medidas |
+| **Passo 3** — pilar 5 (IA, consciência e cultura), com evento âncora e no máximo 1 item por edição | Editorial (prompt) | 📋 jan/2027 | Um passo editorial por vez |
+| **G** — separar o voto da Isis do voto de leitor no feedback | Tooling | 📋 | — |
+| **B** — revisor final calibrado contra o audit v2 | Tooling | 📋 | Reauditoria |
+| Calibrar o juiz P/T/C | Tooling | 📋 | — |
+| Replay retroativo do #91 e do #109 (entraram sem replay) | Avaliação | 📋 opcional | O workflow aceitar uma base anterior ao #91 |
 
-Hoje o LLM decide dentro de cada etapa, mas a ordem das etapas é fixa em código. O marco é a AYA decidir as próprias ações num loop. O primeiro passo é o **deep dive autônomo**. Ainda falta o plano técnico, e nada aqui muda a edição enquanto estiver em shadow.
+### Marco agente: deep dive autônomo
+
+📋 **Planejado, sem prazo** (decidido em 07/12; passos 0 e 1 ✅). [19/12] A Isis pediu calma: é um agente, sem pressa, e só começa depois da calibração dos juízes (passo 3 da ordem). Nada aqui muda a edição enquanto estiver em `shadow`. Ainda não há código do deep dive.
+
+Hoje o LLM decide dentro de cada etapa, mas a ordem das etapas é fixa em código. O marco é a AYA decidir as próprias ações num loop. O primeiro passo é o **deep dive autônomo**.
 
 **Onde entra no pipeline.** `curate_and_write` escolhe e escreve numa chamada só, então não existe um momento entre "achei relevante" e "escrevi". Por isso o deep dive entra **depois da curadoria**, numa etapa própria (ex.: `deep_dive.py`). A AYA olha os itens que escolheu, decide em quais vale pesquisar e reescreve só esses. Separar julgar de escrever mexeria em `prompts/` e quebraria o freeze editorial, então essa opção ficou de fora.
 
@@ -110,65 +221,177 @@ Hoje o LLM decide dentro de cada etapa, mas a ordem das etapas é fixa em códig
 2. **Confirmação independente:** outro veículo, que não seja uma cópia do primeiro.
 3. **Contexto ou contraponto:** alguém desmentiu, questionou ou dá a escala do fato?
 
-A AYA para assim que a função fecha. Se a primeira busca já acha o anúncio oficial, as outras podem não rodar. O teto por edição segue a mesma conta (itens candidatos × 3) e começa folgado no shadow. Depois, o log mostra quantas vezes cada busca mudou o texto de fato: se a 3ª quase nunca muda nada, ela é cortada. O limite passa a ter dado por trás.
+A AYA para assim que a função fecha. O teto por edição segue a mesma conta (itens candidatos × 3) e começa folgado no shadow. Depois, o log mostra quantas vezes cada busca mudou o texto de fato: se a 3ª quase nunca muda nada, ela é cortada.
 
 **Guardrails.** Feature flag em `sources_config.json` (`off` | `shadow` | `enforce`), igual ao `final_review`. Se a busca falhar ou o budget estourar, a notícia segue como hoje: falha aberta, a edição nunca deixa de sair. Fontes de baixa qualidade são descartadas e a fonte primária tem prioridade.
 
-**Decision log.** Um arquivo por edição em `debug/`, ao lado do `edition_N_review.json`. Para cada notícia, registra se pesquisou, por quê, o que buscou, o que achou e o texto antes e depois.
+**Decision log.** Um arquivo por edição em `debug/`, ao lado do `edition_N_review.json`: para cada notícia, se pesquisou, por quê, o que buscou, o que achou e o texto antes e depois.
 
-**Medição.** No shadow, a edição sai exatamente como hoje e a versão aprofundada fica guardada ao lado para comparar profundidade, precisão e utilidade para quem faz produto. O shadow não entra na contagem do freeze, porque não muda o que o leitor recebe.
+**Medição.** No shadow, a edição sai exatamente como hoje e a versão aprofundada fica guardada ao lado para comparar profundidade, precisão e utilidade para quem faz produto. O shadow não entra na contagem do freeze.
 
 **Ordem.**
-0. ~~Instrumentar o uso de tokens e a latência por chamada de LLM.~~ **Feito em 07/12 (PR #95):** `llm_usage.py`, resumo por edição em `memory/llm_usage.jsonl`. Com ~1 semana de dados, propor o teto de buscas por edição.
-1. ~~Escolher a API de busca.~~ **Feito em 07/12:** Tavily (plano gratuito com 1.500 créditos/mês, conferido pela Isis na página da Tavily); chave no secret `TAVILY_API_KEY`.
-2. Plano técnico aprovado pela Isis: arquivos afetados, trade-offs, riscos.
-3. PR com `deep_dive.py` em `shadow`.
-4. Alguns dias de shadow lendo o decision log, depois a decisão de ir para `enforce`.
-5. Registrar como marco editorial: changelog do produto e, se fizer sentido, uma nota para os leitores na própria edição.
+0. ✅ Instrumentar tokens e latência por chamada de LLM (07/12, #95): `llm_usage.py`, resumo por edição em `memory/llm_usage.jsonl` (12 edições registradas em 19/12). Com esses dados, propor o teto de buscas por edição.
+1. ✅ API de busca: Tavily (07/12; plano gratuito com 1.500 créditos/mês, conferido pela Isis); chave no secret `TAVILY_API_KEY` (a confirmar no GitHub, fora do repo).
+2. 📋 Plano técnico aprovado pela Isis: arquivos afetados, trade-offs, riscos.
+3. 📋 PR com `deep_dive.py` em `shadow`.
+4. 📋 Alguns dias de shadow lendo o decision log, depois a decisão de ir para `enforce`.
+5. 📋 Registrar como marco editorial: histórico abaixo e, se fizer sentido, uma nota para os leitores.
 
-## Next — distribuição: post do LinkedIn (decidido em 14/12)
+Item **F** (preço e comparativo em lançamento de modelo) entra aqui, dentro do deep dive.
 
-**O que é.** Duas vezes por semana a AYA escreve um post curto para o LinkedIn com as notícias de IA mais importantes para PMs no período. Segunda cobre as edições de sexta a segunda; quinta cobre de terça a quinta. É uma vitrine: informa por cima, abre o apetite e convida a assinar. Não muda nada nas edições. Como funciona hoje: `data/estado-atual.md` → Social posting.
+### Distribuição: post do LinkedIn
+
+📏 **Em produção, em medição.** 1º e-mail entregue em 19/12 (post de 17/12, reenviado à mão); publicação no LinkedIn a confirmar. Decidido em 14/12 (#118). Como funciona: `data/estado-atual.md` → Social posting.
+
+**O que é.** Duas vezes por semana a AYA escreve um post curto para o LinkedIn com as notícias de IA mais importantes para PMs no período. Segunda cobre as edições de sexta a segunda; quinta cobre de terça a quinta. É uma vitrine: informa por cima e convida a assinar. Não muda nada nas edições.
 
 **Decisões da Isis (14/12).**
 - A voz é sempre da AYA. O post nunca se passa pela Isis (`context/marca.md`: a marca não orbita a fundadora).
 - Por enquanto o post chega por e-mail e a Isis publica. A meta é publicar automaticamente.
-- Abre com uma linha fixa que fala com o público e dá a data: "As principais notícias de IA para Product Managers | <datas>".
-- O convite final precisa ter valor: promete uma resposta prática que está numa edição. "Cada um tem mais contexto nas edições" foi rejeitado (pouco chamativo).
+- Abre com uma linha fixa: "As principais notícias de IA para Product Managers | <datas>".
+- O convite final promete uma resposta prática que está numa edição. "Cada um tem mais contexto nas edições" foi rejeitado.
 - Fecha com uma linha sobre a AYA e o convite para assinar (fixo no código).
 - Quem escolhe as notícias é o código (ranking P/T/C), não o LLM.
 
 **Por que e-mail e não rascunho.** A API do LinkedIn para perfil pessoal só publica; não cria rascunho visível no app. Token de 60 dias sem renovação automática para quem não é parceiro. Estudo completo no Claude Doc "Estudo: post no LinkedIn a cada edição da AYA".
 
 **Ordem.**
-0. ~~Isis cria os secrets `SMTP_USER` e `SMTP_PASSWORD` (senha de app do Gmail), mergeia o PR #118 e roda o workflow em preview.~~ **Feito:** #118 mergeado em 14/12; secrets criados em 19/12. Os posts de 14/12 e 17/12 foram gerados, mas o e-mail falhou por falta dos secrets; o de 17/12 foi reenviado à mão em 19/12 e chegou. Daqui em diante roda sozinho, segunda e quinta (próximo: 21/12).
-1. **Agora.** Primeiros 4 a 5 posts (17/12 a ~31/12): quando a Isis mudar algo antes de publicar, ela cola aqui o texto publicado; a diferença para o original mostra o que corrigir. As notas viram ajuste do prompt (`social/prompts/linkedin_digest.txt`) e do ranking.
-2. Cliques por notícia no ranking. Os cliques já são gravados na aba `clicks` da planilha (PR #102), mas não chegam ao repo. Puxar para o repo (como o `feedback_join.py` faz com os votos) e dar peso no ranking.
-3. Medir o canal: link do post com `utm_source=linkedin` e conferir no Buttondown se os assinantes novos vêm do LinkedIn (métrica de Growth em `context/produto.md`).
-4. Página da AYA no LinkedIn e publicação automática: pesquisar o produto da API para páginas (pede aprovação) ou uma ferramenta de agendamento com API (ex.: Typefully). Só depois de o texto estar estável.
+0. ✅ Secrets `SMTP_USER` e `SMTP_PASSWORD` criados (19/12) e #118 mergeado (14/12). Os posts de 14/12 e 17/12 foram gerados, mas o e-mail falhou por falta dos secrets; o de 17/12 foi reenviado à mão em 19/12 e chegou. Próximo automático: 21/12.
+1. 📏 **Agora.** Primeiros 4 a 5 posts (17/12 a ~31/12): quando a Isis mudar algo antes de publicar, ela cola o texto publicado; a diferença mostra o que corrigir no prompt (`social/prompts/linkedin_digest.txt`) e no ranking.
+2. 📋 Cliques por notícia no ranking (depende de puxar a aba `clicks` para o repo; ver passo 2 da ordem).
+3. 📋 Medir o canal: link com `utm_source=linkedin` e conferir no Buttondown se os assinantes novos vêm do LinkedIn.
+4. 📋 Página da AYA no LinkedIn e publicação automática (produto da API para páginas, com aprovação, ou ferramenta como Typefully). Só com o texto estável.
 
+---
 
+## 3. Apostas futuras, pausados e descartados
 
-Estes itens vêm do `docs/historico/ROADMAP.md` (maio/2026) e dependem de configuração fora do repo (Buttondown, secrets do GitHub) — o código não confirma se já foram feitos. Confirmar com a Isis antes de assumir o status:
+### Apostas (não decididas)
 
-- Sequência de welcome email no Buttondown (copy já escrito, segundo o roadmap antigo).
-- Ativar analytics do Buttondown (open rate / CTR) — pré-requisito para medir as métricas em `data/metricas.md`.
-- [2026-12-14] Social: substituído pelo post bissemanal do LinkedIn (seção "Next — distribuição" acima). O caminho antigo (`SOCIAL_ENABLED`, `social-post.yml`) segue desligado.
+Possibilidades registradas. Nenhuma é compromisso nem tem trabalho iniciado.
 
-### Achado da revisão dos PRs #17/#18 (Dependabot)
+| Aposta | Por quê | Gate ou dependência |
+| --- | --- | --- |
+| **M1** — macro-temas fixos (6 a 8) por item. Hoje `themes` é livre e por edição, só para saturação | Base para M2 a M5 e para medir pauta repetida por família | Passo 5 da ordem |
+| **M2** — "O que ficou de fora": 3 itens bem pontuados que não entraram, com clique rastreado (#102) | Primeiro loop de aprendizado com o leitor e fonte de false negatives para o audit | Depois do deep dive em shadow (era jan/2027) |
+| **M3** — segmentos por persona (PM, eng, liderança): 1 curadoria por dia e a linha "O que muda pra você?" reescrita por segmento | Personalização sem multiplicar o custo | Gate de personalização: 250 engaged subs e 90 dias de dados (`context/produto.md`), hoje não medível sem analytics; Buttondown pago |
+| **M4** — "isso me interessa" vira memória por leitor | Agente por leitor | M1, M2 e M3 |
+| **M5** — hiper-personalização 1:1, só com interesse autodeclarado e consentimento (LGPD), sem scraping | Pedido do leitor da ed. 262 | Gate de personalização + API do Buttondown (free só até 100 assinantes) |
+| Monetização | — | 500+ subs ativos e open rate > 40% |
+| Weekly digest para leitores inativos, API/dados abertos, edição multi-idioma | — | Sem gate definido |
 
-`social-post.yml` usa `actions/download-artifact` sem `run-id`, então só procura artifacts do próprio run — nunca vai encontrar o artifact `edition-N` que o `daily-scout.yml` subiu num run diferente. Isso já falha hoje (confirmado no log do run de 14/11: "Artifact not found for name: edition-237") e é independente da versão da action — não é um risco introduzido pelo bump, mas o motivo real de o social posting nunca ter saído do papel mesmo com `SOCIAL_ENABLED=true` em algum teste futuro. Precisa de `run-id` + `github-token` (ou outra estratégia) para funcionar entre workflows. [2026-12-14] Resolvido por outra estratégia: o `social-digest.yml` não baixa artifact, lê o que o pipeline já commitou (`memory/editions.jsonl`, `vault-outbox/`), e o `social-post.yml` perdeu o agendamento.
+### Pausados e descartados
 
-## Later — apostas de médio/longo prazo
+| Item | Estado | Motivo |
+| --- | --- | --- |
+| Publicação direta no LinkedIn (`social-post.yml`, `SOCIAL_ENABLED`) | 💤 Pausado desde 14/12 | Substituído pelo post por e-mail; o workflow nunca achava o artifact de outro run. Guardado para a fase de publicar sozinho |
+| Separar curador e redator em duas chamadas | 💤 Pausado | Mexe em `prompts/` e no freeze; reavaliar junto com o deep dive |
+| Agrupar temas por família para a saturação | ❌ Descartado em 19/12 | "Agentes" ficaria saturado em 15 de 16 edições |
+| `qwen_blog` | ❌ Fonte morta | Blog migrou para site sem RSS em set/2025 (#46) |
+| App mobile | ❌ | Distribuição por e-mail é suficiente na fase atual |
+| Curadoria humana em cima da AYA | ❌ | Negaria o pressuposto do produto |
+| Trocar de modelo de LLM agora | ❌ | Stack atual funciona; reavaliar só com degradação documentada |
+| Aumentar a frequência (> 1x/dia) | ❌ | Mais frequência sem mais assinantes = mais custo sem mais impacto |
+| Substack/social como canal primário | ❌ | A AYA tem domínio próprio; canais externos são distribuição, não sede |
 
-Sem mudança desde o `docs/historico/ROADMAP.md`: monetização (500+ subs ativos, open rate > 40%), weekly digest para leitores inativos, personalização por persona (dev vs. PM — parcialmente endereçada pelo recorte de 15/11; desde 09/12 detalhada em M3–M5, "Feedback de leitor da ed. 262"), API/dados abertos, edição multi-idioma. Nenhuma tem trabalho iniciado.
+### Propostas técnicas separadas
 
-## O que não está no roadmap (e por quê)
+Registradas para decisão, sem trabalho iniciado. Uma refatoração ampla só pelo tamanho dos arquivos **não** está no roadmap.
 
-| Item | Decisão |
-| --- | --- |
-| App mobile | Distribuição via email é suficiente na fase atual. |
-| Curadoria humana em cima da AYA | Negaria o pressuposto do produto. |
-| Mudar de DeepSeek agora | Stack atual funciona; reavaliar só com degradação documentada. |
-| Aumentar frequência (> 1x/dia) | Mais frequência sem mais subscribers = mais custo sem mais impacto. |
-| Substack/social como canal primário | AYA tem domínio próprio; canais externos são distribuição, não sede. |
+| Proposta | Benefício | Risco | Escopo pequeno |
+| --- | --- | --- | --- |
+| `pipeline.py` (~1,5 mil linhas, 33 funções): extrair as travas pós-curadoria (diversidade por fonte, preenchimento, guards) para um módulo próprio, **só quando a próxima trava entrar** | Cada trava nova fica testável sem abrir o pipeline inteiro; diff de PR menor | Mexer na ordem das travas muda a edição | Mover funções sem mudar a ordem; `pytest tests/` e um dry run iguais antes e depois |
+| `content_report.py` e `audit_agent.py` | Nenhum problema concreto encontrado além da reauditoria (já em PR, acima) | — | Não mexer até haver necessidade |
+
+---
+
+## 4. Histórico de entregas e aprendizados
+
+Registro do que entrou, quando e o que se aprendeu. Os itens não são apagados: quando uma medição fecha, o resultado é anotado no próprio item. Neste bloco, ✅ só quer dizer **publicado** (fato de entrega). O estado atual de cada frente ativa é o do [Painel](#painel--a-aya-em-19122026).
+
+### Fundação (até out/2026)
+
+- ✅ **Pipeline v5.x** com AI Gate, anti-hype, anti-opinion, Source Bias Check e checagem antibajulação. Detalhe em `data/estado-atual.md`.
+- ✅ **Migração de Gemini para DeepSeek** (abr/2026): concluída, sem plano de reavaliar sem degradação documentada.
+- ✅ **Memória editorial** (`memory_store.py`, jun/2026): o pipeline deixou de ser stateless; evita repetir quick finds e temas saturados.
+- ✅ **Rebrand AYA como entidade autônoma** (decidido em 20/05): avatar e paleta (verde neon `#22C55E` + charcoal `#0F172A`) em `templates/email.html`; naming consolidado em "AYA".
+- ✅ **Nunca expor o modelo de LLM em comunicação pública**: regra aplicada em todo o texto voltado ao leitor.
+- ✅ **Feedback de 1 clique** (🔥/👍/😐, planilha + Apps Script, desde ~mar/2026).
+- ✅ **Plano de melhoria editorial de out/2026**: as 6 recomendações (fonte por item, barra do main_find, funding penalty, revisor final em shadow, coerência na troca de destaque, investigação de fontes ociosas) estão implementadas. Detalhe em `docs/historico/EDITORIAL_IMPROVEMENT_PLAN.md`. O revisor final segue em `shadow` (ver "Calibrar os instrumentos").
+- ✅ **Vault sync para `07-sinais/`** (PR #46).
+- ✅ **Fontes em 3 ondas de expansão** até as 28 de hoje (contagem real: `python scripts/source_stats.py`).
+
+**Correção registrada:** o `docs/historico/EDITORIAL_IMPROVEMENT_PLAN.md` (Rec. 5) lista `qwen_blog` como fonte que raramente entra por causa da janela de 24h. Isso ficou obsoleto: desde o PR #46, `qwen_blog` está desabilitado; o feed parou de existir.
+
+### Nov/2026 — envio no horário e recorte PM
+
+- ✅ **15/11 — Recorte para PMs decidido** (`context/produto.md`, #50) e passo 1 em produção (#51).
+- ✅ **16–18/11 — Disparo externo às 7h55 BRT** (#59) e guard contra segundo e-mail depois de "transmissão parcial" (#60). Setup em 16/11; validado em 18/11 (ed. 241 às 7h55 BRT, cron nativo do dia pulado pelo guard). **Aprendizado:** o cron nativo do Actions atrasa 4,5 a 10h (média 7h em 40 execuções); não dá para compensar com horário mais cedo. Detalhe em `ops/disparo-externo.md`.
+- ✅ **17/11 — Calibração v5.5 a v5.5.3** (#63, #66 a #69) e **replay e lint de prompt** (#71). **Aprendizado:** uma edição de teste não é evidência; mudança em `prompts/` só entra comparada com a base no replay.
+- ✅ **19/11 — Input do LLM mais rico:** summary em todas as fontes (#76), excerpt dos 10 primeiros itens e warning `[META]` (#79). **Aprendizado:** PRs empilhados mergeados nas branches intermediárias precisaram ser reaplicados (#77 e #78 → #79).
+- ✅ **21/11 — "Uma camada, um trabalho"** (#81): fim da repetição entre assunto, Transmissão e achado (destaque que recontava o título: 39 de 45 → 4 de 16).
+- ✅ **23/11 — Assunto escrito pelo LLM** (`edition_headline`, #83) e **diversidade por fonte na saída** (#84, diagnóstico abaixo).
+- ✅ **24/11 — Medição P/T/C** (#85): tooling, não muda a edição. Linha de base humana #234–#247: 42% em P.
+
+#### Diagnóstico de concentração por fonte (23/11/2026)
+
+Feito nas 8 edições de 16 a 23/11 (#239–#246), lendo o HTML enviado:
+
+- **Apple ML Research:** 1 item em 8 edições. Os 3 de 5 do dry run de 15/11 não se repetiram.
+- **TechCrunch:** no máximo 2 por edição, 7 itens no período.
+- **Mais de 2 itens da mesma fonte:** 1 edição (#246, TechNode no achado, num quick find e no radar).
+- **Menos de 3 quick finds:** 1 edição (#244), porque o guard de repetição promoveu um quick find a achado.
+
+Conclusão: a falta de trava na saída era real. **Correção de higiene (#84, sem mudar `prompts/`):** `pipeline.enforce_source_diversity` (no máximo 2 itens por fonte na edição e 1 no radar) e `pipeline.refill_quick_finds` (completa até 3 quick finds com itens do radar). Log: `[FONTE]` e `[PREENCHE]`. **Resultado (Content Report de 19/12, 30 edições):** nenhuma edição com 3 ou mais itens da mesma fonte.
+
+### Dez/2026 — fontes, feedback de leitor, medição e pauta repetida
+
+- 📏 **01/12 — Peso das fontes de pesquisa** de 1,3 para 0,9 (#88).
+- 📏 **03/12 — Blogs oficiais a 1,2 e 4 fontes de lançamento** (#90). **Aprendizado:** subir o peso levou os blogs oficiais de 8% para 33% dos achados e alimentou a pauta repetida.
+- 📏 **03/12 — Achado do dia exige decisão** (passo 2.6, #91), **sem replay**.
+- ✅ **06/12 — Meta lida pelo Newsroom** (#92) e **Content Report no sábado** (#93). **Aprendizado (caso Muse BR):** o audit só julga o que entrou no pool; notícia que nunca chega ao pool não aparece como false negative. Daí a checagem de cobertura (aprovada em 06/12; entrou em 19/12, #128).
+- ✅ **07/12 — Tokens e latência por chamada** (#95), **clique por achado** (#102), **título original na linha do link** (E, #101), **régua da intro no audit** (#98), números de fontes travados por teste e checklist `ops/fontes.md` (#97).
+- ✅ / 📏 **09/12 — Feedback da ed. 262:** B1 (#108) ✅; Q1 (#109, sem replay) e Q2 (#110) 📏. **Replay automático em PR que toca `prompts/`** (#112) ✅.
+- 📏 **14/12 — `tecnoblog`** (#117), **post do LinkedIn** (#118). 🔨 **Judge v2** (#119). ✅ **Cron atrasado depois da meia-noite UTC** (#120; a ed. 268 saiu às 23h33 BRT de 14/12).
+- 🚢 **19/12 — Pauta repetida:** memória da chamada (#121), seção Lançamentos (#122, #123), coerência (#125); 1ª publicação prevista para 20/12.
+- 📏 **19/12 — Checagem de cobertura** (seção 2c, #128) e 🔨 **correção da reauditoria** (#127).
+
+#### Revisão de feedback das ed. 245–260 (07/12/2026)
+
+Leitor real (ed. 257 e 260) e LLM-as-a-judge; detalhe em `data/fila-editorial.md`.
+
+| Item | Tipo | Estado |
+| --- | --- | --- |
+| **C** — Transmissão só nomeia tema com item publicado | Editorial (prompt) | 📋 Decidido em 07/12; ver Planejado |
+| **E** — linha do link mostra o título original da peça | Higiene (template) | ✅ #101, 07/12 |
+| **A** — `audit_agent.py` usa o TESTE DE DECISÃO; re-auditar 245+ | Tooling | 🔨 Régua v2 mergeada em 14/12 (#119); correção do download em 19/12 (#127). No repo, 245–265 seguem em v1 (ver "Calibrar os instrumentos"). Notas v1 e v2 não são comparáveis |
+| **H** — checagem de cobertura: lançamentos da semana nos agregadores (Google News pt-BR/en-US, HN) que não chegaram à curadoria; seção 2c (`coverage_check.py`) | Tooling, sem LLM, não muda a edição | 📏 #128, 1º relatório em 19/12. Casamento por palavras do título (lista a conferir, não veredito). Só os ~40 itens pré-filtrados de cada edição ficam guardados, então não distingue "nunca entrou no pool" de "cortado no pré-filtro" |
+| **G** — separar o voto da Isis do voto de leitor | Tooling | 📋 |
+| **D** — quick finds com a mesma régua do achado do dia | Editorial (prompt) | 📋 Depois do C medido |
+| **B** — revisor final calibrado contra o audit realinhado | Tooling | 📋 Depois da reauditoria |
+| **F** — preço e comparativo em lançamento de modelo | Feature | 📋 Dentro do deep dive |
+
+#### Frente editorial PM: tabela de passos
+
+| Data | Passo | Estado |
+| --- | --- | --- |
+| 15/11/2026 | **Passo 1** — linha "→ No seu produto:" em cada achado (#51) | Substituído pelo 1.1 |
+| 17/11/2026 | **Passo 1.1** — "→ No seu produto:" vira "→ No seu trabalho:" + proibição de inventar contexto. Reinicia a medição do passo 1 | 📏 #63, desde 18/11 |
+| 17/11/2026 | **Passo 2** — TESTE DE DECISÃO no STEP 2 + calibração v5.5 | 📏 #66 (RADAR v5.5.1 no #67), desde 18/11 |
+| 17/11/2026 | **Passo 2.1 (v5.5.2)** — papers com resumo no input e regra por capacidade concreta | 📏 #68, desde 18/11 |
+| 17/11/2026 | **Passo 2.2 (v5.5.3)** — follow-up controlado no guard de repetição | 📏 #69, desde 18/11 |
+| 17/11/2026 | **Passo 2.3** — replay e lint de prompt, guard do radar sem link, resumo de ~650 caracteres. Sem texto de prompt alterado | ✅ #71, desde a ed. 242 (19/11) |
+| ~13/12/2026 | Fim planejado da medição dos passos 1.1 + 2 + 2.1 + 2.2 | Sem registro de fechamento; atropelado por #91, #109 e #121/#122 |
+| 24/11/2026 | **Passo 1.2** — medição de relevância P/T/C e seção 2b. Tooling | ✅ #85 roda; 📋 falta calibrar o juiz |
+| 01/12/2026 | **Passo 2 (pesos)** — `arxiv_ai` e `huggingface_papers` de 1,3 para 0,9. Dry run do pool: pesquisa 8 → 5, top 10 sem paper | 📏 #88 |
+| 03/12/2026 | **Passo 2.5 (fontes)** — blogs oficiais de 0,8 para 1,2 e 4 fontes de lançamento | 📏 #90 |
+| 03/12/2026 | **Passo 2.6 (prompt)** — achado do dia exige TESTE DE DECISÃO com SIM; negócio sem efeito nomeado não é main_find | 📏 #91, desde 04/12; **sem replay**; replay retroativo opcional (o workflow ainda não aceita base anterior ao #91) |
+| 09/12/2026 | **Passo 2.3.1** — replay automático em PR que toca `prompts/` ou `schemas.py` (`prompt-replay.yml`): main × PR, 2 execuções por entrada, comentário no PR. Revisor, não bloqueia. Variação abaixo de ~1 por execução é ruído | ✅ #112 |
+| 19/12/2026 | **Passo 2.7 (seção)** — LANÇAMENTOS antes do Radar: itens de `sources_config.json` → `launches` chegam com `"launch": true` e vão para a seção (até 4, uma linha cada); só viram achado se mudam uma decisão já tomada. Complemento #123 (código): guia, tutorial, parceria, programa, acordo, investimento, contratação e governo saem da seção | 📏 #122 + #123, desde a ed. de 20/12 |
+| 19/12/2026 | **Passo 2.8 (chamada)** — `editions.jsonl` guarda a `headline`; a curadoria vê as últimas 14; `headline_problem` descarta chamada que repete duas palavras de conteúdo seguidas de uma chamada recente | 📏 #121, desde a ed. de 20/12 |
+| 19/12/2026 | **Passo 2.9 (coerência)** — chamada e Transmissão reescritas quando citam notícia que saiu depois da curadoria. Só código em `coherence.py` + `prompts/intro_rewrite_prompt.txt` | 📏 #125, desde a ed. de 20/12 |
+| 20–24/12/2026 | Contagem do freeze: 5 edições medidas | 📋 prevista |
+
+#### Achado da revisão dos PRs #17/#18 (Dependabot)
+
+`social-post.yml` usava `actions/download-artifact` sem `run-id`, então nunca encontrava o artifact `edition-N` de outro run (log de 14/11: "Artifact not found for name: edition-237"). Era o motivo real de o social posting nunca ter saído do papel. [2026-12-14] Resolvido por outra estratégia: o `social-digest.yml` lê o que o pipeline já commitou (`memory/editions.jsonl`, `vault-outbox/`) e o `social-post.yml` perdeu o agendamento.
