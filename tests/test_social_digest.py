@@ -207,6 +207,43 @@ def test_email_text_lists_reflection_and_editions_with_links():
     assert "#267 (2026-12-14): Clones https://x/267" in text
 
 
+def test_email_html_has_visual_hierarchy_and_escapes_content():
+    material = [{"edicao": "267", "titulo": "Figma <script>"}]
+    brief = _brief(material)
+    brief["central_fact"] = 'Fato com <b>HTML</b> e "aspas".'
+    chosen = [{"edition": "267", "title": "Figma <script>", "label": "P"}]
+    rendered = digest.email_html(brief, "de sexta a segunda", [], {}, chosen)
+    assert "<!doctype html>" in rendered
+    assert "Uma notícia. Uma tensão. A sua leitura." in rendered
+    assert "A pergunta para levar adiante" in rendered
+    assert "Agora, a sua leitura" in rendered
+    assert "Fato com &lt;b&gt;HTML&lt;/b&gt;" in rendered
+    assert "&lt;script&gt;" in rendered
+
+
+def test_send_email_can_build_multipart_alternative(monkeypatch):
+    sent = []
+
+    class FakeSMTP:
+        def __init__(self, *args, **kwargs):
+            pass
+        def __enter__(self):
+            return self
+        def __exit__(self, *args):
+            pass
+        def login(self, *args):
+            pass
+        def send_message(self, msg):
+            sent.append(msg)
+
+    monkeypatch.setenv("SMTP_USER", "aya@example.com")
+    monkeypatch.setenv("SMTP_PASSWORD", "test")
+    monkeypatch.setattr(digest.smtplib, "SMTP_SSL", FakeSMTP)
+    assert digest.send_email("subject", "plain text", "<p>html</p>") is True
+    assert sent[0].get_content_type() == "multipart/alternative"
+    assert [part.get_content_type() for part in sent[0].iter_parts()] == ["text/plain", "text/html"]
+
+
 def test_send_email_without_secrets_returns_false(monkeypatch):
     for k in ("SMTP_USER", "SMTP_PASSWORD", "DIGEST_EMAIL_TO"):
         monkeypatch.delenv(k, raising=False)
@@ -232,7 +269,7 @@ def isolated(tmp_path, monkeypatch):
         return _brief(material)
     monkeypatch.setattr(digest, "generate_reflection", fake_generate)
     sent = []
-    monkeypatch.setattr(digest, "send_email", lambda s, t: sent.append((s, t)) or True)
+    monkeypatch.setattr(digest, "send_email", lambda s, t, h=None: sent.append((s, t, h)) or True)
     return tmp_path, sent
 
 
@@ -240,10 +277,11 @@ def test_run_sends_once_on_monday(isolated):
     tmp_path, sent = isolated
     assert social_digest.run(date(2026, 12, 14)) == 0
     assert len(sent) == 1
-    subject, text = sent[0]
+    subject, text, html_body = sent[0]
     assert "#264 a #267" in subject and "Leitura inicial da AYA" in text
     assert "não um rascunho de post" in text
     assert "O que me chamou atenção:" in text
+    assert "<html lang=\"pt-BR\">" in html_body
     rec = json.loads((tmp_path / "d.jsonl").read_text(encoding="utf-8").splitlines()[0])
     assert rec["status"] == "emailed" and rec["editions"] == ["264", "267"]
     assert rec["chosen"][0]["title"] == "Achado" and rec["chosen"][0]["score"] == 5

@@ -81,7 +81,8 @@ def run(day: date, preview: bool = False, force: bool = False) -> int:
 
     first, last = nums[0], nums[-1]
     subject = f"Leitura da AYA para seu post — {digest._WEEKDAYS_PT[day.weekday()]} {day:%d/%m} (#{first} a #{last})"
-    sent = digest.send_email(subject, text)
+    html_body = digest.email_html(result, label, editions, digest.load_archive_urls(), chosen)
+    sent = digest.send_email(subject, text, html_body)
     digest.record_digest({
         "date": day.isoformat(),
         "window": [start.isoformat(), end.isoformat()],
