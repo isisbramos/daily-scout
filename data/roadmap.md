@@ -128,19 +128,15 @@ A AYA para assim que a função fecha. Se a primeira busca já acha o anúncio o
 
 ## Next — distribuição: reflexão no LinkedIn pessoal (19/12)
 
-**O que é.** Duas vezes por semana, o workflow transforma as notícias selecionadas pela AYA em um brief editorial para apoiar a reflexão da Isis em seu perfil pessoal. Segunda cobre as edições de sexta a segunda; quinta cobre terça a quinta. O brief traz fato central, mudança sinalizada, implicação para produto, tensão, pergunta principal e conexões opcionais. A AYA não escreve o post. Isis decide o que tem valor, constrói a própria leitura e publica em sua voz, atribuindo à AYA a curadoria. A implementação atual está descrita em `data/estado-atual.md` → Social posting.
+**O que é.** Duas vezes por semana, a AYA transforma as notícias selecionadas em um brief para apoiar a reflexão da Isis em seu perfil pessoal. Segunda cobre as edições de sexta a segunda; quinta cobre terça a quinta. O brief traz fato central, sinal de mudança, implicação para produto, tensão, pergunta principal e conexões opcionais. A AYA não escreve o post; Isis constrói a leitura em sua voz e atribui a curadoria à AYA.
 
-**Decisões editoriais (19/12).**
-- Perfil pessoal: a autora é Isis e a voz é dela; a AYA é fonte de curadoria e ponto de partida, com atribuição transparente.
-- O e-mail oferece contexto, leitura inicial e perguntas; não contém rascunho, CTA ou hashtags.
-- A conexão entre notícias é opcional; não deve ser forçada quando não houver relação clara.
-- Página própria da AYA e publicação automática são possibilidades futuras, condicionadas à validação do formato pessoal.
+**Etapa atual.** Validar o formato com publicações reais. O fluxo não captura respostas aos e-mails nem métricas de publicação automaticamente; reflexões pessoais ficam fora do repositório.
 
-**Etapa atual e próximos passos.**
-1. Usar o brief em algumas publicações e observar se ajuda a formular uma leitura própria, relevante e aplicável.
-2. Ajustar perguntas e estrutura com base nos feedbacks da Isis; registrar decisões no repo para orientar futuras alterações pelo Claude.
+**Próximos passos.**
+1. Usar o brief em algumas publicações e observar se ajuda a chegar a uma leitura própria, relevante e aplicável.
+2. Ajustar perguntas e estrutura a partir dos feedbacks da Isis; registrar no repositório decisões que orientem futuras mudanças pelo Claude.
 3. Medir tráfego e assinaturas do LinkedIn quando houver volume suficiente.
-4. Reavaliar uma página da AYA e automação depois de validar o formato.
+4. Considerar uma página da AYA no LinkedIn e publicação automatizada depois de validar o formato pessoal.
 
 Fonte da implementação: `social_digest.py`, `social/digest.py`, `social/prompts/linkedin_digest.txt`, `.github/workflows/social-digest.yml`.
 
