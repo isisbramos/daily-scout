@@ -24,7 +24,7 @@ permissions:
 jobs:
   content-report:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40   # 20 → 40 em 19/12: a 1ª execução re-audita ~20 edições (245–265) na régua v2
 
     steps:
       - name: Checkout repository
@@ -47,7 +47,7 @@ jobs:
         run: python feedback_join.py
 
       # Baixa os artifacts debug (curation+items) das edições recentes que ainda não
-      # têm audit, roda o audit_agent (LLM-as-judge) e popula o Scorecard de Qualidade.
+      # têm audit na régua atual (audit_agent.needs_audit), roda o audit_agent (LLM-as-judge) e popula o Scorecard de Qualidade.
       # Idempotente (--skip-existing) e não-fatal: falha aqui nunca bloqueia o relatório.
       - name: Audit recent editions (artifacts → audit)
         continue-on-error: true
@@ -63,7 +63,12 @@ jobs:
           print(' '.join(e for e in eds[-int('${LAST}'):] if e))")
           echo "Janela de edições: $EDITIONS"
           for n in $EDITIONS; do
-            if [ -f "debug/edition_${n}_audit.json" ]; then echo "#$n já auditada"; continue; fi
+            # Só pula o download se o audit já está na régua atual (ou a edição é anterior a
+            # REAUDIT_FROM). Antes pulava qualquer edição com audit, e o --skip-existing não
+            # tinha os arquivos para re-auditar 245+ na régua v2 (#119): ficavam em v1.
+            if ! python -c "import sys, audit_agent; sys.exit(0 if audit_agent.needs_audit('$n') else 1)"; then
+              echo "#$n já auditada na régua atual"; continue
+            fi
             id=$(gh api "repos/${{ github.repository }}/actions/artifacts" --paginate \
                  --jq ".artifacts[] | select(.name==\"debug-$n\") | .id" | head -1)
             if [ -n "$id" ]; then
