@@ -35,7 +35,7 @@ Regras:
 | Estado | Iniciativa | 1ª publicação real | Próximo passo / condição para avançar |
 | --- | --- | --- | --- |
 | 🚢 Mergeado, aguardando publicação | [Pauta repetida entre edições](#pauta-repetida-entre-edições): memória da chamada (#121), seção Lançamentos (#122, #123), coerência (#125) | Prevista: ed. de 20/12 (a confirmar no log) | Conferir `[HEADLINE]`, `[LANÇAMENTO]` e `Coerência` no log de 20/12; aí passa a 📏 |
-| 🔨 Em andamento | [Calibrar os instrumentos de avaliação](#calibrar-os-instrumentos-de-avaliação): judge v2 (#119), reauditoria (#127), P/T/C, revisor final | Audit v2 desde a ed. 266 | Confirmar por que as ed. 245–265 seguem em v1 depois do #127; rodar `decision_labels.py --calibrate` |
+| 🔨 Em andamento | [Calibrar os instrumentos de avaliação](#calibrar-os-instrumentos-de-avaliação): judge v2 (#119), reauditoria (#127), P/T/C, revisor final | Audit v2 desde a ed. 266 | Mergear o #129 (a reauditoria rodou, mas a cobertura sobrescreveu as notas novas) e rodar o relatório de novo; depois, `decision_labels.py --calibrate` |
 | 📏 Em produção, em medição | [Recorte PM: escrita e critério de curadoria](#recorte-pm-escrita-e-critério-de-curadoria) | Passo 1: 15/11 · passos 1.1 e 2: ed. 241 (18/11) | Leitura nunca fechada; medir o conjunto depois da calibração |
 | 📏 Em produção, em medição | [Mix de fontes e pesos](#mix-de-fontes-e-pesos): pesos (#88, #90), Meta (#92), `tecnoblog` (#117) | 02/12 a 15/12 (`tecnoblog`: ed. 268) | Ler junto com a seção Lançamentos no Content Report de 26/12 |
 | 📏 Em produção, em medição | [Feedback de leitor da ed. 262](#feedback-de-leitor-da-ed-262): B1, Q1, Q2 | Ed. de 10/12 (ed. 263) | Contam junto com o recorte PM |
@@ -55,7 +55,7 @@ Regras:
 ### Próxima decisão
 
 1. **Como medir o leitor**, já que o plano free do Buttondown não tem analytics. Sem isso, nenhuma mudança editorial tem métrica de leitor além do voto e do clique por achado.
-2. **Confirmar a reauditoria:** o #127 entrou e o Content Report rodou de novo às 13h54 BRT de 19/12, mas no repo as ed. 245 a 265 continuam com audit v1 (campo `audit_version`) e a média segue em **2,63/5**. Até isso fechar, esse número mistura duas réguas e não serve como linha de base. Causa a confirmar (uma hipótese é que os artifacts dessas edições já tenham expirado).
+2. **Mergear o PR #129 e rodar o Content Report de novo.** A reauditoria das ed. 245 a 265 rodou depois do #127 (média nessas edições na régua v2: 2,9), mas o passo da cobertura (#128) sobrescreveu as notas novas com as antigas, e o relatório saiu com **2,63/5**, misturando duas réguas. O #129 corrige isso. Até lá, esse número não serve como linha de base.
 3. **Depois de 24/12:** qual é a próxima hipótese editorial (C é a candidata já decidida em 07/12).
 
 ### Ciclo de medição: quando cada mudança pode ser avaliada
@@ -72,7 +72,7 @@ Regras:
 | Data | Mudança | Estado | Ref. |
 | --- | --- | --- | --- |
 | 19/12 | Checagem de cobertura (seção 2c) | 📏 | #128 |
-| 19/12 | Reauditoria 245+ na régua v2 (correção do download) | 🔨 ed. 245–265 ainda em v1 no repo | #127 |
+| 19/12 | Reauditoria 245+ na régua v2 (correção do download) | 🔨 notas sobrescritas pela cobertura; correção no #129 | #127, #129 |
 | 19/12 | Coerência: chamada e Transmissão reescritas quando citam notícia que saiu | 🚢 | #125 |
 | 19/12 | Seção LANÇAMENTOS antes do Radar + trava por título | 🚢 | #122, #123 |
 | 19/12 | Memória da chamada (não repetir expressão das 14 últimas) | 🚢 | #121 |
@@ -153,9 +153,9 @@ Leitor de fora, head de TI (Tech Operator, o público primário). Pediu texto ma
 
 - **Problema:** a AYA tem três avaliadores de IA (audit, P/T/C e revisor final) e nenhum está validado. Na revisão de 07/12, o audit puxava papers e HN como false negatives (desalinhado do TESTE DE DECISÃO) e o revisor final aprovou 44 de 44 itens.
 - **O que já foi implementado:** judge com régua v2 (item A, #119, mergeado em 14/12); rótulos P/T/C e seção 2b (#85, 24/11); revisor final em `shadow` (não muda a edição).
-- **Evidência disponível:** as ed. 266 a 272 estão na régua v2; as 245 a 265 continuavam na v1 porque o workflow só baixava os dados de edições ainda sem auditoria. A correção (#127) foi mergeada em 19/12 e o relatório rodou de novo às 13h54 BRT, mas no repo as 245 a 265 **seguem em v1** e as médias não mudaram (causa a confirmar; uma hipótese é que os artifacts `debug-N`, que duram 30 dias, já tenham expirado). Revisor × audit no relatório de 19/12: 2 itens reprovados pelo revisor, 53 falsos positivos apontados pelo audit, concordância em 1.
+- **Evidência disponível:** as ed. 266 a 272 estão na régua v2; as 245 a 265 continuavam na v1 porque o workflow só baixava os dados de edições ainda sem auditoria. A correção (#127) foi mergeada em 19/12 e a reauditoria rodou (média das ed. 245–265 na régua v2: 2,9), mas o passo da cobertura (#128) sobrescreveu as notas novas com as antigas; correção no PR #129, aguardando merge.
 - **Critério de conclusão:** todas as edições da janela na régua v2; concordância do juiz P/T/C com a leitura humana medida (`python decision_labels.py --from-memory 234-247`, depois `--calibrate`); voto da Isis separado do voto de leitor (G).
-- **Próximo passo e ordem:** (1) reauditoria 🔨 #127 mergeado em 19/12; falta confirmar por que as ed. 245–265 seguem em v1; (2) calibrar P/T/C 📋; (3) G — separar o voto da Isis 📋; (4) B — calibrar o revisor final contra o audit v2 📋 (depois do 1). Promover o revisor para `enforce` só com concordância alta.
+- **Próximo passo e ordem:** (1) reauditoria 🔨 #127 mergeado em 19/12; falta mergear o #129 (a cobertura sobrescrevia as notas novas) e rodar o relatório de novo; (2) calibrar P/T/C 📋; (3) G — separar o voto da Isis 📋; (4) B — calibrar o revisor final contra o audit v2 📋 (depois do 1). Promover o revisor para `enforce` só com concordância alta.
 - **Referências:** `audit_agent.py` (`AUDIT_VERSION`, `REAUDIT_FROM`), `decision_labels.py`, `final_reviewer.py`, `data/metricas.md`.
 
 ---
@@ -364,7 +364,7 @@ Leitor real (ed. 257 e 260) e LLM-as-a-judge; detalhe em `data/fila-editorial.md
 | --- | --- | --- |
 | **C** — Transmissão só nomeia tema com item publicado | Editorial (prompt) | 📋 Decidido em 07/12; ver Planejado |
 | **E** — linha do link mostra o título original da peça | Higiene (template) | ✅ #101, 07/12 |
-| **A** — `audit_agent.py` usa o TESTE DE DECISÃO; re-auditar 245+ | Tooling | 🔨 Régua v2 mergeada em 14/12 (#119); correção do download em 19/12 (#127). No repo, 245–265 seguem em v1 (ver "Calibrar os instrumentos"). Notas v1 e v2 não são comparáveis |
+| **A** — `audit_agent.py` usa o TESTE DE DECISÃO; re-auditar 245+ | Tooling | 🔨 Régua v2 mergeada em 14/12 (#119); correção do download em 19/12 (#127). Reauditoria rodou, mas o passo da cobertura (#128) sobrescreveu as notas novas com as antigas; correção no PR #129, aguardando merge (ver "Calibrar os instrumentos"). Notas v1 e v2 não são comparáveis |
 | **H** — checagem de cobertura: lançamentos da semana nos agregadores (Google News pt-BR/en-US, HN) que não chegaram à curadoria; seção 2c (`coverage_check.py`) | Tooling, sem LLM, não muda a edição | 📏 #128, 1º relatório em 19/12. Casamento por palavras do título (lista a conferir, não veredito). Só os ~40 itens pré-filtrados de cada edição ficam guardados, então não distingue "nunca entrou no pool" de "cortado no pré-filtro" |
 | **G** — separar o voto da Isis do voto de leitor | Tooling | 📋 |
 | **D** — quick finds com a mesma régua do achado do dia | Editorial (prompt) | 📋 Depois do C medido |
