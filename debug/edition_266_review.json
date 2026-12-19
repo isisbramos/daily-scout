@@ -1,0 +1,48 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\"idx\": 0, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento singular e datado (análise do SCMP sobre custo real de geradores de vídeo com IA na China) com dado concreto e fonte verificável, relevante para o leitor de tech/AI.\"},\n    {\"idx\": 1, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Pesquisa concreta da Apple (método Knack) com detalhes técnicos e fonte primária, tipo desejado (pesquisa).\"},\n    {\"idx\": 2, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Lançamento de modelo de pesos abertos para geração de música a partir de texto, com repositório GitHub verificável, tipo produto desejado.\"},\n    {\"idx\": 3, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Anúncio de expansão do Google Playground para mais países e idiomas, evento singular e datado de uma empresa, tipo produto/estratégia desejado.\"}\n  ],\n  \"missed\": [\n    {\"candidate\": \"C8\", \"why\": \"Atualização do SynthID Detector é anúncio concreto de produto/ferramenta do Google, com evento singular e fonte primária, mais forte que itens de pesquisa incremental.\"},\n    {\"candidate\": \"C25\", \"why\": \"Notícia de possível pausa do Google em trabalho com startup de data labeling (Mercor) é evento singular e datado com implicações de mercado, fonte TechCrunch verificável.\"}\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado (análise do SCMP sobre custo real de geradores de vídeo com IA na China) com dado concreto e fonte verificável, relevante para o leitor de tech/AI."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Pesquisa concreta da Apple (método Knack) com detalhes técnicos e fonte primária, tipo desejado (pesquisa)."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento de modelo de pesos abertos para geração de música a partir de texto, com repositório GitHub verificável, tipo produto desejado."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Anúncio de expansão do Google Playground para mais países e idiomas, evento singular e datado de uma empresa, tipo produto/estratégia desejado."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C8",
+      "title": "New updates to SynthID Detector",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+      "why": "Atualização do SynthID Detector é anúncio concreto de produto/ferramenta do Google, com evento singular e fonte primária, mais forte que itens de pesquisa incremental."
+    },
+    {
+      "candidate": "C25",
+      "title": "Google may have paused its work with data labeling startup Mercor",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/",
+      "why": "Notícia de possível pausa do Google em trabalho com startup de data labeling (Mercor) é evento singular e datado com implicações de mercado, fonte TechCrunch verificável."
+    }
+  ]
+}

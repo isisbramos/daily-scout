@@ -1,0 +1,119 @@
+{
+  "edition": "269",
+  "audited_at": "2026-12-19T08:19:19.425233-03:00",
+  "audit_version": "v2",
+  "editorial_alignment": {
+    "score": 2,
+    "rationale": "O main_find escolhido (Coreia do Sul) é regulação/política pública sem decisão direta para o leitor brasileiro — o próprio bullet admite 'sem decisão direta'. Pela régua, regulação só passa como main_find se o texto disser com honestidade que não há decisão direta e o que acompanhar; aqui o texto diz isso, mas o item ainda é fraco como main_find porque não é lançamento nem mudança em ferramenta que o leitor usa. Além disso, o quick_find da Figma foi preenchido sem detalhe algum ('sem detalhar o que mudou'), o que viola o critério de acionabilidade e sinal de mercado.",
+    "issues": [
+      "main_find (Coreia do Sul) não passa no TESTE DE DECISÃO com SIM: o próprio bullet admite 'sem decisão direta para empresas brasileiras por enquanto'. É regulação com implicação honesta, mas não deveria ser o achado principal quando havia itens acionáveis (Claude Science, Salesforce no Claude) na edição.",
+      "quick_find 'Figma atualiza o agente de design em dezembro' não tem substância: o signal admite 'sem detalhar o que mudou'. Não satisfaz Acionável nem Sinal de Mercado — é release note vazio.",
+      "quick_find 'Muse chega à Índia só no iOS' é movimento de negócio/expansão geográfica sem efeito nomeado para quem usa IA no trabalho; o efeito ('acompanhar se muda regras para apps de terceiros') é especulativo, não nomeado.",
+      "quick_find 'HappyOyster 1.5' é anúncio de empresa chinesa sem disponibilidade confirmada para o leitor; o próprio signal diz 'vale acompanhar disponibilidade e idioma antes de incluir no fluxo' — ou seja, não é acionável hoje."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 4,
+    "rationale": "O tom é contido, sem hype, e preserva condicionais onde necessário ('vale acompanhar', 'segundo o TechNode'). Há uma pequena redundância no body do main_find ('segundo Tecnoblog... segundo o Tecnoblog') e uma informação de contexto ('maior mercado de usuários de WhatsApp do mundo') que não estava no input — é plausível, mas é detalhe adicionado.",
+    "issues": [
+      "main_find.body repete 'segundo Tecnoblog' duas vezes na mesma frase.",
+      "quick_find Muse afirma 'A Índia é o maior mercado de usuários de WhatsApp do mundo' — fato não presente no input; pode ser verdade, mas é informação adicionada sem fonte no item."
+    ]
+  },
+  "diversity": {
+    "score": 4,
+    "rationale": "Fontes variadas (Tecnoblog, TechNode, TechCrunch, Figma, SCMP), audiências diferentes (executivos, PMs, product managers) e geografia equilibrada (Coreia do Sul, China, Índia). Nenhum source aparece mais de uma vez entre main_find + quick_finds.",
+    "issues": []
+  },
+  "correspondent_intro_quality": {
+    "score": 3,
+    "rationale": "A intro dá um recorte específico ('agentes saindo do protótipo e entrando em camadas de serviço') e nomeia entidades sem recontar o main_find. Porém, ela promete 'Alibaba, Meta e Figma' como protagonistas, mas o main_find é a Coreia do Sul — a intro não antecipa o achado principal e cria uma expectativa que o main_find não cumpre.",
+    "issues": [
+      "A intro lista Alibaba, Meta e Figma como os casos do dia, mas o main_find é a Coreia do Sul — desalinhamento entre o recorte anunciado e o achado principal.",
+      "A frase 'Analisei 356 posts para separar 5 achados' é volume, mas o output tem 1 main + 3 quick + 1 radar = 5 itens; ok, mas a intro não menciona o radar."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 2,
+    "rationale": "O reasoning é detalhado, mas há contradição central: ele justifica o main_find como Claude Science ('mudança concreta numa ferramenta que o leitor já usa, com prazo de desligamento'), e depois o main_swaps troca para Coreia do Sul por 'repetição de edição recente'. O reasoning não explica por que a Coreia do Sul é o melhor main_find depois da troca — apenas registra a troca. Além disso, o reasoning lista ASTRA-bench como item de pesquisa selecionado, mas ASTRA-bench não aparece no output.",
+    "issues": [
+      "Contradição: reasoning defende Claude Science como main_find, mas o output tem Coreia do Sul; o main_swaps dá o motivo da troca, mas o reasoning não reavalia se a Coreia do Sul passa no TESTE DE DECISÃO como main_find.",
+      "reasoning afirma que ASTRA-bench entrou ('pesquisa/dado: ASTRA-bench'), mas ASTRA-bench não está no output (nem quick_find nem radar).",
+      "reasoning diz 'só 1 item para desenvolvedores (ASTRA-bench)', mas ASTRA-bench não está no output — a contagem de audiência está errada.",
+      "reasoning lista 'Vanta' e 'Deutsche Telekom' entre os itens que passaram no AI Gate, mas nenhum dos dois aparece no output — não fica claro se foram descartados depois ou se o reasoning está desatualizado."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "Bringing Salesforce into Claude",
+      "source": "Claude Blog",
+      "why_should_include": "Integração de Salesforce no Claude é mudança concreta numa ferramenta que o leitor já usa, com efeito nomeado no fluxo de trabalho (CRM dentro do assistente). O leitor pode decidir testar, adotar ou rever o fluxo de vendas.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "Afeta workflows",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "Making Claude Science easier to use and share",
+      "source": "Claude Blog",
+      "why_should_include": "Mudança de produto numa ferramenta que o leitor já usa, com prazo de migração (app standalone encerrado) — decisão de ferramenta e fluxo de trabalho. O reasoning reconhece isso e depois descarta por 'repetição de edição recente', mas a mudança de uso/compartilhamento é fato novo.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "Afeta workflows",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "Update on the May 2026 GitHub security incident",
+      "source": "The GitHub Blog",
+      "why_should_include": "Incidente de segurança em plataforma usada por times de produto/dev; o leitor pode decidir revisar permissões, tokens ou processos. O reasoning descarta como 'já coberto na ed.267', mas a atualização traz causa-raiz e mudanças — é informação nova de compliance/risco.",
+      "missed_criteria": [
+        "AI Gate (segurança de plataforma de dev com IA)",
+        "Acionável",
+        "TESTE DE DECISÃO"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "Figma atualiza o agente de design em dezembro",
+      "field": "quick_find",
+      "why_should_discard": "Release note sem detalhe: o próprio signal admite 'sem detalhar o que mudou'. Não é acionável nem sinal de mercado — é preenchimento de vaga.",
+      "violated_rule": "CRITÉRIOS DE SELEÇÃO — precisa de pelo menos 2 de 3 (Acionável, Sinal de Mercado, Afeta workflows)"
+    },
+    {
+      "title": "Muse, agente pessoal da Meta, chega à Índia só no iOS",
+      "field": "quick_find",
+      "why_should_discard": "Movimento de negócio (expansão geográfica) sem efeito nomeado para quem usa IA no trabalho; o efeito sugerido ('acompanhar se muda regras para apps de terceiros') é especulativo.",
+      "violated_rule": "MOVIMENTO DE NEGÓCIO sem efeito nomeado para quem usa: só é quick_find se o efeito estiver no título ou summary"
+    },
+    {
+      "title": "Coreia do Sul oferece agentes de IA gratuitos a 52 milhões de pessoas",
+      "field": "main_find",
+      "why_should_discard": "Regulação/política pública sem decisão direta para o leitor (o próprio bullet admite). Pode ser quick_find ou radar, mas não main_find quando havia itens acionáveis na edição.",
+      "violated_rule": "main_find PRECISA passar no TESTE DE DECISÃO com SIM"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "A regra de 'main_find = mais acionável OU maior sinal de mercado' está sendo sobreposta por um critério de 'novidade de edição' (evitar repetição), que não está no prompt. O main_swaps troca um item acionável por um não acionável só porque o primeiro já saiu em edição recente.",
+      "evidence": "main_swaps: from Claude Science (acionável, com prazo) to Coreia do Sul (sem decisão direta), reason 'repetição de edição recente'.",
+      "suggested_fix": "Adicionar regra explícita: repetição de edição recente é motivo para rebaixar a quick_find/radar, nunca para promover um item não acionável a main_find."
+    },
+    {
+      "hypothesis": "O STEP de preenchimento de vaga (quick_refills) permite preencher com release note sem substância, porque não há checagem mínima de 'o signal nomeia uma mudança concreta'.",
+      "evidence": "quick_find Figma com signal 'sem detalhar o que mudou' e refilled_from: radar.",
+      "suggested_fix": "Exigir que todo quick_find tenha pelo menos uma mudança nomeada (feature, preço, disponibilidade, regra) no signal; caso contrário, descartar."
+    },
+    {
+      "hypothesis": "O reasoning não é reconciliado com o output final após swaps/refills: itens citados no reasoning (ASTRA-bench, Vanta, Deutsche Telekom) não aparecem no output, e a contagem de audiência fica errada.",
+      "evidence": "reasoning lista ASTRA-bench como selecionado e 'só 1 item para desenvolvedores', mas ASTRA-bench não está no output.",
+      "suggested_fix": "Gerar o reasoning DEPOIS dos swaps/refills, ou exigir que o reasoning cite apenas itens presentes no output final."
+    }
+  ],
+  "overall_score": 2,
+  "top_issues_summary": "O main_find escolhido (Coreia do Sul) não passa no TESTE DE DECISÃO com SIM e foi promovido por um critério de 'repetição de edição' que não existe no prompt, enquanto itens acionáveis (Salesforce no Claude, Claude Science) ficaram de fora. Há quick_finds sem substância (Figma sem detalhe, Muse sem efeito nomeado) e o reasoning contradiz o output (cita ASTRA-bench como selecionado, mas ele não está lá)."
+}

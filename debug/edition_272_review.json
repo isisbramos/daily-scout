@@ -1,0 +1,54 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\"idx\": 0, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento singular e datado (troca do modelo padrão do Gemini pelo Helium) com fonte verificável e relevância clara para o leitor de tech/AI.\"},\n    {\"idx\": 1, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Reportagem com fontes primárias (líderes de segurança ouvidos pelo TechCrunch) sobre aumento de ataques com IA, com evento datado e relevante.\"},\n    {\"idx\": 2, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Publicação da própria OpenAI com dado concreto (crescimento de 16x nas decisões do Codex) e evento singular de pesquisa sobre supervisão humana.\"},\n    {\"idx\": 3, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Ação regulatória datada e singular (inclusão de unidade da Megaspeed na lista de exportação dos EUA) com fonte verificável e ângulo de tech/geopolítica.\"},\n    {\"idx\": 4, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Atualização de produto concreta e datada (faixas de IP de saída da Figma para allowlist) com relevância prática para usuários de ferramentas de design/dev.\"}\n  ],\n  \"missed\": [\n    {\"candidate\": \"C27\", \"why\": \"Anúncio de produto/pesquisa concreto e datado (EmbeddingGemma para biomedicina) do Google AI Blog, fonte primária e relevante para o leitor de AI, mais forte que o item 4 (nota de release de IP da Figma).\"},\n    {\"candidate\": \"C17\", \"why\": \"Evento singular e datado (agente da Figma disponível no Slack) com fonte primária e impacto prático para usuários de tech, mais forte que o item 4 (allowlist de IPs).\"}\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado (troca do modelo padrão do Gemini pelo Helium) com fonte verificável e relevância clara para o leitor de tech/AI."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Reportagem com fontes primárias (líderes de segurança ouvidos pelo TechCrunch) sobre aumento de ataques com IA, com evento datado e relevante."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Publicação da própria OpenAI com dado concreto (crescimento de 16x nas decisões do Codex) e evento singular de pesquisa sobre supervisão humana."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Ação regulatória datada e singular (inclusão de unidade da Megaspeed na lista de exportação dos EUA) com fonte verificável e ângulo de tech/geopolítica."
+    },
+    {
+      "idx": 4,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Atualização de produto concreta e datada (faixas de IP de saída da Figma para allowlist) com relevância prática para usuários de ferramentas de design/dev."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C27",
+      "title": "Introducing EmbeddingGemma for Biomedicine",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "why": "Anúncio de produto/pesquisa concreto e datado (EmbeddingGemma para biomedicina) do Google AI Blog, fonte primária e relevante para o leitor de AI, mais forte que o item 4 (nota de release de IP da Figma)."
+    },
+    {
+      "candidate": "C17",
+      "title": "Figma’s agent is now in Slack",
+      "source": "Figma Release Notes",
+      "url": "https://www.figma.com/release-notes/?title=figmas-agent-is-now-in-slack",
+      "why": "Evento singular e datado (agente da Figma disponível no Slack) com fonte primária e impacto prático para usuários de tech, mais forte que o item 4 (allowlist de IPs)."
+    }
+  ]
+}

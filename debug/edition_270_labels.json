@@ -1,0 +1,37 @@
+{
+  "edition": "270",
+  "labeled_at": "2026-12-19T08:20:08.760471-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Figma leva o agente de design para dentro do Slack",
+      "label": "P",
+      "decision": "Times de produto que usam Figma decidem se adotam o agente dentro do Slack para transformar feedback em edições de arquivo, revisando o fluxo de trabalho de design."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "China vai exigir ID digital único para cada robô a partir de fevereiro",
+      "label": "P",
+      "decision": "Empresas que operam ou compram robôs na China precisam planejar a adequação ao código de identificação obrigatório até fevereiro de 2027."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Estudo mede quando a resposta da IA ignora o que o usuário quer naquele momento",
+      "label": "T",
+      "decision": ""
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Google DeepMind apresenta Gemini Titanium para defesa cibernética",
+      "label": "C",
+      "decision": ""
+    },
+    {
+      "field": "radar[0]",
+      "title": "Wikipédia triplica gastos com servidores e atribui aumento a robôs de IA",
+      "label": "C",
+      "decision": ""
+    }
+  ]
+}

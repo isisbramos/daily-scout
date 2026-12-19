@@ -1,0 +1,31 @@
+{
+  "edition": "266",
+  "labeled_at": "2026-12-19T08:20:03.359747-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Custo real de geradores de vídeo com IA na China chega a 20x o preço anunciado",
+      "label": "P",
+      "decision": "Quem contrata geração de vídeo com IA na China precisa revisar o orçamento real, que pode chegar a 20x o preço anunciado por causa das regerações."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Apple apresenta Knack, método para modelo pequeno aprender no trabalho sem rótulos humanos",
+      "label": "T",
+      "decision": ""
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Ace Music V1 Flash: modelo aberto que gera música a partir de texto",
+      "label": "P",
+      "decision": "Quem produz trilha ou jingle com restrição de enviar material a serviços externos pode avaliar rodar o Ace Music V1 Flash localmente, checando a licença."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Google Playground chega a mais 30 países e 40 idiomas para criar jogos sem código",
+      "label": "P",
+      "decision": "Quem planeja prototipar jogos ou experiências interativas sem código deve verificar se seu país e idioma já estão cobertos pelo Google Playground antes de decidir usá-lo."
+    }
+  ]
+}

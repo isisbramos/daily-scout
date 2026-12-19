@@ -1,0 +1,94 @@
+{
+  "edition": "271",
+  "audited_at": "2026-12-19T08:19:40.629793-03:00",
+  "audit_version": "v2",
+  "editorial_alignment": {
+    "score": 4,
+    "rationale": "Os quatro itens selecionados passam no AI Gate e no TESTE DE DECISÃO: o main_find (ZDR via EFS) é uma mudança de produto/contrato que um PM ou fundador pode usar para rever objeção de cliente regulado; os quick_finds de Thinking Machines e Copilot Fusion têm efeito nomeado para quem usa IA no trabalho; o AASIST4 traz resultado explícito (EER 4,05% vs 16,3%) e capacidade concreta (detecção de deepfake de voz). Não há anti-signals, e os limites de 2 itens para desenvolvedores e 2 de pesquisa foram respeitados (1 dev, 1 pesquisa). O único ponto de atenção é o quick_find do Copilot Fusion: é um post de FAQ/blog corporativo que responde perguntas de um evento já ocorrido, com novidade concreta limitada — passa, mas por margem estreita.",
+    "issues": [
+      "Quick_find do GitHub Copilot Fusion é um post de FAQ ('responde às 12 perguntas mais frequentes do Copilot Day') — a novidade concreta é o funcionamento do roteador, que já existia; o item se sustenta mais em 'afeta workflow' do que em 'sinal de mercado' ou 'acionável' novo."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 4,
+    "rationale": "O tom é factual e sem hype: não há 'revolucionário', 'massivo' ou 'game-changer'. A certeza foi preservada no quick_find da Thinking Machines ('preview limitado', 'não há como testar em produção') e no AASIST4 ('por ora é pesquisa, sem ferramenta pronta para contratar'). Há um detalhe de acurácia a verificar: o main_find cita 'Claude Fable 5.2' em entities, entidade que não aparece no título nem no summary do input — pode ser informação de contexto do anúncio, mas não é rastreável no material fornecido.",
+    "issues": [
+      "main_find_entities inclui 'Claude Fable 5.2', que não aparece no título nem no summary do input — detalhe não verificável no material de origem.",
+      "main_find.body afirma 'A Anthropic diz ter desenvolvido o EFS com mais de 100 clientes, incluindo um quarto das empresas da Fortune 100' — números específicos que não estão no título/summary do input; se vieram da página oficial, ok, mas não são auditáveis aqui."
+    ]
+  },
+  "diversity": {
+    "score": 4,
+    "rationale": "Fontes distintas entre main_find e quick_finds (Claude Blog, TechCrunch, HuggingFace Papers, GitHub Blog) — nenhuma repetida mais de uma vez. Audiência mista: três itens para 'product managers e fundadores' e um para 'desenvolvedores', dentro do limite. Geografia concentrada em EUA/global, sem excesso de uma região; o radar traz China (SCMP) e um paper internacional, o que equilibra.",
+    "issues": []
+  },
+  "correspondent_intro_quality": {
+    "score": 3,
+    "rationale": "A intro dá um recorte temático ('IA sai do chat e entra em atendimento, código e contrato') e não reconta o main_find.title nem seus números — isso é bom. Porém, o recorte é genérico o suficiente para servir a várias edições ('IA deixa de ser só uma janela de conversa e passa a operar dentro de produtos, fluxos de atendimento e contratos') e não amarra os achados específicos desta edição (ZDR/EFS, Thinking Machines, AASIST4, Copilot Fusion). A menção a 'atendimento' e 'contrato' tangencia o main_find sem nomeá-lo, mas a frase poderia ser reaproveitada quase sem edição.",
+    "issues": [
+      "Recorte genérico: 'a IA deixa de ser só uma janela de conversa e passa a operar dentro de produtos, fluxos de atendimento e contratos' poderia abrir qualquer edição sobre agentes/produto.",
+      "Não conecta os quatro achados entre si (ZDR, modelo em tempo real, detector de deepfake, roteador de modelo) — o leitor não entende por que esses quatro estão juntos."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 3,
+    "rationale": "Campo reasoning ausente (observability, não editorial) — não avaliável. Score neutro conforme instrução.",
+    "issues": [
+      "campo reasoning ausente (observability, não editorial)"
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "Figma’s agent is now in Slack",
+      "source": "Figma Release Notes",
+      "why_should_include": "Lançamento de ferramenta que quem usa IA no trabalho já usa (Figma) com efeito nomeado: mencionar @Figma em thread/canal do Slack para agir sobre feedback do time sem sair da conversa. O leitor pode decidir adotar ou testar o agente no fluxo de design/revisão hoje.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "Afeta workflows",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "Talk instead of type with Claude in more apps and languages",
+      "source": "Claude Blog",
+      "why_should_include": "Mudança em ferramenta que o leitor já usa (Claude) com efeito direto de workflow: entrada por voz em mais apps e idiomas. O leitor pode rever se o fluxo de ditado/atendimento por voz muda no seu time.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "Afeta workflows",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "Mistral 5. Nano and Flash",
+      "source": "Mistral Releases",
+      "why_should_include": "Lançamento de modelos de um fornecedor relevante; o leitor que escolhe fornecedor de modelo pode avaliar custo/latência de Nano e Flash contra o que já usa. Passa no AI Gate e no teste de decisão (decisão de fornecedor), mesmo sem summary detalhado.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "TESTE DE DECISÃO"
+      ]
+    }
+  ],
+  "false_positives": [],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "A regra de 'MOVIMENTO DE NEGÓCIO sem efeito nomeado nunca é main_find' e o foco em 'lançamento ou mudança numa ferramenta que quem usa IA já usa' podem ter levado o modelo a priorizar anúncios de plataforma (Claude, GitHub) e subestimar lançamentos de ferramentas de workflow já usadas (Figma no Slack, Claude por voz).",
+      "evidence": "Figma agent no Slack e Claude por voz ficaram de fora, enquanto um post de FAQ do GitHub Copilot Fusion entrou como quick_find.",
+      "suggested_fix": "Reforçar no STEP de seleção que lançamentos de features em ferramentas já usadas pelo leitor (Figma, Claude, Notion) são candidatos fortes a quick_find, mesmo sem tração no input."
+    },
+    {
+      "hypothesis": "O critério de 'pesquisa só passa com capacidade concreta ou resultado' foi aplicado corretamente ao AASIST4, mas o modelo pode ter descartado lançamentos de modelo (Mistral 5 Nano/Flash) por falta de summary, tratando 'sem summary' como 'sem efeito nomeado'.",
+      "evidence": "Mistral 5 Nano and Flash não aparece no output apesar de ser lançamento de fornecedor de modelo.",
+      "suggested_fix": "Instruir que lançamento de modelo de fornecedor relevante (Mistral, OpenAI, Anthropic) com nome de produto no título é candidato a quick_find mesmo sem summary, com o efeito 'decisão de fornecedor/custo' explicitado."
+    },
+    {
+      "hypothesis": "A intro foi escrita para 'dar o recorte do dia' sem amarrar os achados específicos; o prompt não exige que a intro conecte os itens entre si, só que não reconte o main_find.",
+      "evidence": "correspondent_intro é temática e genérica ('IA sai do chat e entra em atendimento, código e contrato'), reaproveitável em outras edições.",
+      "suggested_fix": "Adicionar à regra da intro a exigência de citar pelo menos uma entidade ou tensão específica desta edição (ex.: retenção de dados vs. agentes em produto) sem recontar o main_find."
+    }
+  ],
+  "overall_score": 4,
+  "top_issues_summary": "Edição sólida: main_find acionável (ZDR via EFS) e quick_finds dentro da régua, sem anti-signals e com diversidade adequada. Os problemas são de precisão e recorte: a intro é genérica e reaproveitável, o quick_find do Copilot Fusion é um FAQ de novidade limitada, e três lançamentos de ferramentas já usadas pelo leitor (Figma no Slack, Claude por voz, Mistral 5) ficaram de fora. Detalhes não rastreáveis no main_find ('Claude Fable 5.2', números de clientes) pedem verificação na fonte."
+}

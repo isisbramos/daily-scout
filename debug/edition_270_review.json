@@ -1,0 +1,48 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\n      \"idx\": 0,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Evento singular e datado (agente do Figma disponível no Slack) com fonte primária (release notes) e relevância clara para times de produto.\"\n    },\n    {\n      \"idx\": 1,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Regulação concreta e datada (ID digital obrigatório para robôs na China a partir de fev/2027), com fonte verificável e ângulo de tech/AI.\"\n    },\n    {\n      \"idx\": 2,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Pesquisa com benchmark e achado quantitativo (40.375 turnos), fonte primária (paper) e relevância direta para interação humano-IA.\"\n    },\n    {\n      \"idx\": 3,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Anúncio de modelo específico (Gemini Titanium) por entidade única (DeepMind), com fonte primária; a ausência de detalhes é tratada como especulação no resumo, o que é permitido.\"\n    }\n  ],\n  \"missed\": [\n    {\n      \"candidate\": \"C28\",\n      \"why\": \"Alegação de ex-funcionários de OpenAI e Anthropic sobre padrões de segurança é um evento singular com potencial de impacto e fonte jornalística (TechCrunch), mais forte que o item 3 publicado, que carece de detalhes.\"\n    },\n    {\n      \"candidate\": \"C16\",\n      \"why\": \"Wikipédia triplicar gastos com servidores atribuindo causa a robôs de IA é um evento datado, com número concreto e relevância para o leitor de tech/AI, superando o item 3 em verificabilidade e substância.\"\n    }\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado (agente do Figma disponível no Slack) com fonte primária (release notes) e relevância clara para times de produto."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Regulação concreta e datada (ID digital obrigatório para robôs na China a partir de fev/2027), com fonte verificável e ângulo de tech/AI."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Pesquisa com benchmark e achado quantitativo (40.375 turnos), fonte primária (paper) e relevância direta para interação humano-IA."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Anúncio de modelo específico (Gemini Titanium) por entidade única (DeepMind), com fonte primária; a ausência de detalhes é tratada como especulação no resumo, o que é permitido."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C28",
+      "title": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
+      "why": "Alegação de ex-funcionários de OpenAI e Anthropic sobre padrões de segurança é um evento singular com potencial de impacto e fonte jornalística (TechCrunch), mais forte que o item 3 publicado, que carece de detalhes."
+    },
+    {
+      "candidate": "C16",
+      "title": "Wikipédia triplica gastos com servidores e culpa robôs de IA",
+      "source": "Tecnoblog",
+      "url": "https://tecnoblog.net/noticias/wikipedia-triplica-gastos-com-servidores-e-culpa-robos-de-ia/",
+      "why": "Wikipédia triplicar gastos com servidores atribuindo causa a robôs de IA é um evento datado, com número concreto e relevância para o leitor de tech/AI, superando o item 3 em verificabilidade e substância."
+    }
+  ]
+}

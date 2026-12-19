@@ -1,0 +1,105 @@
+{
+  "edition": "268",
+  "audited_at": "2026-12-19T08:19:10.166414-03:00",
+  "audit_version": "v2",
+  "editorial_alignment": {
+    "score": 3,
+    "rationale": "O main_find (Skydive) passa no AI Gate e no teste de decisão com SIM, e a maioria dos quick_finds é defensável. Mas o quick_find do Gemini é um rumor sem disponibilidade, limites ou dados de acesso — não passa no teste de decisão e foi promovido de radar para quick_find sem efeito nomeado. O quick_find da Meta é crítica/regulação e o texto é honesto ao dizer que não há decisão direta, então passa pela exceção; ainda assim, o item é fraco como quick_find.",
+    "issues": [
+      "Quick_find 'Gemini integra agente de IA que age sozinho em segundo plano' (Tecnoblog): é rumor ('estaria integrando'), sem disponibilidade, preço, limites ou dados acessados. Não passa no TESTE DE DECISÃO — o leitor não pode testar, adotar, trocar ou evitar nada. Deveria ficar no radar, não em quick_finds.",
+      "O reasoning lista 'DeepSeek V4.1-Flash', 'Figma outbound IPs' e 'ASTRA-bench' como quick_finds, mas nenhum dos três aparece no output final. O quick_find do Gemini foi 'refilled_from: radar', o que indica que a seleção final divergiu do plano sem justificativa.",
+      "O quick_find da Meta (Tecnoblog) é crítica/regulação e o texto é honesto sobre a ausência de decisão direta — passa pela exceção, mas é o item mais fraco da edição em acionabilidade."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 4,
+    "rationale": "O tom é factual e sem hype no main_find e nos quick_finds. Há um deslize de certeza no quick_find do Gemini: o título original diz 'repete ChatGPT e integra agente', mas o signal usa 'estaria integrando' e depois afirma 'age de forma autônoma em segundo plano' como fato, sem condicional. O restante preserva o nível de certeza.",
+    "issues": [
+      "Quick_find Gemini: 'age de forma autônoma em segundo plano' é afirmação direta de um recurso que o próprio texto admite ser rumor ('estaria integrando'). Deveria ser condicional em toda a frase.",
+      "Main_find Skydive: 'clica, digitar e navegar por conta própria' é inferência razoável do summary ('see and operate your Mac'), mas 'navegar' não está no summary original — detalhe adicionado."
+    ]
+  },
+  "diversity": {
+    "score": 4,
+    "rationale": "Fontes variadas (OpenAI, TechCrunch, Tecnoblog), audiências variadas (todos, product managers/fundadores, executivos de negócio) e geografia mista (EUA, Brasil, China no radar). O único ponto fraco é que dois dos três quick_finds vêm do Tecnoblog, mas não chega a ser violação (>2 do mesmo source).",
+    "issues": [
+      "Dois quick_finds (Meta livros e Gemini) vêm do mesmo source, Tecnoblog — dentro do limite, mas concentra a seção em uma fonte secundária."
+    ]
+  },
+  "correspondent_intro_quality": {
+    "score": 4,
+    "rationale": "A intro dá o recorte do dia (IA deixa de responder e passa a operar o computador) sem recontar o título do main_find nem citar Skydive. É específica desta edição e conecta os achados. O único problema é que ela promete '5 achados' e o output tem 1 main_find + 3 quick_finds = 4 itens (o radar não conta como achado).",
+    "issues": [
+      "A intro diz 'Separei 5 achados', mas o output tem 4 itens selecionados (1 main_find + 3 quick_finds). Contagem inconsistente com o corpo da edição."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 2,
+    "rationale": "O reasoning descreve uma seleção que não corresponde ao output: lista DeepSeek V4.1-Flash, Figma outbound IPs e ASTRA-bench como quick_finds, mas nenhum aparece. O quick_find do Gemini foi promovido de radar sem explicação no reasoning. O main_find_rationale existe e é coerente, mas a divergência entre plano e execução é grave.",
+    "issues": [
+      "Reasoning lista 'Quick finds: DeepSeek V4.1-Flash, Figma outbound IPs, Apple adia Siri, Meta livros, ASTRA-bench' — mas o output tem apenas Apple, Meta e Gemini. Três itens prometidos sumiram e um (Gemini) entrou sem estar no plano de quick_finds.",
+      "O reasoning coloca Gemini no radar ('anunciado, sem detalhes de disponibilidade'), mas o output o promoveu a quick_find via quick_refills — contradição direta entre plano e execução.",
+      "O reasoning não explica por que DeepSeek V4.1-Flash, Figma e ASTRA-bench foram descartados após terem sido aprovados no AI Gate."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "DeepSeek-v4.1-Flash-1214",
+      "source": "HackerNews",
+      "why_should_include": "Modelo aberto com capacidade de operar computador (CUA), 1904 pontos no HN — o leitor que usa IA no trabalho pode testar via API e comparar custo/capacidade com o que já usa. O próprio reasoning o aprovou como quick_find e depois o omitiu.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "Allow Figma's Outbound IP Addresses",
+      "source": "Figma Release Notes",
+      "why_should_include": "Desbloqueia MCP servers corporativos e GitHub Enterprise Cloud para quem usa Figma com agentes — decisão concreta de configuração de rede/allowlist. O reasoning o aprovou como quick_find e depois o omitiu.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "Afeta workflows",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "ASTRA-bench: Evaluating Tool-Use Agent Reasoning and Action Planning with Personal User Context",
+      "source": "Apple Machine Learning Research",
+      "why_should_include": "Benchmark com capacidade nomeada (medir agentes com contexto pessoal e toolbox interativo) — passa pela regra de pesquisa com capacidade concreta. O reasoning o aprovou como quick_find e depois o omitiu.",
+      "missed_criteria": [
+        "AI Gate",
+        "Sinal de mercado",
+        "TESTE DE DECISÃO"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "Gemini integra agente de IA que age sozinho em segundo plano",
+      "field": "quick_finds",
+      "why_should_discard": "Rumor sem disponibilidade, preço, limites ou dados acessados; o leitor não pode testar, adotar, trocar ou evitar nada. O próprio reasoning o colocou no radar e o output o promoveu a quick_find.",
+      "violated_rule": "TESTE DE DECISÃO — movimento de negócio sem efeito nomeado não é quick_find; deveria ficar no radar"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "O STEP de seleção final não exige que o output seja consistente com o reasoning (ai_gate_passed / quick_finds planejados). O LLM pode aprovar itens no reasoning e omiti-los no JSON final sem penalidade.",
+      "evidence": "Reasoning lista DeepSeek, Figma e ASTRA-bench como quick_finds; o output não os contém e promove Gemini (que o reasoning pôs no radar) via quick_refills.",
+      "suggested_fix": "Adicionar regra: todo item listado em quick_finds no reasoning deve aparecer no output, ou o reasoning deve justificar explicitamente a remoção."
+    },
+    {
+      "hypothesis": "O mecanismo de quick_refills permite promover item do radar para quick_find sem reaplicar o TESTE DE DECISÃO, criando um caminho de entrada para rumores.",
+      "evidence": "Gemini entrou em quick_finds com 'refilled_from: radar' e signal que admite ser rumor ('estaria integrando').",
+      "suggested_fix": "Exigir que quick_refills passe pelo mesmo TESTE DE DECISÃO e que o signal nomeie efeito concreto (disponibilidade, preço, limite ou dados)."
+    },
+    {
+      "hypothesis": "A regra de 'movimento de negócio sem efeito nomeado' não está sendo aplicada a rumores de produto (não só M&A/parceria), permitindo que anúncios sem disponibilidade entrem como quick_find.",
+      "evidence": "Quick_find Gemini descreve recurso 'estaria integrando' sem disponibilidade nem limites, e ainda assim foi selecionado.",
+      "suggested_fix": "Estender a regra: rumor de produto sem disponibilidade/limites/preço nomeados vai para radar, nunca quick_find."
+    }
+  ],
+  "overall_score": 3,
+  "top_issues_summary": "O main_find (Skydive) é sólido e passa no teste de decisão, mas o reasoning promete três quick_finds (DeepSeek, Figma, ASTRA-bench) que sumiram do output, enquanto um rumor (Gemini) foi promovido de radar para quick_find sem efeito nomeado. A intro promete 5 achados e o corpo tem 4. A edição é defensável, mas a divergência entre plano e execução e o quick_find de rumor são falhas claras."
+}

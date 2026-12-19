@@ -1,0 +1,48 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\"idx\": 0, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento singular e datado (programa governamental sul-coreano) com fonte verificável e ângulo claro de AI/tech.\"},\n    {\"idx\": 1, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Atualização concreta de produto (HappyOyster 1.5 com controle por texto em tempo real) com fonte primária e relevância clara.\"},\n    {\"idx\": 2, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Lançamento datado e verificável do Muse na Índia, com detalhe estratégico (restrição ao iOS e saída do Instinct do WhatsApp).\"},\n    {\"idx\": 3, \"verdict\": \"FAIL\", \"rule\": \"other\", \"why\": \"O resumo admite que a fonte não detalha o que mudou, deixando o item sem evento concreto ou informação nova verificável.\"}\n  ],\n  \"missed\": [\n    {\"candidate\": \"C5\", \"why\": \"Demissão de 16% da Vanta é evento singular, datado e verificável, com declaração do CEO — mais forte que o item 3, que não traz fato concreto.\"},\n    {\"candidate\": \"C23\", \"why\": \"Atualização oficial do GitHub sobre incidente de segurança é evento verificável e relevante para leitores de tech, superando o item 3 sem informação nova.\"}\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado (programa governamental sul-coreano) com fonte verificável e ângulo claro de AI/tech."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Atualização concreta de produto (HappyOyster 1.5 com controle por texto em tempo real) com fonte primária e relevância clara."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento datado e verificável do Muse na Índia, com detalhe estratégico (restrição ao iOS e saída do Instinct do WhatsApp)."
+    },
+    {
+      "idx": 3,
+      "verdict": "FAIL",
+      "rule": "other",
+      "why": "O resumo admite que a fonte não detalha o que mudou, deixando o item sem evento concreto ou informação nova verificável."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C5",
+      "title": "Vanta lays off 16% of staff, CEO says company got more sluggish as it grew",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/15/vanta-lays-off-%16-of-staff-ceo-says-company-got-more-sluggish-as-it-grew/",
+      "why": "Demissão de 16% da Vanta é evento singular, datado e verificável, com declaração do CEO — mais forte que o item 3, que não traz fato concreto."
+    },
+    {
+      "candidate": "C23",
+      "title": "Update on the May 2026 GitHub security incident",
+      "source": "The GitHub Blog",
+      "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
+      "why": "Atualização oficial do GitHub sobre incidente de segurança é evento verificável e relevante para leitores de tech, superando o item 3 sem informação nova."
+    }
+  ]
+}

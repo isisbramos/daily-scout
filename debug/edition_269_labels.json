@@ -1,0 +1,37 @@
+{
+  "edition": "269",
+  "labeled_at": "2026-12-19T08:20:07.568794-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Coreia do Sul oferece agentes de IA gratuitos a 52 milhões de pessoas",
+      "label": "C",
+      "decision": "Programa governamental de atendimento ao cidadão na Coreia do Sul; sem decisão direta para quem usa IA no negócio."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Alibaba atualiza modelo de mundo HappyOyster com controle por texto em tempo real",
+      "label": "P",
+      "decision": "Quem produz conteúdo interativo ou prototipa experiências pode avaliar adotar o HappyOyster 1.5 para gerar ambientes controlados por texto em tempo real."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Muse, agente pessoal da Meta, chega à Índia só no iOS",
+      "label": "P",
+      "decision": "Quem atende clientes por WhatsApp ou depende de integrações com a Meta deve revisar o risco de mudanças de acesso e disponibilidade de agentes na plataforma."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Figma atualiza o agente de design em dezembro",
+      "label": "P",
+      "decision": "Quem já usa o agente de design da Figma deve acompanhar se as novidades chegam aos planos pagos e revisar o fluxo de trabalho no canvas."
+    },
+    {
+      "field": "radar[0]",
+      "title": "Investimento em IA na China quadruplica em 2026 e supera finanças",
+      "label": "C",
+      "decision": "Investimento em IA na China é notícia de mercado sem efeito nomeado em produto ou preço."
+    }
+  ]
+}

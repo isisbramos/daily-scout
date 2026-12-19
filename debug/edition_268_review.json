@@ -1,0 +1,48 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\n      \"idx\": 0,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Lançamento de produto concreto (Skydive) com fonte primária (blog da OpenAI) e evento datado, adequado como main_find.\"\n    },\n    {\n      \"idx\": 1,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Evento singular e datado (adiamento de recursos da Apple) com fonte verificável e relevância para o leitor de tech.\"\n    },\n    {\n      \"idx\": 2,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Revelação de documentos sobre projeto concreto da Meta para treinar IA, com evento singular e relevância editorial.\"\n    },\n    {\n      \"idx\": 3,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Integração de agente autônomo no Gemini é evento de produto concreto e relevante, ainda que o resumo adote tom especulativo adequado.\"\n    }\n  ],\n  \"missed\": [\n    {\n      \"candidate\": \"C23\",\n      \"why\": \"DeepSeek revela novo modelo treinado em chips Huawei e Nvidia: evento singular, datado e com fonte verificável (SCMP), mais forte que itens especulativos publicados.\"\n    },\n    {\n      \"candidate\": \"C35\",\n      \"why\": \"Kodiak AI inicia caminhões autônomos comerciais em rodovias públicas: marco concreto e datado de uma empresa, com fonte TechCrunch, relevante para o leitor de AI/tech.\"\n    }\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento de produto concreto (Skydive) com fonte primária (blog da OpenAI) e evento datado, adequado como main_find."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado (adiamento de recursos da Apple) com fonte verificável e relevância para o leitor de tech."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Revelação de documentos sobre projeto concreto da Meta para treinar IA, com evento singular e relevância editorial."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Integração de agente autônomo no Gemini é evento de produto concreto e relevante, ainda que o resumo adote tom especulativo adequado."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C23",
+      "title": "DeepSeek reveals new AI model trained on both Huawei and Nvidia chips",
+      "source": "SCMP Tech",
+      "url": "https://www.scmp.com/tech/big-tech/article/3378051/deepseek-reveals-new-ai-model-trained-both-huawei-and-nvidia-chips",
+      "why": "DeepSeek revela novo modelo treinado em chips Huawei e Nvidia: evento singular, datado e com fonte verificável (SCMP), mais forte que itens especulativos publicados."
+    },
+    {
+      "candidate": "C35",
+      "title": "Kodiak AI makes the leap to commercial driverless trucking on public highways",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/14/kodiak-ai-makes-the-leap-to-commercial-driverless-trucking-on-public-highways/",
+      "why": "Kodiak AI inicia caminhões autônomos comerciais em rodovias públicas: marco concreto e datado de uma empresa, com fonte TechCrunch, relevante para o leitor de AI/tech."
+    }
+  ]
+}

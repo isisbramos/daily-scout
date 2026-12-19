@@ -1,0 +1,110 @@
+{
+  "edition": "267",
+  "audited_at": "2026-12-19T08:19:00.202247-03:00",
+  "audit_version": "v2",
+  "editorial_alignment": {
+    "score": 3,
+    "rationale": "O main_find passa no AI Gate e no teste de decisão (SIM: testar clones antes de trocar entrevistas reais), e os quick_finds de ByteDance e SenseTime são lançamentos/mudanças acionáveis. Porém, dois quick_finds são para 'desenvolvedores' (limite de 2 atingido, ok), mas o item do GitHub é um post de segurança sem conexão com IA e o item do arXiv é pesquisa sem capacidade concreta nomeada — ambos deveriam ter sido descartados ou reclassificados. A edição também tem 2 itens de pesquisa (arXiv + GitHub? não, GitHub não é pesquisa), então o limite de pesquisa não é violado, mas a qualidade da seleção cai.",
+    "issues": [
+      "Quick_find 'GitHub detalha incidente de maio' não tem conexão com AI/ML (AI Gate falha) e é um post de segurança de infraestrutura sem efeito nomeado para quem usa IA no trabalho; deveria ser descartado.",
+      "Quick_find 'Pesquisa propõe agente que decide quando criar ferramenta reutilizável' é paper sem capacidade concreta nomeada nem resultado explícito; o próprio texto admite 'sem ferramenta disponível para testar' — viola a regra de pesquisa (descarte, nem radar).",
+      "O main_find é um movimento de negócio (startups vendendo clones) sem efeito nomeado para o leitor além de 'entra no radar'; passa no teste de decisão apenas de forma condicional ('vale testar'), o que é aceitável, mas o item é mais sinal de mercado do que acionável direto."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 4,
+    "rationale": "O tom é factual e sem hype, com verbos curtos e condicionais preservados ('pode ser desligado', 'vale testar'). Há uma pequena elevação de certeza no quick_find da SenseTime: o título original diz 'releases' (afirmação), então está ok; no entanto, o corpo do main_find afirma 'uma leva de startups está apostando' sem o 'segundo o MIT Technology Review' na primeira frase, o que é aceitável mas poderia ser mais atribuído. Nenhuma informação inventada detectada.",
+    "issues": [
+      "No main_find.body, a primeira frase ('A indústria farmacêutica gasta bilhões...') não atribui explicitamente à reportagem, embora o parágrafo seguinte atribua; risco baixo de leitura como fato próprio.",
+      "No quick_find da SenseTime, 'a promessa é editar o movimento sem regravar do zero' é interpretação do editor, não do título; está marcada como promessa, então aceitável."
+    ]
+  },
+  "diversity": {
+    "score": 3,
+    "rationale": "Fontes: TechNode aparece 2 vezes (ByteDance e SenseTime), dentro do limite de 2. Audiência: 3 itens para 'product managers e fundadores' e 2 para 'desenvolvedores' — há diversidade. Geografia: 3 itens da China (ByteDance, SenseTime, e o main_find é global/EUA), o que atinge o limite de 3+ da mesma região; o main_find é MIT Tech Review (EUA) e o GitHub é EUA, então há mistura, mas a concentração chinesa nos quick_finds é notável.",
+    "issues": [
+      "Três dos cinco itens têm origem ou foco na China (ByteDance, SenseTime, e o main_find menciona startups mas é de fonte americana); a concentração de quick_finds chineses (2 de 4) é aceitável, mas o radar vazio deixa a edição sem contrapeso geográfico.",
+      "Nenhum item da Europa ou de regulação global (G20/ASML) entrou, apesar de estarem no input; a diversidade de temas fica restrita a produto e pesquisa."
+    ]
+  },
+  "correspondent_intro_quality": {
+    "score": 4,
+    "rationale": "A intro dá um recorte específico ('até onde dá para delegar a uma IA antes de alguém puxar o freio') e conecta os achados (clones, assistente perdendo poderes, usuário pedindo segurança) sem recontar o main_find.title. Não é genérica. A frase de volume está completa. O único ponto fraco é que 'tem gente pagando para entrevistar clones' é uma paráfrase direta do main_find, mas não repete o título nem o verbo exato — está no limite.",
+    "issues": [
+      "'tem gente pagando para entrevistar clones' antecipa o main_find de forma quase literal; a intro deveria dar o recorte, não o fato. Risco baixo, mas presente."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 3,
+    "rationale": "Campo reasoning ausente (observability, não editorial). Score neutro conforme instrução.",
+    "issues": [
+      "campo reasoning ausente (observability, não editorial)"
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "Figma Release Notes: Prototype with more creative control",
+      "source": "Figma Release Notes",
+      "why_should_include": "Mudança em ferramenta que product managers e designers já usam (Figma agent no canvas, MCP para agentes externos) — o leitor pode testar ou rever o fluxo de prototipagem hoje.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "Afeta workflows",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+      "source": "Simon Willison",
+      "why_should_include": "Capacidade concreta de um modelo que o leitor já usa (ChatGPT) para vídeo e modelagem 3D; o leitor pode testar e decidir se incorpora ao fluxo de criação.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "ByteDance reportedly readies Seedance 2.6 with longer video generation",
+      "source": "TechNode",
+      "why_should_include": "Atualização de modelo de vídeo com efeito nomeado (geração de vídeos mais longos) e concorrência com HappyWan; o leitor que produz vídeo pode decidir esperar ou trocar de ferramenta.",
+      "missed_criteria": [
+        "AI Gate",
+        "Sinal de mercado",
+        "TESTE DE DECISÃO"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "GitHub detalha incidente de maio causado por extensão maliciosa do VS Code",
+      "field": "quick_find",
+      "why_should_discard": "Post de segurança de infraestrutura sem conexão com AI/ML e sem efeito nomeado para quem usa IA no trabalho; é notícia de dev tooling, não de IA.",
+      "violated_rule": "STEP 1 - AI Gate (sem conexão com AI/ML) e regra de infraestrutura sem efeito visível"
+    },
+    {
+      "title": "Pesquisa propõe agente que decide quando criar ferramenta reutilizável",
+      "field": "quick_find",
+      "why_should_discard": "Paper sem capacidade concreta nomeada nem resultado explícito; o próprio texto admite 'sem ferramenta disponível para testar' — deveria ser descarte, nem radar.",
+      "violated_rule": "Regra de PESQUISA: paper sem capacidade concreta ou resultado = descarte"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "STEP de AI Gate não está sendo aplicado a itens de segurança/infraestrutura de dev tools (GitHub incident) porque o prompt não explicita que 'segurança de plataforma de dev' não conta como AI Gate.",
+      "evidence": "Quick_find do GitHub entrou mesmo sem menção a IA no título ou summary.",
+      "suggested_fix": "Adicionar exemplo negativo explícito: 'post de segurança de plataforma de dev sem IA = descarte'."
+    },
+    {
+      "hypothesis": "Regra de PESQUISA ('só passa se nomeia capacidade concreta ou resultado') não está sendo checada contra o próprio texto do summary; o modelo aceitou 'pesquisa, sem ferramenta disponível' como suficiente.",
+      "evidence": "Quick_find do arXiv sobre DSA entrou com a ressalva 'ainda é pesquisa, sem ferramenta disponível para testar'.",
+      "suggested_fix": "Reforçar no STEP de pesquisa: se o summary disser 'sem ferramenta/resultado', é descarte automático."
+    },
+    {
+      "hypothesis": "O modelo priorizou itens com 'sinal de mercado' (ByteDance, SenseTime) e ignorou lançamentos de ferramentas que o leitor já usa (Figma, GPT-6.3 Astra), talvez por não reconhecer 'release notes' como evento singular acionável.",
+      "evidence": "Figma e GPT-6.3 Astra ficaram de fora enquanto dois itens chineses de modelo entraram.",
+      "suggested_fix": "Incluir few-shot de release notes de ferramenta conhecida como main_find/quick_find legítimo."
+    }
+  ],
+  "overall_score": 3,
+  "top_issues_summary": "A edição acerta no main_find (clones de médicos) e no tom, mas inclui dois quick_finds que violam regras claras: um post de segurança sem AI Gate e um paper sem capacidade concreta. Ficaram de fora lançamentos acionáveis de ferramentas que o leitor já usa (Figma, GPT-6.3 Astra), e a intro quase recontou o main_find."
+}

@@ -1,0 +1,43 @@
+{
+  "edition": "272",
+  "labeled_at": "2026-12-19T08:20:11.204145-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Google troca o modelo padrão do Gemini pelo Helium em cinco semanas",
+      "label": "P",
+      "decision": "Quem usa o Gemini no trabalho revisa o custo de inferência e a qualidade dos fluxos com agentes ao migrar para o Helium como modelo padrão."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Chefes de segurança dizem estar exaustos com o volume de ataques com IA",
+      "label": "C",
+      "decision": ""
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "OpenAI mede quanto os pesquisadores entendem das decisões do Codex",
+      "label": "T",
+      "decision": ""
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "EUA incluem unidade da Megaspeed em lista de comércio por suspeita de contrabando de chips",
+      "label": "P",
+      "decision": "Quem contrata capacidade de nuvem ou GPUs por intermediários revisa fornecedores e risco de compliance após a inclusão da Megaspeed na lista de exportação dos EUA."
+    },
+    {
+      "field": "quick_finds[3]",
+      "title": "Figma libera faixas de IP de saída para allowlist em serviços conectados",
+      "label": "P",
+      "decision": "Quem bloqueia tráfego por IP e quer conectar agentes via MCP ou GitHub Enterprise Cloud precisa adicionar as faixas de IP de saída da Figma à allowlist."
+    },
+    {
+      "field": "radar[0]",
+      "title": "Xpeng estaria separando negócio de chips de IA Turing para captar investimento externo",
+      "label": "C",
+      "decision": ""
+    }
+  ]
+}

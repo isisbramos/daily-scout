@@ -1,0 +1,54 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\"idx\": 0, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Reportagem original sobre uso concreto de clones de IA na pesquisa farmacêutica, com evento e fonte verificável.\"},\n    {\"idx\": 1, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento singular e datado de uma empresa (ByteDance desativando recursos de agente em celulares Doubao), relevante para tech/AI.\"},\n    {\"idx\": 2, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Lançamento de produto concreto (modelo Realita com controle de movimento ao vivo) por empresa identificada.\"},\n    {\"idx\": 3, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Pesquisa com método proposto (DSA) e fonte primária no arXiv, dentro dos tipos desejados.\"},\n    {\"idx\": 4, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Post oficial do GitHub com causa raiz e impacto de incidente de segurança, evento datado e verificável.\"}\n  ],\n  \"missed\": [\n    {\"candidate\": \"C18\", \"why\": \"Análise prática e verificável de Simon Willison sobre capacidades de vídeo e modelagem 3D do GPT-6.3 Astra, com evento concreto e relevante para o leitor de AI.\"},\n    {\"candidate\": \"C29\", \"why\": \"Auditoria acadêmica da fidelidade semântica na formalização do Último Teorema de Fermat por Anthropic no Lean, com fonte primária e ângulo original de AI.\"}\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Reportagem original sobre uso concreto de clones de IA na pesquisa farmacêutica, com evento e fonte verificável."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado de uma empresa (ByteDance desativando recursos de agente em celulares Doubao), relevante para tech/AI."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento de produto concreto (modelo Realita com controle de movimento ao vivo) por empresa identificada."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Pesquisa com método proposto (DSA) e fonte primária no arXiv, dentro dos tipos desejados."
+    },
+    {
+      "idx": 4,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Post oficial do GitHub com causa raiz e impacto de incidente de segurança, evento datado e verificável."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C18",
+      "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+      "source": "Simon Willison",
+      "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+      "why": "Análise prática e verificável de Simon Willison sobre capacidades de vídeo e modelagem 3D do GPT-6.3 Astra, com evento concreto e relevante para o leitor de AI."
+    },
+    {
+      "candidate": "C29",
+      "title": "Auditing Semantic Fidelity in Autonomous Formalisation: Evidence from Anthropic's Lean Mechanisation of Fermat's Last Theorem",
+      "source": "arXiv (CS.AI)",
+      "url": "https://arxiv.org/abs/2612.17398",
+      "why": "Auditoria acadêmica da fidelidade semântica na formalização do Último Teorema de Fermat por Anthropic no Lean, com fonte primária e ângulo original de AI."
+    }
+  ]
+}

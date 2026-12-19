@@ -1,0 +1,48 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\n      \"idx\": 0,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Anúncio concreto de produto/estratégia da Anthropic (ZDR para clientes do EFS), com fonte primária e evento datado.\"\n    },\n    {\n      \"idx\": 1,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Lançamento de modelo em preview limitado é evento singular e datado de uma empresa, com fonte TechCrunch.\"\n    },\n    {\n      \"idx\": 2,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Pesquisa com resultado concreto (detector de deepfake de voz com métricas) e fonte primária no HuggingFace Papers.\"\n    },\n    {\n      \"idx\": 3,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Explicação técnica de produto (roteador Copilot Fusion) com evento datado (Copilot Day) e fonte oficial do GitHub.\"\n    }\n  ],\n  \"missed\": [\n    {\n      \"candidate\": \"C15\",\n      \"why\": \"Anúncio de produto concreto (EmbeddingGemma para biomedicina) com fonte primária do Google AI Blog, mais forte que o item 3 por ser lançamento novo e não apenas explicação de mecanismo existente.\"\n    },\n    {\n      \"candidate\": \"C22\",\n      \"why\": \"Lançamento de agente de IA pessoal da Meta na Índia, evento singular e datado com fonte oficial, relevante para o leitor de tech/AI.\"\n    }\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Anúncio concreto de produto/estratégia da Anthropic (ZDR para clientes do EFS), com fonte primária e evento datado."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento de modelo em preview limitado é evento singular e datado de uma empresa, com fonte TechCrunch."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Pesquisa com resultado concreto (detector de deepfake de voz com métricas) e fonte primária no HuggingFace Papers."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Explicação técnica de produto (roteador Copilot Fusion) com evento datado (Copilot Day) e fonte oficial do GitHub."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C15",
+      "title": "Introducing EmbeddingGemma for Biomedicine",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "why": "Anúncio de produto concreto (EmbeddingGemma para biomedicina) com fonte primária do Google AI Blog, mais forte que o item 3 por ser lançamento novo e não apenas explicação de mecanismo existente."
+    },
+    {
+      "candidate": "C22",
+      "title": "Muse Is Now Available in India: The World’s First Personal AI Agent Built for Everyone",
+      "source": "Meta AI Research",
+      "url": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/",
+      "why": "Lançamento de agente de IA pessoal da Meta na Índia, evento singular e datado com fonte oficial, relevante para o leitor de tech/AI."
+    }
+  ]
+}

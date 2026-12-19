@@ -1,0 +1,43 @@
+{
+  "edition": "271",
+  "labeled_at": "2026-12-19T08:20:09.661878-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Claude passa a permitir retenção zero de dados para clientes de empresas",
+      "label": "P",
+      "decision": "Empresas que constroem produtos sobre o Claude revisam se podem oferecer retenção zero de dados aos próprios clientes e ajustam contratos e fluxos de dados."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Thinking Machines lança modelo de IA em tempo real em preview limitado",
+      "label": "C",
+      "decision": ""
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Pesquisa propõe detector de deepfake de voz que generaliza entre modelos",
+      "label": "T",
+      "decision": ""
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "GitHub explica como o Copilot Fusion escolhe o modelo por tarefa",
+      "label": "T",
+      "decision": ""
+    },
+    {
+      "field": "radar[0]",
+      "title": "Ministério da China pede uso de IA contra fraudes e deepfakes",
+      "label": "C",
+      "decision": ""
+    },
+    {
+      "field": "radar[1]",
+      "title": "Pesquisa trata agentes empresariais como implantações, não como modelos",
+      "label": "T",
+      "decision": ""
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "edition": "266",
+  "audited_at": "2026-12-19T08:18:48.952905-03:00",
+  "audit_version": "v2",
+  "editorial_alignment": {
+    "score": 3,
+    "rationale": "O main_find (SCMP retry tax) passa no AI Gate e no teste de decisão com SIM: é um dado de custo concreto que muda orçamento de quem usa geradores de vídeo. Porém, dois quick_finds são fracos: Knack é pesquisa sem produto testável e sem resultado explícito de performance, e Ace Music V1 Flash é um projeto de 18 pontos no HN sem evidência de maturidade ou licença — ambos ocupam as duas vagas de 'desenvolvedores', esgotando o limite sem entregar decisão clara. Google Playground é produto, mas o efeito para o leitor é apenas geográfico e o summary não detalha o que muda.",
+    "issues": [
+      "Knack (Apple ML Research) é pesquisa sem capacidade concreta nomeada nem resultado explícito — o summary descreve arquitetura, não um ganho mensurável; pela régua de PESQUISA deveria ser descarte ou radar, não quick_find.",
+      "Ace Music V1 Flash tem score 18 no HN, sem summary, sem informação de licença ou qualidade — o texto admite 'confira a licença antes de usar', o que enfraquece o critério Acionável.",
+      "Os dois quick_finds de pesquisa/dev (Knack e Ace Music) consomem exatamente o limite de 2 itens para 'desenvolvedores' e 2 de pesquisa, sem que nenhum deles seja o melhor candidato disponível.",
+      "Google Playground: o efeito nomeado é só expansão geográfica; não há detalhe sobre o que a ferramenta faz de novo para quem já tinha acesso."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 4,
+    "rationale": "O tom é factual e sem hype: não há 'revolucionário', 'massivo' ou superlativos. O main_find preserva o condicional do original ('às vezes mais de 20 vezes', 'ele duvida que hoje chegue a 20%') e atribui a analistas. Há um pequeno excesso de inferência no quick_find do Knack ao dizer 'a fronteira que isso sinaliza é rodar modelo pequeno ajustado ao seu próprio fluxo' — é interpretação editorial, não fato do paper.",
+    "issues": [
+      "Quick_find Knack: a frase 'a fronteira que isso sinaliza é rodar modelo pequeno ajustado ao seu próprio fluxo em vez de pagar por chamadas a modelo grande' extrapola o paper (que é sobre classificação/ranking, não sobre substituir chamadas a modelo grande em geral).",
+      "Main_find: 'o preço por segundo anunciado não é o custo por entrega — é o custo por tentativa' é uma síntese editorial forte, mas está ancorada na citação do analista; aceitável."
+    ]
+  },
+  "diversity": {
+    "score": 4,
+    "rationale": "Fontes: SCMP, Apple ML Research, HackerNews, Google AI Blog — nenhuma repetida mais de uma vez. Audiência: main_find é product managers/fundadores, Playground é 'todos', dois são 'desenvolvedores' (dentro do limite). Geografia: SCMP (China) 1 item, resto EUA — ok. O único ponto fraco é que 2 dos 4 itens são pesquisa/dev, deixando a edição com peso técnico acima do perfil do leitor.",
+    "issues": [
+      "Dois dos quatro itens são de pesquisa/dev (Knack, Ace Music), o que puxa a edição para o perfil de quem constrói IA, não de quem usa."
+    ]
+  },
+  "correspondent_intro_quality": {
+    "score": 4,
+    "rationale": "A intro dá um recorte específico ('distância entre o preço anunciado e o custo que aparece na fatura') que conecta o main_find ao tema de custo, sem recontar o título nem os números (20x, retry tax). Não é genérica. O único senão é que o recorte de 'custo' não cobre bem os quick_finds de pesquisa (Knack, ASTRA) e de produto (Playground), que ficam órfãos do fio condutor.",
+    "issues": [
+      "O recorte de 'custo/fatura' não amarra os quick_finds de pesquisa e de produto; a intro promete um fio que só o main_find sustenta."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 3,
+    "rationale": "O reasoning é detalhado e lista corretamente os descartes (OpenAI revenue como anti-signal, GitHub não-AI, etc.), mas há contradições: ele afirma que ASTRA-bench entrou como quick_find ('benchmark com resultado explícito: degradação de performance'), e ASTRA-bench NÃO aparece no output — foi substituído por Knack e Ace Music sem explicação. Também diz 'Radar: Google/Mercor' mas o campo radar está vazio. E diz 'Ace Music e Knack ficam como devs/todos', mas ambos estão como 'desenvolvedores'.",
+    "issues": [
+      "Reasoning lista ASTRA-bench como quick_find selecionado, mas o output não o contém — contradição direta entre plano e entrega.",
+      "Reasoning diz 'Radar: Google/Mercor (especulativo, fornecedor de dados)', mas o campo radar está vazio.",
+      "Reasoning afirma 'Ace Music e Knack ficam como devs/todos', mas os dois estão com primary_audience 'desenvolvedores' no output.",
+      "O reasoning não explica por que Knack e Ace Music foram escolhidos em vez de ASTRA-bench, que ele mesmo qualificou como tendo resultado explícito."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "ASTRA-bench: Evaluating Tool-Use Agent Reasoning and Action Planning with Personal User Context",
+      "source": "Apple Machine Learning Research",
+      "why_should_include": "O reasoning da própria AYA reconheceu que o benchmark traz resultado explícito (degradação de performance em alta complexidade) e ambiente/scripts liberados — é o tipo de pesquisa que nomeia uma capacidade concreta (agentes com contexto pessoal) e um resultado mensurável. O leitor que avalia agentes para fluxo de trabalho poderia usar o resultado para calibrar expectativa de desempenho em tarefas multi-etapa.",
+      "missed_criteria": [
+        "AI Gate",
+        "Sinal de mercado",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "Google may have paused its work with data labeling startup Mercor",
+      "source": "TechCrunch",
+      "why_should_include": "É movimento de fornecedor de dados de treino com efeito potencial para quem depende de labeling terceirizado; o título preserva o 'may' e o summary aponta a acusação sobre negócios na China. Como radar (não quick_find), caberia para o leitor acompanhar risco de fornecedor — e o próprio reasoning da AYA o listou como radar, mas o campo ficou vazio.",
+      "missed_criteria": [
+        "AI Gate",
+        "Sinal de mercado",
+        "TESTE DE DECISÃO"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "Knack: Sample-Efficient On-the-Job Learning for Fixed-Option and Ranking Tasks",
+      "field": "quick_find",
+      "why_should_discard": "É paper de pesquisa sem capacidade concreta nomeada para produto nem resultado explícito de ganho; o summary descreve arquitetura (camada congelada, professor assíncrono) e o texto admite 'é pesquisa, sem produto disponível'. Pela régua de PESQUISA, deveria ser descarte ou, no máximo, radar.",
+      "violated_rule": "PESQUISA: só passa se título ou summary nomeiam capacidade concreta que um produto/time poderia usar, ou trazem resultado explícito"
+    },
+    {
+      "title": "Ace Music V1 Flash: Local open weight text to song",
+      "field": "quick_find",
+      "why_should_discard": "Item de 18 pontos no HN, sem summary, sem informação de licença, qualidade ou maturidade; o próprio texto diz 'confira a licença antes de colocar em produção'. Não há efeito nomeado para quem usa IA no trabalho além de 'vale testar localmente'.",
+      "violated_rule": "Critérios de seleção: precisa de pelo menos 2 de 3 (Acionável + Sinal de mercado + Afeta workflows) — aqui só há acionabilidade condicional"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "A régua de PESQUISA ('só passa se nomeia capacidade concreta ou traz resultado explícito') não está sendo aplicada com rigor quando o paper vem de fonte de prestígio (Apple ML Research) e tem resumo técnico denso.",
+      "evidence": "Knack entrou como quick_find apesar de o próprio texto admitir 'é pesquisa, sem produto disponível' e não citar resultado numérico; ASTRA-bench, que tinha resultado explícito segundo o reasoning, ficou de fora.",
+      "suggested_fix": "Exigir no summary do quick_find de pesquisa uma frase com resultado numérico ou capacidade nomeada; sem isso, rebaixar para radar ou descartar."
+    },
+    {
+      "hypothesis": "O limite de 'no máximo 2 itens para desenvolvedores' está sendo tratado como cota a preencher, não como teto — a AYA preenche as duas vagas com os primeiros candidatos técnicos disponíveis.",
+      "evidence": "Knack e Ace Music ocupam as duas vagas de 'desenvolvedores' mesmo sendo os candidatos mais fracos entre os técnicos disponíveis (ASTRA-bench tinha resultado explícito).",
+      "suggested_fix": "Deixar explícito que o limite é teto, não meta: se não houver 2 itens técnicos fortes, usar menos."
+    },
+    {
+      "hypothesis": "O campo radar está sendo preenchido no reasoning mas não no output — falta checagem de consistência entre o plano descrito e o JSON final.",
+      "evidence": "Reasoning diz 'Radar: Google/Mercor' e 'ASTRA-bench como quick_find', mas o output tem radar vazio e não tem ASTRA-bench.",
+      "suggested_fix": "Adicionar passo de validação que confere se todo item citado no reasoning aparece no campo correspondente do output."
+    }
+  ],
+  "overall_score": 3,
+  "top_issues_summary": "O main_find é sólido e passa no teste de decisão, mas os quick_finds têm dois itens fracos (Knack e Ace Music) que esgotam as cotas de pesquisa e de 'desenvolvedores' sem entregar decisão clara. Há contradição entre o reasoning e o output (ASTRA-bench e radar do Mercor citados no plano, ausentes na entrega), e a intro promete um fio de 'custo' que só o main_find sustenta."
+}

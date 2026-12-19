@@ -1,0 +1,37 @@
+{
+  "edition": "268",
+  "labeled_at": "2026-12-19T08:20:06.259446-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "OpenAI lança Skydive, agente que vê e opera o Mac em tempo real",
+      "label": "P",
+      "decision": "Quem usa ChatGPT no Mac precisa avaliar se adota o agente Skydive em fluxos de trabalho, considerando acesso à tela e aos controles do computador."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Apple adia Siri Recap e Live Rewind para atualização futura",
+      "label": "P",
+      "decision": "Quem planejava adotar Siri Recap ou Live Rewind em fluxos de trabalho precisa rever o cronograma e adiar a dependência desses recursos."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Documentos revelam que Meta planejou destruir milhões de livros para treinar IA",
+      "label": "C",
+      "decision": "Discussão sobre direitos autorais e dados de treino sem decisão direta acionável agora."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Gemini integra agente de IA que age sozinho em segundo plano",
+      "label": "P",
+      "decision": "Quem usa Gemini no trabalho deve acompanhar disponibilidade, limites e acesso a dados do agente autônomo antes de adotá-lo em tarefas."
+    },
+    {
+      "field": "radar[0]",
+      "title": "Kodiak AI começa a operar caminhões autônomos comerciais em rodovias do Texas",
+      "label": "C",
+      "decision": "Operação comercial de caminhões autônomos é notícia de mercado e logística, sem decisão direta para quem usa IA no negócio."
+    }
+  ]
+}

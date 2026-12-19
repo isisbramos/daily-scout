@@ -1,0 +1,37 @@
+{
+  "edition": "267",
+  "labeled_at": "2026-12-19T08:20:04.997673-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Farmacêuticas pagam startups para entrevistar clones de IA de médicos",
+      "label": "C",
+      "decision": "Notícia de mercado sobre startups que substituem entrevistas com médicos por clones de IA, sem decisão direta para quem usa IA no negócio."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "ByteDance desliga controle de apps nos celulares com IA Doubao",
+      "label": "P",
+      "decision": "Quem depende de agentes de IA em nível de sistema no celular precisa revisar ou adiar fluxos de trabalho que usam o Doubao, já que a ByteDance está encerrando essa capacidade."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "SenseTime lança Realita, avatar digital com controle de movimento ao vivo",
+      "label": "C",
+      "decision": "Lançamento de avatar digital da SenseTime é notícia de produto sem decisão acionável clara para quem usa IA no negócio."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Pesquisa propõe agente que decide quando criar ferramenta reutilizável",
+      "label": "T",
+      "decision": "Pesquisa sobre método de agentes que decidem quando criar ferramentas reutilizáveis, sem decisão acionável para quem usa IA no negócio."
+    },
+    {
+      "field": "quick_finds[3]",
+      "title": "GitHub detalha incidente de maio causado por extensão maliciosa do VS Code",
+      "label": "P",
+      "decision": "Quem usa VS Code ou extensões do ecossistema Nx deve revisar o risco de credenciais expostas e atualizar controles após o incidente de cadeia de suprimentos."
+    }
+  ]
+}

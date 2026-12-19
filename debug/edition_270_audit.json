@@ -1,0 +1,110 @@
+{
+  "edition": "270",
+  "audited_at": "2026-12-19T08:19:30.088922-03:00",
+  "audit_version": "v2",
+  "editorial_alignment": {
+    "score": 3,
+    "rationale": "O main_find (Figma no Slack) passa no AI Gate, é acionável e tem efeito nomeado no fluxo de trabalho — escolha legítima. Porém, dois quick_finds falham na régua: o paper de atenção em multi-turno não nomeia capacidade concreta nem resultado aplicável (é pesquisa sem aplicação nomeada, deveria ser descarte), e o Gemini Titanium é anúncio sem disponibilidade, sem efeito para quem usa. Além disso, o quick_find de pesquisa foi marcado como primary_audience 'desenvolvedores', somando com o main_find? Não — mas o limite de 2 itens de pesquisa não é violado; o problema é a qualidade do item de pesquisa.",
+    "issues": [
+      "Quick_find 'Estudo mede quando a resposta da IA ignora o que o usuário quer' (HuggingFace Papers): pesquisa sem capacidade concreta nomeada nem resultado explícito aplicável — viola a regra de PESQUISA ('Teoria sem aplicação, relatório de modelo sem resultado = descarte, nem radar'). O 'achado' de <1% de aproveitamento é estatística de benchmark, não capacidade de produto.",
+      "Quick_find 'Google DeepMind apresenta Gemini Titanium': anúncio sem disponibilidade, preço, regra ou fornecedor nomeado — infraestrutura/modelo sem efeito visível para quem usa; não deveria ser quick_find (o próprio texto admite 'sem detalhes públicos sobre disponibilidade').",
+      "O quick_find de pesquisa foi classificado como primary_audience 'desenvolvedores', mas o conteúdo é sobre comportamento de usuário em conversa — desalinhado com o leitor da AYA (quem usa IA no trabalho)."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 4,
+    "rationale": "O tom é factual e sem hype no main_find e nos quick_finds; não há palavras como 'revolucionário' ou 'incrível'. Há uma pequena inferência no main_find ('a conversa que antes terminava em \"alguém anota isso no Figma\"') que é plausível mas não está no release note — é contextualização, não invenção de fato. O quick_find do Gemini Titanium preserva a incerteza ('ainda sem detalhes públicos'), o que é correto.",
+    "issues": [
+      "Main_find.body: a frase 'a conversa que antes terminava em \"alguém anota isso no Figma\"' é uma cena ilustrativa não presente na fonte; aceitável como contexto, mas beira a inferência não confirmada.",
+      "Quick_find do estudo de atenção: 'o dado sugere pedir a resposta no formato \"o essencial primeiro\"' é recomendação derivada, não resultado do paper — o texto não deixa claro que é interpretação editorial."
+    ]
+  },
+  "diversity": {
+    "score": 4,
+    "rationale": "Fontes variadas (Figma, TechNode, HuggingFace Papers, DeepMind, Tecnoblog) sem repetição acima de 2. Audiência inclui product managers/fundadores, executivos de negócio e desenvolvedores — há pelo menos 1 diferente de 'developers'. Geografia: China (robôs), Brasil (Wikipédia/Tecnoblog), EUA/global (Figma, DeepMind, paper) — sem 3+ da mesma região.",
+    "issues": []
+  },
+  "correspondent_intro_quality": {
+    "score": 4,
+    "rationale": "A intro dá o recorte do dia ('onde a IA passa a morar: dentro das ferramentas que sua equipe já abre todo dia, e dentro de regras que ainda estão sendo escritas') sem recontar o main_find (não menciona Figma nem Slack). É específica desta edição e conecta os achados. A frase de volume está completa.",
+    "issues": [
+      "A intro menciona 'regras que ainda estão sendo escritas', mas a edição só tem 1 item de regulação (China robôs) e 1 de crítica (ex-pesquisadores) — o recorte é levemente mais amplo do que o conteúdo entregue."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 3,
+    "rationale": "O reasoning lista corretamente os descartes e justifica o main_find (Figma no Slack) com critério de acionabilidade e ferramenta já usada. Porém, há contradição: o reasoning diz que 'RADA (pesquisa de arquitetura sem capacidade nomeada)' e 'rubrica auto-melhorável (pesquisa de meta-avaliação sem aplicação nomeada)' foram descartados — mas o paper de atenção em multi-turno, que tem a mesma natureza (pesquisa sem capacidade nomeada), foi mantido como quick_find. O reasoning também não explica por que o Gemini Titanium entrou como quick_find refilled, apesar de admitir 'sem detalhes públicos'.",
+    "issues": [
+      "Contradição: o reasoning descarta papers por 'sem capacidade nomeada' (RADA, rubrica, streaming video), mas mantém o paper de atenção em multi-turno como quick_find — mesma régua não aplicada.",
+      "O reasoning não justifica a inclusão do Gemini Titanium como quick_find; o quick_refills aparece sem rationale no reasoning.",
+      "O reasoning afirma '1 dev (paper de atenção)' como controle de audiência, mas o paper é sobre comportamento de usuário, não ferramenta de dev — a classificação de audiência está errada."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "Advancing Claude for Microsoft 365",
+      "source": "Claude Blog",
+      "why_should_include": "É lançamento de integração de um assistente de IA que quem usa IA no trabalho já usa (Claude) dentro de uma ferramenta corporativa central (Microsoft 365) — o leitor pode decidir adotar, testar ou rever fornecedor de assistente no ambiente de trabalho.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "Afeta workflows",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "Bringing Salesforce into Claude",
+      "source": "Claude Blog",
+      "why_should_include": "Integração nomeada entre Claude e Salesforce permite ao leitor decidir se conecta CRM ao assistente, mudando fluxo de vendas/operações — decisão de ferramenta e fornecedor.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "Afeta workflows",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "Meta libera modo de voz do Muse para brasileiros",
+      "source": "Tecnoblog",
+      "why_should_include": "Liberação de recurso de voz em agente de IA para o mercado brasileiro é mudança de disponibilidade concreta — leitor no Brasil pode testar e decidir adotar o modo de voz no fluxo de trabalho.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "TESTE DE DECISÃO"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "Estudo mede quando a resposta da IA ignora o que o usuário quer naquele momento",
+      "field": "quick_finds",
+      "why_should_discard": "Pesquisa sem capacidade concreta nomeada nem resultado explícito aplicável — o 'achado' é estatística de benchmark, não capacidade de produto; pela régua, pesquisa assim é descarte (nem radar).",
+      "violated_rule": "Regra de PESQUISA: 'Teoria sem aplicação, relatório de modelo sem resultado, ou \"foi publicado\" = descarte (nem radar)'"
+    },
+    {
+      "title": "Google DeepMind apresenta Gemini Titanium para defesa cibernética",
+      "field": "quick_finds",
+      "why_should_discard": "Anúncio de modelo sem disponibilidade, preço, regra ou fornecedor nomeado — infraestrutura/modelo sem efeito visível para quem usa; o próprio texto admite 'sem detalhes públicos sobre disponibilidade'.",
+      "violated_rule": "Regra de INFRAESTRUTURA: 'sem efeito visível para quem usa (preço, disponibilidade, regra, fornecedor): NÃO é quick_find'"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "A regra de PESQUISA no prompt permite 'resultado explícito' como critério de passagem, e o LLM interpretou uma estatística de benchmark ('<1% de aproveitamento proativo') como 'resultado explícito' — mesmo sem capacidade concreta nomeada.",
+      "evidence": "O quick_find do paper de atenção em multi-turno foi mantido com base em um número de benchmark, enquanto RADA e rubrica auto-melhorável foram descartados pela mesma régua.",
+      "suggested_fix": "Explicitar que 'resultado explícito' significa resultado de produto/capacidade (ex.: 'modelo X supera Y em tarefa Z com métrica W'), não estatística descritiva de benchmark sem aplicação nomeada."
+    },
+    {
+      "hypothesis": "O mecanismo de quick_refills permite preencher quick_finds com itens do radar sem reaplicar o TESTE DE DECISÃO — o LLM promoveu Gemini Titanium do radar para quick_find mesmo admitindo 'sem detalhes públicos'.",
+      "evidence": "O quick_find do Gemini Titanium tem 'refilled_from: radar' e o texto admite ausência de disponibilidade, mas foi promovido a quick_find.",
+      "suggested_fix": "Adicionar regra: item refilled de radar só vira quick_find se passar no TESTE DE DECISÃO com SIM; caso contrário, permanece no radar."
+    },
+    {
+      "hypothesis": "O reasoning não é auditado contra a seleção final — o LLM descreve descartes corretos (RADA, rubrica) mas mantém item equivalente (paper de atenção) sem perceber a contradição.",
+      "evidence": "O reasoning lista 'RADA (pesquisa de arquitetura sem capacidade nomeada)' como descarte, mas o paper de atenção (mesma natureza) está no output como quick_find.",
+      "suggested_fix": "Incluir no prompt uma checagem de consistência: 'para cada item selecionado, verifique se ele não viola a mesma regra usada para descartar itens semelhantes'."
+    }
+  ],
+  "overall_score": 3,
+  "top_issues_summary": "O main_find (Figma no Slack) é legítimo e bem escolhido, mas a edição inclui dois quick_finds que violam a régua: um paper de pesquisa sem capacidade concreta nomeada e um anúncio de modelo sem disponibilidade. O reasoning tem contradição interna (descarta papers por 'sem capacidade nomeada' mas mantém um paper equivalente) e há false negatives claros de integrações de Claude com Microsoft 365 e Salesforce, que são decisões de ferramenta para o leitor da AYA."
+}

@@ -1,0 +1,105 @@
+{
+  "edition": "272",
+  "audited_at": "2026-12-19T08:19:50.267727-03:00",
+  "audit_version": "v2",
+  "editorial_alignment": {
+    "score": 3,
+    "rationale": "O main_find (Gemini Helium) passa no AI Gate e no teste de decisão com SIM, mas o reasoning admite que o item original (SCMP criptografia) foi trocado por 'repetição de edição recente' — uma justificativa de memória, não editorial. O quick_find da Megaspeed é infraestrutura/regulação de chips sem efeito nomeado para quem usa IA no trabalho, e o da OpenAI é pesquisa sem capacidade concreta nomeada, ambos deveriam ser descartados ou reclassificados.",
+    "issues": [
+      "Quick_find 'EUA incluem unidade da Megaspeed em lista de comércio' é infraestrutura de IA (chips) sem efeito visível para quem usa (preço, disponibilidade, regra, fornecedor) — viola a regra de infraestrutura sem efeito para quick_find.",
+      "Quick_find 'OpenAI mede quanto os pesquisadores entendem das decisões do Codex' é pesquisa/relatório sem capacidade concreta nomeada nem resultado acionável — viola a regra de pesquisa.",
+      "Main_find foi trocado do SCMP criptografia para Gemini Helium com justificativa 'repetição de edição recente', que não é critério editorial válido; o reasoning não explica por que Helium é mais acionável ou tem maior sinal de mercado que o item original.",
+      "O quick_find da Megaspeed tem primary_audience 'executivos de negócio' mas o efeito nomeado ('conferir se o fornecedor aparece em listas de exportação') é genérico e não muda decisão de ferramenta/fluxo de quem usa IA."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 4,
+    "rationale": "O tom é factual e sem hype, com verbos curtos e preservação de condicional no radar ('estaria separando'). Há uma repetição desajeitada no main_find.body ('Segundo Tecnoblog' aparece duas vezes) e uma pequena imprecisão ao dizer que o Helium 'consome menos tokens' sem qualificar que isso é afirmação do Tecnoblog, não dado verificado.",
+    "issues": [
+      "main_find.body repete 'Segundo o Tecnoblog' duas vezes na mesma frase, o que soa descuidado.",
+      "main_find.body afirma 'o novo modelo consome menos tokens' como fato, quando a fonte é uma notícia secundária (Tecnoblog) sobre anúncio do Google; falta o condicional ou atribuição mais clara.",
+      "quick_find da Megaspeed usa 'pode interromper acesso a infraestrutura sem aviso' — especulação sobre consequência não presente no summary original."
+    ]
+  },
+  "diversity": {
+    "score": 4,
+    "rationale": "Fontes variadas (Tecnoblog, TechCrunch, OpenAI Blog, SCMP Tech, Figma Release Notes, TechNode) e audiências distintas (product managers, executivos, desenvolvedores). Há dois itens da mesma região (China/Ásia: Megaspeed e Xpeng no radar) e um item para desenvolvedores, dentro dos limites.",
+    "issues": [
+      "Dois itens com foco em China/Ásia (Megaspeed e Xpeng) — dentro do limite de 2, mas concentra a edição.",
+      "Apenas 1 item para desenvolvedores, mas o quick_find da Figma é o único com audiência técnica; o restante é executivo/PM, o que é coerente com o leitor da AYA."
+    ]
+  },
+  "correspondent_intro_quality": {
+    "score": 4,
+    "rationale": "A intro é específica desta edição ('decisões de custo, controle e exposição') e não reconta o main_find.title nem seus números. Nomeia entidades (Gemini) sem repetir o fato. A frase de volume está completa.",
+    "issues": [
+      "A intro menciona 'listas de comércio e allowlists de rede', que são quick_finds, mas não conecta explicitamente ao main_find (Gemini Helium) — o recorte fica um pouco solto em relação ao achado principal.",
+      "A expressão 'Analisei 5 achados de 341 posts' é correta, mas '5 achados' inclui o radar, o que pode confundir o leitor sobre o que é achado principal vs. radar."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 2,
+    "rationale": "O reasoning lista itens no AI Gate que não foram selecionados (miHoYo Wuyong, Apple Music search) sem explicar por que ficaram de fora, e a justificativa do main_swap ('repetição de edição recente') contradiz a régua editorial. Há contradição entre o reasoning, que diz que o SCMP criptografia passaria no teste de decisão, e a decisão de trocá-lo por Helium sem explicar por que Helium é melhor.",
+    "issues": [
+      "main_swaps justifica a troca por 'repetição de edição recente', mas o reasoning não mostra que o item original (SCMP criptografia) foi de fato coberto em edição recente — a justificativa é uma afirmação sem evidência no input.",
+      "O reasoning diz que o SCMP criptografia 'passa o teste de decisão com acompanhamento honesto', mas ele foi removido do output; não há explicação de por que Helium é mais acionável ou tem maior sinal de mercado.",
+      "O reasoning lista 'miHoYo Wuyong (direta)' no AI Gate, mas o item aparece apenas em source_caps como descartado no radar — a lógica de por que foi para radar e não quick_find não é explicada.",
+      "O reasoning afirma 'limite de 2 itens asiáticos respeitado (SCMP criptografia + Megaspeed; Gemini Helium é Tecnoblog mas sobre Google)', mas o SCMP criptografia não está no output — a contagem está errada e revela que o reasoning foi escrito antes da troca."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "Chinese researcher uses OpenAI to crack encryption maths before being banned",
+      "source": "SCMP Tech",
+      "why_should_include": "O leitor que usa IA em produtos precisa saber que um pesquisador usou um modelo OpenAI para atacar a matemática da criptografia em 10 horas e foi banido — isso muda decisão de risco/compliance e de política de uso de modelos para pesquisa sensível. O próprio reasoning admite que passa no teste de decisão com acompanhamento honesto.",
+      "missed_criteria": [
+        "AI Gate",
+        "Sinal de mercado",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "Introducing EmbeddingGemma for Biomedicine",
+      "source": "Google AI Blog",
+      "why_should_include": "É um lançamento de modelo de embedding para biomedicina — capacidade concreta que um time de produto em saúde poderia testar ou adotar para busca/RAG em dados clínicos. Passa no AI Gate e no critério de acionabilidade, e não é anti-signal.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "TESTE DE DECISÃO"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "EUA incluem unidade da Megaspeed em lista de comércio por suspeita de contrabando de chips",
+      "field": "quick_finds",
+      "why_should_discard": "É infraestrutura de IA (chips) e regulação de comércio sem efeito nomeado para quem usa IA no trabalho — o efeito 'conferir se o fornecedor aparece em listas' é genérico e não muda decisão de ferramenta, fluxo ou custo para o leitor da AYA.",
+      "violated_rule": "Regra de infraestrutura de IA sem efeito visível para quem usa não é quick_find"
+    },
+    {
+      "title": "OpenAI mede quanto os pesquisadores entendem das decisões do Codex",
+      "field": "quick_finds",
+      "why_should_discard": "É pesquisa/relatório sem capacidade concreta nomeada nem resultado explícito que um produto ou time possa usar; o dado '16 vezes' é interessante para pesquisadores, não para quem usa IA no trabalho.",
+      "violated_rule": "Regra de pesquisa: só passa se nomeia capacidade concreta ou traz resultado explícito"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "A regra de 'infraestrutura de IA sem efeito visível para quem usa não é quick_find' não está sendo aplicada a itens de regulação de comércio de chips, que o modelo trata como 'magnitude excepcional' e deixa passar.",
+      "evidence": "O quick_find da Megaspeed foi incluído com justificativa de 'regulação de comércio de chips de IA, magnitude excepcional' no reasoning, mesmo sem efeito nomeado para o leitor.",
+      "suggested_fix": "Explicitar que regulação de comércio de chips só passa se o texto nomear efeito direto em preço, disponibilidade ou fornecedor para quem usa IA."
+    },
+    {
+      "hypothesis": "A regra de pesquisa ('só passa se título ou summary nomeiam capacidade concreta ou resultado explícito') está sendo relaxada para relatórios de empresas de referência (OpenAI, Google), tratados como 'dado' em vez de pesquisa.",
+      "evidence": "O quick_find da OpenAI sobre human oversight foi incluído como 'pesquisa/dado' no epistemic_distribution, apesar de não nomear capacidade concreta nem resultado acionável.",
+      "suggested_fix": "Adicionar exemplo negativo de relatório de empresa de referência sem capacidade nomeada para reforçar a régua de pesquisa."
+    },
+    {
+      "hypothesis": "O campo main_swaps está sendo usado para trocar o main_find por 'repetição de edição recente' sem verificar se o substituto é mais acionável ou tem maior sinal de mercado, contrariando a régua de ranking.",
+      "evidence": "main_swaps troca SCMP criptografia por Gemini Helium com reason 'repetição de edição recente', e o reasoning não compara acionabilidade ou sinal de mercado entre os dois.",
+      "suggested_fix": "Exigir que main_swaps inclua comparação explícita de acionabilidade/sinal de mercado entre o item removido e o substituto."
+    }
+  ],
+  "overall_score": 3,
+  "top_issues_summary": "A edição tem um main_find legítimo (Gemini Helium) e tom correto, mas inclui dois quick_finds que violam a régua (Megaspeed por infraestrutura sem efeito, OpenAI por pesquisa sem capacidade concreta) e troca o main_find original por uma justificativa de memória ('repetição de edição recente') sem comparação editorial. O reasoning está internamente contraditório — conta itens asiáticos que não estão no output e lista no AI Gate itens que não foram selecionados."
+}
