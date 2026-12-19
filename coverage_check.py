@@ -101,9 +101,20 @@ STOPWORDS = {
     "nos", "nas", "para", "pra", "com", "por", "que", "se", "seu", "sua", "ao", "aos",
     "mais", "sobre", "agora", "brasil", "ia", "ai",
 }
-MATCH_THRESHOLD = 0.5    # sobreposição de palavras de conteúdo para contar como "a mesma notícia"
-CLUSTER_THRESHOLD = 0.6  # para juntar manchetes repetidas de veículos diferentes
+MATCH_THRESHOLD = 0.4    # sobreposição de palavras de conteúdo para contar como "a mesma notícia"
+CLUSTER_THRESHOLD = 0.5  # para juntar manchetes repetidas de veículos diferentes
 MAX_REPORTED = 15
+# Uma notícia só conta como relevante se apareceu em pelo menos N veículos na semana.
+# Na 1ª execução (19/12) sem esse corte, 349 manchetes "fora": a maioria era nota de
+# um veículo só (atualização de app, rumor, review), não lançamento que muda decisão.
+MIN_OUTLETS = 3
+# Título com essas palavras não é lançamento, mesmo com "launches" ("launches probe").
+NOT_LAUNCH_WORDS = {
+    "probe", "investigation", "investigates", "lawsuit", "sues", "sued", "stock", "shares",
+    "earnings", "layoffs", "rumor", "rumored", "leak", "leaked", "review", "hands-on",
+    "investiga", "investigacao", "processo", "processa", "acoes", "demissoes", "rumor",
+    "vazamento", "analise", "deal", "deals", "discount", "desconto", "oferta", "promocao",
+}
 
 
 # ── Texto ──────────────────────────────────────────────────────────────
@@ -134,7 +145,8 @@ def companies_in(title: str) -> list[str]:
 
 
 def is_launch(title: str) -> bool:
-    return bool(companies_in(title)) and bool(tokens(title) & LAUNCH_WORDS)
+    toks = tokens(title)
+    return bool(companies_in(title)) and bool(toks & LAUNCH_WORDS) and not (toks & NOT_LAUNCH_WORDS)
 
 
 _COMPANY_TERMS = {t for terms in COMPANIES.values() for t in terms}
@@ -307,11 +319,17 @@ def check(refs: list[dict], pool_titles: list[str]) -> dict:
             "closest_score": round(best, 2),
         })
     missed.sort(key=lambda m: (-m["n_outlets"], m["title"]))
+    relevant = [m for m in missed if m["n_outlets"] >= MIN_OUTLETS]
+    n_relevant_launches = sum(1 for c in clustered if c["n_outlets"] >= MIN_OUTLETS)
     return {
         "n_reference": len(refs),
         "n_launches": len(clustered),
         "n_covered": covered,
-        "missed": missed,
+        "min_outlets": MIN_OUTLETS,
+        "n_relevant_launches": n_relevant_launches,
+        "n_relevant_covered": n_relevant_launches - len(relevant),
+        "missed": relevant,
+        "n_missed_single": len(missed) - len(relevant),
     }
 
 
