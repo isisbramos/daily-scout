@@ -13,6 +13,7 @@ envio da newsletter. Roda em .github/workflows/social-digest.yml.
 
 from __future__ import annotations
 
+import html as html_lib
 import json
 import logging
 import os
@@ -22,6 +23,7 @@ import time
 from datetime import date, datetime, timedelta, timezone
 from email.message import EmailMessage
 from pathlib import Path
+from urllib.parse import urlparse
 
 logger = logging.getLogger("aya.social-digest")
 
@@ -385,57 +387,33 @@ def generate_reflection(prompt: str, material: list[dict], max_retries: int = 3)
 
 def email_text(brief: dict, label: str, window_editions: list[dict], urls: dict[str, str],
                chosen: list[dict] | None = None) -> str:
+    """Versão em texto simples do briefing; serve também como fallback de e-mail."""
     central = brief["central_item"]
     lines = [
         f"Leitura inicial da AYA para seu post no LinkedIn — {label}.",
         "Isto é um ponto de partida para reflexão, não um rascunho de post.",
-        "",
-        "1. FATO CENTRAL",
-        f"#{central['edicao']} — {central['titulo']}",
-        brief["central_fact"],
-        "",
-        "2. O QUE ESTA NOTÍCIA PODE SINALIZAR",
-        brief["change_signal"],
-        "",
-        "3. POSSÍVEL IMPLICAÇÃO PARA PRODUTO",
-        brief["product_implication"],
-        "",
-        "4. TENSÃO EM ABERTO",
-        brief["open_tension"],
-        "",
-        "5. PERGUNTA PRINCIPAL PARA VOCÊ",
-        brief["reflection_question"],
+        "", "1. FATO CENTRAL", f"#{central['edicao']} — {central['titulo']}", brief["central_fact"],
+        "", "2. O QUE ESTA NOTÍCIA PODE SINALIZAR", brief["change_signal"],
+        "", "3. POSSÍVEL IMPLICAÇÃO PARA PRODUTO", brief["product_implication"],
+        "", "4. TENSÃO EM ABERTO", brief["open_tension"],
+        "", "5. PERGUNTA PRINCIPAL PARA VOCÊ", brief["reflection_question"],
     ]
     optional = brief.get("optional_questions") or []
     if optional:
         lines += ["", "Outras perguntas, se ajudarem:"]
         lines.extend(f"- {question}" for question in optional)
-
     related = brief.get("related_items") or []
-    lines += ["", "Conexões possíveis com outras notícias selecionadas:"]
     if related:
-        for item in related:
-            lines.append(f"- #{item['edicao']} — {item['titulo']} ({item['relationship']}): {item['why']}")
-    else:
-        lines.append("- A leitura fica centrada no fato principal; não apareceu uma conexão forte que precise entrar.")
-
+        lines += ["", "Conexões possíveis com outras notícias selecionadas:"]
+        lines.extend(f"- #{item['edicao']} — {item['titulo']} ({item['relationship']}): {item['why']}" for item in related)
     lines += [
-        "",
-        "SUA LEITURA",
-        "O que me chamou atenção:",
-        "",
-        "Minha leitura, dúvida ou discordância:",
-        "",
-        "Uma experiência ou exemplo meu que se conecta:",
-        "",
+        "", "SUA LEITURA", "O que me chamou atenção:", "",
+        "Minha leitura, dúvida ou discordância:", "", "Uma experiência ou exemplo meu que se conecta:", "",
         "Use esta estrutura, mude a ordem ou construa a sua. A AYA não escreveu o post por você.",
-        "Este workflow não captura respostas a este e-mail.",
-        "",
-        "NOTÍCIAS DO PERÍODO",
+        "Este workflow não captura respostas a este e-mail.", "", "NOTÍCIAS DO PERÍODO",
     ]
     for it in chosen or []:
         lines.append(f"- #{it['edition']} [{it.get('label') or 'sem rótulo'}] {it['title']}")
-
     lines += ["", "EDIÇÕES E FONTES"]
     for rec in window_editions:
         num = str(rec.get("edition"))
@@ -445,8 +423,110 @@ def email_text(brief: dict, label: str, window_editions: list[dict], urls: dict[
     return "\n".join(lines)
 
 
-def send_email(subject: str, text: str) -> bool:
-    """Envia por SMTP (padrão: Gmail com senha de app). Secrets no GitHub."""
+def _email_escape(value: object) -> str:
+    return html_lib.escape(str(value or ""), quote=True)
+
+
+def _safe_http_url(value: str) -> str:
+    """Only include ordinary web links in the HTML email."""
+    parsed = urlparse(value)
+    return value if parsed.scheme in {"http", "https"} and parsed.netloc else ""
+
+
+def email_html(brief: dict, label: str, window_editions: list[dict], urls: dict[str, str],
+               chosen: list[dict] | None = None) -> str:
+    """Build a responsive, table-based HTML email with inline styles for email clients."""
+    central = brief["central_item"]
+    optional = brief.get("optional_questions") or []
+    related = brief.get("related_items") or []
+
+    def card(number: str, title: str, text: str, background: str = "#ffffff") -> str:
+        return (
+            f'<tr><td style="padding:0 0 12px"><table role="presentation" width="100%" '
+            f'cellpadding="0" cellspacing="0" border="0" style="background:{background};border:1px solid #e2e8f0;border-radius:12px">'
+            f'<tr><td style="padding:18px 20px"><div style="font:700 11px/1.4 Arial,sans-serif;letter-spacing:1px;'
+            f'color:#64748b;text-transform:uppercase;margin-bottom:8px">{_email_escape(number)} · {_email_escape(title)}</div>'
+            f'<div style="font:15px/1.65 Arial,sans-serif;color:#1e293b;white-space:pre-line">{_email_escape(text)}</div>'
+            '</td></tr></table></td></tr>'
+        )
+
+    content = [
+        card("01", "O fato", f"#{central.get('edicao')} — {central.get('titulo')}\n\n{brief['central_fact']}"),
+        card("02", "O que pode estar mudando", brief["change_signal"]),
+        card("03", "Onde isso toca produto", brief["product_implication"]),
+        card("04", "A tensão em aberto", brief["open_tension"]),
+    ]
+    question = (
+        '<tr><td style="padding:4px 0 22px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" '
+        'border="0" style="background:#0f172a;border-radius:14px"><tr><td style="padding:22px 24px">'
+        '<div style="font:700 11px/1.4 Arial,sans-serif;letter-spacing:1px;color:#86efac;text-transform:uppercase;margin-bottom:10px">'
+        'A pergunta para levar adiante</div><div style="font:600 19px/1.5 Arial,sans-serif;color:#ffffff">'
+        f'{_email_escape(brief["reflection_question"])}</div></td></tr></table></td></tr>'
+    )
+    extra_questions = ""
+    if optional:
+        items = "".join(f'<li style="padding:0 0 9px;color:#334155;font:14px/1.6 Arial,sans-serif">{_email_escape(q)}</li>' for q in optional)
+        extra_questions = (
+            '<tr><td style="padding:0 2px 20px"><div style="font:700 12px/1.4 Arial,sans-serif;color:#475569;'
+            'text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Se quiser continuar pensando</div>'
+            f'<ul style="margin:0;padding-left:20px">{items}</ul></td></tr>'
+        )
+    related_html = ""
+    if related:
+        items = "".join(
+            f'<li style="padding:0 0 9px;color:#334155;font:14px/1.6 Arial,sans-serif"><strong>#{_email_escape(i.get("edicao"))} · '
+            f'{_email_escape(i.get("titulo"))}</strong> — {_email_escape(i.get("why"))}</li>' for i in related
+        )
+        related_html = (
+            '<tr><td style="padding:0 0 20px"><div style="font:700 12px/1.4 Arial,sans-serif;color:#475569;'
+            'text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Conexões com outras notícias</div>'
+            f'<ul style="margin:0;padding-left:20px">{items}</ul></td></tr>'
+        )
+    reflection_prompts = ["O que me chamou atenção", "Minha leitura, dúvida ou discordância", "Uma experiência ou exemplo meu que se conecta"]
+    reflection_rows = "".join(
+        '<tr><td style="padding:0 0 14px"><div style="font:13px/1.45 Arial,sans-serif;color:#475569;margin-bottom:6px">'
+        f'{_email_escape(prompt)}</div><div style="height:22px;border-bottom:1px solid #cbd5e1">&nbsp;</div></td></tr>'
+        for prompt in reflection_prompts
+    )
+    selected = "".join(
+        f'<li style="padding:0 0 8px;color:#334155;font:13px/1.5 Arial,sans-serif"><span style="color:#16a34a;font-weight:bold">'
+        f'#{_email_escape(it.get("edition"))}</span> · {_email_escape(it.get("title"))}</li>' for it in (chosen or [])
+    )
+    source_rows = []
+    for rec in window_editions:
+        num = str(rec.get("edition", ""))
+        title = (rec.get("main_find") or {}).get("title", "")
+        url = _safe_http_url(urls.get(num.lstrip("0")) or urls.get(num) or "")
+        label_text = f"Edição #{num} · {rec.get('date', '')} — {title}"
+        if url:
+            source_rows.append(f'<li style="padding:0 0 8px;font:13px/1.5 Arial,sans-serif"><a href="{_email_escape(url)}" style="color:#15803d;text-decoration:underline">{_email_escape(label_text)}</a></li>')
+        else:
+            source_rows.append(f'<li style="padding:0 0 8px;font:13px/1.5 Arial,sans-serif;color:#475569">{_email_escape(label_text)}</li>')
+
+    return f'''<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#f1f5f9">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">Uma notícia de IA, uma tensão de produto e perguntas para construir sua leitura.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f1f5f9"><tr><td align="center" style="padding:28px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px">
+<tr><td style="padding:0 0 14px 4px"><span style="font:800 18px/1 Arial,sans-serif;letter-spacing:2px;color:#0f172a">AYA</span><span style="font:12px/1.4 Arial,sans-serif;color:#64748b;padding-left:10px">LEITURA PARA LINKEDIN</span></td></tr>
+<tr><td style="background:#ffffff;border-radius:18px;padding:28px 24px 8px;border-top:5px solid #22c55e">
+<div style="font:700 11px/1.4 Arial,sans-serif;letter-spacing:1px;color:#15803d;text-transform:uppercase;margin-bottom:10px">{_email_escape(label)}</div>
+<h1 style="font:700 26px/1.2 Arial,sans-serif;letter-spacing:-.4px;color:#0f172a;margin:0 0 12px">Uma notícia. Uma tensão. A sua leitura.</h1>
+<p style="font:14px/1.6 Arial,sans-serif;color:#64748b;margin:0 0 24px">Um ponto de partida para refletir — não um rascunho de post.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{''.join(content)}{question}{extra_questions}{related_html}</table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;margin:0 0 22px"><tr><td style="padding:18px 20px">
+<div style="font:700 12px/1.4 Arial,sans-serif;color:#0f172a;text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px">Agora, a sua leitura</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{reflection_rows}</table></td></tr></table>
+<p style="font:13px/1.6 Arial,sans-serif;color:#64748b;margin:0 0 24px">Use a estrutura, mude a ordem ou siga por outro caminho. A AYA trouxe contexto e perguntas; a leitura é sua. Respostas a este e-mail não são capturadas.</p>
+</td></tr><tr><td style="padding:20px 22px 0"><div style="font:700 12px/1.4 Arial,sans-serif;color:#475569;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Outras notícias selecionadas</div><ul style="margin:0 0 18px;padding-left:18px">{selected}</ul>
+<div style="font:700 12px/1.4 Arial,sans-serif;color:#475569;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Edições e fontes</div><ul style="margin:0;padding-left:18px">{''.join(source_rows)}</ul>
+<p style="font:11px/1.5 Arial,sans-serif;color:#94a3b8;margin:18px 0 0">AYA · Curadoria de novidades sobre IA, todo dia.</p></td></tr>
+</table></td></tr></table></body></html>'''
+
+
+def send_email(subject: str, text: str, html_body: str | None = None) -> bool:
+    """Envia e-mail multipart (texto simples + HTML) via SMTP Gmail."""
     user = os.environ.get("SMTP_USER")
     password = os.environ.get("SMTP_PASSWORD")
     to = os.environ.get("DIGEST_EMAIL_TO") or user
@@ -460,6 +540,8 @@ def send_email(subject: str, text: str) -> bool:
     msg["From"] = f"AYA <{user}>"
     msg["To"] = to
     msg.set_content(text)
+    if html_body:
+        msg.add_alternative(html_body, subtype="html")
     try:
         with smtplib.SMTP_SSL(host, port, timeout=30) as smtp:
             smtp.login(user, password)
@@ -469,7 +551,6 @@ def send_email(subject: str, text: str) -> bool:
     except Exception as exc:
         logger.error(f"[DIGEST] falha no e-mail: {exc}")
         return False
-
 
 def already_sent(day: date, path: Path | None = None) -> bool:
     path = path or DIGESTS_PATH
