@@ -130,7 +130,7 @@ A AYA para assim que a função fecha. Se a primeira busca já acha o anúncio o
 
 **O que é.** Duas vezes por semana, a AYA transforma as notícias selecionadas em um brief para apoiar a reflexão da Isis em seu perfil pessoal. Segunda cobre as edições de sexta a segunda; quinta cobre terça a quinta. O brief traz fato central, sinal de mudança, implicação para produto, tensão, pergunta principal e conexões opcionais. A AYA não escreve o post; Isis constrói a leitura em sua voz e atribui a curadoria à AYA.
 
-**Etapa atual.** Validar o formato com publicações reais. O fluxo não captura respostas aos e-mails nem métricas de publicação automaticamente; reflexões pessoais ficam fora do repositório.
+**E-mail (19/12).** O briefing é enviado em HTML responsivo com hierarquia visual, cards de leitura, pergunta principal em destaque e links compactos para edições; a versão em texto simples permanece como fallback.\n\n**Etapa atual.** Validar o formato com publicações reais. O fluxo não captura respostas aos e-mails nem métricas de publicação automaticamente; reflexões pessoais ficam fora do repositório.
 
 **Próximos passos.**
 1. Usar o brief em algumas publicações e observar se ajuda a chegar a uma leitura própria, relevante e aplicável.
