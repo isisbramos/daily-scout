@@ -126,27 +126,23 @@ A AYA para assim que a função fecha. Se a primeira busca já acha o anúncio o
 4. Alguns dias de shadow lendo o decision log, depois a decisão de ir para `enforce`.
 5. Registrar como marco editorial: changelog do produto e, se fizer sentido, uma nota para os leitores na própria edição.
 
-## Next — distribuição: post do LinkedIn (decidido em 14/12)
+## Next — distribuição: reflexão no LinkedIn pessoal (19/12)
 
-**O que é.** Duas vezes por semana a AYA escreve um post curto para o LinkedIn com as notícias de IA mais importantes para PMs no período. Segunda cobre as edições de sexta a segunda; quinta cobre de terça a quinta. É uma vitrine: informa por cima, abre o apetite e convida a assinar. Não muda nada nas edições. Como funciona hoje: `data/estado-atual.md` → Social posting.
+**O que é.** Duas vezes por semana, o workflow transforma as notícias selecionadas pela AYA em um brief editorial para apoiar a reflexão da Isis em seu perfil pessoal. Segunda cobre as edições de sexta a segunda; quinta cobre terça a quinta. O brief traz fato central, mudança sinalizada, implicação para produto, tensão, pergunta principal e conexões opcionais. A AYA não escreve o post. Isis decide o que tem valor, constrói a própria leitura e publica em sua voz, atribuindo à AYA a curadoria. A implementação atual está descrita em `data/estado-atual.md` → Social posting.
 
-**Decisões da Isis (14/12).**
-- A voz é sempre da AYA. O post nunca se passa pela Isis (`context/marca.md`: a marca não orbita a fundadora).
-- Por enquanto o post chega por e-mail e a Isis publica. A meta é publicar automaticamente.
-- Abre com uma linha fixa que fala com o público e dá a data: "As principais notícias de IA para Product Managers | <datas>".
-- O convite final precisa ter valor: promete uma resposta prática que está numa edição. "Cada um tem mais contexto nas edições" foi rejeitado (pouco chamativo).
-- Fecha com uma linha sobre a AYA e o convite para assinar (fixo no código).
-- Quem escolhe as notícias é o código (ranking P/T/C), não o LLM.
+**Decisões editoriais (19/12).**
+- Perfil pessoal: a autora é Isis e a voz é dela; a AYA é fonte de curadoria e ponto de partida, com atribuição transparente.
+- O e-mail oferece contexto, leitura inicial e perguntas; não contém rascunho, CTA ou hashtags.
+- A conexão entre notícias é opcional; não deve ser forçada quando não houver relação clara.
+- Página própria da AYA e publicação automática são possibilidades futuras, condicionadas à validação do formato pessoal.
 
-**Por que e-mail e não rascunho.** A API do LinkedIn para perfil pessoal só publica; não cria rascunho visível no app. Token de 60 dias sem renovação automática para quem não é parceiro. Estudo completo no Claude Doc "Estudo: post no LinkedIn a cada edição da AYA".
+**Etapa atual e próximos passos.**
+1. Usar o brief em algumas publicações e observar se ajuda a formular uma leitura própria, relevante e aplicável.
+2. Ajustar perguntas e estrutura com base nos feedbacks da Isis; registrar decisões no repo para orientar futuras alterações pelo Claude.
+3. Medir tráfego e assinaturas do LinkedIn quando houver volume suficiente.
+4. Reavaliar uma página da AYA e automação depois de validar o formato.
 
-**Ordem.**
-0. ~~Isis cria os secrets `SMTP_USER` e `SMTP_PASSWORD` (senha de app do Gmail), mergeia o PR #118 e roda o workflow em preview.~~ **Feito:** #118 mergeado em 14/12; secrets criados em 19/12. Os posts de 14/12 e 17/12 foram gerados, mas o e-mail falhou por falta dos secrets; o de 17/12 foi reenviado à mão em 19/12 e chegou. Daqui em diante roda sozinho, segunda e quinta (próximo: 21/12).
-1. **Agora.** Primeiros 4 a 5 posts (17/12 a ~31/12): quando a Isis mudar algo antes de publicar, ela cola aqui o texto publicado; a diferença para o original mostra o que corrigir. As notas viram ajuste do prompt (`social/prompts/linkedin_digest.txt`) e do ranking.
-2. Cliques por notícia no ranking. Os cliques já são gravados na aba `clicks` da planilha (PR #102), mas não chegam ao repo. Puxar para o repo (como o `feedback_join.py` faz com os votos) e dar peso no ranking.
-3. Medir o canal: link do post com `utm_source=linkedin` e conferir no Buttondown se os assinantes novos vêm do LinkedIn (métrica de Growth em `context/produto.md`).
-4. Página da AYA no LinkedIn e publicação automática: pesquisar o produto da API para páginas (pede aprovação) ou uma ferramenta de agendamento com API (ex.: Typefully). Só depois de o texto estar estável.
-
+Fonte da implementação: `social_digest.py`, `social/digest.py`, `social/prompts/linkedin_digest.txt`, `.github/workflows/social-digest.yml`.
 
 
 Estes itens vêm do `docs/historico/ROADMAP.md` (maio/2026) e dependem de configuração fora do repo (Buttondown, secrets do GitHub) — o código não confirma se já foram feitos. Confirmar com a Isis antes de assumir o status:
