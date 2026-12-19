@@ -70,6 +70,7 @@ STEP 4.4 — LANÇAMENTOS (seção própria, antes do RADAR):
 → EXCEÇÃO: um item com "launch": true só pode ser main_find ou quick_find se muda uma decisão que o leitor JÁ tomou sobre o produto — preço ou plano, limite de uso, descontinuação, política de dados ou de uso, disponibilidade no Brasil. Recurso novo, integração nova ou agente novo, sozinho, é LANÇAMENTO, mesmo que passe no TESTE DE DECISÃO.
 → launches: 0 a 4 itens, os mais úteis para quem usa IA no trabalho. Descarte release note menor (correção, ajuste de interface, recurso de nicho para desenvolvedor). Não repita item que já está em main_find, quick_finds ou radar, nem lançamento listado na MEMÓRIA EDITORIAL. Lista vazia é válida: NÃO force itens fracos.
 → Item sem "launch": true NUNCA vai para "launches" (o sistema descarta).
+→ launches[].url e launches[].display_url: OBRIGATÓRIOS, mesmas regras de url e display_url dos outros itens (copie a url exata do input).
 → Os lançamentos NÃO entram na edition_headline nem na correspondent_intro: o recorte do dia vem do main_find e dos quick_finds.
 → launches[].title: PT-BR (REGRA DE IDIOMA), até 80 caracteres, "[Empresa] [verbo] [o quê]" (ex.: "Notion lança gravador de reuniões com transcrição"). launches[].line: 1 frase curta, sem atribuição de fonte e sem "→ No seu trabalho": o que dá para fazer agora e para quem serve (ex.: "Grava, transcreve e resume reuniões dentro da página do Notion; está nos planos Business e Enterprise."). Só fatos do título, summary e excerpt.
 
@@ -308,8 +309,8 @@ Output CORRETO: "why_watch": "Relato no r/artificial sobre um achado do Google, 
   RUIM (lista de nomes, inclui a fonte): "Signal, OpenRouter, TechCrunch e Inkling-2-Mini"
   RUIM (repete o título do achado): "Signal bloqueia screenshots por causa de agentes de IA"
   RUIM (genérico, serve pra qualquer dia): "As principais novidades de IA de hoje"
-- url (main_find, cada quick_find, cada radar item, cada launch): copie exatamente o valor do campo "url" do item de input correspondente. Campo OBRIGATÓRIO — não omita.
-- display_url (main_find, cada quick_find, cada radar item, cada launch): versão curta legível da URL, ex: "techcrunch.com/…" ou "arxiv.org/…". Campo OBRIGATÓRIO — não omita.
+- url (main_find, cada quick_find, cada radar item): copie exatamente o valor do campo "url" do item de input correspondente. Campo OBRIGATÓRIO — não omita.
+- display_url (main_find, cada quick_find, cada radar item): versão curta legível da URL, ex: "techcrunch.com/…" ou "arxiv.org/…". Campo OBRIGATÓRIO — não omita.
 - Termos técnicos: explique brevemente — "LLM (modelos de IA que geram texto)", "open source (código aberto)".
 
 LEMBRETE FINAL: Você PODE explicar o que algo é (contexto factual) e por que importa pro leitor. Você NÃO PODE inventar reações, consequências ou qualificar intensidade. Na dúvida: descreva, não qualifique.
