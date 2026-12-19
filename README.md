@@ -97,6 +97,8 @@ pytest tests/
 | `content-report.yml` | semanal (sábado, 06:00 UTC) | gera o relatório de conteúdo em `reports/` |
 | `social-digest.yml` | depois do pipeline (`workflow_run`); só age em segunda e quinta (BRT) | a AYA envia uma leitura estruturada (fato, implicação, tensão e perguntas) para apoiar um post pessoal da Isis; não gera o post nem muda a edição (`social_digest.py`, `social/digest.py`) |
 | `social-post.yml` | só manual (agendamento desligado em 14/12/2026) | publicação direta antiga no LinkedIn, guardada para a fase de publicar sozinho |
+| `site-archive.yml` | depois do pipeline + diário 18:00 UTC | atualiza a lista de edições do site |
+| `prompt-replay.yml` | PR que toca `prompts/` ou `schemas.py` | replay main × PR e comentário no PR (revisor, não bloqueia o merge) |
 | `security.yml` | semanal + PRs que tocam deps | `pip-audit` nas dependências |
 | `codeql.yml` | semanal + push/PR em `.py` | análise estática (CodeQL) do código Python |
 | `tests.yml` | semanal + push/PR em `.py` ou dependências | roda a suíte pytest (`tests/`) |
@@ -107,6 +109,8 @@ Dependências são gerenciadas via Dependabot (`.github/dependabot.yml`), com ve
 
 ## Mais contexto
 
+**Onde está o produto hoje:** comece pelo painel de [`data/roadmap.md`](data/roadmap.md) (o que está planejado, em andamento, mergeado aguardando publicação, em produção em medição, avaliado ou aguardando decisão). O mapa completo de onde está cada verdade fica em [`CLAUDE.md`](CLAUDE.md).
+
 Estado operacional: snapshot do pipeline a partir do código (`data/estado-atual.md`), roadmap (`data/roadmap.md`), onde medir cada métrica (`data/metricas.md`) e fila de ajustes editoriais (`data/fila-editorial.md`). Produto: visão, público e métricas em `context/produto.md`. Histórico: `docs/` tem a evolução técnica (`DOC_PROCESSO_DAILY_SCOUT.md`), a evolução editorial (`EDITORIAL_RETROSPECTIVE.md`), o estudo de fontes (`SOURCES_STUDY.md`) e os snapshots substituídos em `docs/historico/`.
 
-> `data/estado-atual.md` e `data/roadmap.md` são gerados a partir do código, mas ainda são lidos por uma pessoa, não travados por teste — o código-fonte é sempre a referência final. A contagem de fontes acima é travada por `tests/test_docs_sync.py` contra `sources_config.json` — rode `python scripts/source_stats.py` pra conferir o número real.
+> `data/estado-atual.md` e `data/roadmap.md` são escritos à mão a partir do código e não são travados por teste (exceto a contagem de fontes) — o código-fonte é sempre a referência final. A contagem de fontes acima é travada por `tests/test_docs_sync.py` contra `sources_config.json` — rode `python scripts/source_stats.py` pra conferir o número real.

@@ -1,46 +1,67 @@
 # Onde medir cada métrica
 
-> last-reviewed: 2026-11-15 · Mapa de onde checar cada métrica da tabela em `context/produto.md`. Sem números reais e sem ID de planilha — isso fica fora do repo, que é público.
+> last-reviewed: 2026-12-19 · Mapa de onde checar cada métrica, separado por finalidade. Sem números reais e sem ID de planilha: isso fica fora do repo, que é público. As metas de produto estão em `context/produto.md`; o estado de cada iniciativa que depende destas métricas está em `data/roadmap.md`.
 
-| Métrica (de `context/produto.md`) | Onde medir | Como |
-| --- | --- | --- |
-| CTR (North Star A) | Buttondown | Analytics nativo do Buttondown, por edição. Pré-requisito pendente: ativar analytics (ver `data/roadmap.md`). |
-| Engaged subs (North Star B) | Buttondown | Segmento de quem abriu ou clicou nos últimos 14 dias — relatório do Buttondown. |
-| Novos assinantes por semana (Growth) | Buttondown | Painel de assinantes do Buttondown. |
-| Open rate (Surface health) | Buttondown | Analytics nativo, por edição. |
-| Unsubscribe por edição (Quality signal) | Buttondown | Analytics nativo, por edição. |
-| Feedback ratio (Editorial fit) | Sheet de feedback → `reports/` | Votos 🔥/👍/😐 coletados por `feedback.html`, armazenados na planilha (ID em `feedback_join.py` e `apps-script/Code.gs`, não repetido aqui). `feedback_join.py` junta isso em `memory/editions.jsonl` (campo `feedback_score`); o Content Report semanal (`content_report.py` → `reports/`) agrega a série e cruza com a nota do audit agent ("Juiz × leitor"). |
-| Retenção de leitura em 30 dias (Retention) | Buttondown | Depende de analytics ativado; sem instrumentação própria no repo. |
-| % de assinantes que clicam ≥ 1 link/semana (Click distribution) | Buttondown | Analytics nativo. Complemento possível: a Camada 2 de tracking de clique por achado (`pipeline.py`, filtro `track`), ligada desde 07/12/2026 com o secret `TRACK_BASE_URL` (detalhe em `data/estado-atual.md`); grava na aba `clicks` da planilha de feedback. |
+As métricas da AYA medem três coisas diferentes. Não troque uma pela outra:
 
-## Métrica operacional: pontualidade do envio
+| Grupo | Pergunta que responde | Quem dá o número | Pode guiar decisão de produto? |
+| --- | --- | --- | --- |
+| **A. Leitor e negócio** | A AYA está entregando valor para quem lê? | Pessoas reais (abertura, clique, voto, inscrição) | Sim. É o resultado |
+| **B. Qualidade editorial estimada** | O texto segue as regras editoriais? | Um juiz de IA lendo a edição | Só como sinal, e só depois de calibrado. **Não é feedback de leitor** |
+| **C. Saúde operacional** | O pipeline rodou certo e no horário? | Logs e arquivos do próprio pipeline | Não diz nada sobre valor; diz se a edição saiu como deveria |
 
-Não é métrica de produto, mas sustenta a promessa de "7h55 BRT" de `context/produto.md`. Mede o atraso entre 7h55 BRT e o início do run que enviou a edição. Alvo: início em até 10 min depois do horário em 95% dos dias. Onde medir: step summary do job `guard` em cada run, e o histórico com `gh run list` (comando em `ops/disparo-externo.md`, seção Métricas). Fica fora do Content Report até a iteração 4 daquele doc.
+Coluna **"Verificável no repo?"**: ✅ dá para conferir com o que está commitado; 🔶 parte está no repo; ❓ **a confirmar** fora do repo (painel do Buttondown, planilha, secrets); ❌ **indisponível hoje**.
 
-## Métrica operacional: qualidade do input e do texto
+> **[2026-12-19] Confirmado pela Isis:** o plano free do Buttondown **não tem analytics**. Abertura, CTR, unsubscribe por edição, engaged subs, retenção e distribuição de cliques **não podem ser medidos hoje**. A única medida de clique disponível é a própria (clique por achado, aba `clicks`). Como medir leitor sem analytics é uma decisão em aberto (`data/roadmap.md` → Passo 2).
 
-Desde a ed. 243 (#76, #79). Não é métrica de produto: diz se o LLM está escrevendo a partir da matéria ou só do título.
+## A. Resultado para leitores e para o negócio
 
-- **`[META]` por edição.** Alvo: zero. É o texto que comenta o input ("o título não diz…"). Onde medir: o log do run em `daily-scout.yml` (linhas `[META]`; cada uma gera um retry) e, depois do envio, a nota da edição em `vault-outbox/` (regex `META_INPUT_PATTERNS` em `pipeline.py`). Linha de base: 6 de 82 notas com o padrão até a ed. 242.
-- **`[INTRO]` por edição.** Desde o PR do guard da Transmissão (07/12). Alvo: zero depois do retry. Nome próprio citado na Transmissão que não está em nenhum item publicado. Onde medir: log do run em `daily-scout.yml`.
-- **Taxa de excerpt.** Linha `Article excerpts: X/Y ok` no log do run. Se ficar abaixo de ~50%, revisar `SKIP_HOSTS` e o extractor em `article_fetch.py` pelos domínios que aparecem em `[EXCERPT] sem trecho`.
+| Métrica (meta em `context/produto.md`) | Onde medir | Verificável no repo? | Como |
+| --- | --- | --- | --- |
+| CTR, ou taxa de clique (North Star A) | Buttondown (analytics) | ❌ plano free | Sem analytics no plano free. Proxy possível: cliques da aba `clicks` ÷ assinantes (não é a mesma coisa: só conta links dos achados). |
+| Engaged subs (North Star B) | Buttondown (analytics) | ❌ plano free | Depende de abertura e clique por assinante. O gate de personalização (250 engaged subs) não é medível hoje. |
+| Novos assinantes por semana (Growth) | Buttondown (lista de assinantes) | ❓ | A lista de assinantes não depende de analytics; a confirmar se o free mostra data de inscrição. |
+| Open rate, ou taxa de abertura (Surface health) | Buttondown (analytics) | ❌ plano free | Sem analytics no plano free. A regra de cadência de `context/produto.md` (rever se < 30% por 3 semanas) não é aplicável hoje. |
+| Unsubscribe por edição (Quality signal) | Buttondown (analytics) | ❌ plano free | Sem analytics no plano free; dá para ver só a lista de quem saiu, a confirmar. |
+| Retenção de leitura em 30 dias (Retention) | Buttondown (analytics) | ❌ plano free | Sem analytics no plano free; sem instrumentação própria no repo. |
+| % de assinantes que clicam ≥ 1 link por semana (Click distribution) | Buttondown (analytics) | ❌ plano free | A aba `clicks` não identifica assinante (de propósito), então também não serve de proxy. |
+| Clique por achado (complemento, não é métrica-meta) | Aba `clicks` da planilha de feedback | ❓ | Camada 2, ligada desde 07/12/2026 (secret `TRACK_BASE_URL`; detalhe em `data/estado-atual.md`). **Os cliques não chegam ao repo**: puxar para cá é item planejado. Scanners de e-mail pré-visitam links: filtre por user agent e rajadas antes de ler. |
+| Feedback ratio, voto 🔥/👍/😐 (Editorial fit) | Planilha de feedback → `memory/editions.jsonl` → `reports/` | 🔶 | `feedback.html` grava na planilha (ID em `feedback_join.py` e `apps-script/Code.gs`, não repetido aqui). `feedback_join.py` junta em `memory/editions.jsonl` (campo `feedback_score`) e o Content Report agrega. **Caveat:** a planilha mistura votos da Isis e de leitores, e o voto não diz quem é quem; até separar (item G), não suponha autoria pelo estilo. |
+| Assinantes vindos do LinkedIn | Buttondown (UTM/referrer na inscrição) | ❓ | Planejado: `utm_source=linkedin` no link do post. A confirmar se o free guarda a origem da inscrição. |
 
-## Métrica editorial: relevância para PM (P/T/C)
+**O que o repo não tem:** nenhuma coleta própria de abertura, CTR, inscrição, unsubscribe ou retenção. No Buttondown, essas métricas dependem de analytics, que o plano free não tem (confirmado em 19/12). O código só usa o Buttondown para enviar (`delivery.py`, API) e para ler o arquivo público de edições (`scripts/build_archive.py`, `social/digest.py`), não para ler analytics.
 
-Desde 24/11/2026. Diz quantos itens de cada edição entregam uma decisão a quem usa IA no trabalho (o TESTE DE DECISÃO do prompt de curadoria). Não é métrica de leitor: é leitura do juiz sobre o conteúdo.
+## B. Qualidade editorial estimada por um juiz de IA
 
-- **% de itens em P**, **achado do dia em P** e **itens T por edição.** Onde medir: seção 2b do Content Report (`reports/`), alimentada por `debug/edition_N_labels.json`, gerado por `decision_labels.py` no workflow `content-report.yml`. Alvos de partida, HIPÓTESES a calibrar: ≥ 60% em P, achado do dia sempre P, no máximo 1 item T por edição.
-- **Linha de base (leitura humana, #234–#247, 65 itens):** 27 P, 20 T, 18 C; achado do dia em P em 11 de 14 edições. Arquivo: `tests/fixtures/decision_labels_human.json`.
-- **Calibração:** `python decision_labels.py --from-memory 234-247` e depois `--calibrate` comparam o juiz com a leitura humana, sem os 6 exemplos do prompt. Só confie na seção 2b depois disso.
+Leitura de um LLM sobre o conteúdo. Serve para achar erro de execução e acompanhar tendência. **Nenhum destes números é opinião de leitor**, e nenhum foi calibrado contra leitura humana ainda (`data/roadmap.md` → "Calibrar os instrumentos de avaliação").
 
-## Feedback de leitor (🔥/👍/😐)
+| Métrica | Onde medir | Verificável no repo? | Caveat |
+| --- | --- | --- | --- |
+| Notas do audit por dimensão (Editorial, Tom, Diversidade, Intro, Reasoning) e overall | `debug/edition_N_audit.json` → seção 2 do Content Report | ✅ | **Régua mudou em 14/12** (v1 → v2, #119; campo `audit_version`). Notas Editorial e overall de v1 e v2 não são comparáveis. Em 19/12 a reauditoria rodou (ed. 245–265 na v2: 2,9), mas o passo da cobertura sobrescreveu as notas novas com as antigas e o relatório saiu misturando as duas réguas; corrigido no #129 (19/12); falta rodar o relatório de novo. |
+| False negatives e false positives por fonte | Audit → Content Report | ✅ | Na revisão de 07/12, o audit v1 puxava papers e HN como false negatives. O audit só julga o que entrou no pool (notícia ausente do pool não aparece). |
+| % de itens em P, achado do dia em P, itens T por edição (relevância para PM) | `debug/edition_N_labels.json` (`decision_labels.py`) → seção 2b do Content Report | ✅ | Alvos de partida são **hipóteses**: ≥ 60% em P, achado do dia sempre P, no máximo 1 item T. Linha de base humana (#234–#247, 65 itens): 27 P, 20 T, 18 C; achado em P em 11 de 14 (`tests/fixtures/decision_labels_human.json`, uma avaliadora, só pelo título). Calibrar com `python decision_labels.py --from-memory 234-247` e depois `--calibrate` antes de confiar. |
+| Veredito do revisor final | `debug/edition_N_review.json` → "Revisor final × audit" no Content Report | ✅ | Em `shadow`: não muda a edição. Aprovou 44 de 44 itens na revisão de 07/12. Promover para `enforce` só com concordância alta com o audit v2. |
+| "Juiz × leitor" | Content Report | 🔶 | Cruza a nota do audit com o voto; amostra pequena e com o caveat dos votos misturados (grupo A). |
 
-A planilha mistura votos da Isis e de leitores; o voto não diz quem é quem. Até separar (item G em `data/roadmap.md`), leia a seção de feedback do Content Report sabendo disso, e não suponha autoria pelo estilo do comentário.
+`debug/` guarda o audit por edição. Isso é qualidade editorial, não métrica de leitor, e não substitui nenhuma métrica do grupo A.
 
-## O que fica em `debug/`
+## C. Saúde operacional do pipeline
 
-`debug/` guarda o audit por edição (`edition_N_audit.json`, `edition_N_review.json`) — isso é qualidade editorial (alinhamento, tom, diversidade, veredito do revisor final), não métrica de leitor. Entra no Content Report (`reports/`) como scorecard de qualidade, cruzado com o feedback real (ver linha "Feedback ratio" acima), mas não substitui nenhuma das 8 métricas de produto.
+Diz se a edição saiu no horário e como o pipeline foi projetado. Alvo de quase todas: zero ocorrência ou dentro do limite.
 
-## O que não está instrumentado no repo
+| Métrica | Onde medir | Verificável no repo? | Alvo / leitura |
+| --- | --- | --- | --- |
+| Pontualidade do envio | Step summary do job `guard` em cada run; histórico com `gh run list` (`ops/disparo-externo.md` → Métricas) | 🔶 (Actions, não commitado) | Início em até 10 min depois de 7h55 BRT em 95% dos dias. Sustenta a promessa de `context/produto.md`. |
+| Edição registrada / reenvio | `memory/editions.jsonl`, `memory/fallbacks.jsonl` (só existe depois do primeiro fallback) | ✅ | Uma linha por edição; "transmissão parcial" bloqueia segundo e-mail no dia. |
+| `[META]` por edição | Log do run; depois, nota em `vault-outbox/` (regex `META_INPUT_PATTERNS` em `pipeline.py`) | 🔶 | Zero. Texto que comenta o input ("o título não diz…"). Base: 6 de 82 notas até a ed. 242. |
+| `[INTRO]` por edição | Log do run | 🔶 | Zero depois do retry. Nome citado na Transmissão que não está em nenhum item. |
+| Taxa de excerpt | Linha `Article excerpts: X/Y ok` no log | 🔶 | Abaixo de ~50%: revisar `SKIP_HOSTS` e o extractor em `article_fetch.py`. |
+| `[HEADLINE]` | Log do run | 🔶 | Chamada descartada (tamanho, expressão repetida das 14 últimas). Desde a ed. de 20/12. |
+| `[LANÇAMENTO]` | Log do run | 🔶 | Problemas da seção Lançamentos. Desde a ed. de 20/12. |
+| `Coerência` | Log do run | 🔶 | Chamada e Transmissão reescritas porque citavam notícia que saiu. Desde a ed. de 20/12. |
+| `[FONTE]` e `[PREENCHE]` | Log do run | 🔶 | Trava de 2 itens por fonte e reposição de quick finds (#84). |
+| Tokens e latência por chamada de LLM | `[USAGE]` no log; resumo por edição em `memory/llm_usage.jsonl` | ✅ | Base para o teto de buscas do deep dive. Sem preço em dólar no código. |
+| Cobertura: lançamentos da semana nos agregadores que não chegaram à curadoria | Seção 2c do Content Report (`coverage_check.py`, desde 19/12) | ✅ | Lista de candidatos por palavras do título, não veredito; conferir à mão. Não distingue "nunca entrou no pool" de "cortado no pré-filtro". |
+| Fonte viva | `python scripts/check_feed.py`; distribuição por fonte no Content Report | ✅ | Fonte com 0 itens no pool por 2 semanas → checklist de `ops/fontes.md`. |
 
-CTR, open rate, novos assinantes, unsubscribe e retenção dependem inteiramente do painel do Buttondown — não há coleta própria no código além da Camada 2 de tracking (clique por achado, ligada desde 07/12/2026). Antes de cobrar essas métricas de alguém, confirme se o analytics do Buttondown já está ativo (item pendente em `data/roadmap.md`).
+Logs do run ficam no GitHub Actions (não no repo). Os artifacts `debug-N` e `edition-N` expiram e não são commitados; o que o Content Report precisa ele baixa e commita em `debug/`.

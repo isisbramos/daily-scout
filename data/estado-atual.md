@@ -1,6 +1,6 @@
 # Estado atual do pipeline
 
-> last-reviewed: 2026-12-07 · Gerado a partir do código (`llm_config.py`, `sources_config.json`, `.github/workflows/`), não do `docs/historico/CURRENT_STATE.md` (esse é de maio e ficou parado). Quando este arquivo e o código discordarem, o código vence — rode `python scripts/source_stats.py` para a contagem real de fontes.
+> last-reviewed: 2026-12-19 · Gerado a partir do código (`llm_config.py`, `sources_config.json`, `.github/workflows/`), não do `docs/historico/CURRENT_STATE.md` (esse é de maio e ficou parado). Quando este arquivo e o código discordarem, o código vence — rode `python scripts/source_stats.py` para a contagem real de fontes.
 
 ## Modelo
 
@@ -10,7 +10,7 @@ O judge (`audit_agent.py`) usa o mesmo modelo por padrão; pode trocar por env v
 
 ## Framework editorial
 
-Versão v5.5.3 (calibração v5.5 de 17/11, PRs #66–#69) + achado do dia exige TESTE DE DECISÃO com SIM (#91, desde a edição de 04/12), em `prompts/curation_template.txt` + `prompts/system_instruction.txt`. Pipeline de curadoria:
+Versão v5.5.3 (calibração v5.5 de 17/11, PRs #66–#69) + achado do dia exige TESTE DE DECISÃO com SIM (#91, desde a edição de 04/12) + score fora do texto (#109, desde 10/12) + seção Lançamentos e memória da chamada (#121/#122, desde 20/12), em `prompts/curation_template.txt` + `prompts/system_instruction.txt`. Pipeline de curadoria:
 
 | Step | O que faz |
 | --- | --- |
@@ -19,6 +19,7 @@ Versão v5.5.3 (calibração v5.5 de 17/11, PRs #66–#69) + achado do dia exige
 | STEP 2 | Critérios acionáveis (pelo menos 2 de 3) |
 | STEP 3 | Anti-signal expandido (funding sem produto, panorama sem evento, opinião sem evento, tema saturado na memória editorial) |
 | STEP 4 | Ranking (main_find = mais acionável) |
+| STEP 4.4 | LANÇAMENTOS — itens dos blogs oficiais de produto (`sources_config.json` → `launches`) vão para uma seção própria antes do Radar (até 4); só viram achado se mudam uma decisão já tomada (desde a ed. de 20/12, #122/#123) |
 | STEP 4.5 | RADAR — early signals fora da seleção principal (0–2 itens) |
 | STEP 4.75 | Checagem antibajulação — confere se a edição cobre produto/lançamento, pesquisa/dado e regulação/crítica |
 | STEP 5 | Teste final (completion task) |
@@ -59,7 +60,7 @@ O caminho antigo continua desligado: `SOCIAL_ENABLED=false` no pipeline e `socia
 
 `pipeline.py` tem um filtro Jinja `track` que embrulha as URLs dos achados num redirect rastreável, controlado por `TRACK_BASE_URL` (secret). Sem essa env var, devolve a URL crua.
 
-**Ligado em 07/12/2026:** Apps Script v4 publicado na implantação existente, link de teste conferido na aba `clicks` e secret `TRACK_BASE_URL` criado. Vale a partir da edição de 08/12; conferir os primeiros cliques reais na revisão de sábado 12/12.
+**Ligado em 07/12/2026:** Apps Script v4 publicado na implantação existente, link de teste conferido na aba `clicks` e secret `TRACK_BASE_URL` criado. Vale a partir da edição de 08/12; conferir os primeiros cliques reais na revisão de sábado 12/12 (o resultado dessa conferência não está registrado no repo; a confirmar na aba `clicks`).
 
 Desde 07/12/2026 o redirect é a página `r/index.html` do GitHub Pages (`https://assineaya.com.br/r/`): ela segue para a fonte na hora e manda o clique para o Apps Script (`logClick_`, aba `clicks`: edição, id do achado, público, fonte, claim_status, url, user agent). Nenhum dado de assinante é gravado. **Não aponte o secret para o Apps Script:** o web app roda num iframe sem permissão de navegar a página e o leitor cai numa tela em branco.
 
@@ -69,9 +70,12 @@ Para religar (já feito em 07/12), nesta ordem: (1) colar o `apps-script/Code.gs
 
 | Workflow | Trigger | O que faz |
 | --- | --- | --- |
-| `daily-scout.yml` | disparo externo 7h55 BRT via `workflow_dispatch` (setup feito em 16/11/2026; 1º envio real a validar em 17/11; ver `ops/disparo-externo.md`) + cron nativo 06:37 UTC como fallback (atrasa 4,5–10h) + manual | job `guard` (`scripts/edition_guard.py`: pula se a edição já está em `memory/editions.jsonl`, ou se o "transmissão parcial" do dia já saiu, em `memory/fallbacks.jsonl`) → pipeline completo: busca → filtro → curadoria → envio. Persiste memória editorial, avisos e nota do vault de volta pro repo (cada passo isolado, `continue-on-error`). |
-| `content-report.yml` | semanal, sábado 06:00 UTC (era segunda 12:00 UTC até 06/12/2026) | junta feedback da planilha, baixa artifacts `debug-N` via `gh api` direto (não usa a action `download-artifact`), roda o audit agent, gera o relatório em `reports/`. |
-| `social-post.yml` | cron diário 14:00 UTC | baixa artifact `edition-N` (`actions/download-artifact`) e posta no LinkedIn se houver conteúdo social — hoje nunca encontra o artifact (ver nota acima) e sempre pula. |
+| `daily-scout.yml` | disparo externo 7h55 BRT via `workflow_dispatch` (setup em 16/11/2026, validado em 18/11; ver `ops/disparo-externo.md`) + cron nativo 06:37 UTC como fallback (atrasa 4,5–10h; desde 14/12 o guard conta o run de cron pelo dia agendado, #120) + manual | job `guard` (`scripts/edition_guard.py`: pula se a edição já está em `memory/editions.jsonl`, ou se o "transmissão parcial" do dia já saiu, em `memory/fallbacks.jsonl`, criado no primeiro fallback) → pipeline completo: busca → filtro → curadoria → envio. Persiste memória editorial, avisos e nota do vault de volta pro repo (cada passo isolado, `continue-on-error`). |
+| `content-report.yml` | semanal, sábado 06:00 UTC (era segunda 12:00 UTC até 06/12/2026) + manual | junta feedback da planilha, baixa artifacts `debug-N` via `gh api` direto (de edições sem audit v2), roda o audit agent e os rótulos P/T/C, gera o relatório em `reports/`. Desde 19/12 também baixa as edições com audit de régua antiga (#127) e gera a seção 2c, checagem de cobertura (`coverage_check.py`, #128, sem LLM). [2026-12-19] Depois do #127 a reauditoria rodou, mas o passo da cobertura sobrescreveu as notas novas com as antigas; corrigido no #129 (19/12); falta rodar o relatório de novo (`data/roadmap.md`). |
+| `social-digest.yml` | depois do pipeline (`workflow_run`) + manual; só age em segunda e quinta (BRT) | brief por e-mail para o post pessoal da Isis no LinkedIn (ver Social posting acima). |
+| `social-post.yml` | só manual (agendamento desligado em 14/12/2026) | publicação direta antiga no LinkedIn; guardada para a fase de publicar sozinho. |
+| `site-archive.yml` | depois do pipeline (`workflow_run`) + diário 18:00 UTC + manual | atualiza a lista de edições do site (`scripts/build_archive.py`). |
+| `prompt-replay.yml` | PR que toca `prompts/`, `schemas.py` ou o próprio workflow + manual | replay main × PR e comentário no PR (revisor, não bloqueia o merge; #112). |
 | `security.yml` | semanal + PRs que tocam deps | `pip-audit`. |
 | `codeql.yml` | semanal + push/PR em `.py` | CodeQL. |
 | `tests.yml` | semanal + push/PR em `.py`/deps | `pytest tests/`. |
@@ -80,4 +84,4 @@ Para religar (já feito em 07/12), nesta ordem: (1) colar o `apps-script/Code.gs
 
 ## Dependências externas
 
-DeepSeek (P0, curadoria), Buttondown (P0, entrega), GitHub Actions (P0, automação), Reddit API (P1, 1 de 28 fontes), GitHub Pages (P2, feedback.html + archive), Google Sheets + Apps Script (P2, armazenamento de feedback), LinkedIn API (desligado — ver Social posting acima).
+DeepSeek (P0, curadoria), Buttondown (P0, entrega), GitHub Actions (P0, automação), cron-job.org (P0, disparo externo das 7h55; fallback no cron nativo), Reddit API (P1, 1 de 28 fontes), GitHub Pages (P2, site, feedback.html, archive e redirect `r/`), Google Sheets + Apps Script (P2, feedback e cliques), SMTP do Gmail (P2, e-mail do brief do LinkedIn), Tavily (reservado para o deep dive, sem uso no código ainda), LinkedIn API (desligado — ver Social posting acima). O estado de secrets e serviços externos não é verificável no repo: confirme no GitHub e no painel de cada serviço.
