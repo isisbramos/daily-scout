@@ -1,4 +1,4 @@
-"""Post bissemanal do LinkedIn (social/digest.py): janela, leitura, validação e fluxo."""
+"""Brief de reflexão bissemanal do LinkedIn (social/digest.py)."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ def test_window_thursday_covers_tuesday_to_thursday():
 
 
 @pytest.mark.parametrize("day", [15, 16, 18, 19, 20])
-def test_no_post_on_other_days(day):
+def test_no_digest_on_other_days(day):
     assert digest.digest_window(date(2026, 12, day)) is None
 
 
@@ -153,52 +153,36 @@ def test_prompt_renders_with_material():
     assert "{" in prompt  # o exemplo de JSON sobrevive ao format
 
 
-GOOD = (
-    "Farmacêuticas já pagam para entrevistar clones de IA de médicos.\n\n"
-    "Separei o que mais pesou de sexta a segunda para quem faz produto:\n"
-    "→ Startups treinam clones de especialistas e vendem as respostas. Antes de trocar entrevista real, teste o clone com o que você já sabe.\n"
-    "→ A ByteDance vai desligar o recurso que deixava o assistente operar apps no celular. Feature de agente pode sumir.\n"
-    "→ Uma extensão maliciosa do VS Code roubou credenciais. Vale revisar as extensões do time.\n\n"
-    "Como saber se um clone de IA pode substituir uma entrevista real? Mostrei um teste simples na edição de segunda."
-)
+def _brief(material):
+    first = material[0]
+    return {
+        "central_item": {"edicao": first["edicao"], "titulo": first["titulo"]},
+        "central_fact": "O agente do Figma pode ser acionado em um thread do Slack.",
+        "change_signal": "Isso pode sinalizar ações de IA dentro do fluxo de trabalho.",
+        "product_implication": "Times podem manter contexto e feedback no mesmo espaço.",
+        "open_tension": "Ainda é preciso definir limites de ação e responsabilidade.",
+        "reflection_question": "Que ações do agente exigem revisão antes de alterar o arquivo?",
+        "optional_questions": ["Quem responde por uma alteração incorreta?"],
+        "related_items": [],
+    }
 
 
-def test_validate_accepts_good_body():
-    assert digest.validate_body(GOOD) == []
+def test_validate_reflection_checks_anchor_and_limits():
+    material = [{"edicao": "1", "titulo": "Figma no Slack"}, {"edicao": "2", "titulo": "Outra notícia"}]
+    brief = _brief(material)
+    assert digest.validate_reflection(brief, material) == []
+    bad = {**brief, "central_item": {"edicao": "2", "titulo": "Outra notícia"},
+           "optional_questions": ["a", "b", "c"]}
+    problems = digest.validate_reflection(bad, material)
+    assert any("primeiro assunto" in item for item in problems)
+    assert any("no máximo 2" in item for item in problems)
 
 
-@pytest.mark.parametrize("bad, expected", [
-    ("curto → a → b", "curto demais"),
-    (GOOD + " Daily Scout", "daily scout"),
-    (GOOD + " Feito pela Isis.", "isis"),
-    (GOOD + " assineaya.com.br", "link de assinatura"),
-    (GOOD.replace("→", "-"), "menos de 2 assuntos"),
-    ("**" + GOOD, "markdown"),
-    (GOOD + "\nTem mais contexto nas edições.", "convite final genérico"),
-    (GOOD + "\nConfira as edições.", "convite final genérico"),
-    ("As principais notícias de IA para Product Managers\n" + GOOD, "repete a abertura"),
-    (GOOD + " x" * 600, "longo demais"),
-])
-def test_validate_rejects(bad, expected):
-    assert any(expected in p for p in digest.validate_body(bad))
-
-
-def test_header_same_month_and_across_months():
-    assert digest.header(date(2026, 12, 11), date(2026, 12, 14)) == (
-        "As principais notícias de IA para Product Managers | 11 a 14 de dezembro")
-    assert digest.header(date(2026, 12, 29), date(2027, 1, 1)).endswith("29 de dezembro a 1 de janeiro")
-
-
-def test_compose_post_opens_with_header_and_ends_with_closing():
-    opening = digest.header(date(2026, 12, 11), date(2026, 12, 14))
-    post = digest.compose_post(GOOD, digest.clean_hashtags(["IA", "#IA", "#Product Management!", "#x", "#y"]), opening)
-    assert post.startswith(opening + "\n\nFarmacêuticas")
-    assert "Eu sou a AYA" in post and "Assine grátis: assineaya.com.br" in post
-    assert post.endswith("#IA #ProductManagement #x")
-
-
-def test_clean_hashtags_default():
-    assert digest.clean_hashtags([]) == digest.DEFAULT_HASHTAGS
+def test_prompt_renders_with_material():
+    prompt = digest.build_prompt([{"edicao": "1", "titulo": "Figma no Slack"}], "de terça a quinta")
+    assert "de terça a quinta" in prompt
+    assert '"edicao": "1"' in prompt
+    assert "não escreva o post" in prompt
 
 
 def test_already_sent(tmp_path):
@@ -210,10 +194,17 @@ def test_already_sent(tmp_path):
     assert digest.already_sent(date(2026, 12, 14), p)
 
 
-def test_email_text_lists_editions_with_links():
-    text = digest.email_text("POST", "de sexta 11/12 a segunda 14/12",
-                             [_rec("267", "2026-12-14", "Clones")], {"267": "https://x/267"})
-    assert "POST" in text and "#267 (2026-12-14): Clones https://x/267" in text
+def test_email_text_lists_reflection_and_editions_with_links():
+    material = [{"edicao": "267", "titulo": "Figma no Slack"}]
+    brief = _brief(material)
+    chosen = [{"edition": "267", "title": "Figma no Slack", "label": "P"}]
+    text = digest.email_text(brief, "de sexta a segunda",
+                             [_rec("267", "2026-12-14", "Clones")],
+                             {"267": "https://x/267"}, chosen)
+    assert "não um rascunho de post" in text
+    assert "Quem responde por uma alteração incorreta?" in text
+    assert "não captura respostas" in text
+    assert "#267 (2026-12-14): Clones https://x/267" in text
 
 
 def test_send_email_without_secrets_returns_false(monkeypatch):
@@ -237,8 +228,9 @@ def isolated(tmp_path, monkeypatch):
     real_attach = digest.attach_labels
     monkeypatch.setattr(digest, "attach_labels", lambda items: real_attach(
         items, labeler=lambda payload: [{"label": "P", "decision": "d"} for _ in payload]))
-    monkeypatch.setattr(digest, "generate_body",
-                        lambda prompt: {"body": GOOD, "hashtags": ["IA"], "editions_used": ["267"]})
+    def fake_generate(prompt, material):
+        return _brief(material)
+    monkeypatch.setattr(digest, "generate_reflection", fake_generate)
     sent = []
     monkeypatch.setattr(digest, "send_email", lambda s, t: sent.append((s, t)) or True)
     return tmp_path, sent
@@ -249,12 +241,13 @@ def test_run_sends_once_on_monday(isolated):
     assert social_digest.run(date(2026, 12, 14)) == 0
     assert len(sent) == 1
     subject, text = sent[0]
-    assert "#264 a #267" in subject and "Eu sou a AYA" in text
-    assert "As principais notícias de IA para Product Managers | 11 a 14 de dezembro" in text
+    assert "#264 a #267" in subject and "Leitura inicial da AYA" in text
+    assert "não um rascunho de post" in text
+    assert "O que me chamou atenção:" in text
     rec = json.loads((tmp_path / "d.jsonl").read_text(encoding="utf-8").splitlines()[0])
     assert rec["status"] == "emailed" and rec["editions"] == ["264", "267"]
     assert rec["chosen"][0]["title"] == "Achado" and rec["chosen"][0]["score"] == 5
-    assert "Notícias escolhidas" in text
+    assert "NOTÍCIAS DO PERÍODO" in text
     # segundo run no mesmo dia (ex.: cron nativo depois do disparo externo) não reenvia
     assert social_digest.run(date(2026, 12, 14)) == 0
     assert len(sent) == 1
