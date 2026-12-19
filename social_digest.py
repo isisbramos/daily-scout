@@ -1,10 +1,10 @@
 """
-AYA — post bissemanal para o LinkedIn (segunda e quinta), entregue por e-mail.
+AYA — ponto de partida bissemanal para um post pessoal no LinkedIn, entregue por e-mail.
 
 Uso:
   python social_digest.py                       # hoje (só faz algo em segunda e quinta)
-  python social_digest.py --preview             # mostra o post, não envia nem registra
-  python social_digest.py --date 2026-12-14     # simula o post de uma data
+  python social_digest.py --preview             # mostra a leitura, não envia nem registra
+  python social_digest.py --date 2026-12-14     # simula a leitura de uma data
   python social_digest.py --force               # reenvia mesmo se já saiu nesta data
 
 Env: DEEPSEEK_API_KEY, SMTP_USER, SMTP_PASSWORD, DIGEST_EMAIL_TO (opcional),
@@ -36,10 +36,10 @@ def _summary(text: str) -> None:
 def run(day: date, preview: bool = False, force: bool = False) -> int:
     window = digest.digest_window(day)
     if window is None:
-        logger.info(f"{day} não é segunda nem quinta — sem post hoje.")
+        logger.info(f"{day} não é segunda nem quinta — sem leitura hoje.")
         return 0
     if not preview and not force and digest.already_sent(day):
-        logger.info(f"Post de {day} já foi enviado — nada a fazer.")
+        logger.info(f"Leitura de {day} já foi enviada — nada a fazer.")
         return 0
 
     start, end = window
@@ -52,7 +52,7 @@ def run(day: date, preview: bool = False, force: bool = False) -> int:
     # dry run ou de uma edição que falhou: espera o próximo run (ou --force manual).
     if not force and not any(r.get("date") == day.isoformat() for r in editions):
         logger.warning(f"Edição de {day} ainda não está em memory/editions.jsonl — pulando.")
-        _summary(f"Post do LinkedIn: edição de {day} não encontrada, nada enviado.")
+        _summary(f"Leitura para LinkedIn: edição de {day} não encontrada, nada enviado.")
         return 0
     if not editions:
         logger.error("Nenhuma edição no período.")
@@ -60,29 +60,27 @@ def run(day: date, preview: bool = False, force: bool = False) -> int:
 
     pool = digest.attach_labels(digest.candidates(editions, digest.load_insights()))
     chosen = digest.select_items(pool)
-    if len(chosen) < 2:
-        logger.error("Menos de 2 notícias elegíveis no período.")
+    if not chosen:
+        logger.error("Nenhuma notícia elegível no período.")
         return 1
-    prompt = digest.build_prompt(digest.build_material(chosen), label)
-    result = digest.generate_body(prompt)
+    material = digest.build_material(chosen)
+    prompt = digest.build_prompt(material, label)
+    result = digest.generate_reflection(prompt, material)
     if not result:
-        _summary("Post do LinkedIn: o LLM não gerou um texto válido.")
+        _summary("Leitura para LinkedIn: a AYA não gerou um ponto de partida válido.")
         return 1
 
-    post = digest.compose_post(result["body"], digest.clean_hashtags(result.get("hashtags")),
-                               digest.header(start, end))
-    logger.info(f"Post gerado: {len(post)} caracteres")
-    print("\n" + "=" * 60 + f"\nPOST DO LINKEDIN — {label}\n" + "=" * 60)
-    print(post)
+    text = digest.email_text(result, label, editions, digest.load_archive_urls(), chosen)
+    print("\n" + "=" * 60 + f"\nLEITURA DA AYA — {label}\n" + "=" * 60)
+    print(text)
     print("=" * 60 + "\n")
-    _summary(f"## Post do LinkedIn — {label}\n\n```\n{post}\n```\n")
+    _summary(f"## Leitura da AYA para seu post — {label}\n\n{text}\n")
 
     if preview:
         return 0
 
     first, last = nums[0], nums[-1]
-    subject = f"Post do LinkedIn da AYA — {digest._WEEKDAYS_PT[day.weekday()]} {day:%d/%m} (#{first} a #{last})"
-    text = digest.email_text(post, label, editions, digest.load_archive_urls(), chosen)
+    subject = f"Leitura da AYA para seu post — {digest._WEEKDAYS_PT[day.weekday()]} {day:%d/%m} (#{first} a #{last})"
     sent = digest.send_email(subject, text)
     digest.record_digest({
         "date": day.isoformat(),
@@ -90,8 +88,7 @@ def run(day: date, preview: bool = False, force: bool = False) -> int:
         "editions": nums,
         "chosen": [{"edition": it["edition"], "title": it["title"], "label": it["label"],
                     "score": digest.score(it)} for it in chosen],
-        "post": post,
-        "char_count": len(post),
+        "brief": result,
         "status": "emailed" if sent else "email_failed",
         "generated_at": datetime.now(digest.BRT).isoformat(timespec="seconds"),
     })
@@ -99,9 +96,9 @@ def run(day: date, preview: bool = False, force: bool = False) -> int:
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="AYA — post bissemanal do LinkedIn")
+    p = argparse.ArgumentParser(description="AYA — leitura para post pessoal bissemanal no LinkedIn")
     p.add_argument("--date", help="data do post (AAAA-MM-DD); padrão: hoje em BRT")
-    p.add_argument("--preview", action="store_true", help="só mostra o post")
+    p.add_argument("--preview", action="store_true", help="só mostra a leitura, sem enviar ou registrar")
     p.add_argument("--force", action="store_true", help="envia mesmo se já saiu ou se falta a edição do dia")
     args = p.parse_args()
     day = date.fromisoformat(args.date) if args.date else digest.today_brt()

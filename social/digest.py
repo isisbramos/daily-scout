@@ -1,18 +1,14 @@
 """
-AYA — resumo bissemanal para o LinkedIn (entrega por e-mail para revisão).
+AYA — leitura bissemanal para apoiar um post pessoal da Isis no LinkedIn.
 
-Duas vezes por semana a AYA escreve um post curto, na voz dela, com o que mais
-importou nas edições do período:
+O e-mail não contém um post pronto. A AYA organiza os fatos e propõe uma leitura,
+uma tensão e perguntas contextualizadas para a Isis desenvolver a própria visão.
 
 - segunda: edições de sexta, sábado, domingo e segunda;
 - quinta: edições de terça, quarta e quinta.
 
-O post é uma vitrine: informa por cima e convida a assinar. Por enquanto ele chega
-por e-mail e a Isis publica; publicar sozinho fica para depois (decisão de 14/12/2026).
-
-Isolado da edição: só LÊ o que o pipeline já gravou (memory/editions.jsonl,
-vault-outbox/03-insights/, archive/editions.json). Não muda prompt, curadoria nem envio.
-Roda em .github/workflows/social-digest.yml, depois do pipeline diário.
+Isolado da edição: só LÊ o que o pipeline já gravou. Não muda a curadoria nem o
+envio da newsletter. Roda em .github/workflows/social-digest.yml.
 """
 
 from __future__ import annotations
@@ -39,44 +35,6 @@ PROMPT_PATH = Path(__file__).resolve().parent / "prompts" / "linkedin_digest.txt
 
 BRT = timezone(timedelta(hours=-3))
 
-SITE_URL = "assineaya.com.br"
-
-# Fechamento fixo (não passa pelo LLM): a apresentação da AYA e o convite para
-# assinar saem sempre iguais e sempre corretos. Para mudar o texto, mude aqui.
-CLOSING = (
-    "Eu sou a AYA, uma curadoria diária de IA para quem constrói produto com IA. "
-    "Toda manhã, poucos minutos com o que muda uma decisão de produto.\n"
-    f"Assine grátis: {SITE_URL}"
-)
-
-_MONTHS_PT = ("janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
-              "agosto", "setembro", "outubro", "novembro", "dezembro")
-
-DEFAULT_HASHTAGS = ["#IA", "#ProductManagement", "#InteligenciaArtificial"]
-
-BODY_MIN_CHARS = 350
-BODY_MAX_CHARS = 1100
-
-# Nunca em texto público: nome legado da marca, quem está por trás da AYA, como ela
-# funciona por dentro. Comparado em minúsculas.
-FORBIDDEN_TERMS = (
-    "daily scout",
-    "aya's daily",
-    "deepseek-v",
-    "isis",
-    "título",
-    "input",
-)
-
-# Convite final sem valor (pedido da Isis em 14/12: "pouco chamativo").
-GENERIC_INVITES = (
-    "mais contexto",
-    "leia mais",
-    "saiba mais",
-    "confira",
-    "vale a leitura",
-)
-
 _WEEKDAYS_PT = ("segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo")
 
 
@@ -100,15 +58,6 @@ def period_label(start: date, end: date) -> str:
         f"de {_WEEKDAYS_PT[start.weekday()]} {start:%d/%m} "
         f"a {_WEEKDAYS_PT[end.weekday()]} {end:%d/%m}"
     )
-
-
-def header(start: date, end: date) -> str:
-    """Abertura fixa: diz ao leitor do LinkedIn o que ele vai ler, para quem e de quando."""
-    if start.month == end.month:
-        span = f"{start.day} a {end.day} de {_MONTHS_PT[end.month - 1]}"
-    else:
-        span = f"{start.day} de {_MONTHS_PT[start.month - 1]} a {end.day} de {_MONTHS_PT[end.month - 1]}"
-    return f"As principais notícias de IA para Product Managers | {span}"
 
 
 # ── Leitura do que o pipeline já gravou ──────────────────────────────────
@@ -314,6 +263,8 @@ def build_material(chosen: list[dict], main_text_chars: int = 1200) -> list[dict
         "dia": it["dia"],
         "tipo": it["kind"],
         "titulo": it["title"],
+        "fonte": it.get("source", ""),
+        "rotulo": it.get("label", ""),
         "texto": it["text"][:main_text_chars],
         "o_que_muda_pra_voce": it["takeaway"] or (it.get("decision", "") if it.get("label") == "P" else ""),
     } for i, it in enumerate(chosen)]
@@ -330,49 +281,70 @@ def build_prompt(material: list[dict], label: str, template_path: Path = PROMPT_
     )
 
 
-def validate_body(body: str) -> list[str]:
-    """Problemas do texto do LLM. Lista vazia = pode seguir."""
+REFLECTION_TEXT_FIELDS = (
+    "central_fact",
+    "change_signal",
+    "product_implication",
+    "open_tension",
+    "reflection_question",
+)
+MAX_REFLECTION_FIELD_CHARS = 500
+VALID_RELATIONSHIPS = {"reforça", "contrasta", "amplia"}
+
+
+def validate_reflection(brief: dict, material: list[dict]) -> list[str]:
+    """Valida o ponto de partida editorial; não valida nem escreve um post."""
     problems = []
-    n = len(body)
-    if n < BODY_MIN_CHARS:
-        problems.append(f"curto demais ({n} caracteres, mínimo {BODY_MIN_CHARS})")
-    if n > BODY_MAX_CHARS:
-        problems.append(f"longo demais ({n} caracteres, máximo {BODY_MAX_CHARS})")
-    low = body.lower()
-    for term in FORBIDDEN_TERMS:
-        if term in low:
-            problems.append(f"termo proibido: {term!r}")
-    if "**" in body or re.search(r"^#+ ", body, re.MULTILINE):
-        problems.append("markdown no texto")
-    if body.count("→") < 2:
-        problems.append("menos de 2 assuntos (linhas com →)")
-    if SITE_URL in low:
-        problems.append("link de assinatura no corpo (o fechamento fixo já traz)")
-    if "product manager" in low.split("\n", 1)[0]:
-        problems.append("repete a abertura fixa")
-    last = body.strip().rsplit("\n", 1)[-1].lower()
-    for phrase in GENERIC_INVITES:
-        if phrase in last:
-            problems.append(f"convite final genérico: {phrase!r}")
+    if not isinstance(brief, dict):
+        return ["resposta não é um objeto JSON"]
+
+    for field in REFLECTION_TEXT_FIELDS:
+        value = brief.get(field)
+        if not isinstance(value, str) or not value.strip():
+            problems.append(f"campo obrigatório ausente ou vazio: {field}")
+        elif len(value.strip()) > MAX_REFLECTION_FIELD_CHARS:
+            problems.append(f"campo longo demais: {field}")
+
+    titles = {item["titulo"]: item for item in material}
+    central = brief.get("central_item")
+    if not isinstance(central, dict):
+        problems.append("central_item ausente")
+    else:
+        title = central.get("titulo")
+        edition = str(central.get("edicao", ""))
+        if not material or title != material[0].get("titulo") or title not in titles:
+            problems.append("central_item não corresponde ao primeiro assunto selecionado")
+        elif edition != str(titles[title].get("edicao", "")):
+            problems.append("edição do central_item não corresponde ao assunto selecionado")
+
+    optional = brief.get("optional_questions", [])
+    if not isinstance(optional, list) or len(optional) > 2:
+        problems.append("optional_questions deve conter no máximo 2 perguntas")
+    elif any(not isinstance(q, str) or not q.strip() or len(q) > 280 for q in optional):
+        problems.append("optional_questions contém uma pergunta inválida")
+
+    related = brief.get("related_items", [])
+    if not isinstance(related, list) or len(related) > 2:
+        problems.append("related_items deve conter no máximo 2 notícias")
+    else:
+        for item in related:
+            if not isinstance(item, dict):
+                problems.append("related_items contém um item inválido")
+                continue
+            title = item.get("titulo")
+            source = titles.get(title)
+            if source is None or str(item.get("edicao", "")) != str(source.get("edicao", "")):
+                problems.append("related_item não corresponde a uma notícia selecionada")
+            if item.get("relationship") not in VALID_RELATIONSHIPS:
+                problems.append("related_item tem relação inválida")
+            if not isinstance(item.get("why"), str) or not item["why"].strip() or len(item["why"]) > 280:
+                problems.append("related_item precisa explicar a conexão em até 280 caracteres")
+
     return problems
 
 
-def clean_hashtags(tags) -> list[str]:
-    out = []
-    for t in tags or []:
-        t = re.sub(r"[^\wÀ-ÿ]", "", str(t))
-        if t and f"#{t}".lower() not in {o.lower() for o in out}:
-            out.append(f"#{t}")
-    return out[:3] or list(DEFAULT_HASHTAGS)
-
-
-def compose_post(body: str, hashtags: list[str], opening: str = "") -> str:
-    head = f"{opening}\n\n" if opening else ""
-    return f"{head}{body.strip()}\n\n{CLOSING}\n\n{' '.join(hashtags)}"
-
-
-def generate_body(prompt: str, max_retries: int = 3) -> dict | None:
-    """Chama o LLM (mesma config da edição) e devolve {"body", "editions_used", "hashtags"}."""
+def generate_reflection(prompt: str, material: list[dict], max_retries: int = 3) -> dict | None:
+    """Gera uma leitura estruturada e perguntas; nunca gera o post da Isis."""
     from openai import OpenAI
 
     from llm_config import DEEPSEEK_BASE_URL, DEEPSEEK_EXTRA_BODY, DEEPSEEK_MODEL
@@ -389,49 +361,82 @@ def generate_body(prompt: str, max_retries: int = 3) -> dict | None:
                 model=DEEPSEEK_MODEL,
                 messages=[{"role": "user", "content": prompt}],
                 response_format={"type": "json_object"},
-                temperature=0.6,
-                max_tokens=2048,
+                temperature=0.4,
+                max_tokens=1800,
                 extra_body=DEEPSEEK_EXTRA_BODY,
             )
             raw = (resp.choices[0].message.content or "").strip()
-            if raw.startswith("```"):
-                raw = raw.split("\n", 1)[-1].rsplit("```", 1)[0]
             data = json.loads(raw)
-            body = (data.get("body") or "").replace("\\n", "\n").strip()
-            problems = validate_body(body)
+            problems = validate_reflection(data, material)
             if problems:
                 logger.warning(f"[DIGEST] tentativa {attempt}: {'; '.join(problems)}")
                 continue
-            data["body"] = body
             return data
         except Exception as exc:  # rede, JSON inválido, etc.
             logger.warning(f"[DIGEST] tentativa {attempt}: erro — {exc}")
         if attempt < max_retries:
             time.sleep(2 ** attempt)
-    logger.error(f"[DIGEST] nenhum texto válido em {max_retries} tentativas")
+    logger.error("nenhuma leitura válida em %s tentativas", max_retries)
     return None
 
 
 # ── Entrega e registro ───────────────────────────────────────────────────
 
 
-def email_text(post: str, label: str, window_editions: list[dict], urls: dict[str, str],
+def email_text(brief: dict, label: str, window_editions: list[dict], urls: dict[str, str],
                chosen: list[dict] | None = None) -> str:
+    central = brief["central_item"]
     lines = [
-        f"Post da AYA para o LinkedIn, {label}.",
-        "Revise, ajuste se quiser e publique.",
+        f"Leitura inicial da AYA para seu post no LinkedIn — {label}.",
+        "Isto é um ponto de partida para reflexão, não um rascunho de post.",
         "",
-        "=" * 40,
-        post,
-        "=" * 40,
+        "1. FATO CENTRAL",
+        f"#{central['edicao']} — {central['titulo']}",
+        brief["central_fact"],
         "",
-        f"{len(post)} caracteres.",
+        "2. O QUE ESTA NOTÍCIA PODE SINALIZAR",
+        brief["change_signal"],
         "",
-        "Notícias escolhidas (pontos: achado do dia +2, decisão P +3, técnico T -2):",
+        "3. POSSÍVEL IMPLICAÇÃO PARA PRODUTO",
+        brief["product_implication"],
+        "",
+        "4. TENSÃO EM ABERTO",
+        brief["open_tension"],
+        "",
+        "5. PERGUNTA PRINCIPAL PARA VOCÊ",
+        brief["reflection_question"],
+    ]
+    optional = brief.get("optional_questions") or []
+    if optional:
+        lines += ["", "Outras perguntas, se ajudarem:"]
+        lines.extend(f"- {question}" for question in optional)
+
+    related = brief.get("related_items") or []
+    lines += ["", "Conexões possíveis com outras notícias selecionadas:"]
+    if related:
+        for item in related:
+            lines.append(f"- #{item['edicao']} — {item['titulo']} ({item['relationship']}): {item['why']}")
+    else:
+        lines.append("- A leitura fica centrada no fato principal; não apareceu uma conexão forte que precise entrar.")
+
+    lines += [
+        "",
+        "SUA LEITURA",
+        "O que me chamou atenção:",
+        "",
+        "Minha leitura, dúvida ou discordância:",
+        "",
+        "Uma experiência ou exemplo meu que se conecta:",
+        "",
+        "Use esta estrutura, mude a ordem ou construa a sua. A AYA não escreveu o post por você.",
+        "Este workflow não captura respostas a este e-mail.",
+        "",
+        "NOTÍCIAS DO PERÍODO",
     ]
     for it in chosen or []:
-        lines.append(f"- {score(it):+d} [{it.get('label') or '-'}] #{it['edition']} {it['kind']}: {it['title']}")
-    lines += ["", "Edições do período:"]
+        lines.append(f"- #{it['edition']} [{it.get('label') or 'sem rótulo'}] {it['title']}")
+
+    lines += ["", "EDIÇÕES E FONTES"]
     for rec in window_editions:
         num = str(rec.get("edition"))
         title = (rec.get("main_find") or {}).get("title", "")
@@ -482,7 +487,7 @@ def already_sent(day: date, path: Path | None = None) -> bool:
 
 
 def record_digest(record: dict, path: Path | None = None) -> None:
-    """Guarda o post e o status (o post vai ser público; nada de e-mail ou dado interno aqui)."""
+    """Guarda o resumo enviado e o status; respostas pessoais não são coletadas."""
     path = path or DIGESTS_PATH
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as fh:
