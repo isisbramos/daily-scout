@@ -124,6 +124,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if not args.with_memory:
         pipeline.load_recent_editions = lambda n=7: []  # entrada fixa => memória fixa (vazia)
+        pipeline.load_recent_headlines = lambda n=14: []
 
     result = run_replay(args.fixtures, args.runs, pipeline.curate_and_write, OUT_DIR / args.label)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
