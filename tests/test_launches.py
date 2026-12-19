@@ -81,6 +81,12 @@ class TestSanitize:
         sanitize_launches(c, ITEMS, dict(SETTINGS, max_items=2))
         assert [li["url"] for li in c["launches"]] == ["https://notion.com/r/1", "https://notion.com/r/2"]
 
+    def test_filler_line_is_removed(self):
+        c = _content([dict(_launch("https://notion.com/r/1"), line="Iniciativa nova; confira no anúncio oficial quais produtos valem."),
+                      dict(_launch("https://figma.com/r/1"), line="O anúncio não detalha preço.")])
+        sanitize_launches(c, ITEMS, SETTINGS)
+        assert [li["line"] for li in c["launches"]] == ["", ""]
+
     def test_section_off_empties_list(self):
         c = _content([_launch("https://notion.com/r/1")])
         sanitize_launches(c, ITEMS, dict(SETTINGS, ids=frozenset()))

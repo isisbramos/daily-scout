@@ -426,6 +426,11 @@ def sanitize_radar(radar: list, items_by_url: dict | None = None) -> list:
 # do Radar: uma linha por lançamento, e o achado do dia fica para o que muda uma decisão.
 LAUNCH_MAX_ITEMS = 4
 LAUNCH_MAX_PER_SOURCE = 2
+# Linha que só manda o leitor ler o anúncio não diz nada (replay do #122: "confira no anúncio
+# oficial quais produtos…", "os detalhes estão na página oficial"). Some a linha, fica o título.
+LAUNCH_FILLER_PATTERNS = re.compile(
+    r"\bconfira\b|\bdetalhes\b.{0,40}\b(?:anúncio|página|post)\b", re.IGNORECASE
+)
 
 
 def launch_settings(config: dict | None = None) -> dict:
@@ -496,7 +501,11 @@ def sanitize_launches(content: dict, items_by_url: dict | None, settings: dict,
             fixed["display_url"] = f"{host}/…" if host else src_item.url
         if not str(fixed.get("source") or "").strip():
             fixed["source"] = src_item.source_label
-        fixed.setdefault("line", "")
+        line = str(fixed.get("line") or "").strip()
+        if line and (META_INPUT_PATTERNS.search(line) or LAUNCH_FILLER_PATTERNS.search(line)):
+            dropped.append(f"linha sem conteúdo removida (fica só o título): '{title}'")
+            line = ""
+        fixed["line"] = line
         per_source[src_item.source_id] += 1
         used.add(url)
         kept.append(fixed)
