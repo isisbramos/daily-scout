@@ -1,7 +1,7 @@
-name: "AYA — Post do LinkedIn (segunda e quinta)"
+name: "AYA — Leitura para post pessoal no LinkedIn (segunda e quinta)"
 
-# Depois da edição de segunda e de quinta, a AYA escreve um post curto para o
-# LinkedIn com o que mais importou no período e manda por e-mail para revisão.
+# Depois da edição de segunda e de quinta, a AYA prepara por e-mail uma leitura
+# envia por e-mail uma leitura inicial para apoiar um post pessoal da Isis, sem escrever o post.
 # Só lê o que o pipeline já gravou: não muda a edição e, se falhar, a edição não sente.
 # O script decide se hoje é dia de post (BRT) e não envia duas vezes no mesmo dia.
 
@@ -12,11 +12,11 @@ on:
   workflow_dispatch:
     inputs:
       date:
-        description: 'Data do post (AAAA-MM-DD, segunda ou quinta). Vazio = hoje.'
+        description: 'Data da leitura (AAAA-MM-DD, segunda ou quinta). Vazio = hoje.'
         required: false
         default: ''
       preview:
-        description: 'Só mostrar o post (não envia e-mail nem registra)'
+        description: 'Só mostrar a leitura (não envia e-mail nem registra)'
         type: boolean
         required: false
         default: true
@@ -50,7 +50,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Gera e envia o post
+      - name: Gera e envia a leitura
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
@@ -70,4 +70,4 @@ jobs:
         # Isolado: o e-mail já saiu; falha de git aqui não pode virar reenvio.
         if: always() && github.event.inputs.preview != 'true'
         continue-on-error: true
-        run: 'scripts/persist_to_git.sh memory/social_digests.jsonl "chore(social): registra post do LinkedIn"'
+        run: 'scripts/persist_to_git.sh memory/social_digests.jsonl "chore(social): registra briefing do LinkedIn"'
