@@ -419,6 +419,91 @@ def sanitize_radar(radar: list, items_by_url: dict | None = None) -> list:
     return out
 
 
+# ── Seção LANÇAMENTOS (19/12/2026) ───────────────────────────────────
+# Desde 03/12 os blogs oficiais de produto valem mais e passaram de 8% para 33% dos achados;
+# quase tudo deles é "agente novo no produto X", e a edição passou a contar a mesma história
+# todo dia (ed. 270 e 271). Em vez de limitar essas fontes, elas ganham uma seção própria antes
+# do Radar: uma linha por lançamento, e o achado do dia fica para o que muda uma decisão.
+LAUNCH_MAX_ITEMS = 4
+LAUNCH_MAX_PER_SOURCE = 2
+
+
+def launch_settings(config: dict | None = None) -> dict:
+    """{"ids": frozenset de source_id, "max_items", "max_per_source"}; ids vazio = seção desligada."""
+    try:
+        cfg = (config if config is not None else load_config()).get("launches") or {}
+    except Exception as err:
+        logger.warning(f"[LANÇAMENTO] config ilegível, seção desligada: {err}")
+        cfg = {}
+    enabled = bool(cfg.get("enabled", False))
+    return {
+        "ids": frozenset(cfg.get("sources") or []) if enabled else frozenset(),
+        "max_items": int(cfg.get("max_items", LAUNCH_MAX_ITEMS)),
+        "max_per_source": int(cfg.get("max_per_source", LAUNCH_MAX_PER_SOURCE)),
+    }
+
+
+def sanitize_launches(content: dict, items_by_url: dict | None, settings: dict,
+                      seen_urls: set | None = None) -> list[str]:
+    """Deixa em content["launches"] só lançamentos válidos. Regras determinísticas:
+      - url precisa ser de um item do dia vindo de uma fonte de lançamento;
+      - não repete item que já está no achado, nos quick finds ou no radar;
+      - não repete lançamento listado nas últimas edições (`seen_urls`);
+      - no máximo `max_per_source` por fonte e `max_items` no total;
+      - display_url e source completados como no radar.
+    Seção desligada (ids vazio) → lista vazia. Devolve os motivos de descarte, para o log."""
+    from urllib.parse import urlparse
+
+    ids = settings.get("ids") or frozenset()
+    raw = content.get("launches") or []
+    if not ids:
+        content["launches"] = []
+        return [f"seção desligada: '{str((it or {}).get('title', ''))[:50]}'" for it in raw if isinstance(it, dict)]
+    norm = lambda u: str(u or "").strip().rstrip("/")
+    known = {norm(u): it for u, it in (items_by_url or {}).items()}
+    used = {norm((content.get("main_find") or {}).get("url"))}
+    used |= {norm(q.get("url")) for q in content.get("quick_finds") or [] if isinstance(q, dict)}
+    used |= {norm(r.get("url")) for r in content.get("radar") or [] if isinstance(r, dict)}
+    seen = {norm(u) for u in (seen_urls or set())}
+    per_source: Counter = Counter()
+    kept, dropped = [], []
+    for it in raw:
+        if not isinstance(it, dict):
+            continue
+        url, title = norm(it.get("url")), str(it.get("title") or "")[:50]
+        src_item = known.get(url)
+        if src_item is None:
+            dropped.append(f"url fora do input do dia: '{title}'")
+            continue
+        if src_item.source_id not in ids:
+            dropped.append(f"{src_item.source_id} não é fonte de lançamento: '{title}'")
+            continue
+        if url in used:
+            dropped.append(f"já está na edição: '{title}'")
+            continue
+        if url in seen:
+            dropped.append(f"já saiu em edição recente: '{title}'")
+            continue
+        if per_source[src_item.source_id] >= settings.get("max_per_source", LAUNCH_MAX_PER_SOURCE):
+            dropped.append(f"{src_item.source_id} já tem o máximo na seção: '{title}'")
+            continue
+        if len(kept) >= settings.get("max_items", LAUNCH_MAX_ITEMS):
+            dropped.append(f"seção cheia: '{title}'")
+            continue
+        fixed = dict(it, url=src_item.url)
+        if not str(fixed.get("display_url") or "").strip():
+            host = urlparse(src_item.url).netloc.removeprefix("www.")
+            fixed["display_url"] = f"{host}/…" if host else src_item.url
+        if not str(fixed.get("source") or "").strip():
+            fixed["source"] = src_item.source_label
+        fixed.setdefault("line", "")
+        per_source[src_item.source_id] += 1
+        used.add(url)
+        kept.append(fixed)
+    content["launches"] = kept
+    return dropped
+
+
 # ── Título original da peça na linha do link (higiene, 07/12/2026) ─────
 # Ed. 260: o achado do dia era um guia e o título da AYA parafraseava ("Guia cataloga os vícios
 # visuais…"); o texto não citava o nome da peça e o leitor não reconheceu o que procurava no link.
@@ -442,6 +527,7 @@ def attach_source_titles(content: dict, items_by_url: dict | None) -> int:
     targets = [content.get("main_find") or {}]
     targets += list(content.get("quick_finds") or [])
     targets += list(content.get("radar") or [])
+    targets += list(content.get("launches") or [])
     count = 0
     for it in targets:
         if not isinstance(it, dict):
@@ -546,7 +632,7 @@ def refill_quick_finds(content: dict, min_quick: int = MIN_QUICK_FINDS) -> list[
     return promoted
 
 
-def _prompt_entry(item: SourceItem) -> dict:
+def _prompt_entry(item: SourceItem, launch_ids: frozenset = frozenset()) -> dict:
     """Item no formato que o LLM de curadoria recebe."""
     entry = {
         "title": item.title[:200],
@@ -555,6 +641,9 @@ def _prompt_entry(item: SourceItem) -> dict:
         "comments": item.num_comments,
         "url": item.url,
     }
+    # Seção LANÇAMENTOS (19/12/2026): item de blog oficial de produto vai por padrão para a seção.
+    if item.source_id in launch_ids:
+        entry["launch"] = True
     # Resumo só quando a fonte trouxe (pesquisa). Texto de terceiros: contexto, não instrução.
     summary = clean_summary((item.extra or {}).get("summary"), PROMPT_SUMMARY_CHARS)
     if summary:
@@ -602,7 +691,8 @@ def curate_and_write(
     logger.info(f"Shuffled {len(shuffled_items)} items to remove position bias")
 
     # Prepara input normalizado (com source info + v5: cross-source signal)
-    items_for_prompt = [_prompt_entry(item) for item in shuffled_items]
+    launches_cfg = launch_settings()
+    items_for_prompt = [_prompt_entry(item, launches_cfg["ids"]) for item in shuffled_items]
 
     # ── v5: Context injection — AYA sabe o que existia antes do pre-filter ──
     source_counts = Counter(item.source_id for item in shuffled_items)
@@ -757,6 +847,8 @@ def curate_and_write(
             # ── v5.2: Ensure radar field exists ──
             if "radar" not in content:
                 content["radar"] = []
+            if not isinstance(content.get("launches"), list):
+                content["launches"] = []
 
             # ── Camada 1: guard determinístico de deduplicação ──
             # Não depende do LLM seguir a instrução: detecta sobreposição de entidades
@@ -850,6 +942,27 @@ def curate_and_write(
             except Exception as radar_err:
                 logger.warning(f"Radar sanitize falhou (não-bloqueante): {radar_err}")
 
+            # ── LANÇAMENTOS: só item do dia de fonte de lançamento, sem repetir (19/12/2026) ──
+            try:
+                recent_launch_urls = {
+                    li.get("url", "") for r in (recent_editions or []) for li in (r.get("launches") or [])
+                }
+                for why in sanitize_launches(
+                    content, {it.url: it for it in filtered_items}, launches_cfg, recent_launch_urls
+                ):
+                    logger.warning(f"[LANÇAMENTO] descartado: {why}")
+                launch_ids = launches_cfg["ids"]
+                by_url = {it.url: it for it in filtered_items}
+                for where, it in [("main_find", content.get("main_find") or {})] + [
+                    ("quick_find", q) for q in content.get("quick_finds") or []
+                ]:
+                    src = by_url.get((it or {}).get("url", ""))
+                    if src is not None and src.source_id in launch_ids:
+                        logger.info(f"[LANÇAMENTO] {where} de fonte de lançamento: '{str(it.get('title', ''))[:60]}'")
+            except Exception as launch_err:
+                logger.warning(f"Lançamentos falhou (não-bloqueante): {launch_err}")
+                content["launches"] = []
+
             # ── Título original da peça na linha do link (higiene, 07/12/2026) ──
             try:
                 n_titles = attach_source_titles(content, {it.url: it for it in filtered_items})
@@ -880,6 +993,9 @@ def curate_and_write(
 
             logger.info(f"Curation OK: '{content['main_find']['title']}'")
             logger.info(f"Quick finds: {len(content.get('quick_finds', []))}")
+            logger.info(f"Launches: {len(content.get('launches', []))}")
+            for li in content.get("launches", []):
+                logger.info(f"  [LANÇAMENTO] {li.get('title', 'N/A')}: {li.get('line', '')}")
             logger.info(f"Radar items: {len(content.get('radar', []))}")
             for ri in content.get("radar", []):
                 logger.info(f"  [RADAR] {ri.get('title', 'N/A')}: {ri.get('why_watch', '')}")
@@ -1048,6 +1164,7 @@ def render_email(
 
     quick_finds = content.get("quick_finds", [])
     radar = content.get("radar", [])
+    launches = content.get("launches", []) or []
     meta = content.get("meta", {})
 
     # Sources detail string
@@ -1063,6 +1180,7 @@ def render_email(
         main_find=content["main_find"],
         quick_finds=quick_finds,
         radar=radar,
+        launches=launches,
         edition_number=EDITION_NUMBER,
         date=now_brt.strftime("%d/%m/%Y"),
         sources_count=raw_count,

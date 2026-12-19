@@ -124,6 +124,13 @@ def build_memory_record(edition: str, content: dict, source_index: dict | None =
             }
             for qf in content.get("quick_finds", [])
         ],
+        # Seção LANÇAMENTOS (19/12/2026): url guardada para não listar o mesmo post de novo
+        # (os feeds de lançamento têm janela de 72h).
+        "launches": [
+            {"title": li.get("title", ""), "source": _source(li), "url": li.get("url", "")}
+            for li in content.get("launches", []) or []
+            if isinstance(li, dict)
+        ],
         "themes": content.get("themes", []) or [],
         "sources_used": sources,
         # Preenchido depois pelo loop de feedback (🔥/👍/😐) — gancho de calibração.
@@ -446,6 +453,9 @@ def format_memory_block(records: list[dict]) -> str:
         qf_titles = [qf.get("title", "") for qf in r.get("quick_finds", []) if qf.get("title")]
         if qf_titles:
             lines.append("    também cobriu: " + " | ".join(qf_titles))
+        launch_titles = [li.get("title", "") for li in r.get("launches", []) or [] if li.get("title")]
+        if launch_titles:
+            lines.append("    lançamentos listados: " + " | ".join(launch_titles))
     lines.append("")
 
     saturated = _theme_saturation(records)

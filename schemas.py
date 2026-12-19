@@ -88,6 +88,14 @@ class RadarItem(BaseModel):
     display_url: str = Field(description="Versão curta da URL")
 
 
+class LaunchItem(BaseModel):
+    title: str = Field(description="PT-BR, até 80 caracteres: quem lançou e o quê")
+    line: str = Field(description="1 frase curta: o que dá para fazer agora e para quem serve")
+    source: str = Field(description="Fonte real do item — use exatamente o valor do campo 'source' no input")
+    url: str = Field(description="URL original")
+    display_url: str = Field(description="Versão curta da URL")
+
+
 class EpistemicDistribution(BaseModel):
     produto: str = Field(default="", description="Título do item que cobre produto/lançamento, ou 'ausente — [motivo]'")
     pesquisa: str = Field(default="", description="Título do item que cobre pesquisa/dado/benchmark, ou 'ausente — [motivo]'")
@@ -109,6 +117,7 @@ class CurationOutput(BaseModel):
     correspondent_intro: str = Field(description="1-2 frases em primeira pessoa. Dá o recorte do dia (o que liga os achados) SEM recontar o achado do dia, cujo título aparece logo abaixo; a segunda pode citar volume (X posts de Y fontes).")
     main_find: MainFind
     quick_finds: list[QuickFind] = Field(description="3-5 achados rápidos")
+    launches: list[LaunchItem] = Field(default_factory=list, description="0-4 lançamentos de produto dos itens marcados launch: true (seção antes do Radar)")
     radar: list[RadarItem] = Field(default_factory=list, description="1-2 itens de early signal — temas emergentes que ainda não são achados mas valem acompanhar")
     themes: list[str] = Field(default_factory=list, description="2-4 temas macro da edição (ex: 'agentes de código', 'regulação UE'). Usado pela memória editorial entre edições.")
     edition_headline: str = Field(default="", description="Assunto do e-mail: até 70 caracteres que encapsulam a edição inteira (o fio entre os achados). Não repete o main_find.title, não lista nomes, não cita fonte.")

@@ -246,6 +246,13 @@
   },
 
   "article_fetch": {"enabled": true, "top_n": 10, "max_chars": 1500, "timeout": 8, "max_workers": 5, "_comment": "Trecho do artigo para os top_n itens do pre-filter (article_fetch.py). Falha aberta: sem texto, o item segue só com título e summary. Desligar: enabled false."},
+  "launches": {
+    "_comment": "Seção LANÇAMENTOS (19/12/2026, decisão da Isis), antes do Radar. Itens destas fontes (blogs oficiais de produto) chegam ao LLM marcados com \"launch\": true e vão por padrão para a seção, em vez de disputar o achado do dia. Só viram achado quando mudam uma decisão já tomada (preço, plano, limite, descontinuação, política de dados, disponibilidade no Brasil). anthropic_blog fica de fora: é notícia corporativa, não lançamento de produto. Desligar: enabled false (o LLM deixa de receber a marca e a seção some).",
+    "enabled": true,
+    "sources": ["claude_blog", "openai_blog", "google_ai_blog", "github_blog", "figma_releases", "notion_releases", "mistral_releases", "meta_ai_blog"],
+    "max_items": 4,
+    "max_per_source": 2
+  },
   "final_review": {
     "mode": "shadow",
     "min_quick_finds": 3,
