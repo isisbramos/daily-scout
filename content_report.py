@@ -439,6 +439,63 @@ def _decision_block(d: dict | None) -> list[str]:
     return L
 
 
+def load_coverage(debug_dir: str = DEBUG_DIR, max_age_days: int = 2) -> dict | None:
+    """Lê o resultado mais recente de coverage_check.py (debug/coverage_YYYYMMDD.json).
+
+    Só usa arquivo de até `max_age_days` dias: cobertura velha descreveria outra semana.
+    """
+    files = sorted(glob.glob(os.path.join(debug_dir, "coverage_*.json")))
+    if not files:
+        return None
+    path = files[-1]
+    try:
+        stamp = datetime.strptime(os.path.basename(path)[9:17], "%Y%m%d").replace(tzinfo=_BRT)
+    except ValueError:
+        return None
+    if datetime.now(_BRT) - stamp > timedelta(days=max_age_days):
+        return None
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, json.JSONDecodeError):
+        logger.warning("cobertura ilegível: %s", path)
+        return None
+
+
+def _coverage_block(cov: dict | None) -> list[str]:
+    """Seção do Content Report: lançamentos da semana que não chegaram à curadoria."""
+    L = ["---", "", "## 2c. Cobertura — o que aconteceu e não chegou à curadoria", ""]
+    if not cov:
+        L += ["_Sem checagem de cobertura desta semana._ Rode `python coverage_check.py --days 7`.", ""]
+        return L
+    missed = cov.get("missed") or []
+    L += [
+        f"Base: {cov.get('n_launches', 0)} lançamentos de big tech ou de ferramenta nos agregadores "
+        f"(Google News pt-BR e en-US, HackerNews) nos últimos {cov.get('days', 7)} dias, "
+        f"comparados com {cov.get('n_pool_titles', 0)} títulos que a curadoria recebeu ou publicou "
+        f"em {len(cov.get('editions') or [])} edições.",
+        "",
+        f"**Cobertos:** {cov.get('n_covered', 0)} · **Fora:** {len(missed)}",
+        "",
+    ]
+    if cov.get("editions_without_items"):
+        L += [f"_Edições sem os itens da curadoria (só comparadas com o que saiu publicado): "
+              f"{', '.join('#' + e for e in cov['editions_without_items'])}._", ""]
+    if missed:
+        L += ["_Casamento por palavras do título: é lista de candidatos a conferir, não veredito. "
+              "Manchete em outra língua ou com outras palavras pode aparecer aqui mesmo tendo entrado._", "",
+              "| Manchete | Empresa | Veículos | Mais parecido no pool |", "|---|---|---|---|"]
+        for m in missed[:15]:
+            title = m["title"].replace("|", "/")
+            link = f"[{title}]({m['url']})" if m.get("url") else title
+            closest = (m.get("closest_in_pool") or "—").replace("|", "/")
+            if m.get("closest_in_pool"):
+                closest = f"{closest} ({m.get('closest_score')})"
+            L.append(f"| {link} | {', '.join(m.get('companies') or [])} | {m.get('n_outlets', 1)} | {closest} |")
+        L.append("")
+    return L
+
+
 # ── Camada 2: scorecard de qualidade (consome audits) ──────────────────
 # (campo, label curto) — derivado de AUDIT_DIMENSIONS (audit_agent.py), a fonte única
 # do schema do AuditReport. Sem isso, uma dimensão nova no audit_agent não apareceria
@@ -680,7 +737,7 @@ def _bar(count: int, maxc: int, width: int = 16) -> str:
 
 def build_markdown(content: dict, quality: dict, det_insights: list[str], llm_text: str | None,
                    judge: dict | None = None, reviewer: dict | None = None,
-                   decision: dict | None = None) -> str:
+                   decision: dict | None = None, coverage: dict | None = None) -> str:
     now = datetime.now(_BRT)
     d0, d1 = content["date_range"]
     L: list[str] = [
@@ -847,6 +904,9 @@ def build_markdown(content: dict, quality: dict, det_insights: list[str], llm_te
     # ── Relevância para PM (P/T/C) ──
     L += _decision_block(decision)
 
+    # ── Cobertura (coverage_check.py) ──
+    L += _coverage_block(coverage)
+
     # ── Insights ──
     L += ["---", "", "## 3. Insights — Como Melhorar a AYA", "",
           "### Diagnóstico determinístico", ""]
@@ -917,7 +977,7 @@ def main():
     judge = judge_vs_feedback(editions, audits)
     reviewer = reviewer_vs_audit(editions, audits)
     decision = aggregate_decision(load_labels(editions))
-    md = build_markdown(content, quality, det, llm_text, judge, reviewer, decision)
+    md = build_markdown(content, quality, det, llm_text, judge, reviewer, decision, load_coverage())
     os.makedirs(REPORTS_DIR, exist_ok=True)
     fname = f"content_report_{datetime.now(_BRT).strftime('%Y%m%d')}.md"
     out_path = os.path.join(REPORTS_DIR, fname)
