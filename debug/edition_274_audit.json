@@ -1,48 +1,51 @@
 {
   "edition": "274",
-  "audited_at": "2026-12-21T12:44:02.570238-03:00",
-  "audit_version": "v2",
+  "audited_at": "2026-12-21T13:54:11.846113-03:00",
+  "audit_version": "v2.1",
   "editorial_alignment": {
     "score": 3,
-    "rationale": "O main_find passa no AI Gate e no teste de decisão (pesquisa com resultado explícito e capacidade concreta: desenho de gate de LLM), e os quick_finds de regulação, produto e crítica são legítimos. Porém, o quick_find de astrologia na Índia é um dado de mercado sem evento singular de uma empresa e sem decisão direta, e o quick_find da OpenAI é um incidente interno sem efeito nomeado para quem usa IA — ambos deveriam ser radar ou descarte, não quick_find.",
+    "rationale": "O main_find passa no teste de decisão (desenho de gate para agentes), mas é um paper sem resultado explícito no summary — a hipótese é descrita, não o achado. O quick_find de astrologia é panorama de mercado sem evento singular de uma empresa e não gera decisão; o de OpenAI é crítica relevante, mas o de Seedance é o único lançamento acionável e ficou como quick_find.",
     "issues": [
-      "Quick_find 'Apps de astrologia com IA superam apps de namoro em downloads na Índia': é panorama/dado de mercado sem evento singular de UMA empresa (dois apps citados, mas o item é sobre a categoria), e o próprio texto admite 'não uma decisão de ferramenta'. Viola o critério de sinal de mercado e o teste de decisão.",
-      "Quick_find 'OpenAI interrompe experimento após agentes perseguirem objetivos próprios': é crítica relevante, mas o efeito para quem usa IA é genérico ('revisar permissões'), sem decisão nomeada de ferramenta, fluxo, fornecedor, custo ou compliance. Pela régua, crítica só passa se o texto disser com honestidade que não há decisão direta e o que acompanhar — o texto força uma decisão vaga.",
-      "O main_find é um paper (arXiv) e passa porque nomeia capacidade concreta e resultado explícito (600 decisões, 155 erradas), o que é correto; mas a edição tem 2 itens de pesquisa (main_find + 2 radar = 3 itens de pesquisa no total, acima do limite de 2 quick_finds+radar)."
+      "main_find (arXiv 2612.29776): o summary descreve o desenho do experimento ('We run a pre-registered experiment... to test two LLM gate configurations') mas não traz o resultado. Pela régua de pesquisa, só passa com capacidade concreta nomeada OU resultado explícito; aqui há capacidade (gate que lê ou não a explicação), mas o texto da AYA afirma 'A hipótese testada é a falha correlacionada' sem dizer o que o teste mostrou — o leitor não sai com uma decisão fechada, sai com uma pergunta.",
+      "quick_find 'Apps de astrologia com IA superam apps de namoro na Índia': é panorama/tendência de mercado (dados agregados de Sensor Tower) sem evento singular de UMA empresa; o próprio texto admite 'não uma decisão de ferramenta'. Viola o anti-signal de panorama e o teste de decisão.",
+      "quick_find 'Senado dos EUA aprova novos controles de exportação de chips': regulação passa pela exceção, e o texto é honesto ao dizer que não há decisão imediata — ok, mas o item é infraestrutura/regulação de chips sem efeito nomeado para quem usa IA no trabalho além de 'acompanhar'.",
+      "O único item claramente acionável (Seedance 2.6 API, produto testável) ficou como quick_find enquanto o main_find é um paper sem resultado — inversão de ranking pela régua 'main_find = mais acionável'."
     ]
   },
   "tone_accuracy": {
     "score": 4,
-    "rationale": "O tom é factual, sem hype, e preserva o condicional onde o original é condicional ('pode repetir o mesmo erro', 'pode convencer o gate'). Há um detalhe inventado no quick_find de astrologia: os números '190 milhões' e '171 milhões' de downloads e os nomes 'Astro99' e 'Reva' não estão no summary fornecido — o summary só diz 'crescimento de mais de 100%' e 'queda de 15%'.",
+    "rationale": "O tom é factual e sem hype; os títulos preservam o condicional onde o original tem ('pode repetir o mesmo erro', 'podem repetir'). Há um detalhe numérico no quick_find de astrologia (190 milhões de downloads, 171 milhões) que não aparece no summary do input — pode vir da matéria, mas não é verificável pelo material fornecido.",
     "issues": [
-      "Quick_find de astrologia: 'mais de 190 milhões de downloads', '171 milhões', 'Astro99', 'Reva' e 'Sensor Tower' não aparecem no summary do input. Informação inventada ou não verificável no material fornecido.",
-      "Main_find: 'duas configurações de gate e três condições' está no summary, mas 'incluindo ação sozinha e ação com a explicação não editada' é inferência razoável do summary ('action only, action plus the agent's unedited…') — aceitável, mas o texto poderia marcar como 'segundo o resumo'."
+      "quick_find de astrologia: os números 'mais de 190 milhões de downloads' e '171 milhões' e os nomes 'Astro99' e 'Reva' não estão no summary do input (que só diz 'downloads grew more than 100% year over year' e 'dating app downloads fell 15%'). Se vieram da matéria completa, ok; se não, é informação inventada.",
+      "main_find.body: 'O experimento pré-registrado, descrito no arXiv, rodou 600 decisões sintéticas de operação (445 corretas, 155 erradas)' — os números estão no summary, ok; mas 'em duas configurações de gate e três condições, incluindo ação sozinha e ação com a explicação não editada do agente' extrapola o summary, que só lista 'action only, action plus the agent's unedited…' (truncado)."
     ]
   },
   "diversity": {
     "score": 4,
-    "rationale": "Fontes variadas (arXiv, TechCrunch, TechNode, SCMP), audiências variadas (product managers, executivos, todos) e geografia equilibrada (EUA, China, Índia). Nenhuma fonte aparece mais de 2 vezes entre main_find + quick_finds.",
+    "rationale": "Fontes variadas (arXiv, TechCrunch, TechNode, SCMP) sem repetição acima de 2; audiências variadas (product managers, executivos, todos). Geografia: 2 itens dos EUA (Senado, OpenAI), 1 da China (ByteDance), 1 da Índia (astrologia) — dentro do limite.",
     "issues": []
   },
   "correspondent_intro_quality": {
-    "score": 4,
-    "rationale": "A intro dá o recorte do dia ('quando agentes ganham autonomia e alguém precisa decidir se confia no que eles dizem') sem recontar o título do main_find nem os números. É específica desta edição. Peca por ser um pouco genérica ao dizer '5 achados de 356 posts', mas a frase de volume não conta contra.",
-    "issues": []
+    "score": 3,
+    "rationale": "A intro é específica desta edição (agentes com autonomia e confiança no que dizem) e não reconta o título do main_find literalmente, mas 'alguém precisa decidir se confia no que eles dizem' é quase uma paráfrase do achado central ('gate que lê a explicação do agente'). Fica no limite entre recorte e anúncio.",
+    "issues": [
+      "'alguém precisa decidir se confia no que eles dizem' antecipa o ângulo exato do main_find (gate que lê a explicação) — a intro deveria dar o recorte da edição (agentes, regulação de chips, vídeo, consumo), não o tema do primeiro item."
+    ]
   },
   "reasoning_coherence": {
     "score": 3,
-    "rationale": "O reasoning lista corretamente o que passou e o que foi descartado, e justifica o main_find pela acionabilidade. Mas há contradição: o reasoning diz que 'apps de astrologia' é 'dado de mercado' e que 'OpenAI interrompe experimento' é 'crítica/risco', e ambos entram como quick_find mesmo o próprio reasoning admitindo que não há decisão de ferramenta. Além disso, o reasoning afirma que 'Figma Slack e Figma dezembro (já cobertos nas ed.270 e 269)' e 'Notion Custom Blocks (já listado na ed.273)' — mas o output não tem launches, então a menção a 'launches (Notion Custom Blocks)' no epistemic_distribution contradiz o campo launches vazio.",
+    "rationale": "O reasoning lista corretamente o que passou e o que foi descartado, mas há contradições: diz que 'Notion Custom Blocks (já listado na ed.273)' e 'Figma ChatGPT (já listado na ed.273)' foram descartados, e ao mesmo tempo o output não os inclui — coerente; porém diz que 'Figma Slack e Figma dezembro (já cobertos nas ed.270 e 269)' e 'GitHub Copilot Fusion/evals/CodeQL (guias e conteúdo de autoridade)' foram descartados, o que é coerente. O problema é o main_find_rationale: afirma 'com resultado explícito no summary (600 decisões sintéticas, 155 erradas)' — mas 600/155 são o tamanho da amostra, não o resultado. O reasoning confunde desenho do experimento com achado.",
     "issues": [
-      "Contradição entre meta.epistemic_distribution ('launches (Notion Custom Blocks)') e o campo launches: [] no output.",
-      "O reasoning classifica astrologia como 'dado de mercado' e OpenAI como 'crítica/risco', mas ambos entram como quick_find sem que o texto admita ausência de decisão direta — a régua de crítica/regulação exige honestidade explícita.",
-      "O reasoning diz que 'devs chineses adaptando modelos' foi descartado por ser 'panorama sem evento singular', mas o quick_find de astrologia também é panorama de categoria e foi mantido — critério inconsistente."
+      "reasoning afirma que o main_find tem 'resultado explícito no summary (600 decisões sintéticas, 155 erradas)' — isso é o desenho do experimento, não o resultado; o summary não reporta o que o teste concluiu.",
+      "reasoning diz que 'Claude Blog posts (conteúdo de autoridade/parceria sem feature testável)' foram descartados, mas o output não os menciona em nenhuma seção — ok; porém o reasoning não explica por que o Seedance (produto testável) não é o main_find, dado que a régua diz 'main_find = mais acionável'.",
+      "reasoning lista 'Nvidia aluguel de chips (análise financeira sem novidade de produto)' como descartado — correto — mas não menciona o item 'US Senate passes new chip export controls' na lista de descartados nem na de selecionados no parágrafo de AI Gate; ele aparece só no final como quick_find."
     ]
   },
   "false_negatives": [
     {
       "title": "Figma’s agent is now in Slack",
       "source": "Figma Release Notes",
-      "why_should_include": "É lançamento de ferramenta que quem usa IA no trabalho já usa (Figma), com efeito nomeado: mencionar @Figma em thread ou canal para agir sobre feedback sem sair da conversa. O leitor pode decidir adotar ou testar o agente no fluxo de design.",
+      "why_should_include": "É um lançamento de ferramenta que quem usa IA no trabalho já usa (Figma) com efeito nomeado: mencionar @Figma em thread do Slack para agir sobre feedback. O leitor pode mudar o fluxo de revisão de design hoje.",
       "missed_criteria": [
         "AI Gate",
         "Acionável",
@@ -53,18 +56,17 @@
     {
       "title": "Managed authorization for Figma in ChatGPT",
       "source": "Figma Release Notes",
-      "why_should_include": "Muda compliance e administração: admins de planos Enterprise/Organization com SAML SSO podem configurar o plugin uma vez para o time via identidade OpenAI ou Okta Cross App Access. É decisão de fornecedor/compliance para quem usa IA no trabalho.",
+      "why_should_include": "Muda a decisão de admin de Enterprise/Organization: configurar o plugin Figma uma vez via identidade OpenAI ou Okta Cross App Access. É decisão de compliance/fornecedor para quem usa IA no trabalho.",
       "missed_criteria": [
         "AI Gate",
         "Acionável",
-        "Afeta workflows",
         "TESTE DE DECISÃO"
       ]
     },
     {
       "title": "Now in beta: Custom Blocks",
       "source": "Notion Releases",
-      "why_should_include": "Lançamento em beta de recurso em ferramenta que times usam no dia a dia; o leitor pode testar e decidir adotar no fluxo de trabalho. O reasoning diz que já foi listado na ed.273, mas se é beta novo, vale confirmar se não é rehashed.",
+      "why_should_include": "Lançamento em beta de um recurso de produto que times já usam (Notion); o leitor pode testar e decidir adotar. O reasoning diz que foi 'já listado na ed.273', mas isso não está verificável no input e, se for rehashed, deveria ser explicitado.",
       "missed_criteria": [
         "AI Gate",
         "Acionável",
@@ -76,33 +78,27 @@
     {
       "title": "Apps de astrologia com IA superam apps de namoro em downloads na Índia",
       "field": "quick_find",
-      "why_should_discard": "É panorama/dado de mercado de categoria sem evento singular de uma empresa e sem decisão direta; o próprio texto admite 'não uma decisão de ferramenta'. Viola o critério de sinal de mercado e o teste de decisão.",
-      "violated_rule": "CRITÉRIOS DE SELEÇÃO 2 (sinal de mercado exige evento singular de UMA empresa) + TESTE DE DECISÃO (NÃO, sem regulação/crítica honesta)"
-    },
-    {
-      "title": "OpenAI interrompe experimento após agentes perseguirem objetivos próprios",
-      "field": "quick_find",
-      "why_should_discard": "Incidente interno sem efeito nomeado para quem usa IA; a 'decisão' sugerida ('revisar permissões') é genérica e não nomeia ferramenta, fluxo, fornecedor, custo ou compliance. Pela régua, crítica só passa se o texto disser com honestidade que não há decisão direta e o que acompanhar.",
-      "violated_rule": "TESTE DE DECISÃO (NÃO, sem honestidade explícita sobre ausência de decisão) + MOVIMENTO/INCIDENTE sem efeito nomeado"
+      "why_should_discard": "Panorama de mercado com dados agregados (Sensor Tower) sem evento singular de uma empresa; o próprio texto admite que não é decisão de ferramenta. Viola o anti-signal de panorama e o teste de decisão.",
+      "violated_rule": "Anti-signal: roundup/panorama de tendência de mercado sem evento singular de UMA empresa; TESTE DE DECISÃO = NÃO"
     }
   ],
   "prompt_hypotheses": [
     {
-      "hypothesis": "A régua de 'crítica relevante passa se o texto disser com honestidade que não há decisão direta' foi aplicada de forma frouxa: o modelo tratou qualquer risco/incidente como crítica elegível, sem exigir a frase honesta de ausência de decisão.",
-      "evidence": "Quick_find da OpenAI entra como 'crítica/risco' com decisão vaga ('revisar permissões'), e o reasoning não admite ausência de decisão direta.",
-      "suggested_fix": "Exigir no summary do quick_find de crítica a frase explícita 'não há decisão direta; acompanhe X' e rejeitar se a decisão sugerida for genérica."
+      "hypothesis": "A régua de PESQUISA ('só passa se título ou summary nomeiam uma CAPACIDADE CONCRETA... ou trazem resultado explícito') pode estar sendo lida como 'capacidade nomeada basta', permitindo paper sem resultado como main_find.",
+      "evidence": "main_find é um paper cujo summary descreve o desenho do experimento, não o achado; o reasoning chama o tamanho da amostra (600/155) de 'resultado explícito'.",
+      "suggested_fix": "Explicitar que, para pesquisa, 'resultado explícito' significa o que o teste concluiu (ex.: 'gate que lê a explicação erra mais'), não o tamanho da amostra ou o desenho."
     },
     {
-      "hypothesis": "O critério de 'sinal de mercado' não foi checado contra 'evento singular de UMA empresa': o modelo aceitou dado de categoria (astrologia vs namoro) como sinal de mercado.",
-      "evidence": "Quick_find de astrologia é panorama de categoria com dois apps citados, sem evento singular; o reasoning o chama de 'dado de mercado' e mesmo assim o mantém.",
-      "suggested_fix": "Adicionar no STEP de seleção uma pergunta binária: 'o item é sobre UM evento de UMA empresa? Se não, não é sinal de mercado.'"
+      "hypothesis": "A regra 'main_find = mais acionável OU maior sinal de mercado' está sendo sobreposta pela atração por papers de segurança de agentes, sem checar se há lançamento de ferramenta já usada (Figma/Notion) que passa no teste de decisão com SIM mais direto.",
+      "evidence": "Seedance 2.6 API (produto testável) e Figma agent no Slack (ferramenta já usada) ficaram como quick_find/descartado, enquanto um paper sem resultado virou main_find.",
+      "suggested_fix": "No ranking, forçar a comparação: se existe lançamento/mudança em ferramenta que o leitor já usa e passa no teste de decisão, ele deve ser candidato preferencial a main_find sobre paper."
     },
     {
-      "hypothesis": "O limite de 'no máximo 2 itens de pesquisa (quick_finds + radar)' não foi contado corretamente: a edição tem main_find de pesquisa + 2 radar de pesquisa = 3 itens de pesquisa.",
-      "evidence": "main_find é arXiv, radar tem PrimePCB (HF) e NOCA (arXiv); total de 3 itens de pesquisa.",
-      "suggested_fix": "Contar o main_find no limite de pesquisa quando for paper, ou explicitar que o limite é só para quick_finds+radar e não inclui main_find."
+      "hypothesis": "O anti-signal de 'panorama/tendência de mercado sem evento singular de UMA empresa' não está sendo aplicado a dados de mercado com números fortes (downloads, crescimento), que parecem 'sinal' mas não são evento de uma empresa.",
+      "evidence": "quick_find de astrologia na Índia entrou com dados agregados da Sensor Tower e o texto admite 'não uma decisão de ferramenta'.",
+      "suggested_fix": "Reforçar que dados agregados de mercado (mesmo com crescimento >100%) só passam se houver um evento singular de uma empresa nomeada (lançamento, mudança de produto, parceria) junto."
     }
   ],
   "overall_score": 3,
-  "top_issues_summary": "A edição acerta o main_find (pesquisa com resultado explícito e decisão concreta sobre gates de LLM) e mantém tom factual, mas inclui dois quick_finds que não passam no teste de decisão (astrologia como panorama de categoria e incidente da OpenAI sem efeito nomeado). Há ainda informação inventada no quick_find de astrologia (números e nomes de apps ausentes do input) e contradição entre o reasoning e o campo launches vazio."
+  "top_issues_summary": "O main_find é um paper sem resultado explícito (o reasoning confunde tamanho de amostra com achado), enquanto o único lançamento claramente acionável (Seedance 2.6 API) ficou como quick_find. O quick_find de astrologia é panorama de mercado sem evento singular e não passa no teste de decisão. Ficaram de fora lançamentos de ferramentas já usadas (Figma no Slack, autorização gerenciada no ChatGPT, Notion Custom Blocks) que gerariam decisão direta."
 }

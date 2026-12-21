@@ -1,6 +1,6 @@
 {
   "edition": "273",
-  "labeled_at": "2026-12-21T12:44:14.522922-03:00",
+  "labeled_at": "2026-12-21T13:54:24.393542-03:00",
   "source": "curation",
   "items": [
     {
@@ -19,13 +19,37 @@
       "field": "quick_finds[1]",
       "title": "Licença MITNC proíbe uso de código por modelos de linguagem",
       "label": "P",
-      "decision": "Quem usa código open source em produtos ou para treinar modelos deve revisar a licença dos repositórios diante da nova MITNC-1.0."
+      "decision": "Equipes que usam código open source em produtos ou para treinar modelos precisam revisar a licença dos repositórios diante da nova MITNC-1.0."
     },
     {
       "field": "quick_finds[2]",
       "title": "Apple propõe técnica para acelerar modelos de mistura de especialistas",
       "label": "T",
       "decision": ""
+    },
+    {
+      "field": "launches[0]",
+      "title": "Notion lança Custom Blocks para criar visualizações com dados da página",
+      "label": "P",
+      "decision": "Times que usam Notion para documentação e bancos de dados podem avaliar os Custom Blocks em beta para criar visualizações e páginas interativas."
+    },
+    {
+      "field": "launches[1]",
+      "title": "Google lança app do Finance no iOS com dados de mercado em tempo real",
+      "label": "C",
+      "decision": ""
+    },
+    {
+      "field": "launches[2]",
+      "title": "Google lança EmbeddingGemma para biomedicina",
+      "label": "T",
+      "decision": ""
+    },
+    {
+      "field": "launches[3]",
+      "title": "Figma libera autorização gerenciada do plugin no ChatGPT para empresas",
+      "label": "P",
+      "decision": "Administradores de planos Enterprise e Organization do Figma precisam configurar a autorização gerenciada do plugin no ChatGPT para liberar o uso ao time."
     }
   ]
 }

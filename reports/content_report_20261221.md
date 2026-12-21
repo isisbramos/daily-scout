@@ -1,6 +1,6 @@
 # AYA — Relatório de Conteúdo
 
-**Gerado:** 2026-12-21 12:44 BRT  
+**Gerado:** 2026-12-21 13:54 BRT  
 **Janela:** 30 edições (2026-11-22 → 2026-12-21)
 
 > Avaliação editorial da AYA *através das edições*: o que cobre, com qual diversidade, como o feedback responde e como a qualidade evolui.
@@ -175,11 +175,11 @@ _Média de feedback por tema:_
 | #271 | 4/5 | 4 | 4 | 4 | 3 | 3 |
 | #272 | 3/5 | 3 | 4 | 4 | 4 | 2 |
 | #273 | 2/5 | 2 | 4 | 4 | 3 | 2 |
-| #274 | 3/5 | 3 | 4 | 4 | 4 | 3 |
+| #274 | 3/5 | 3 | 4 | 4 | 3 | 3 |
 
 ### Médias por dimensão
 
-**Editorial** 2.8/5 · **Tom** 3.87/5 · **Diversidade** 3.7/5 · **Intro** 3.37/5 · **Reasoning** 2.67/5
+**Editorial** 2.8/5 · **Tom** 3.87/5 · **Diversidade** 3.7/5 · **Intro** 3.33/5 · **Reasoning** 2.67/5
   
 **Overall médio:** 2.8/5
 
@@ -203,7 +203,7 @@ Base: 30 edições com review e audit.
 | Medida | Total |
 |---|---|
 | Itens reprovados pelo revisor | 2 |
-| Falsos positivos apontados pelo audit | 57 |
+| Falsos positivos apontados pelo audit | 55 |
 | Reprovados pelo revisor **e** pelo audit | 1 |
 
 **Precisão do revisor vs. audit:** 50% dos reprovados também são falsos positivos do audit. Promover para `enforce` só com concordância alta e amostra maior.
@@ -211,22 +211,22 @@ Base: 30 edições com review e audit.
 ### False negatives recorrentes (por fonte)
 
 - Figma Release Notes: 9×
-- Claude Blog: 9×
+- Claude Blog: 8×
 - HackerNews: 7×
-- The GitHub Blog: 7×
-- TechCrunch: 6×
+- TechCrunch: 7×
+- The GitHub Blog: 6×
 - TechNode: 5×
 - Simon Willison: 3×
 - arXiv (CS.AI): 3×
 
 ### Hipóteses de prompt recorrentes
 
-- (3×) A régua de PESQUISA ('só passa se título ou summary nomeiam uma…
-- (2×) O limite de 'no máximo 2 itens de pesquisa (quick_finds + radar)'…
+- (4×) A régua de PESQUISA ('só passa se título ou summary nomeiam uma…
 - (2×) A regra de 'MOVIMENTO DE NEGÓCIO sem efeito nomeado: NUNCA é main_find;…
-- (2×) A regra de PESQUISA ('só passa se título ou summary nomeiam uma…
 - (2×) O STEP de seleção do main_find não exige que o reasoning e…
 - (1×) O STEP de seleção de quick_finds não repete explicitamente que o anti-signal…
+- (1×) O STEP de pesquisa permite 'resultado explícito' mas não exige que o…
+- (1×) O reasoning não tem um campo obrigatório de comparação entre candidatos fortes…
 
 ---
 
@@ -239,6 +239,8 @@ Base: 30 edições, 145 itens (achado do dia + quick finds; radar à parte). Ró
 | P — muda uma decisão | 79 | 54% |
 | T — técnico | 31 | 21% |
 | C — contexto sem decisão | 35 | 24% |
+
+**Seção Lançamentos** (desde 20/12, fora da conta acima): P 2 · T 1 · C 1. Desde então, lançamento de blog oficial sai do achado e dos quick finds e vem para cá, então o % de P acima pode cair sem a edição piorar.
 
 **Achado do dia em P:** 23 de 30 edições. **Edições com mais de 1 item T:** 4 de 30 (#246, #248, #253, #271).
 
@@ -281,29 +283,29 @@ _Alvos de partida (hipótese, a calibrar): ≥ 60% em P, achado do dia sempre P,
 
 ## 2c. Cobertura — o que aconteceu e não chegou à curadoria
 
-Base: lançamentos de big tech ou de ferramenta nos agregadores (Google News pt-BR e en-US, HackerNews) nos últimos 7 dias. Contam só os que saíram em pelo menos 3 veículos: **50** na semana. Comparados com 270 títulos que a curadoria recebeu ou publicou em 6 edições.
+Base: lançamentos de big tech ou de ferramenta nos agregadores (Google News pt-BR e en-US, HackerNews) nos últimos 7 dias. Contam só os que saíram em pelo menos 3 veículos: **52** na semana. Comparados com 270 títulos que a curadoria recebeu ou publicou em 6 edições.
 
-**Chegaram à curadoria:** 20 · **Não chegaram:** 30 _(e 173 notas de menos de 3 veículos, fora da conta)_
+**Chegaram à curadoria:** 20 · **Não chegaram:** 32 _(e 178 notas de menos de 3 veículos, fora da conta)_
 
 _Casamento por palavras do título: é lista de candidatos a conferir, não veredito. Manchete em outra língua ou com outras palavras pode aparecer aqui mesmo tendo entrado._
 
 | Manchete | Empresa | Veículos | Mais parecido no pool |
 |---|---|---|---|
-| Apple lança iOS 27.3 com Siri mais inteligente, Saúde reformulado e novos recursos para o iPhone | Apple | 18 | — |
-| Anthropic lança Claude Conjectures com bolsas para testes em laboratório | Anthropic | 16 | — |
+| Apple lança iOS 27.3 com Siri mais inteligente, Saúde reformulado e novos recursos para o iPhone | Apple | 14 | — |
+| Anthropic lança Claude Conjectures com 100 milhões de dólares em bolsas | Anthropic | 12 | — |
 | Apple Intelligence officially launches in China with iOS 27.3 powered by Alibaba’s Qwen | Apple | 12 | Apple imposes 90-day waiting period on account region changes involving mainland China (0.22) |
 | Apple releases iOS 27.3 with bigger Siri AI upgrades and a redesigned Health app | Apple | 10 | Google lança app do Finance no iOS com dados de mercado em tempo real (0.25) |
 | Você fala, a IA faz: OpenAI lança ferramenta que controla o computador por voz e promete ser 26 vezes mais rápida que o ChatGPT | OpenAI | 10 | — |
-| Anthropic lança Quick Write no Claude para ditar em apps no Windows, macOS e Linux | Anthropic | 9 | Talk instead of type with Claude in more apps and languages (0.29) |
-| OpenAI lança Skydive para controlar computadores por voz | OpenAI | 9 | — |
+| A Apple mantém o Siri Recap e o Live Rewind em versão beta com o lançamento das atualizações 27.3 | Apple | 8 | — |
+| Anthropic lança Quick Write no Claude para ditar em apps no Windows, macOS e Linux | Anthropic | 8 | Talk instead of type with Claude in more apps and languages (0.29) |
 | Google lança assistente de IA do Gemini para lidar com emails e tarefas | Google | 8 | — |
 | OpenAI Launches ChatGPT for Marketing Beyond Enterprise | OpenAI | 8 | — |
+| OpenAI lança Skydive para controlar computadores por voz | OpenAI | 8 | — |
 | Skydive OpenAI lança agente de IA que controla o Mac | OpenAI | 8 | — |
 | Google lança Gemini Decision 2 para decisões de IA baseadas em probabilidades | Google | 7 | — |
 | Google lança modelo Gemini Live 1, novos conectores para apps da Apple e mais | Google, Apple | 7 | Gemini Helium: Google troca modelo de IA padrão após apenas cinco semanas (0.33) |
 | Gemini Live Duplex 1: Google lança IA que vê, fala e ouve ao mesmo tempo | Google | 6 | Google lança app do Finance no iOS com dados de mercado em tempo real (0.25) |
-| Google lança Gemini agent grátis em 4 países, sem Brasil nem Portugal | Google | 5 | A more helpful creative agent in Google Flow (0.33) |
-| Google lança agente de IA que responde e-mails, organiza agenda e faz compras | Google | 5 | — |
+| OpenAI Voyager lança GPT-Ada apenas para parceiros selecionados | OpenAI | 6 | — |
 
 ---
 
@@ -316,33 +318,35 @@ _Casamento por palavras do título: é lista de candidatos a conferir, não vere
 - **Feedback × tema:** «agentes de código» tem a melhor média (2.0) e «fornecedor de inferência» a pior (0.0). Sinal pra dobrar no que engaja e revisar o que não pega.
 - **Dimensão mais fraca:** «Reasoning» tem média 2.67/5 — o ponto de maior alavancagem pra subir a qualidade geral.
 - **Cego recorrente:** «Figma Release Notes» é a fonte mais frequente em false negatives (9×). A AYA pode estar subestimando essa fonte sistematicamente.
-- **Hipótese de prompt recorrente (3×):** “A régua de PESQUISA ('só passa se título ou summary nomeiam uma…” — candidata forte a virar fix de prompt.
+- **Hipótese de prompt recorrente (4×):** “A régua de PESQUISA ('só passa se título ou summary nomeiam uma…” — candidata forte a virar fix de prompt.
 
 ### Síntese editorial (DeepSeek)
 
 ## Diagnóstico
 
-A AYA tem boa recepção quando acerta o alvo (18 de 19 feedbacks entre "fire" e "solid"), mas a qualidade média travou em 2,8/5 sem tendência de melhora, e os dois piores eixos — `reasoning_coherence` (2,67) e `editorial_alignment` (2,8) — são exatamente os que dependem de disciplina de prompt, não de fonte. O padrão dominante nas 65 hipóteses recorrentes é o mesmo: regras existem no prompt mas não têm *gate de verificação* no output (limites de 2 por tema/região/audiência, régua de pesquisa, movimento de negócio sem efeito nomeado, AI Gate em regulação), então o modelo as lê como sugestão. Em paralelo, há um problema de cobertura assimétrico: fontes de altíssimo rendimento estão sub- ou nunca usadas (Figma 9 e Claude Blog 9 falsos negativos; `anthropic_blog`, `stratechery`, `ethan_mollick`, `reddit` com zero uso) enquanto TechCrunch/HackerNews/TechNode dominam com 16/16/15 e ainda geram 18 falsos negativos somados.
+A AYA tem boa recepção quando acerta o alvo (18 de 19 feedbacks entre "fire" e "solid"), mas o motor de seleção está solto: `quality_overall_avg` 2.8 com `reasoning_coherence` 2.67 e `editorial_alignment` 2.8 — os dois piores eixos — enquanto `tone_accuracy` (3.87) e `diversity` (3.7) vão bem. O padrão dominante nas hipóteses recorrentes é o mesmo erro repetido: regras de seleção existem no prompt mas não são aplicadas (pesquisa, movimento de negócio, AI Gate, limites de 2 por audiência/região/source), gerando 65 repetições e falsos negativos concentrados em fontes de alto valor (Figma 9, Claude Blog 8, HackerNews 7, TechCrunch 7, GitHub 6). Em paralelo, o mix de fontes está viciado em tech news genérica (TechCrunch/HackerNews/TechNode/SCMP = 57 menções) e subusa fontes primárias e de análise (Anthropic Blog, Stratechery, Ethan Mollick nunca usados; HuggingFace Blog 1, DeepMind 1).
 
 ## Recomendações
 
-**P0 — Transformar as regras de limite em *checks* obrigatórios no output, não em prosa do prompt.**
-As hipóteses mostram que os limites de "máx. 2 por tema/região/audiência desenvolvedores", "máx. 2 itens de pesquisa" e "máx. 2 por source" falham repetidamente porque nada no STEP de montagem os valida. Alavanca: adicionar ao STEP final um bloco `constraints_check` preenchido item a item (`{tema, regiao, audiencia, source}`) com contagem explícita e uma regra de que **o output é rejeitado e reescrito se qualquer contador > 2**. Isso ataca diretamente `editorial_alignment` (2,8) e `reasoning_coherence` (2,67), os dois piores eixos.
+### P0 — Tornar as réguas de seleção executáveis, não interpretáveis
+**Alavanca:** reescrever os STEPs de seleção para que cada regra tenha (a) definição operacional com exemplo positivo e negativo e (b) um campo obrigatório no reasoning por item candidato: `regra_aplicada`, `passa_ou_falha`, `evidência_no_texto`. As regras que mais falham — PESQUISA ("resultado explícito" virou passe livre), MOVIMENTO DE NEGÓCIO ("sem efeito nomeado nunca é main_find"), AI Gate (regulação de tech geral passando) e TESTE DE DECISÃO — devem virar checagens booleanas explícitas, não prosa.
+**Por quê:** ~40 das hipóteses recorrentes apontam para a mesma causa: a régua existe mas o modelo a lê de forma frouxa. `reasoning_coherence` 2.67 e `editorial_alignment` 2.8 são os eixos que puxam o overall para 2.8; sem tornar a régua auditável item a item, o prompt continua sendo reinterpretado a cada edição.
 
-**P0 — Fechar a brecha semântica da régua de PESQUISA e do TESTE DE DECISÃO.**
-A mesma hipótese aparece ~10 vezes em variações ("pesquisa só passa se nomeia capacidade concreta ou traz resultado explícito" sendo lida como suficiente; "crítica relevante" e "regulação" passando como passe livre). Alavanca: substituir a régua por um **teste binário com campo obrigatório no reasoning** — `capacidade_concreta_nomeada: sim/não` e `efeito_nomeado_para_leitor: sim/não` — e declarar que `não` em qualquer um dos dois **elimina o item**, sem exceção para regulação/crítica. Sem esse campo preenchido, o item não entra no output.
+### P0 — Fechar o loop reasoning → output com validação programática
+**Alavanca:** adicionar um STEP final de reconciliação que compara o output emitido contra o reasoning (itens citados no reasoning mas ausentes no output, `radar` preenchido no reasoning e vazio no output, `quick_refills` promovendo item do radar sem justificativa registrada, `main_swaps` trocando main_find por repetição). Implementar como checagem determinística no código do pipeline, não como instrução no prompt — o prompt já pede coerência e não é obedecido.
+**Por quê:** hipóteses explícitas de "reasoning não é auditado contra a seleção final", "radar preenchido no reasoning mas não no output", "quick_refills permite promover sem justificativa". É a causa direta de `reasoning_coherence` 2.67 e de parte dos 65 repeats.
 
-**P1 — Reconciliar reasoning e output após swaps/refills.**
-Há hipóteses explícitas de que `quick_refills` promove itens do radar sem reavaliar contra o teste, que `main_swaps` troca o main_find por repetição, e que o reasoning não é auditado contra a seleção final (incluindo `radar` preenchido no reasoning mas ausente no output). Alavanca: exigir um STEP de **auditoria pós-montagem** que re-execute o TESTE DE DECISÃO sobre cada item *final* (não sobre os candidatos) e emita `audit: [item, passa/não, motivo]`; qualquer `não` dispara refill. Isso deve recuperar parte do 1 ponto perdido em `reasoning_coherence`.
+### P1 — Aplicar os limites de composição como contadores, não como texto
+**Alavanca:** substituir as instruções "no máximo 2 itens com primary_audience desenvolvedores", "no máximo 2 da mesma região", "no máximo 2 por source", "no máximo 2 itens de pesquisa" por contadores no código de montagem do output, com rejeição e refill automático. O prompt hoje trata esses limites como teto aspiracional; o modelo conta errado (ex.: conta só por tag, não por audiência real).
+**Por quê:** múltiplas hipóteses registram que os limites "não foram aplicados" ou "foram tratados como teto". `diversity` está em 3.7 mas é o eixo que esses limites protegem — sem contador, a diversidade depende de sorte.
 
-**P1 — Rebalancear fontes por rendimento, não por volume.**
-Figma Release Notes (9 falsos negativos, 6 usos) e Claude Blog (9 FN, 4 usos) têm a pior razão FN/uso do dataset, enquanto TechCrunch (6 FN/16), HackerNews (7/16) e TechNode (5/15) consomem espaço com retorno decrescente; e `anthropic_blog`, `stratechery`, `ethan_mollick`, `reddit` nunca foram usados. Alavanca: (a) elevar peso de `figma_releases` e `claude_blog` no ranking de candidatos; (b) incluir `anthropic_blog` e `stratechery` no pool obrigatório de varredura diária; (c) aplicar teto de 2 itens por source já no STEP de seleção (não só no output) para forçar diversificação — ataca `diversity` (3,7) e reduz os 18 FN das três fontes de topo.
+### P1 — Rebalancear o mix de fontes e corrigir os falsos negativos de alto valor
+**Alavanca:** (a) adicionar `anthropic_blog`, `stratechery` e `ethan_mollick` ao pool ativo com peso mínimo por edição; (b) revisar por que Figma Release Notes (9 FN), Claude Blog (8 FN), HackerNews (7 FN), TechCrunch (7 FN) e GitHub Blog (6 FN) são descartados — provavelmente a régua de PESQUISA e o AI Gate estão rejeitando release notes de ferramentas já usadas e posts de blog corporativo com novidade concreta; (c) reduzir o peso de `technode` (15) e `scmp_tech` (10) frente a fontes primárias, dado que "modelos abertos" (8) e "agentes de IA" (5) são os temas de maior volume e melhor feedback.
+**Por quê:** 57 menções em tech news genérica vs. 1 em HuggingFace Blog e 1 em DeepMind; 5 fontes de alto valor nunca usadas. Os falsos negativos se concentram justamente em fontes primárias de produto/pesquisa, que é onde estão os temas com feedback 2.0 (agentes de código, ferramentas de trabalho, integração de agentes).
 
-**P2 — Corrigir a geração de `correspondent_intro` e o vazamento de reasoning.**
-`correspondent_intro_quality` está em 3,37 (abaixo de `tone_accuracy` 3,87) e as hipóteses apontam duas causas: a intro é escrita a partir do reasoning (que inclui itens descartados) e não há instrução forte contra recontar o body. Alavanca: gerar a intro **depois** do output fechado, a partir apenas dos itens selecionados, com instrução explícita de "não mencionar itens descartados nem antecipar detalhes do body; máximo 2 frases, uma tese + um gancho". Adicionar validação: se a intro citar entidade ausente do output final, reescrever.
-
-**P2 — Tornar a distribuição epistêmica uma consequência do reasoning, não um preenchimento.**
-`confirmado` em 89% com `em_andamento` em 11% e uma hipótese registrando que "o reasoning não é obrigado a bater com a distribuição epistêmica final" sugere que o selo é atribuído por padrão. Alavanca: exigir no reasoning, por item, `fonte_primaria: sim/não` e `evento_concluido: sim/não`; `confirmado` só é permitido com ambos `sim`. Isso deve elevar a fração de `em_andamento` onde for honesto e melhorar `editorial_alignment`.
+### P2 — Ancorar a intro e o body no fato, não no recorte
+**Alavanca:** instrução explícita de que a `correspondent_intro` deve citar o fato singular do main_find (empresa + evento + efeito nomeado) e não "dar o recorte do dia"; proibir no body analogias e detalhes numéricos não presentes no input (o caso Jevons Paradox mostra o modelo inferindo números). Adicionar checagem de que todo número no body aparece no texto-fonte.
+**Por quê:** `correspondent_intro_quality` 3.33 (abaixo de tone e diversity) e hipóteses de "intro recontando o recorte" e "modelo preencheu detalhes numéricos ausentes por inferência". É risco de credibilidade epistêmica — hoje 89% confirmado, e inferência não marcada corrói esse número.
 
 ---
 
