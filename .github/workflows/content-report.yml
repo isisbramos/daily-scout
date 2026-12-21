@@ -12,6 +12,11 @@ on:
   # Trigger manual para rodar sob demanda.
   workflow_dispatch:
     inputs:
+      send_email:
+        description: 'Enviar Content Report por e-mail'
+        type: boolean
+        default: true
+        required: false
       last:
         description: 'Quantas edições recentes analisar (ex: 30)'
         required: false
@@ -142,7 +147,9 @@ jobs:
           git push origin HEAD:main || echo "push falhou — relatório não persistido (sem impacto no pipeline)"
 
       - name: Enviar Content Report à Isis
-        if: github.event_name == 'schedule' && github.run_attempt == 1
+        if: >-
+          (github.event_name == 'schedule' && github.run_attempt == 1) ||
+          (github.event_name == 'workflow_dispatch' && github.event.inputs.send_email != 'false')
         continue-on-error: true
         env:
           SMTP_USER: ${{ secrets.SMTP_USER }}
