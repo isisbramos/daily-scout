@@ -34,7 +34,7 @@ Regras:
 
 | Estado | Iniciativa | 1ª publicação real | Próximo passo / condição para avançar |
 | --- | --- | --- | --- |
-| 🚢 Mergeado, aguardando publicação | [Pauta repetida entre edições](#pauta-repetida-entre-edições): memória da chamada (#121), seção Lançamentos (#122, #123), coerência (#125) | Prevista: ed. de 20/12 (a confirmar no log) | Conferir `[HEADLINE]`, `[LANÇAMENTO]` e `Coerência` no log de 20/12; aí passa a 📏 |
+| 📏 Em produção, em medição | [Pauta repetida entre edições](#pauta-repetida-entre-edições): memória da chamada (#121), seção Lançamentos (#122, #123), coerência (#125); trava da fórmula "IA entra/sai/vira" (PR de 21/12, em revisão) | Ed. 273 (20/12), conferida no log | Ler as ed. de 20 a 24/12 no Content Report de 26/12; contar quantas chamadas caem no título do achado |
 | 🔨 Em andamento | [Calibrar os instrumentos de avaliação](#calibrar-os-instrumentos-de-avaliação): judge v2 (#119), reauditoria (#127), P/T/C, revisor final | Audit v2 desde a ed. 266 | #129 mergeado em 19/12; rodar o Content Report de novo à mão (artifacts `debug-N` duram 30 dias; o da ed. 245 vence ~22/12) e conferir as ed. 245–265 em v2; depois, `decision_labels.py --calibrate` |
 | 📏 Em produção, em medição | [Recorte PM: escrita e critério de curadoria](#recorte-pm-escrita-e-critério-de-curadoria) | Passo 1: 15/11 · passos 1.1 e 2: ed. 241 (18/11) | Leitura nunca fechada; medir o conjunto depois da calibração |
 | 📏 Em produção, em medição | [Mix de fontes e pesos](#mix-de-fontes-e-pesos): pesos (#88, #90), Meta (#92), `tecnoblog` (#117) | 02/12 a 15/12 (`tecnoblog`: ed. 268) | Ler junto com a seção Lançamentos no Content Report de 26/12 |
@@ -97,17 +97,17 @@ Regra de produção (`CLAUDE.md`): uma mudança editorial por vez, medida no Con
 
 ### Pauta repetida entre edições
 
-🚢 **Mergeado, aguardando publicação.** Mergeado em 19/12; 1ª publicação real prevista para a edição de 20/12 (a confirmar no log). Passa a 📏 quando o log de 20/12 mostrar as travas rodando.
+📏 **Em produção, em medição.** Mergeado em 19/12; 1ª publicação real na ed. 273 (20/12), conferida no log. Ajuste da trava da chamada em revisão (PR de 21/12).
 
 - **Problema:** edições seguidas soavam iguais. A Isis achou a 270 e a 271 iguais ("agentes dentro dos softwares").
 - **Decisão e motivo:** guardar a chamada e travar expressão repetida (#121); dar uma seção própria aos blogs oficiais de produto em vez de limitá-los (#122, decisão da Isis em 19/12); reescrever chamada e Transmissão quando um filtro tira uma notícia (#125). Evidência que levou à decisão: 5 de 20 chamadas usavam "sai do chat" (e o próprio prompt ensinava esse exemplo); a fatia dos blogs oficiais nos achados foi de 8% para 33% depois do passo 2.5; os filtros que rodam depois da IA tiravam notícias sem refazer a chamada.
 - **O que já foi implementado:** passos 2.7 (Lançamentos), 2.8 (memória da chamada) e 2.9 (coerência), todos mergeados em 19/12. Detalhe em [Histórico](#frente-editorial-pm-tabela-de-passos).
-- **Evidência disponível:** só o dry run de 19/12 e o replay dos PRs. Nenhuma edição real ainda. O Content Report de 19/12 não inclui estas mudanças.
+- **Evidência disponível:** ed. 273 (20/12): 4 lançamentos, todos produtos; nenhum achado de blog oficial; a trava de repetição tirou um quick find repetido da 270 e a coerência não precisou agir. A chamada ("A IA entra na auditoria, no código e na pesquisa — e cobra regras") passou pela trava, mas repetia a fórmula da 271. Ed. 274 (21/12): sem lançamento nas fontes oficiais, seção vazia como esperado. **Aprendizado (21/12):** a repetição era de fórmula, não de palavras: "IA/agentes + entra/sai/vira/chega" em 9 das 26 chamadas da 249 à 274. A trava passa a reconhecer essa fórmula no começo da chamada e a juntar formas do mesmo verbo ("cobra"/"cobrar"); no histórico 155–274, pega 4 a mais, sem alarme falso. Risco: mais dias com o título do achado como assunto (9 de 26 desde a 249, contra 5).
 - **Critério de avaliação:** nenhuma chamada repetindo expressão das 14 anteriores; fatia dos blogs oficiais nos achados bem abaixo dos 33% (meta a validar com a Isis), com os lançamentos na seção própria; nenhuma Transmissão ou chamada citando item que saiu. Onde ver: `[HEADLINE]`, `[LANÇAMENTO]` e `Coerência` no log do run.
-- **Próximo passo:** conferir a edição de 20/12 no log; ler as 5 edições de 20 a 24/12 no Content Report de 26/12.
+- **Próximo passo:** ler as 5 edições de 20 a 24/12 no Content Report de 26/12. Se o título do achado virar assunto com frequência, avaliar (fora do freeze, com replay) uma linha no prompt contra abrir com "a IA entra/sai/vira".
 - **Condição para reconsiderar:** se a seção Lançamentos virar lista sem curadoria, rever o teto de 4.
 - ❌ **Descartado no caminho:** agrupar temas por família antes de contar a saturação ("agentes" ficaria saturado em 15 de 16 edições).
-- **Referências:** PRs #121, #122, #123, #125; `data/fila-editorial.md` (entradas de 19/12).
+- **Referências:** PRs #121, #122, #123, #125 e o PR de 21/12 (trava da fórmula); `data/fila-editorial.md` (entradas de 19/12 e 21/12).
 
 ### Recorte PM: escrita e critério de curadoria
 
@@ -351,7 +351,7 @@ Conclusão: a falta de trava na saída era real. **Correção de higiene (#84, s
 - ✅ **07/12 — Tokens e latência por chamada** (#95), **clique por achado** (#102), **título original na linha do link** (E, #101), **régua da intro no audit** (#98), números de fontes travados por teste e checklist `ops/fontes.md` (#97).
 - ✅ / 📏 **09/12 — Feedback da ed. 262:** B1 (#108) ✅; Q1 (#109, sem replay) e Q2 (#110) 📏. **Replay automático em PR que toca `prompts/`** (#112) ✅.
 - 📏 **14/12 — `tecnoblog`** (#117). **Post do LinkedIn na voz da AYA** (#118; substituído em 19/12 pelo brief para o post pessoal da Isis, #131). 🔨 **Judge v2** (#119). ✅ **Cron atrasado depois da meia-noite UTC** (#120; a ed. 268 saiu às 23h33 BRT de 14/12).
-- 🚢 **19/12 — Pauta repetida:** memória da chamada (#121), seção Lançamentos (#122, #123), coerência (#125); 1ª publicação prevista para 20/12.
+- 📏 **19/12 — Pauta repetida:** memória da chamada (#121), seção Lançamentos (#122, #123), coerência (#125); 1ª publicação na ed. 273 (20/12). **Aprendizado (21/12):** a repetição da chamada é de fórmula, não de palavras; trava ajustada em PR de 21/12.
 - 📏 **19/12 — Checagem de cobertura** (seção 2c, #128) e 🔨 **correção da reauditoria** (#127, #129; falta rodar o relatório de novo).
 
 #### Revisão de feedback das ed. 245–260 (07/12/2026)

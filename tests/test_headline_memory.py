@@ -44,22 +44,41 @@ class TestRepeatedExpression:
         assert repeated_headline_expression("Privacidade de dados vira cláusula de contrato com IA", PREV) is None
 
     def test_same_topic_different_words_passes(self):
-        assert repeated_headline_expression("Agentes de IA chegam ao Slack e ao Figma", PREV) is None
+        # O assunto (agentes no Slack e no Figma) pode voltar; a fórmula de abertura, não.
+        assert repeated_headline_expression("O Slack e o Figma ganham agentes de IA", PREV) is None
+
+    def test_movement_formula_is_caught_with_new_words(self):
+        # Ed. 273 x 271 (21/12): mesma fórmula, nenhum par de palavras igual.
+        prev = [{"edition": "271", "headline": "A IA sai do chat e entra no atendimento, no código e no contrato"}]
+        reason = repeated_headline_expression("A IA entra na auditoria, no código e na pesquisa — e cobra regras", prev)
+        assert reason and "ed.271" in reason
+        assert repeated_headline_expression("Agentes de IA chegam ao Slack e ao Figma", PREV)
+
+    def test_movement_formula_only_at_the_start(self):
+        # Quem "vira" aqui é a confiança, não a IA.
+        assert repeated_headline_expression("Confiança no fornecedor de IA vira o tema do dia", PREV) is None
+
+    def test_verb_infinitive_and_plural_collapse(self):
+        prev = [{"edition": "259", "headline": "Plataformas começam a cobrar regras"}]
+        assert "ed.259" in repeated_headline_expression("A conta chega e cobra regras", prev)
+        assert ("cobra", "regra") in headline_expressions("e cobra regras")
+        assert ("cobra", "regra") in headline_expressions("começam a cobrar regras")
 
     def test_no_history_passes(self):
         assert repeated_headline_expression("A IA sai do chat", []) is None
 
     def test_history_rate_stays_low(self):
-        """Nas edições 180–272, a trava só pegaria as 5 chamadas repetidas de verdade."""
+        """Edições 180–274: só a fórmula repetida e expressões repetidas de verdade (21/12:
+        253, 256, 259 e 273 entram pela fórmula "IA/agentes + entra/sai/vira/chega")."""
         with open(memory_store.ARCHIVE_PATH, encoding="utf-8") as f:
             eds = sorted(json.load(f)["editions"], key=lambda e: e["num"])
-        eds = [e for e in eds if 180 <= e["num"] <= 272]
+        eds = [e for e in eds if 180 <= e["num"] <= 274]
         flagged = []
         for i, e in enumerate(eds):
             prev = [{"edition": p["num"], "headline": p["title"]} for p in eds[max(0, i - 14):i]]
             if repeated_headline_expression(e["title"], prev):
                 flagged.append(e["num"])
-        assert flagged == [261, 263, 264, 268, 271]
+        assert flagged == [253, 256, 259, 261, 263, 264, 268, 271, 273]
 
 
 class TestSubject:
