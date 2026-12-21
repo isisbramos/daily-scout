@@ -1,93 +1,114 @@
 {
   "edition": "252",
-  "audited_at": "2026-11-30T21:43:26.733354-03:00",
+  "audited_at": "2026-12-21T12:41:43.559144-03:00",
+  "audit_version": "v2",
   "editorial_alignment": {
     "score": 2,
-    "rationale": "O main_find passa no AI Gate e é acionável, mas o quick_find da OpenAI contra-Processo Apple é essencialmente disputa jurídica corporativa sem conexão com AI/ML — a Aya nem menciona o produto de AI no texto. O quick_find da Sakana AI é borderline: 'CEO diz que modelos são sobre mais que segurança nacional' é declaração de intenção sem evento singular concreto (sem lançamento, sem mudança de política específica).",
+    "rationale": "O main_find é um tweet de opinião sem evento singular de empresa e sem decisão concreta — falha no TESTE DE DECISÃO e no critério de sinal de mercado. O quick_find da OpenAI contra a Apple é movimento jurídico sem efeito nomeado para quem usa IA, e o da Sakana é estratégia sem produto disponível. Só Simon Willison e Opus/Fable têm alguma acionabilidade real.",
     "issues": [
-      "Quick find 'OpenAI contra-Processa Apple' — viola AI Gate: é disputa jurídica entre empresas de tech, sem conexão com AI/ML, automação ou decisão de empresa de AI. O texto não menciona nenhum produto de AI da OpenAI ou da Apple.",
-      "Quick find 'Sakana AI' — sinal de mercado fraco: 'CEO diz que modelos são sobre mais que segurança nacional' é declaração de posicionamento sem evento singular (sem lançamento, sem mudança de política, sem M&A). Não satisfaz claramente o critério 2.",
-      "Main find 'Silently degrading the model's capabilities is sabotage' — passa no AI Gate e é acionável, mas o texto é um tweet de Tim Sweeney sem detalhes sobre qual fornecedor ou qual prática. A Aya não cita o conteúdo do tweet além do título, o que enfraquece a acionabilidade."
+      "main_find 'Silently degrading the model's capabilities is sabotage' é post de opinião no X (Tim Sweeney) sem evento singular de empresa, sem lançamento, sem mudança de política documentada — não passa no TESTE DE DECISÃO com SIM. O texto admite que é 'crítica' e sugere 'acompanhar', o que não é decisão.",
+      "quick_find 'OpenAI contra-Processa Apple' é movimento jurídico sem efeito nomeado para quem usa IA (não muda contrato, preço, disponibilidade ou regra hoje) — viola a regra de que movimento de negócio sem efeito nomeado não é quick_find.",
+      "quick_find 'Sakana AI' é declaração de CEO sobre estratégia nacional sem produto comercial disponível nem efeito nomeado — sinal de mercado genérico, não evento com consequência para o leitor.",
+      "O main_find deveria ser um item que o leitor pode testar, adotar, trocar ou evitar; um tweet de crítica não é isso."
     ]
   },
   "tone_accuracy": {
     "score": 3,
-    "rationale": "O tom é contido e sem hype, mas há problemas de acurácia: o título original do main_find é uma afirmação de opinião ('Silently degrading... is sabotage') e a Aya a transforma em 'Engenheiro acusa prática...' — Tim Sweeney é CEO da Epic Games, não 'engenheiro', e a acusação é dele, não de um engenheiro genérico. Além disso, o quick_find da OpenAI usa 'contra-Processo' com maiúscula no meio da palavra, erro de formatação repetido.",
+    "rationale": "O tom é contido e sem hype, mas há imprecisões de atribuição e detalhes não sustentados pelo input. O título do main_find transforma uma opinião de Sweeney em 'acusação' de prática, e o corpo atribui a ele uma classificação que o input não confirma.",
     "issues": [
-      "Main find: 'Engenheiro acusa' — Tim Sweeney é CEO da Epic Games, não engenheiro. O título original não o descreve como engenheiro; a Aya inventou o cargo.",
-      "Quick find OpenAI: 'contra-Processo' com P maiúsculo no meio da palavra — erro de formatação repetido em título, signal e step5_phrase.",
-      "Quick find Sakana: 'modelos próprios vão além da segurança nacional' — o título original diz 'about more than Japan's national security', que é mais vago; a Aya transforma em 'vão além', levemente mais assertivo."
+      "main_find.title 'Engenheiro acusa prática de degradar modelos silenciosamente de sabotagem' — o input é um tweet de Tim Sweeney (CEO da Epic), não um 'engenheiro'; e o título original é uma afirmação genérica ('Silently degrading... is sabotage'), não uma acusação a um fornecedor específico.",
+      "main_find.body afirma 'Tim Sweeney, CEO da Epic Games, publicou no X uma crítica...' — o input não nomeia Sweeney nem Epic; o handle é TimSweeneyEpic, o que é inferência razoável, mas o texto apresenta como fato confirmado sem ressalva.",
+      "quick_find Sakana: 'O CEO da Sakana AI afirmou ao TechCrunch' — o input diz 'Sakana AI's CEO says', sem confirmar que foi ao TechCrunch; pequena inferência apresentada como fato.",
+      "quick_find Simon Willison: 'Ele testou com o Gemini 4 Neon no AI Studio' — o summary menciona 'Gemini 4 Neon' e 'Poster design', mas 'AI Studio' não aparece no input; detalhe adicionado."
     ]
   },
   "diversity": {
     "score": 3,
-    "rationale": "Há 3 itens do TechCrunch entre os 5 quick finds (OpenAI, Sakana, e o main find é HN). Fontes: TechCrunch 2x, HN 1x, Simon Willison 1x, Lobsters 1x — dentro do limite de 2 por fonte. Audiência: 'todos' 2x, 'executivos de negócio' 2x, 'desenvolvedores' 1x — ok. Geografia: EUA 3x (OpenAI/Apple, Anthropic, Tim Sweeney), Japão 1x — ok.",
+    "rationale": "Há 3 itens do TechCrunch entre main_find + quick_finds (OpenAI, Sakana e o main_find é HN), o que estoura o limite de 2 do mesmo source. A audiência está razoavelmente distribuída (todos, executivos, desenvolvedores), mas a geografia é quase toda EUA/Japão sem variedade.",
     "issues": [
-      "TechCrunch aparece 2x entre os quick finds (OpenAI e Sakana) — no limite, mas concentra a cobertura em uma fonte.",
-      "Nenhum item da Europa ou China — a edição fica muito centrada em EUA."
+      "Três quick_finds vêm do TechCrunch (OpenAI countersuit, Sakana, e o main_find é HN mas o tema Anthropic/OpenAI domina) — na prática, 3 dos 5 itens são TechCrunch, acima do limite de 2 por source.",
+      "Geografia: OpenAI/Apple (EUA), Anthropic (EUA), Sakana (Japão), Simon Willison (EUA/UK), Opus/Fable (EUA) — 4 de 5 itens são do eixo EUA, sem nenhuma região alternativa relevante.",
+      "Audiência: 2 executivos de negócio, 1 desenvolvedores, 2 todos — dentro do limite de 2 devs, mas os dois 'executivos de negócio' são movimentos jurídicos/estratégicos sem acionabilidade, o que piora a percepção de diversidade útil."
     ]
   },
   "correspondent_intro_quality": {
-    "score": 4,
-    "rationale": "A primeira frase menciona o tema específico do main_find ('dá para confiar que o modelo não está piorando de propósito?'), o que é bom. Mas a segunda frase é genérica ('Juntei o debate sobre sabotagem silenciosa, a resposta da Anthropic e mais alguns movimentos de mercado') e o número '297 posts' não bate com o input (40 itens).",
+    "score": 2,
+    "rationale": "A intro recontá o main_find ('dá para confiar que o modelo não está piorando de propósito?') e antecipa o achado em vez de dar o recorte do dia. A frase de volume está completa, mas o resto é genérico e colado ao título.",
     "issues": [
-      "O intro diz '5 achados entre 297 posts' — o input tem 40 itens, não 297. Número inventado ou inconsistente com o meta.total_analyzed.",
-      "A menção à 'resposta da Anthropic' no intro não corresponde a nenhum quick_find selecionado — a Anthropic foi descartada no reasoning mas citada no intro."
+      "A pergunta 'dá para confiar que o modelo não está piorando de propósito?' é essencialmente o main_find.title reformulado — a intro anuncia o achado em vez de dar o recorte.",
+      "A intro não conecta os achados entre si (não menciona disputa jurídica, agentes de código, geração de imagens) — poderia servir para qualquer edição sobre confiança em IA.",
+      "A frase de volume ('5 achados entre 297 posts') está completa, mas o restante não justifica a edição."
     ]
   },
   "reasoning_coherence": {
     "score": 2,
-    "rationale": "O reasoning lista a Anthropic denial como item direto e com sinal, mas ela não aparece no output (nem main_find nem quick_finds). O reasoning também diz 'Vou escolher 5 quick finds: Anthropic denial, OpenAI countersuit, Sakana, Simon Willison, Opus/Fable' — mas o output tem apenas 4 quick finds (OpenAI, Sakana, Simon Willison, Opus/Fable), sem a Anthropic. Há contradição direta entre o que o reasoning descreve e o que foi selecionado.",
+    "rationale": "O reasoning lista itens que depois descarta sem critério claro e escolhe como main_find um item que ele mesmo classifica como 'crítica', não como decisão. Há contradição entre o que o reasoning diz ('afeta decisão de confiança em fornecedor') e o que o texto entrega ('vale acompanhar').",
     "issues": [
-      "Reasoning afirma que a Anthropic denial seria um dos 5 quick finds, mas ela não está no output — contradição entre reasoning e seleção final.",
-      "Reasoning diz '5 quick finds' mas o output tem 4 — contagem inconsistente.",
-      "Reasoning classifica o item da Anthropic como 'direto e com sinal' mas não explica por que foi descartado depois — falta de coerência interna.",
-      "O reasoning não explica por que o main_find é o tweet de Sweeney e não a Anthropic denial (que tem o outro lado da mesma história) — a rationale de main_find não compara os dois."
+      "O reasoning diz que o main_find 'toca decisão de confiança em fornecedor', mas o body só sugere 'acompanhar se o fornecedor documenta mudanças' — não há decisão concreta, contradizendo o TESTE DE DECISÃO.",
+      "O reasoning descarta 'FP64 Is All You Want' como 'teórico/infra, sem capacidade nomeada' — correto — mas não aplica o mesmo critério ao tweet de Sweeney, que também não nomeia capacidade nem evento.",
+      "O reasoning menciona 'Anthropic denies' como quick_find candidato e depois não o inclui no output final, sem explicar por que foi cortado — incoerência entre análise e seleção.",
+      "O reasoning diz 'Radar vazio' sem justificar por que nenhum item de pesquisa passou, quando o próprio texto admite que Simon Willison é 'pesquisa/dado' — falta consistência na classificação."
     ]
   },
   "false_negatives": [
     {
       "title": "Anthropic denies that Claude is ‘trained to sabotage work’",
       "source": "TechCrunch",
-      "why_should_include": "É o outro lado direto do main_find (acusação de sabotagem) e tem evento singular: resposta oficial da Anthropic a acusações. Passa no AI Gate e é sinal de mercado (posicionamento de fornecedor de AI).",
+      "why_should_include": "É a resposta oficial de um fornecedor de IA a acusações de degradação — o leitor que usa Claude no trabalho pode decidir se revisa contratos, testes de regressão ou dependência do fornecedor. O reasoning o listou como candidato e depois o cortou sem justificativa.",
       "missed_criteria": [
         "AI Gate",
         "Sinal de mercado",
-        "Afeta workflows"
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "Elephant in the Server Room: >50% of WordPress Sites Run PHP That's EOL by Jan",
+      "source": "HackerNews",
+      "why_should_include": "Não é AI, mas é magnitude excepcional de risco operacional para quem toca negócio digital — o leitor pode decidir atualizar PHP antes de janeiro. Pela exceção de magnitude, passaria no AI Gate.",
+      "missed_criteria": [
+        "AI Gate (exceção de magnitude)",
+        "Acionável",
+        "TESTE DE DECISÃO"
       ]
     }
   ],
   "false_positives": [
     {
-      "title": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’",
-      "field": "quick_finds",
-      "why_should_discard": "Disputa jurídica corporativa entre OpenAI e Apple sem conexão com AI/ML, automação ou decisão de produto de AI. O texto não menciona nenhum produto de AI — é briga de contratos.",
-      "violated_rule": "STEP 1 - AI Gate"
+      "title": "Engenheiro acusa prática de degradar modelos silenciosamente de sabotagem",
+      "field": "main_find",
+      "why_should_discard": "É um tweet de opinião sem evento singular de empresa, sem lançamento, sem mudança de política documentada — não passa no TESTE DE DECISÃO com SIM e não é regulação nem crítica com implicação honesta (o texto só diz 'acompanhar').",
+      "violated_rule": "TESTE DE DECISÃO — main_find precisa passar com SIM; crítica sem decisão direta só passa se o texto disser com honestidade que não há decisão e o que acompanhar, o que não é o caso aqui."
     },
     {
-      "title": "Sakana AI’s CEO says its homegrown models are about more than Japan’s national security",
+      "title": "OpenAI contra-Processa Apple acusando pressão ilegal sobre fornecedores",
       "field": "quick_finds",
-      "why_should_discard": "Declaração de posicionamento de CEO sem evento singular concreto (sem lançamento, sem mudança de política, sem M&A). Não satisfaz claramente o critério 2 (sinal de mercado exige movimento estratégico específico).",
-      "violated_rule": "Critério 2 - Sinal de mercado (declaração sem evento singular)"
+      "why_should_discard": "Movimento jurídico sem efeito nomeado para quem usa IA — não muda contrato, preço, disponibilidade ou regra hoje. O próprio texto admite 'vale acompanhar o desenrolar jurídico', o que não é decisão.",
+      "violated_rule": "MOVIMENTO DE NEGÓCIO sem efeito nomeado para quem usa: NUNCA é main_find; só é quick_find se o efeito estiver no título ou summary."
+    },
+    {
+      "title": "Sakana AI diz que modelos próprios vão além da segurança nacional do Japão",
+      "field": "quick_finds",
+      "why_should_discard": "Declaração de CEO sobre estratégia nacional sem produto comercial disponível nem efeito nomeado — sinal de mercado genérico, não evento com consequência para o leitor.",
+      "violated_rule": "Sinal de mercado exige movimento estratégico ESPECÍFICO com efeito nomeado; panorama/estratégia sem evento singular de uma empresa com consequência não conta."
     }
   ],
   "prompt_hypotheses": [
     {
-      "hypothesis": "O STEP de seleção de quick_finds não exige que cada item passe individualmente no AI Gate com a mesma régua do main_find — a Aya tratou 'disputa jurídica entre empresas de tech' como suficiente.",
-      "evidence": "O quick_find da OpenAI contra-Processo Apple não menciona AI em nenhum momento e foi incluído.",
-      "suggested_fix": "Reforçar no prompt que TODO item (main_find e quick_finds) precisa passar no AI Gate individualmente, com conexão explícita a AI/ML no texto."
+      "hypothesis": "O STEP de seleção trata 'crítica relevante' como passe para main_find mesmo sem decisão direta, e o modelo interpretou o tweet de Sweeney como 'crítica relevante' sem exigir o teste de decisão com SIM.",
+      "evidence": "main_find é um tweet de opinião; o body só sugere 'acompanhar', não uma decisão concreta.",
+      "suggested_fix": "Reforçar que crítica só passa como quick_find (nunca main_find) e só se o texto disser explicitamente que não há decisão direta e o que acompanhar."
     },
     {
-      "hypothesis": "O prompt não exige consistência entre o reasoning e o output final — a Aya listou 5 quick finds no reasoning mas entregou 4, sem sinalizar o descarte.",
-      "evidence": "Reasoning diz 'Vou escolher 5 quick finds: Anthropic denial, OpenAI countersuit, Sakana, Simon Willison, Opus/Fable' mas o output tem 4, sem a Anthropic.",
-      "suggested_fix": "Adicionar regra: se um item listado no reasoning for descartado, o reasoning deve explicar o descarte e o output deve refletir a lista final."
+      "hypothesis": "A regra de 'movimento de negócio sem efeito nomeado' não foi aplicada a quick_finds jurídicos/estratégicos porque o modelo leu 'sinal de mercado' como suficiente para quick_find.",
+      "evidence": "OpenAI countersuit e Sakana entraram como quick_finds sem efeito nomeado no título ou summary.",
+      "suggested_fix": "Adicionar exemplo negativo explícito: 'processo judicial entre empresas de AI sem mudança de contrato/preço/disponibilidade = descarte'."
     },
     {
-      "hypothesis": "O prompt não valida números no correspondent_intro contra o input real — a Aya inventou '297 posts' quando o input tem 40.",
-      "evidence": "correspondent_intro diz '5 achados entre 297 posts' e meta.total_analyzed é 297, mas o input tem 40 itens.",
-      "suggested_fix": "Instruir a Aya a usar o número real de itens do input no intro e no meta.total_analyzed, ou remover a contagem se não for verificável."
+      "hypothesis": "O limite de 2 itens por source não foi verificado no output final, permitindo 3 itens do TechCrunch.",
+      "evidence": "OpenAI countersuit, Sakana e o tema Anthropic/OpenAI dominam; 3 quick_finds são TechCrunch.",
+      "suggested_fix": "Incluir checagem obrigatória de contagem por source antes de fechar a edição."
     }
   ],
   "overall_score": 2,
-  "top_issues_summary": "A edição tem um false positive claro (OpenAI contra-Processo Apple, sem AI Gate) e um borderline (Sakana sem evento singular). O reasoning contradiz o output (lista 5 quick finds, entrega 4, omite a Anthropic que era o contraponto natural do main_find). O intro cita a Anthropic que não está no output e inventa '297 posts' contra 40 no input."
+  "top_issues_summary": "O main_find é um tweet de opinião sem evento singular e sem decisão concreta — falha no TESTE DE DECISÃO. Dois quick_finds (OpenAI countersuit, Sakana) são movimentos jurídicos/estratégicos sem efeito nomeado para quem usa IA. A intro recontá o achado e o reasoning se contradiz ao cortar a Anthropic sem justificativa."
 }

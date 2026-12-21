@@ -1,94 +1,81 @@
 {
   "edition": "258",
-  "audited_at": "2026-12-12T18:24:41.931849-03:00",
+  "audited_at": "2026-12-21T12:42:41.509615-03:00",
+  "audit_version": "v2",
   "editorial_alignment": {
     "score": 3,
-    "rationale": "O main_find (Claude Managed Agents no Bedrock) passa no AI Gate e é acionável, mas é um preview público de produto — sinal de mercado fraco, sem mudança de categoria ou M&A. O quick_find de criptografia é especulativo e o de Figma é atualização incremental de feature; ambos ficam no limite dos critérios. O item da Character.AI é o mais sólido do lote em sinal de mercado/regulação.",
+    "rationale": "O main_find (Claude Managed Agents no Bedrock) passa no AI Gate e no teste de decisão: é produto disponível, muda decisão de fornecedor/compliance para quem constrói agentes. Os quick_finds de GitHub, OpenAI-Califórnia, Character.AI e Figma também são legítimos. O problema está no quinto quick_find: o item de criptografia é um relato especulativo de HackerNews, sem capacidade concreta nomeada nem resultado publicado, e o próprio texto admite 'sem decisão imediata' — isso viola a regra de pesquisa e o limite de 2 itens para desenvolvedores (GitHub + criptografia = 2, no limite, mas o criptografia não deveria estar lá).",
     "issues": [
-      "main_find: 'Claude Managed Agents for Amazon Bedrock em preview público' é anúncio de disponibilidade de produto, sem mudança de categoria, shift de política ou M&A — sinal de mercado fraco para ocupar o posto principal.",
-      "quick_find 'Modelos de IA teriam redescoberto ataque criptográfico' é relato de HackerNews sem publicação revisada; o próprio output marca claim_status 'especulativo' — deveria estar no radar, não entre os quick_finds.",
-      "quick_find 'Figma aceita vídeos de até 50 MB' é atualização incremental de feature (release note), satisfaz 'acionável' mas não 'sinal de mercado' nem 'afeta workflows' de forma ampla — borderline.",
-      "quick_find 'OpenAI oferece ChatGPT Enterprise à Califórnia' é movimento comercial de precificação para um contrato de governo; acionável para quem negocia licenças, mas é essencialmente desconto, não shift estratégico."
+      "Quick_find 'Modelos de IA teriam redescoberto ataque criptográfico' é relato especulativo de HN sem capacidade concreta nem resultado publicado; o próprio signal diz 'sem decisão imediata sobre ferramenta' — viola a regra de pesquisa ('teoria sem aplicação, relato sem resultado = descarte, nem radar').",
+      "O item de criptografia ocupa a segunda vaga de 'desenvolvedores' (junto com GitHub), deixando a edição no limite máximo com um item que não deveria contar.",
+      "O reasoning afirma que o item de criptografia é 'pesquisa/dado com resultado explícito', mas o texto do próprio quick_find o classifica como 'relato em discussão, não um resultado publicado e revisado' — contradição interna."
     ]
   },
   "tone_accuracy": {
     "score": 4,
-    "rationale": "O tom é contido, sem hype, e o condicional do título original ('teriam redescoberto') foi preservado no quick_find de criptografia. Há, porém, um detalhe no main_find.body que não aparece no título nem no summary do input: a descrição de que 'ferramentas que o agente usa para rodar código ficam na conta AWS do próprio cliente' e 'criptografia em repouso, políticas IAM e CloudTrail' — informação plausível mas não verificável a partir do input fornecido.",
+    "rationale": "O tom é contido, sem hype, e o main_find preserva o nível de certeza do anúncio (preview público, 'confira no anúncio oficial'). O quick_find de criptografia usa 'teriam redescoberto' e 'especulativo', o que é honesto. Há um pequeno excesso no main_find ao afirmar 'a operação é feita pela AWS, com criptografia em repouso, políticas IAM e CloudTrail incluídos' — detalhes que não estavam no título/summary do input e soam como informação adicionada sem fonte explícita.",
     "issues": [
-      "main_find.body: detalhes técnicos (IAM, CloudTrail, criptografia em repouso, execução de código na conta do cliente) não constam do título nem do summary do input — risco de informação adicionada sem fonte no material auditado.",
-      "quick_find GitHub: o número '200 milhões de vulnerabilidades, o dobro do ano anterior' não aparece no summary do input (que só diz 'AI writes more code, faster, but security still needs your judgment'); o dado pode ser real, mas não é rastreável ao input."
+      "Main_find.body afirma detalhes operacionais ('operação é feita pela AWS, criptografia em repouso, IAM e CloudTrail') que não constam do título nem do summary do input — risco de informação inventada ou não atribuída.",
+      "Main_find.body diz 'A Anthropic diz que...' sem que o input traga essa declaração; atribuição possivelmente fabricada."
     ]
   },
   "diversity": {
     "score": 4,
-    "rationale": "Fontes são variadas (Claude Blog, GitHub, OpenAI, Rest of World, Figma, HackerNews) — nenhuma repetida entre main_find e quick_finds. Audiência tem 'desenvolvedores', 'product managers e fundadores', 'executivos de negócio' e 'todos'. Geografia concentra EUA (OpenAI/Califórnia, Character.AI global, GitHub) mas há um item de escopo global e um da China no radar.",
-    "issues": []
+    "rationale": "Fontes variadas (Claude Blog, GitHub Blog, OpenAI Blog, Rest of World, Figma, HackerNews) sem repetição acima de 2. Audiência mista (PMs/fundadores, desenvolvedores, executivos, todos). Geografia concentrada em EUA/global, com um item da China no radar — aceitável, mas o quick_find de criptografia e o de Character.AI são ambos globais/EUA, o que reduz a variedade regional.",
+    "issues": [
+      "Dois quick_finds (Character.AI e criptografia) são de temática global/EUA sem contraponto de outra região além do radar da Tesla."
+    ]
   },
   "correspondent_intro_quality": {
     "score": 4,
-    "rationale": "A intro dá um recorte específico desta edição (onde a IA roda e sob quais regras) e não reconta o main_find.title — não menciona Bedrock, Claude nem agentes gerenciados. É específica o suficiente para não servir a qualquer edição. A frase de volume está completa.",
+    "rationale": "A intro dá um recorte específico da edição ('onde a IA passa a rodar e sob quais regras') e conecta os achados sem recontar o main_find.title. Não é genérica. O único senão é que 'agentes dentro da sua conta AWS' já antecipa o main_find de forma quase direta, mas sem repetir verbo ou número — dentro do permitido.",
     "issues": []
   },
   "reasoning_coherence": {
     "score": 3,
-    "rationale": "O reasoning é detalhado e explica descartes, mas há incoerências: classifica o item de criptografia como 'quick_find de pesquisa/dado, com nota de que é relato' e ao mesmo tempo o output o coloca entre os quick_finds com claim_status 'especulativo' — contradição entre a régua aplicada e a decisão. Também diz que o main_find é 'candidato' sem justificar por que ele vence o item da Character.AI, que tem sinal de mercado/regulação mais forte.",
+    "rationale": "O reasoning é detalhado e explica bem por que descartou Nvidia, OpenAI revenue, Stratechery etc. Porém há contradição: ele classifica o item de criptografia como 'pesquisa/dado com resultado explícito' e o seleciona, enquanto o próprio quick_find o descreve como especulativo e sem decisão imediata. Também afirma que 'escolho criptografia como pesquisa/dado principal' e deixa FastFrames de fora por limite de 2 pesquisas — mas o limite é de 2 itens de pesquisa no total, e a edição tem GitHub (dado) + criptografia (relato), o que já estoura a régua se o criptografia não qualifica.",
     "issues": [
-      "reasoning reconhece que o item de criptografia é 'relato' e 'especulativo', mas o mantém em quick_finds em vez de radar — incoerência entre diagnóstico e decisão.",
-      "reasoning não explica por que Claude Managed Agents (preview de produto) é main_find em vez de Character.AI (evento singular de M&A/transferência de dados com implicação regulatória) — falta o main_find_rationale comparativo.",
-      "reasoning afirma que o item da Nvidia 'não muda decisão de quem usa IA' e o descarta, mas o mesmo argumento se aplicaria ao preview do Bedrock, que também não muda decisão imediata de quem usa IA — régua inconsistente."
+      "Contradição entre reasoning ('resultado explícito') e o texto do quick_find ('relato em discussão, não resultado publicado').",
+      "Reasoning não justifica por que o item de criptografia passa no teste de decisão, admitindo implicitamente que não passa ('sem decisão imediata')."
     ]
   },
   "false_negatives": [
     {
-      "title": "In new SEC filing, Nvidia faults its own bosses as Huang probe continues",
-      "source": "TechCrunch",
-      "why_should_include": "Evento singular de governança numa empresa cujo negócio é infraestrutura de AI: 'material weaknesses' em controles financeiros + atraso de 10-Q + investigação sobre o CEO. Passa no AI Gate (empresa de AI) e tem sinal de mercado específico (risco corporativo concreto), mesmo sendo resultado/risco — o atraso de filing é evento, não só número financeiro.",
+      "title": "FastFrames: Video Generation at Interactive Latency",
+      "source": "Apple Machine Learning Research",
+      "why_should_include": "Nomeia capacidade concreta (geração de vídeo em latência interativa) que um time de produto poderia usar; passaria como pesquisa/dado se o limite de 2 pesquisas não estivesse ocupado por um relato especulativo.",
       "missed_criteria": [
         "AI Gate",
-        "Sinal de mercado"
-      ]
-    },
-    {
-      "title": "Make Me a Million-Bench: a benchmark where AIs build companies in the real world",
-      "source": "HackerNews",
-      "why_should_include": "Benchmark nomeado que mede capacidade de agentes autônomos em ambiente real — pesquisa/dado com capacidade específica, acionável para quem avalia agentes. Tem tração (136 pontos) e conexão direta com AI.",
-      "missed_criteria": [
-        "AI Gate",
-        "Acionável"
+        "Sinal de mercado",
+        "TESTE DE DECISÃO"
       ]
     }
   ],
   "false_positives": [
     {
       "title": "Modelos de IA teriam redescoberto ataque criptográfico que a NSA conhecia desde 2015",
-      "field": "quick_finds",
-      "why_should_discard": "É relato de HackerNews sem publicação revisada, marcado como 'especulativo' pelo próprio output — deveria estar no radar, não entre os quick_finds, que pressupõem sinal mais firme.",
-      "violated_rule": "Critério 2 (sinal de mercado) — relato especulativo não é evento singular confirmado"
-    },
-    {
-      "title": "Figma aceita vídeos de até 50 MB como referência no agente",
-      "field": "quick_finds",
-      "why_should_discard": "Release note de feature incremental; satisfaz 'acionável' mas não 'sinal de mercado' nem 'afeta workflows' de forma ampla — fica no limite do anti-signal de atualização menor.",
-      "violated_rule": "Critérios de seleção — precisa de 2 de 3; só cumpre 'acionável'"
+      "field": "quick_find",
+      "why_should_discard": "Relato especulativo de HackerNews sem capacidade concreta nomeada nem resultado publicado; o próprio texto admite 'sem decisão imediata sobre ferramenta'.",
+      "violated_rule": "Regra de PESQUISA: teoria sem aplicação ou relato sem resultado = descarte (nem radar); e TESTE DE DECISÃO não passa com SIM."
     }
   ],
   "prompt_hypotheses": [
     {
-      "hypothesis": "A regra de ranking ('main_find = mais acionável OU maior sinal de mercado') está sendo lida como 'mais acionável' apenas, ignorando o 'OU maior sinal de mercado'.",
-      "evidence": "Claude Managed Agents (preview de produto, acionável) virou main_find, enquanto Character.AI (M&A/transferência de dados, sinal de mercado forte) ficou em quick_find.",
-      "suggested_fix": "Explicitar no STEP de ranking que, quando um item tem sinal de mercado forte (M&A, regulação, mudança de categoria), ele vence item apenas acionável."
+      "hypothesis": "A regra de PESQUISA permite 'resultado explícito', mas o prompt não deixa claro que um relato de HN em discussão (mesmo com 904 pontos) não conta como resultado — a tração pode ter sido lida como sinal.",
+      "evidence": "O quick_find de criptografia foi selecionado apesar de o texto dizer 'relato em discussão, não um resultado publicado e revisado' e 'sem decisão imediata'.",
+      "suggested_fix": "Adicionar explicitamente que relato de fórum/HN sem publicação revisada ou capacidade nomeada é descarte, independentemente de score."
     },
     {
-      "hypothesis": "A régua de 'especulativo' não está sendo aplicada de forma consistente entre quick_finds e radar.",
-      "evidence": "O item de criptografia é marcado claim_status 'especulativo' e mesmo assim entra em quick_finds; o reasoning reconhece que é relato.",
-      "suggested_fix": "Adicionar regra: item com claim_status 'especulativo' vai para radar, nunca para quick_finds."
+      "hypothesis": "O limite de 'no máximo 2 itens de pesquisa' foi interpretado como '2 quick_finds de pesquisa', permitindo que um relato especulativo ocupasse vaga que deveria ir para um paper com capacidade concreta (FastFrames).",
+      "evidence": "Reasoning diz 'escolho criptografia como pesquisa/dado principal e deixo FastFrames de fora' por limite, mas o criptografia não qualifica como pesquisa.",
+      "suggested_fix": "Reforçar que o limite de pesquisa se aplica a itens que efetivamente passam na régua de pesquisa, e que relato especulativo não consome vaga."
     },
     {
-      "hypothesis": "O STEP de tom/acurácia não exige que detalhes técnicos do body sejam rastreáveis ao input, permitindo enriquecimento não verificado.",
-      "evidence": "main_find.body cita IAM, CloudTrail, criptografia em repouso e execução de código na conta do cliente — nada disso está no título ou summary do input.",
-      "suggested_fix": "Exigir que todo detalhe factual do body conste do título, summary ou URL do input; caso contrário, marcar como 'não verificado' ou remover."
+      "hypothesis": "O prompt não exige que o body do main_find se atenha estritamente ao título/summary do input, permitindo detalhes operacionais não atribuídos.",
+      "evidence": "Main_find.body inclui 'criptografia em repouso, políticas IAM e CloudTrail' e 'A Anthropic diz que...' sem que isso conste do input.",
+      "suggested_fix": "Adicionar regra de que o body só pode usar informação presente no título/summary ou explicitamente atribuída à fonte."
     }
   ],
   "overall_score": 3,
-  "top_issues_summary": "A edição é legível e bem escrita, mas o main_find é um preview de produto (sinal de mercado fraco) enquanto o item de maior sinal (Character.AI) ficou em quick_find. Há um quick_find especulativo que deveria estar no radar e um release note incremental que não cumpre 2 de 3 critérios. O reasoning reconhece parte dessas fragilidades mas não as corrige na decisão final."
+  "top_issues_summary": "A edição acerta no main_find (Claude Managed Agents no Bedrock) e na maioria dos quick_finds, com tom contido e intro específica. O erro principal é incluir como quick_find um relato especulativo de HackerNews sobre criptografia que o próprio texto admite não gerar decisão — viola a régua de pesquisa e ocupa vaga que poderia ir para um paper com capacidade concreta. Há também detalhes no body do main_find não atribuídos ao input, com risco de informação inventada."
 }

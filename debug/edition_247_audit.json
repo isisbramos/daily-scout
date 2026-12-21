@@ -1,63 +1,65 @@
 {
   "edition": "247",
-  "audited_at": "2026-11-30T21:42:02.990256-03:00",
+  "audited_at": "2026-12-21T12:40:49.256888-03:00",
+  "audit_version": "v2",
   "editorial_alignment": {
     "score": 3,
-    "rationale": "O main_find (Claude Ship) passa no AI Gate e é acionável, mas o quick_find do Jevons Paradox é um panorama de mercado sem evento singular de uma empresa — viola o anti-signal de 'roundup/panorama de tendência'. O NariQ é um modelo quantizado publicado no HuggingFace, sem novidade de produto/estratégia de um player; é mais um artefato de pesquisa do que um sinal de mercado ou mudança de workflow. O Shirudo é produto concreto e open source, ok.",
+    "rationale": "O main_find (Claude Ship) passa no AI Gate e no teste de decisão, mas é marcado como 'desenvolvedores' e a edição já tem dois quick_finds também para 'desenvolvedores' (Shirudo e NariQ), totalizando 3 itens para devs — acima do limite de 2. Além disso, o quick_find do Jevons Paradox é um post de análise/opinião sem evento singular de uma empresa, o que viola o anti-signal de 'roundup ou panorama de tendência de mercado sem evento singular de UMA empresa específica' e não nomeia uma capacidade concreta ou resultado de pesquisa.",
     "issues": [
-      "Jevons Paradox: análise de mercado agregada (Google, MIT, Epoch AI) sem evento singular de uma empresa — anti-signal de panorama/tendência.",
-      "NariQ: publicação de quantização de modelo no HuggingFace, sem decisão de empresa ou mudança de produto; acionável apenas para nicho de devs que rodam local, mas não satisfaz 'sinal de mercado' e o 'acionável' é fraco (testar qualidade é genérico).",
-      "Claude Ship: o texto afirma 'agentes cuidarem das aprovações rotineiras' e 'substitui parte do processo manual' — o título original não confirma substituição, apenas 'letting agents handle routine approvals'; há inferência além do reportado."
+      "Limite de 2 itens com primary_audience 'desenvolvedores' violado: main_find (Claude Ship) + quick_finds (Shirudo, NariQ) = 3.",
+      "Quick_find 'Jevons Paradox in AI' é análise/opinião de mercado sem evento singular de uma empresa; não é pesquisa com capacidade concreta nem resultado explícito — deveria ser descartado ou ir para radar.",
+      "O quick_find do Jevons Paradox cita números (Google 3,2 quatrilhões de tokens/mês, queda de 5-10x/ano) que não estão no input (o input só tem título e URL, sem summary) — possível informação inventada ou não verificável."
     ]
   },
   "tone_accuracy": {
     "score": 3,
-    "rationale": "O tom é contido, sem hype explícito, mas há duas falhas de acurácia: (1) o main_find.body diz que a ferramenta 'substitui parte do processo manual', o que não está no título nem no summary do TechCrunch; (2) o quick_find do Jevons atribui números específicos (3,2 quatrilhões de tokens/mês, 9,7 trilhões em 2024, queda de 5-10x/ano) que não aparecem no input — o summary do item é vazio, então esses dados foram inventados ou importados de fora do input.",
+    "rationale": "O tom é contido e factual na maior parte, sem hype explícito. Porém, o quick_find do Jevons Paradox atribui números específicos (3,2 quatrilhões de tokens/mês do Google, 9,7 trilhões em maio de 2024, queda de 5-10x/ano citando MIT) que não constam do input — o item entrou sem summary, então esses dados não podem ser verificados e parecem inventados. O main_find também afirma 'o TechCrunch a apresenta como resposta a um gargalo específico' — o summary do TechCrunch diz 'aim to eliminate another bottleneck', o que é compatível, mas a formulação 'gargalo específico' é um leve acréscimo.",
     "issues": [
-      "main_find.body: 'substitui parte do processo manual' — o título original fala em 'letting agents handle routine approvals', não em substituição.",
-      "quick_find Jevons: números de tokens e queda de preço não constam no input (summary ausente); informação não verificável a partir do material fornecido.",
-      "quick_find NariQ: 'qualidade próxima à precisão original' — o título diz 'BF16-level', que é uma afirmação mais forte do que 'próxima'; o texto suaviza sem necessidade e cria incerteza onde o título era assertivo."
+      "Quick_find Jevons Paradox: números detalhados (Google 3,2 quatrilhões de tokens/mês, 9,7 trilhões em maio de 2024, queda de 5-10x/ano, MIT, Epoch AI) não estão no input — risco de informação inventada.",
+      "Main_find: 'gargalo específico' é leve intensificação do summary original ('another bottleneck')."
     ]
   },
   "diversity": {
-    "score": 4,
-    "rationale": "Fontes: TechCrunch, OpenAI Blog, HackerNews (2 itens) — HackerNews aparece duas vezes, mas são fontes distintas de conteúdo (um blog pessoal e um repositório HuggingFace). Audiência: 2 devs, 1 executivo — ok. Geografia: EUA predominante, mas NariQ é coreano. Sem violação grave.",
+    "score": 3,
+    "rationale": "Fontes estão distribuídas (TechCrunch, OpenAI Blog, HackerNews), sem mais de 2 do mesmo source. Mas a audiência está desequilibrada: 3 dos 4 itens são para 'desenvolvedores', deixando apenas 1 para 'executivos de negócio' e nenhum para operadores/fundadores. Geografia concentrada em EUA (Anthropic, OpenAI/Cisco, NariQ/HuggingFace) — aceitável, mas sem variedade.",
     "issues": [
-      "Dois quick_finds vêm de HackerNews (NariQ e Jevons), o que reduz a diversidade de fontes na prática, mesmo sendo links externos."
+      "3 de 4 itens com primary_audience 'desenvolvedores' — acima do limite e sem representação de operadores/fundadores.",
+      "Geografia: todos os itens são de origem EUA/global anglófono; nenhum item de outra região."
     ]
   },
   "correspondent_intro_quality": {
     "score": 4,
-    "rationale": "A primeira frase menciona 'revisão de código' e 'patch de sistema', que conectam diretamente ao main_find (Claude Ship) e ao Shirudo. Não é genérica. O número '312 posts' é consistente com o meta.total_analyzed.",
+    "rationale": "A intro dá um recorte específico da edição ('o ponto onde a IA deixa de gerar e começa a aprovar') e conecta os achados sem recontar o título do main_find. A frase 'revisão de código, patch de sistema, modelo grande rodando em hardware pequeno' nomeia os temas sem repetir o fato do main_find. O único ponto fraco é que 'Juntei 4 achados de 312 posts' é uma frase de volume que não acrescenta recorte, mas não compromete.",
     "issues": []
   },
   "reasoning_coherence": {
-    "score": 2,
-    "rationale": "O reasoning lista muitos descartes corretos, mas há contradições: (1) diz que Depth Pro 2 foi descartado por memória da ed.244, mas o item nem aparece no input — não há como saber se foi descartado por memória ou se nem entrou; (2) diz que Open Vision Banana seria 'quick_find ou radar' e depois o coloca no radar por limite de devs, mas o quick_find do Jevons é classificado como 'executivos' sem justificativa de por que um panorama de mercado passa; (3) o reasoning afirma que 'não há candidato forte' para regulação/crítica, mas o input tem SCMP sobre ASML/Nvidia e TechCrunch sobre Trump/Huang, que são eventos de regulação/geopolítica com conexão AI — foram descartados como 'repetição', mas o reasoning não verifica se a ed.240/241 realmente cobriu o mesmo ângulo.",
+    "score": 3,
+    "rationale": "O reasoning é detalhado e coerente na maioria das decisões, mas há contradições: ele afirma 'Audiência: máximo 2 devs — Anthropic (devs), NariQ (devs) = 2; OpenAI/Cisco (todos/executivos)' e depois marca Shirudo como 'desenvolvedores' no output — a contagem não fecha. Também diz que o Jevons Paradox é 'quick_find como pesquisa/dado', mas o item não é pesquisa nem dado verificável no input. E o reasoning menciona 'Depth Pro 2 já coberto na ed.244' e 'METR da ed.244' sem que isso apareça no input — pode ser memória legítima, mas não é verificável aqui.",
     "issues": [
-      "Contradição: reasoning cita Depth Pro 2 como descartado por memória, mas o item não está no input — impossível verificar.",
-      "Reasoning classifica Jevons como 'pesquisa/dado' e o aprova, mas o anti-signal de panorama de mercado deveria tê-lo descartado; a justificativa 'dado de mercado com números concretos' não supera a regra.",
-      "Reasoning diz que não há candidato de regulação/crítica, mas ignora SCMP ASML e TechCrunch Trump/Huang sem checar se são repetição real ou evento novo.",
-      "Reasoning afirma que OVB seria 'quick_find ou radar' e o move para radar por limite de devs, mas o quick_find do Jevons (executivos) não é um dev — o limite de 2 devs não foi violado; a justificativa é inconsistente."
+      "Contradição: reasoning conta 2 devs (Anthropic, NariQ) e classifica OpenAI/Cisco como 'todos/executivos', mas o output marca Shirudo como 'desenvolvedores' — total real = 3 devs.",
+      "Reasoning classifica Jevons Paradox como 'pesquisa/dado', mas o item é análise de opinião sem evento singular e sem summary no input.",
+      "Reasoning cita edições anteriores (ed.244, ed.241) como justificativa de descarte sem que esses dados estejam no input — não auditável."
     ]
   },
   "false_negatives": [
     {
-      "title": "Dutch minister heads to China as Nvidia saga revives US push for tougher ASML curbs",
-      "source": "SCMP Tech",
-      "why_should_include": "Evento de regulação/geopolítica com conexão direta a AI (controles de exportação de chips para AI). O reasoning descarta como 'repetição da ed.241', mas o item descreve uma visita ministerial e um novo push do Match Act — evento singular, não repetição. Passa no AI Gate por exceção de regulação governamental.",
+      "title": "ByteDance opens invitation-only beta for Xiaodou personal AI assistant",
+      "source": "TechNode",
+      "why_should_include": "Produto de assistente pessoal de IA da ByteDance em beta público (por convite) — sinal de mercado específico de uma empresa e acionável para quem acompanha ferramentas de IA no trabalho (testar ou monitorar).",
       "missed_criteria": [
-        "AI Gate (exceção regulação)",
-        "Sinal de mercado"
+        "AI Gate",
+        "Sinal de mercado",
+        "Acionável"
       ]
     },
     {
-      "title": "Trump endorses Jensen Huang’s return to Nvidia, says US has no evidence of wrongdoing",
-      "source": "TechCrunch",
-      "why_should_include": "Decisão de governo dos EUA sobre a liderança da Nvidia, empresa central de AI. O reasoning descarta como 'repetição da ed.241', mas o endosso presidencial e a declaração do attorney general são informação nova em relação ao fato do retorno. Passa no AI Gate por exceção de regulação governamental.",
+      "title": "Building the Agent Host Protocol for sessions that continue across devices",
+      "source": "The GitHub Blog",
+      "why_should_include": "Protocolo aberto para sessões de agente contínuas entre dispositivos — capacidade concreta que times que usam agentes de IA podem adotar ou avaliar; passa no teste de decisão para quem integra agentes em fluxos de trabalho.",
       "missed_criteria": [
-        "AI Gate (exceção regulação)",
-        "Sinal de mercado"
+        "AI Gate",
+        "Acionável",
+        "Afeta workflows"
       ]
     }
   ],
@@ -65,33 +67,27 @@
     {
       "title": "Análise questiona se tokens mais baratos pagam o capex bilionário das big techs",
       "field": "quick_finds",
-      "why_should_discard": "É um panorama de tendência de mercado (Jevons Paradox) sem evento singular de uma empresa; o anti-signal de 'roundup ou panorama de tendência de mercado sem evento singular de UMA empresa específica' se aplica. Além disso, os números citados não estão no input.",
-      "violated_rule": "Anti-signal: panorama de tendência de mercado sem evento singular"
-    },
-    {
-      "title": "NariQ comprime Qwen3.8-27B em arquivo de 10 GB com qualidade BF16",
-      "field": "quick_finds",
-      "why_should_discard": "Publicação de quantização de modelo no HuggingFace, sem decisão de empresa ou mudança de produto/estratégia. O critério 'acionável' é fraco (testar qualidade é genérico) e não há 'sinal de mercado' de um player específico. É um artefato técnico de nicho, não um evento editorial.",
-      "violated_rule": "Critério 2 (sinal de mercado) não satisfeito; acionável fraco"
+      "why_should_discard": "Post de análise/opinião de mercado sem evento singular de uma empresa e sem capacidade concreta ou resultado de pesquisa; os números citados não estão no input.",
+      "violated_rule": "Anti-signal: roundup/panorama de tendência de mercado sem evento singular de UMA empresa; pesquisa sem capacidade concreta ou resultado explícito."
     }
   ],
   "prompt_hypotheses": [
     {
-      "hypothesis": "O STEP de seleção não deixa claro que 'panorama de tendência de mercado' é anti-signal mesmo quando contém números concretos e é acionável para executivos. O reasoning da AYA tratou 'dado de mercado com números concretos' como suficiente para aprovar o Jevons.",
-      "evidence": "Quick_find do Jevons Paradox foi aprovado com a justificativa 'dado de mercado com números concretos', ignorando o anti-signal de panorama.",
-      "suggested_fix": "Reforçar no prompt que análises agregadas de mercado (mesmo com números) não passam, a menos que haja um evento singular de uma empresa por trás."
+      "hypothesis": "O limite de 'no máximo 2 itens com primary_audience desenvolvedores' não foi aplicado como restrição dura na etapa de seleção — o reasoning contou 2 devs mas o output marcou 3.",
+      "evidence": "Output tem Claude Ship (devs), Shirudo (devs) e NariQ (devs) = 3 itens para desenvolvedores; reasoning afirma 'máximo 2 devs' e classifica Shirudo como 'todos/executivos'.",
+      "suggested_fix": "Adicionar verificação explícita pós-seleção: contar primary_audience 'desenvolvedores' e rejeitar o terceiro item antes de montar o output."
     },
     {
-      "hypothesis": "O STEP de verificação de memória (repetição de edições anteriores) não exige que a AYA confirme o conteúdo da edição anterior; ela assume 'repetição' pelo título e descarta eventos de regulação que seriam elegíveis pela exceção de AI Gate.",
-      "evidence": "SCMP ASML e TechCrunch Trump/Huang foram descartados como 'repetição da ed.241' sem checagem do ângulo; o reasoning não mostra evidência de que a ed.241 cobriu o mesmo fato.",
-      "suggested_fix": "Exigir que o descarte por memória cite o trecho específico da edição anterior que já cobriu o fato, ou então manter o item se houver ângulo novo (ex: endosso presidencial, visita ministerial)."
+      "hypothesis": "O critério de 'pesquisa/dado' foi interpretado de forma frouxa, aceitando análise de opinião de mercado como 'dado' desde que contenha números no texto.",
+      "evidence": "Jevons Paradox entrou como quick_find 'pesquisa/dado' apesar de ser post de opinião sem evento singular e sem summary no input.",
+      "suggested_fix": "Reforçar no prompt que 'pesquisa/dado' exige paper/relatório com capacidade concreta ou resultado explícito, e que análise de mercado sem evento singular é anti-signal."
     },
     {
-      "hypothesis": "O STEP de checagem de acurácia não proíbe explicitamente a introdução de dados externos ao input (números, estatísticas) no corpo dos itens; a AYA preencheu o Jevons com dados que não estavam no summary.",
-      "evidence": "Quick_find do Jevons cita '3,2 quatrilhões de tokens/mês', '9,7 trilhões em 2024' e 'queda de 5-10x/ano' que não constam no input (summary vazio).",
-      "suggested_fix": "Adicionar regra explícita: 'Não introduza números, estatísticas ou detalhes que não estejam no título ou summary do input; se o summary estiver vazio, o item não pode ser usado para quick_find com dados.'"
+      "hypothesis": "O modelo preencheu detalhes numéricos ausentes no input (Jevons Paradox) por inferência de conhecimento prévio, sem sinalizar incerteza.",
+      "evidence": "Quick_find cita 3,2 quatrilhões de tokens/mês, 9,7 trilhões em maio de 2024, queda de 5-10x/ano e fontes MIT/Epoch AI — nada disso está no input (item sem summary).",
+      "suggested_fix": "Instruir o modelo a não adicionar números ou fontes que não estejam no título/summary do input; se o input não tiver summary, limitar o texto ao que o título permite afirmar."
     }
   ],
   "overall_score": 3,
-  "top_issues_summary": "A edição tem um main_find sólido (Claude Ship), mas inclui um quick_find que viola o anti-signal de panorama de mercado (Jevons) e outro de nicho técnico sem sinal de mercado (NariQ). Há também falhas de acurácia: o corpo do main_find afirma 'substituição' não confirmada e o quick_find do Jevons inventa números ausentes do input. O reasoning é internamente contraditório ao descartar eventos de regulação como repetição sem verificação."
+  "top_issues_summary": "A edição tem um main_find legítimo (Claude Ship), mas viola o limite de 2 itens para desenvolvedores (3 no total) e inclui um quick_find de análise de mercado sem evento singular (Jevons Paradox) com números não verificáveis no input. O reasoning se contradiz sobre a contagem de audiência e classifica o item de opinião como 'pesquisa/dado'."
 }

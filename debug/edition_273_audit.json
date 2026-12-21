@@ -1,0 +1,120 @@
+{
+  "edition": "273",
+  "audited_at": "2026-12-21T12:43:52.182192-03:00",
+  "audit_version": "v2",
+  "editorial_alignment": {
+    "score": 2,
+    "rationale": "O main_find é um movimento de negócio (restrição de pesquisa) sem efeito nomeado para quem usa IA no trabalho; o próprio texto admite que a decisão é 'revisar termos de uso e ter plano B', o que não é uma decisão concreta que o leitor pode tomar, rever ou adiar. O quick_find da Apple é pesquisa sem capacidade concreta nem resultado explícito, violando a regra de pesquisa. A licença MITNC é um projeto de licença, não um lançamento de ferramenta que o leitor usa, e o item da FAA é crítica/regulação sem decisão direta, mas o texto não diz com honestidade que não há decisão direta.",
+    "issues": [
+      "main_find: 'Anthropic restringe pesquisa' é movimento de negócio sem efeito nomeado para quem usa IA; o TESTE DE DECISÃO não passa com SIM — o texto sugere 'revisar termos de uso e ter plano B', que é genérico e não uma decisão concreta.",
+      "quick_find Apple MoE: pesquisa sem capacidade concreta nomeada nem resultado explícito; o próprio signal diz 'ainda é pesquisa, sem ferramenta disponível' — deveria ser descartado (nem radar).",
+      "quick_find MITNC: é um repositório de licença proposta, não um lançamento ou mudança em ferramenta que o leitor já usa; o efeito para quem usa IA no trabalho é indireto e não nomeado no título/summary.",
+      "quick_find FAA/SMART: é crítica/regulação, mas o texto não declara honestamente que não há decisão direta nem o que acompanhar; o '→ No seu trabalho' é conselho genérico de treinamento.",
+      "Limite de 2 itens para 'desenvolvedores' foi respeitado (MITNC e Apple), mas o item Apple é pesquisa e deveria contar no limite de 2 pesquisas — a edição tem 1 pesquisa, então o limite não estoura, mas o item não deveria passar."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 4,
+    "rationale": "O tom é factual e sem hype, com frases curtas e verbos factuais. Há uma pequena elevação de certeza no main_find: o título original pergunta 'Is Anthropic restricting...' e o título da AYA afirma 'Anthropic restringe', transformando uma pergunta em afirmação. O corpo atenua com 'está sendo questionada', mas o título e o step5_phrase ('A Anthropic decidiu restringir') afirmam mais do que a fonte.",
+    "issues": [
+      "main_find.title: 'Anthropic restringe pesquisa de IA' afirma o fato; o título original é uma pergunta ('Is Anthropic restricting...'). O step5_phrase 'A Anthropic decidiu restringir' também afirma decisão que a fonte apresenta como questionamento.",
+      "Nenhuma palavra de hype encontrada; bullets e signals estão dentro do tom."
+    ]
+  },
+  "diversity": {
+    "score": 4,
+    "rationale": "Fontes variadas (TechCrunch, HackerNews, Apple ML, Notion, Google, Figma) e audiências diferentes (product managers, executivos, desenvolvedores). Geografia concentrada nos EUA (Anthropic, FAA, Apple, Notion, Google, Figma), mas não há 3+ itens da mesma região além disso. O principal problema é que a maioria dos itens é de empresas americanas, o que é esperado para o setor, mas vale registrar.",
+    "issues": [
+      "Concentração geográfica: todos os itens são de empresas/agências dos EUA; nenhum item de outra região."
+    ]
+  },
+  "correspondent_intro_quality": {
+    "score": 3,
+    "rationale": "A intro dá um recorte específico ('quem define as regras do jogo') e nomeia entidades sem recontar o achado do main_find. Porém, ela promete 'uma empresa de IA restringindo pesquisa' — que é exatamente o main_find — e 'uma licença que proíbe o uso por modelos de linguagem', que é o quick_find MITNC. Isso é próximo de recontar os achados, embora em forma de recorte. A frase de volume está completa.",
+    "issues": [
+      "A intro antecipa o main_find ('uma empresa de IA restringindo pesquisa') e o quick_find MITNC ('uma licença que proíbe o uso por modelos de linguagem'), funcionando quase como sumário dos achados em vez de recorte."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 2,
+    "rationale": "O reasoning lista itens que 'passaram no AI Gate' mas que foram descartados por serem blogs corporativos, o que é coerente. Porém, há contradições: o reasoning diz que o post do GitHub sobre Copilot Fusion 'já foi coberto na ed.271' e que o post sobre energia 'é análise, não lançamento acionável' — mas o output não inclui nenhum dos dois, o que é coerente. A contradição real está em afirmar que o main_find é 'sinal de mercado forte e afetar decisão de quem depende de modelos da empresa' sem explicar por que ele passa no TESTE DE DECISÃO com SIM, quando o próprio texto do main_find não nomeia uma decisão concreta. Além disso, o reasoning diz que o paper da Apple tem 'capacidade concreta', mas o signal admite que 'ainda é pesquisa, sem ferramenta disponível'.",
+    "issues": [
+      "reasoning afirma que o main_find 'afeta decisão de quem depende de modelos da empresa', mas não explica qual decisão concreta o leitor pode tomar, rever ou adiar — o TESTE DE DECISÃO não é demonstrado.",
+      "reasoning diz que o paper da Apple tem 'capacidade concreta', mas o próprio signal do quick_find diz 'ainda é pesquisa, sem ferramenta disponível' — contradição.",
+      "reasoning menciona 'Radar: Google Search exigindo login e NY surveillance pricing', mas o campo radar no output está vazio — contradição entre reasoning e output."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "Figma’s agent is now in Slack",
+      "source": "Figma Release Notes",
+      "why_should_include": "É um lançamento concreto de ferramenta que quem usa IA no trabalho já usa (Figma) e muda o fluxo de trabalho (mencionar @Figma em threads do Slack). O leitor pode decidir adotar ou testar o agente no Slack hoje.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "Afeta workflows",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "How to use evals to make GitHub Copilot more effective",
+      "source": "The GitHub Blog",
+      "why_should_include": "Guia prático de evals para Copilot, ferramenta que muitos times já usam; o leitor pode mudar o processo de avaliação de prompts e skills. Passa no TESTE DE DECISÃO (rever processo de uso do Copilot).",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "Afeta workflows",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers",
+      "source": "Claude Blog",
+      "why_should_include": "Mudança de política de retenção de dados para clientes enterprise, com efeito direto em compliance e escolha de fornecedor. O leitor pode rever contrato ou adiar decisão de fornecedor.",
+      "missed_criteria": [
+        "AI Gate",
+        "Sinal de mercado",
+        "TESTE DE DECISÃO"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "Apple propõe técnica para acelerar modelos de mistura de especialistas",
+      "field": "quick_finds",
+      "why_should_discard": "Pesquisa sem capacidade concreta nomeada nem resultado explícito; o próprio signal admite 'ainda é pesquisa, sem ferramenta disponível'. Pela regra, pesquisa sem capacidade concreta ou resultado = descarte (nem radar).",
+      "violated_rule": "TESTE DE DECISÃO - regra de PESQUISA: paper sem capacidade concreta ou resultado explícito = descarte"
+    },
+    {
+      "title": "Anthropic restringe pesquisa de IA e levanta suspeita de proteção à concorrência",
+      "field": "main_find",
+      "why_should_discard": "Movimento de negócio (restrição de pesquisa) sem efeito nomeado para quem usa IA no trabalho; o TESTE DE DECISÃO não passa com SIM. O texto sugere apenas 'revisar termos de uso e ter plano B', que é genérico. Pela regra, movimento de negócio sem efeito nomeado nunca é main_find.",
+      "violated_rule": "TESTE DE DECISÃO - main_find precisa passar com SIM; movimento de negócio sem efeito nomeado nunca é main_find"
+    },
+    {
+      "title": "Licença MITNC proíbe uso de código por modelos de linguagem",
+      "field": "quick_finds",
+      "why_should_discard": "É um repositório de licença proposta, não um lançamento ou mudança em ferramenta que o leitor já usa; o efeito para quem usa IA no trabalho é indireto e não nomeado no título/summary. Não passa no TESTE DE DECISÃO com SIM.",
+      "violated_rule": "TESTE DE DECISÃO - item precisa permitir decisão concreta; licença proposta sem efeito nomeado não é acionável"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "STEP 4 (escolha do main_find) pode estar priorizando 'sinal de mercado forte' sobre o TESTE DE DECISÃO com SIM, permitindo que movimento de negócio sem efeito nomeado vire main_find.",
+      "evidence": "main_find é 'Anthropic restringe pesquisa', um movimento de negócio sem efeito nomeado; o reasoning o justifica como 'sinal de mercado forte e afetar decisão de quem depende de modelos da empresa', sem demonstrar a decisão concreta.",
+      "suggested_fix": "Reforçar no STEP 4 que o main_find só passa se o texto nomear uma decisão concreta (ferramenta, fluxo, fornecedor, custo, risco ou compliance) que o leitor pode tomar, rever ou adiar."
+    },
+    {
+      "hypothesis": "A regra de PESQUISA ('só passa se título ou summary nomeiam uma CAPACIDADE CONCRETA que um produto ou time poderia usar, ou trazem resultado explícito') pode estar sendo interpretada de forma frouxa, aceitando papers que apenas descrevem uma técnica.",
+      "evidence": "quick_find da Apple MoE foi incluído mesmo com o signal dizendo 'ainda é pesquisa, sem ferramenta disponível'; o reasoning o justifica como 'capacidade concreta', mas o texto não nomeia capacidade usável.",
+      "suggested_fix": "Exigir que o título ou summary do paper nomeie explicitamente a capacidade ou o resultado (ex: 'reduz custo de inferência em X%'), e descartar se o texto admitir 'sem ferramenta disponível'."
+    },
+    {
+      "hypothesis": "O campo radar pode estar sendo preenchido no reasoning mas não no output, ou o reasoning menciona itens de radar que não foram efetivamente selecionados.",
+      "evidence": "reasoning diz 'Radar: Google Search exigindo login e NY surveillance pricing', mas o campo radar no output está vazio.",
+      "suggested_fix": "Garantir que o reasoning reflita exatamente o que foi selecionado no output, ou que o campo radar seja preenchido com os itens mencionados."
+    }
+  ],
+  "overall_score": 2,
+  "top_issues_summary": "O main_find é um movimento de negócio sem efeito nomeado e não passa no TESTE DE DECISÃO com SIM; o quick_find da Apple é pesquisa sem capacidade concreta, violando a regra de pesquisa. Há contradição entre reasoning e output (radar vazio vs. mencionado) e a intro antecipa os achados. Faltaram itens acionáveis como Figma no Slack e guia de evals do Copilot."
+}

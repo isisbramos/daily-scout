@@ -1,90 +1,98 @@
 {
   "edition": "259",
-  "audited_at": "2026-12-12T18:24:50.519820-03:00",
+  "audited_at": "2026-12-21T12:42:49.600272-03:00",
+  "audit_version": "v2",
   "editorial_alignment": {
     "score": 3,
-    "rationale": "O main_find (Mistral Vibe) e dois quick_finds (MAI Transcribe, Datasette Agent) passam no AI Gate e são acionáveis. Porém o quick_find do YouTube é regulação de plataforma sobre conteúdo musical gerado por IA — tangencia AI mas o critério de 'afeta workflows de tech/AI' é fraco para a audiência do Daily Scout, e o item do Pebble ring foi corretamente descartado no reasoning mas o YouTube ficou. O FastFrames é pesquisa sem produto, o que é aceitável como quick_find mas não satisfaz 'acionável' plenamente.",
+    "rationale": "O main_find (Mistral Vibe) passa no AI Gate e no TESTE DE DECISÃO com SIM, e os quick_finds de produto (MAI Transcribe, Datasette Agent) são legítimos. Porém, o quick_find de FastFrames é pesquisa sem capacidade concreta nomeada no título/summary (só 'latência interativa' genérica) e o de YouTube é regulação de plataforma de música, tangencial ao leitor de IA no trabalho. Além disso, há 2 itens para desenvolvedores (Vibe + Datasette Agent) no limite, mas o Datasette Agent é ferramenta de dev que não muda decisão de PM/fundador.",
     "issues": [
-      "YouTube payouts: regulação de plataforma de música, não de tech/AI workflow — passa no AI Gate por tangência, mas o critério 'afeta workflows de tech/AI' é frágil para a audiência.",
-      "FastFrames: pesquisa sem ferramenta disponível — satisfaz 'sinal de mercado' apenas como movimento de pesquisa da Apple, não como produto testável."
+      "FastFrames (quick_find): pesquisa sem capacidade concreta nomeada no título/summary — 'latência interativa' é genérico; viola a regra de pesquisa (só passa com capacidade concreta ou resultado explícito).",
+      "YouTube payouts (quick_find): regulação de plataforma de música, não de IA no trabalho; o leitor da AYA (PM/operador/fundador) raramente publica faixas musicais. Passa no AI Gate por ser decisão de empresa de AI? Não — é decisão de plataforma sobre conteúdo gerado por IA, mas o efeito no trabalho do leitor é fraco.",
+      "Datasette Agent (quick_find): ferramenta de dev; com Vibe já ocupando 1 slot de desenvolvedores, o limite de 2 é atingido, mas o item não muda decisão de PM/fundador — deveria ser radar ou descartado.",
+      "Main_find Mistral Vibe: passa no TESTE DE DECISÃO (SIM), mas o body não nomeia preço, disponibilidade ou limite — o leitor não consegue decidir sem clicar; aceitável, mas fraco em acionabilidade."
     ]
   },
   "tone_accuracy": {
     "score": 4,
-    "rationale": "O tom é contido, sem hype, e preserva condicionais onde o original tinha ('propõem', 'vale acompanhar'). Não há informação inventada detectável nos textos. Pequeno deslize: o main_find afirma 'A Mistral é a empresa francesa de modelos de IA que ficou conhecida por liberar modelos com pesos abertos' — contextualização correta mas não estava no input, é conhecimento externo adicionado.",
+    "rationale": "O tom é factual e sem hype, com verbos curtos e condicionais preservados ('vale acompanhar', 'pode'). Há uma leve inferência não sustentada no quick_find do YouTube ('primeira regra explícita de uma plataforma grande') — o título não afirma que é a primeira. No main_find, 'chonky codebases' é citado do anúncio, ok.",
     "issues": [
-      "main_find.body adiciona contexto sobre a Mistral (empresa francesa, modelos abertos) que não constava no input — não é invenção factual, mas é informação não rastreada ao input."
+      "YouTube quick_find: 'É a primeira regra explícita de uma plataforma grande separando...' — afirmação de primazia não presente no título/summary; informação inventada.",
+      "MAI Transcribe quick_find: 'quando o modelo melhora, quem consome isso por API sente no custo e na qualidade' — inferência genérica não sustentada pelo título; aceitável como contexto, mas beira especulação."
     ]
   },
   "diversity": {
     "score": 4,
-    "rationale": "Fontes: HackerNews (2), TechCrunch (1), Simon Willison (1), Apple ML (1) — sem saturação. Audiência: desenvolvedores (2), PMs/fundadores (2), todos (1) — variada. Geografia: Mistral (França), Microsoft (EUA), YouTube (EUA), Datasette (Reino Unido), Apple (EUA) — três dos EUA, mas dentro do limite aceitável.",
-    "issues": []
+    "rationale": "Fontes variadas (HackerNews, TechCrunch, Simon Willison, Apple ML Research) sem mais de 2 do mesmo source. Audiência tem 'desenvolvedores' (2) e 'product managers e fundadores' (2) e 'todos' (1) — ok. Geografia: Mistral (França), Microsoft (EUA), YouTube (EUA), Datasette (Reino Unido), Apple (EUA) — 3 EUA, no limite mas aceitável.",
+    "issues": [
+      "3 itens dos EUA (Microsoft, YouTube, Apple) — no limite de 'mais de 2 da mesma região'; não é falha grave, mas vale monitorar."
+    ]
   },
   "correspondent_intro_quality": {
     "score": 3,
-    "rationale": "A intro dá um recorte ('ferramentas que saem do anúncio e chegam na mão' + 'plataforma dizendo o que não paga mais'), o que é específico desta edição e não recontа o main_find.title. Porém 'Separei 5 achados de 331 posts' é frase de volume que não acrescenta recorte e a segunda metade ('a primeira plataforma grande dizendo o que não paga mais') antecipa o quick_find do YouTube de forma quase idêntica ao título dele.",
+    "rationale": "A intro é específica desta edição ('ferramentas que saem do anúncio e chegam na mão', 'primeira plataforma grande dizendo o que não paga mais') e não reconta o main_find.title (não menciona Mistral Vibe). Porém, 'agentes de código e transcrição viram produto' é genérico e poderia servir para várias edições; a frase de volume está completa.",
     "issues": [
-      "A frase 'a primeira plataforma grande dizendo o que não paga mais' antecipa o quick_find do YouTube quase literalmente, funcionando como anúncio de achado secundário em vez de recorte.",
-      "Frase de volume ('5 achados de 331 posts') ocupa espaço sem contribuir para o recorte."
+      "A primeira frase ('ferramentas que saem do anúncio e chegam na mão') é genérica e não amarra os achados específicos da edição.",
+      "Não nomeia entidades (Mistral, YouTube) — permitido, mas a intro fica menos ancorada."
     ]
   },
   "reasoning_coherence": {
     "score": 3,
-    "rationale": "O reasoning é detalhado e lista descartes coerentes, mas há contradições: (1) descarta 'The bitter lesson for agent memory' como 'ensaio de blog sem benchmark' — critério que não está nas regras (blog pessoal não é anti-signal por si); (2) descarta 'I gave Claude a $100 drone' como 'relato pessoal' — mas é exatamente o tipo de item acionável/testável que a régua pede; (3) o reasoning diz que o main_find atende 'TESTE DE DECISÃO com SIM' mas não explica por que Vibe e não MAI Transcribe (242 pts) ou Datasette Agent (ferramenta testável). A perspective_check não aparece explicitamente.",
+    "rationale": "O reasoning lista descartes coerentes e justifica o main_find (Mistral Vibe) com TESTE DE DECISÃO. Porém, há contradição: o reasoning diz que FastFrames é 'pesquisa com capacidade concreta — latência interativa em vídeo', mas a regra exige capacidade concreta nomeada no título/summary; 'latência interativa' é genérico. Também diz que Datasette Agent é 'ferramenta testável' e o coloca como quick_find, mas não explica por que não é radar dado o limite de 2 devs. O reasoning menciona 'CoRe (radar)' no meta mas o radar só tem HyperTransport — CoRe aparece em source_caps, não no radar.",
     "issues": [
-      "Descarte de 'The bitter lesson for agent memory' usa critério ('sem benchmark próprio') que não consta nas regras de seleção.",
-      "Descarte de 'I gave Claude a $100 drone' como 'relato pessoal' contradiz o critério de acionabilidade — é exatamente um caso de uso testável.",
-      "main_find_rationale não compara Vibe com os outros candidatos aprovados (MAI Transcribe, Datasette Agent) para justificar a escolha.",
-      "Ausência de perspective_check explícito no reasoning."
+      "Contradição: reasoning afirma FastFrames tem 'capacidade concreta', mas o título/summary não nomeia capacidade concreta — só 'latência interativa'.",
+      "Reasoning cita 'CoRe (radar)' no epistemic_distribution, mas CoRe não está no radar (está em source_caps) — inconsistência entre reasoning e output.",
+      "Reasoning não explica por que Datasette Agent (dev) entra como quick_find quando Vibe já ocupa 1 slot de dev e o limite é 2 — falta justificativa de priorização."
     ]
   },
   "false_negatives": [
     {
-      "title": "I gave Claude a $100 drone and some instructions",
+      "title": "Yes, P-256 is probably cooked",
       "source": "HackerNews",
-      "why_should_include": "Caso de uso concreto e testável de agente controlando hardware — acionável (leitor pode replicar) e afeta workflow de quem trabalha com automação. 206 pontos no HN.",
+      "why_should_include": "Criptografia pós-quântica afeta decisão de compliance/segurança de quem usa IA em produto; o leitor pode rever prazos de migração de chaves. Passa no AI Gate? Tangencial — é criptografia, não AI. Provavelmente não passa no AI Gate estrito; por isso não é false negative forte.",
       "missed_criteria": [
-        "AI Gate",
-        "Acionável",
-        "Afeta workflows"
+        "AI Gate"
       ]
     },
     {
-      "title": "The bitter lesson for agent memory",
-      "source": "HackerNews",
-      "why_should_include": "347 pontos e 116 comentários — debate técnico sobre memória de agentes, tema central de AI. Acionável para quem projeta agentes e sinal de mercado (interesse da comunidade).",
+      "title": "OpenAI and Anthropic say newfound cryptography vulnerabilities 'aren't an immediate threat'",
+      "source": "TechCrunch",
+      "why_should_include": "Decisão de compliance/segurança para quem usa modelos dessas empresas; mas o reasoning diz que já saiu na ed.258 — se verdade, não é false negative.",
       "missed_criteria": [
-        "AI Gate",
-        "Acionável"
+        "TESTE DE DECISÃO"
       ]
     }
   ],
   "false_positives": [
     {
-      "title": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
+      "title": "Apple propõe FastFrames para gerar vídeo com latência interativa",
       "field": "quick_finds",
-      "why_should_discard": "Regulação de plataforma sobre música gerada por IA — tangencia AI mas não afeta workflow de tech/AI da audiência do Daily Scout; é notícia de indústria musical.",
-      "violated_rule": "Critério 3 (afeta workflows de tech/AI) — satisfaz apenas 1 dos 3 critérios de forma robusta"
+      "why_should_discard": "Pesquisa sem capacidade concreta nomeada no título/summary; 'latência interativa' é genérico e não nomeia capacidade que um produto/time poderia usar. Deveria ser radar ou descarte.",
+      "violated_rule": "Regra de PESQUISA: só passa se título ou summary nomeiam capacidade concreta ou trazem resultado explícito."
+    },
+    {
+      "title": "YouTube corta faixas 'totalmente de IA' do repasse de assinatura",
+      "field": "quick_finds",
+      "why_should_discard": "Regulação de plataforma de música, não de IA no trabalho; o leitor da AYA (PM/operador/fundador) raramente publica faixas musicais. Efeito no trabalho do leitor é fraco; deveria ser radar ou descarte.",
+      "violated_rule": "TESTE DE DECISÃO: o leitor não toma decisão de ferramenta/fluxo/fornecedor/custo/risco/compliance por causa deste item."
     }
   ],
   "prompt_hypotheses": [
     {
-      "hypothesis": "STEP 1.5 / anti-signal de 'blog pessoal' está sendo aplicado de forma ampla demais, descartando posts de HN com tração e argumento técnico relevante (bitter lesson, drone).",
-      "evidence": "Reasoning descarta 'The bitter lesson for agent memory' por 'ensaio de blog sem benchmark' e 'I gave Claude a $100 drone' por 'relato pessoal' — nenhum desses é anti-signal listado.",
-      "suggested_fix": "Explicitar que blog pessoal só é anti-signal quando é thought-leadership sem novidade concreta; relato de uso testável conta como acionável."
+      "hypothesis": "A regra de PESQUISA ('só passa se título ou summary nomeiam uma CAPACIDADE CONCRETA') não está sendo aplicada com rigor — o modelo aceita 'latência interativa' como capacidade concreta.",
+      "evidence": "FastFrames entrou como quick_find com signal dizendo 'desenhada para rodar em latência interativa sem perder qualidade' — genérico, sem nomear capacidade específica.",
+      "suggested_fix": "Adicionar exemplo negativo no prompt: 'latência interativa', 'melhor qualidade', 'mais rápido' NÃO são capacidades concretas; exigir nome de função/recurso/resultado numérico."
     },
     {
-      "hypothesis": "A régua de 'sinal de mercado' está sendo esticada para regulação de plataforma fora do escopo AI (YouTube payouts), porque o AI Gate foi lido como 'tem IA no texto' em vez de 'conexão com workflow de tech/AI'.",
-      "evidence": "YouTube payouts entrou como quick_find apesar de ser notícia de indústria musical.",
-      "suggested_fix": "Reforçar no AI Gate que 'menção a IA' não basta — precisa afetar como pessoas trabalham com tech/AI."
+      "hypothesis": "O TESTE DE DECISÃO não está sendo aplicado a itens de regulação de plataforma fora do escopo de IA no trabalho (música, conteúdo consumer).",
+      "evidence": "YouTube payouts entrou como quick_find mesmo sem decisão clara para PM/operador/fundador.",
+      "suggested_fix": "Reforçar no prompt que regulação de plataforma consumer (música, vídeo, redes) só passa se o leitor for criador/produtor de conteúdo de IA — caso contrário, radar."
     },
     {
-      "hypothesis": "O main_find_rationale não é obrigado a comparar candidatos aprovados, então a escolha de Vibe sobre MAI Transcribe/Datasette Agent fica sem justificativa explícita.",
-      "evidence": "Reasoning lista candidatos que passam mas não explica por que Vibe é o main_find.",
-      "suggested_fix": "Exigir no reasoning uma frase comparando o main_find escolhido com o segundo colocado."
+      "hypothesis": "O limite de 2 itens para 'desenvolvedores' está sendo tratado como teto, não como restrição de priorização — o modelo coloca ferramenta de dev (Datasette Agent) como quick_find mesmo sem decisão de PM/fundador.",
+      "evidence": "Datasette Agent entrou como quick_find com primary_audience 'desenvolvedores', ocupando o 2º slot, sem justificativa de por que não é radar.",
+      "suggested_fix": "Adicionar regra: ferramenta de dev que não muda decisão de PM/fundador vai para radar, mesmo se testável."
     }
   ],
   "overall_score": 3,
-  "top_issues_summary": "Edição competente no tom e na diversidade, mas com dois falsos negativos claros (bitter lesson e drone) descartados por critérios que não estão nas regras, e um falso positivo (YouTube payouts) que tangencia AI sem afetar workflow de tech. O reasoning é detalhado mas não justifica a escolha do main_find frente aos outros candidatos aprovados."
+  "top_issues_summary": "A edição acerta no main_find (Mistral Vibe) e em dois quick_finds de produto, mas inclui FastFrames (pesquisa sem capacidade concreta) e YouTube payouts (regulação de música, fora do escopo do leitor) como quick_finds. O reasoning tem contradição sobre CoRe no radar e não justifica a priorização de Datasette Agent como dev. A intro é específica mas genérica na primeira frase."
 }

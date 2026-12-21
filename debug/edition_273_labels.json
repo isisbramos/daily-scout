@@ -1,0 +1,31 @@
+{
+  "edition": "273",
+  "labeled_at": "2026-12-21T12:44:14.522922-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Anthropic restringe pesquisa de IA e levanta suspeita de proteção à concorrência",
+      "label": "P",
+      "decision": "Quem depende dos modelos da Anthropic para pesquisa ou produtos precisa revisar o risco de restrição de acesso e considerar fornecedores alternativos."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Controlador de tráfego aéreo dos EUA diz que sistema de IA da FAA confunde equipes",
+      "label": "C",
+      "decision": ""
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Licença MITNC proíbe uso de código por modelos de linguagem",
+      "label": "P",
+      "decision": "Quem usa código open source em produtos ou para treinar modelos deve revisar a licença dos repositórios diante da nova MITNC-1.0."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Apple propõe técnica para acelerar modelos de mistura de especialistas",
+      "label": "T",
+      "decision": ""
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\n      \"idx\": 0,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Evento singular e datado (decisão da Anthropic de restringir pesquisas) com fonte primária (TechCrunch) e relevância clara para o leitor de IA.\"\n    },\n    {\n      \"idx\": 1,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Evento singular e datado (implantação do sistema SMART pela FAA e relato de controlador) com fonte verificável e ângulo de IA em operação crítica.\"\n    },\n    {\n      \"idx\": 2,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Ferramenta concreta (licença MITNC-1.0) com repositório público verificável e relevância direta para o debate sobre uso de código por modelos de linguagem.\"\n    },\n    {\n      \"idx\": 3,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Pesquisa com método concreto (MoE + decodificação especulativa) publicada pela Apple, com fonte primária e relevância técnica para o leitor.\"\n    }\n  ],\n  \"missed\": [\n    {\n      \"candidate\": \"C19\",\n      \"why\": \"Anúncio de ferramenta concreta (EmbeddingGemma para biomedicina) com fonte primária (Google AI Blog), evento singular e datado, mais forte que o item 3 por ser lançamento utilizável.\"\n    },\n    {\n      \"candidate\": \"C11\",\n      \"why\": \"Evento de produto concreto e datado (agente do Figma disponível no Slack) com fonte primária (Release Notes), relevante para leitores de tech e mais acionável que o item 3.\"\n    }\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado (decisão da Anthropic de restringir pesquisas) com fonte primária (TechCrunch) e relevância clara para o leitor de IA."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado (implantação do sistema SMART pela FAA e relato de controlador) com fonte verificável e ângulo de IA em operação crítica."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Ferramenta concreta (licença MITNC-1.0) com repositório público verificável e relevância direta para o debate sobre uso de código por modelos de linguagem."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Pesquisa com método concreto (MoE + decodificação especulativa) publicada pela Apple, com fonte primária e relevância técnica para o leitor."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C19",
+      "title": "Introducing EmbeddingGemma for Biomedicine",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "why": "Anúncio de ferramenta concreta (EmbeddingGemma para biomedicina) com fonte primária (Google AI Blog), evento singular e datado, mais forte que o item 3 por ser lançamento utilizável."
+    },
+    {
+      "candidate": "C11",
+      "title": "Figma’s agent is now in Slack",
+      "source": "Figma Release Notes",
+      "url": "https://www.figma.com/release-notes/?title=figmas-agent-is-now-in-slack",
+      "why": "Evento de produto concreto e datado (agente do Figma disponível no Slack) com fonte primária (Release Notes), relevante para leitores de tech e mais acionável que o item 3."
+    }
+  ]
+}

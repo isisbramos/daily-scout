@@ -1,93 +1,98 @@
 {
   "edition": "257",
-  "audited_at": "2026-12-12T18:24:32.794498-03:00",
+  "audited_at": "2026-12-21T12:42:31.840631-03:00",
+  "audit_version": "v2",
   "editorial_alignment": {
     "score": 3,
-    "rationale": "O main_find (Qwen4) passa no AI Gate e é acionável, mas o critério 'sinal de mercado' é fraco: é lançamento de modelo aberto, tema já coberto nas edições 254 e 255, sem movimento estratégico singular novo. O quick_find do Notion Notetaker é o mais frágil: release de feature de transcrição sem detalhe de diferenciação, e o texto admite que não se sabe o plano/preço — sinal de que o item não sustenta 'acionável' nem 'sinal de mercado' com a informação disponível.",
+    "rationale": "O main_find passa no teste de decisão (baixar e testar um modelo aberto), mas é um item de desenvolvedor e a edição já tem dois itens para essa audiência (Qwen4 e BankGateBench), no limite. O quick_find do BankGateBench é pesquisa sem capacidade concreta nomeada no título/summary — o texto tenta justificar como checklist, mas a régua pede capacidade ou resultado explícito. O quick_find do Figma no Codex é um release de integração com efeito nomeado, mas o título original fala em ChatGPT e o summary em Codex; o texto mistura os dois sem resolver.",
     "issues": [
-      "Notion Notetaker: release de feature sem informação de disponibilidade, preço ou diferenciação; o próprio signal pede para 'checar em que plano está incluído', o que indica que o leitor não pode agir com o que foi publicado.",
-      "Qwen4 como main_find: é o terceiro item de 'modelos abertos' em três edições consecutivas (254, 255, 257), o que enfraquece o critério de sinal de mercado — não há evento estratégico singular novo, apenas mais um lançamento da mesma família.",
-      "Figma no Codex: release de integração de produto, mas o signal não informa se está em GA ou preview, nem limites — acionabilidade parcial."
+      "BankGateBench (quick_find): pesquisa/benchmark sem capacidade concreta nomeada no título ou summary; o texto força uma aplicação ('usar a lógica como checklist') que não está no paper. Pela régua de PESQUISA, deveria ser descarte ou radar.",
+      "Qwen4-35B-A3B como main_find: é lançamento de modelo aberto, acionável para devs, mas o leitor-alvo da AYA (quem usa IA no trabalho, não quem constrói) tem decisão limitada — o próprio texto admite 'confira requisitos de hardware'. Passa no teste de decisão, mas é o item mais fraco entre os candidatos para a audiência declarada.",
+      "Figma no Codex: título original diz 'inside ChatGPT', summary diz 'inside Codex'; o texto afirma 'dentro do Codex' e depois 'dentro do ChatGPT' no mesmo parágrafo, sem esclarecer qual é o produto.",
+      "Limite de 2 itens para desenvolvedores atingido exatamente (Qwen4 + BankGateBench); se BankGateBench sair, sobra espaço para um item mais alinhado ao leitor."
     ]
   },
   "tone_accuracy": {
     "score": 4,
-    "rationale": "O tom é contido e factual na maior parte. Há um deslize de certeza no main_find: o título original do TechNode diz 'opens' (abre), mas o corpo afirma 'publicada com pesos abertos' como fato consumado, o que é consistente com o título — não é inflação. O problema está na frase 'o número do anúncio nem sempre é o que se obtém na prática', que introduz uma ressalva genérica não ancorada em fonte.",
+    "rationale": "O tom é factual e sem hype, com verbos concretos e condicionais preservados ('pode reter', 'pode não chegar'). Há um detalhe de precisão a corrigir: o texto do Qwen4 afirma '733 pontos no HackerNews' e 'coberto pelo TechNode e pelo blog do HuggingFace' — os dois últimos estão no input, mas o número de pontos é do HN e o texto o apresenta como se fosse do lançamento em si, o que é aceitável. O problema real é a mistura ChatGPT/Codex no item da Figma.",
     "issues": [
-      "main_find.bullet 3: 'o número do anúncio nem sempre é o que se obtém na prática' é uma ressalva editorial sem fonte — não estava no material de origem e soa como opinião insertada.",
-      "main_find.body: '733 pontos no HackerNews' é tratado como validação de qualidade, quando é apenas tração de plataforma; o texto não problematiza isso."
+      "Figma: o texto diz 'diretamente dentro do Codex' e depois 'quando a edição acontece dentro do ChatGPT' — dois produtos diferentes no mesmo item, sem fonte que resolva.",
+      "Qwen4: 'o número do anúncio nem sempre é o que se obtém na prática' é uma ressalva genérica não ancorada em dado do input; soa como opinião editorial inserida no bullet."
     ]
   },
   "diversity": {
     "score": 4,
-    "rationale": "Fontes bem distribuídas: HackerNews, Google AI Blog, Notion, Figma, arXiv, TechNode — nenhuma repetida mais de uma vez entre main_find e quick_finds. Audiência tem 'desenvolvedores' (3), 'product managers e fundadores' (2) e 'executivos de negócio' (1), o que é razoável. Geografia: China aparece em Qwen4 e DeepSeek (2 itens), no limite aceitável.",
+    "rationale": "Fontes variadas (HackerNews, Google AI Blog, Notion, Figma, arXiv, TechNode) sem repetição acima de 2. Audiência tem pelo menos dois perfis diferentes (desenvolvedores e product managers/fundadores). Geografia: China aparece em Qwen4 e DeepSeek (2 itens, no limite); EUA em Gemini, Notion, Figma, BankGateBench — 4 itens, o que configura concentração geográfica acima do limite de 2.",
     "issues": [
-      "Dois itens da China (Qwen4 e DeepSeek) entre seis — no limite, mas não viola a regra de 'mais de 2'."
+      "Quatro dos seis itens (main_find + quick_finds) são de empresas dos EUA (Google, Notion, Figma/OpenAI, arXiv/BankGateBench) — acima do limite de 2 por região.",
+      "Dois itens para 'desenvolvedores' (Qwen4, BankGateBench) no limite exato; nenhum item para 'executivos de negócio' além do DeepSeek."
     ]
   },
   "correspondent_intro_quality": {
-    "score": 2,
-    "rationale": "A intro tenta dar recorte ('quem decide o que um modelo pode fazer, quem audita o que um agente fez'), mas escorrega ao anunciar o achado: 'um deles é um modelo que você pode baixar agora' recontа o main_find (Qwen4, pesos abertos) antes do título. Além disso, 'Separei 5 achados de 346 posts' é frase de volume que não conta a favor nem contra, mas a construção 'e um deles é...' transforma a intro em teaser do main_find, não em recorte editorial.",
+    "score": 3,
+    "rationale": "A intro dá um recorte temático ('controle: quem decide, quem audita, quanto dá pra colocar em produção') que conecta os achados sem recontar o título do main_find. Mas a frase 'um deles é um modelo que você pode baixar agora' antecipa o achado principal e funciona como teaser do main_find, o que a régua pede para evitar. A frase de volume está completa.",
     "issues": [
-      "A frase 'um deles é um modelo que você pode baixar agora' antecipa e recontа o main_find (Qwen4 com pesos abertos), violando a regra de não anunciar o achado na intro.",
-      "O recorte 'quem decide, quem audita, quanto dá pra colocar em produção' é genérico o suficiente para servir a várias edições sobre agentes e modelos abertos — não é específico desta edição."
+      "'um deles é um modelo que você pode baixar agora' anuncia o main_find antes do título — a intro deveria dar o recorte, não o teaser do achado.",
+      "O recorte 'controle' é bom, mas 'quanto disso já dá pra colocar em produção sem depender de fornecedor' promete mais do que a edição entrega (só o Qwen4 é realmente 'sem fornecedor')."
     ]
   },
   "reasoning_coherence": {
     "score": 3,
-    "rationale": "O reasoning lista corretamente os descartes e justifica a escolha do main_find por acionabilidade, mas há contradição: afirma que 'Qwen4 é tema saturado (ed.254, ed.255)' e ainda assim o mantém como main_find sem explicar por que a saturação não pesa. Também diz que 'no máximo 2 de desenvolvedores' e a contagem real é 3 (Qwen4, Gemini API, BankGateBench). O campo 'perspective_check' citado nas instruções não existe no reasoning — a auditoria de perspectiva é substituída por uma frase sobre diversidade que não se sustenta.",
+    "rationale": "O reasoning lista corretamente os descartes e justifica o main_find por magnitude e acionabilidade. Mas há contradição: o reasoning diz que Qwen4 é 'tema saturado (ed.254, ed.255)' e ainda assim o mantém como main_find; e diz que BankGateBench é 'pesquisa/dado' sem explicar por que passa na régua de pesquisa. Também afirma 'no máximo 2 de desenvolvedores — Qwen4 e BankGateBench', mas o BankGateBench é pesquisa e deveria contar no limite de pesquisa, não de audiência.",
     "issues": [
-      "Contradição: o reasoning reconhece que Qwen4 é tema saturado (ed.254, ed.255) mas o mantém como main_find sem justificar por que a saturação não é desqualificante.",
-      "Contagem de audiência errada: o reasoning diz 'no máximo 2 de desenvolvedores', mas Qwen4, Gemini API e BankGateBench somam 3.",
-      "O reasoning cita 'Intuit NightFalcon (87% dos achados confirmados)' como candidato forte, mas o item não aparece no output nem é explicado o descarte — inconsistência entre raciocínio e seleção."
+      "Contradição: reasoning reconhece saturação do tema 'modelos abertos' (ed.254, ed.255) e mantém Qwen4 como main_find sem explicar por que a magnitude supera a saturação.",
+      "BankGateBench entra como quick_find de pesquisa sem que o reasoning demonstre capacidade concreta ou resultado explícito — a régua de PESQUISA não é aplicada.",
+      "O reasoning não menciona a concentração geográfica (4 itens EUA) nem a mistura ChatGPT/Codex no item da Figma.",
+      "A 'perspective_check' não aparece no reasoning; não há observação sobre o leitor-alvo (quem usa IA no trabalho) para justificar Qwen4 como main_find."
     ]
   },
   "false_negatives": [
     {
-      "title": "Nvidia CEO Jensen Huang’s credibility takes a beating in the Senate",
-      "source": "TechCrunch",
-      "why_should_include": "Evento singular de regulação/governança de AI: CEO da Nvidia depõe ao Senado sobre smuggling de chips de AI para a China, com consequências regulatórias concretas para o setor. Passa no AI Gate (decisão de empresa de AI) e tem sinal de mercado forte (shift de política dos EUA sobre exportação de chips).",
-      "missed_criteria": [
-        "AI Gate",
-        "Sinal de mercado"
-      ]
-    },
-    {
-      "title": "MiniMax launches M4 flagship model with million-token context and domestic chip support",
-      "source": "TechNode",
-      "why_should_include": "Lançamento de modelo flagship com 2,74T parâmetros, contexto de 1M e suporte a chips domésticos chineses — o 'suporte a chips domésticos' é sinal de mercado específico (shift de infraestrutura), não apenas mais um modelo. Acionável para quem avalia alternativas de API.",
+      "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
+      "source": "OpenAI Blog",
+      "why_should_include": "É um caso concreto de automação de investigação e remediação de segurança com IA, com efeito nomeado (automatizar investigações e guiar remediação) — o leitor que opera fluxos com dados sensíveis pode avaliar o modelo como referência de desenho.",
       "missed_criteria": [
         "AI Gate",
         "Sinal de mercado",
-        "Acionável"
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "How do you build securely when AI is writing more of the code?",
+      "source": "The GitHub Blog",
+      "why_should_include": "Muda o processo de quem usa IA para escrever código: segurança de código gerado por IA é decisão de fluxo de trabalho e de ferramenta (análise estática + IA no ambiente de trabalho).",
+      "missed_criteria": [
+        "AI Gate",
+        "Afeta workflows",
+        "TESTE DE DECISÃO"
       ]
     }
   ],
   "false_positives": [
     {
-      "title": "Notion lança gravador de reuniões com transcrição",
+      "title": "Benchmark mede quando um agente bancário deve passar a decisão para um humano",
       "field": "quick_finds",
-      "why_should_discard": "Release de feature sem informação de disponibilidade, preço ou diferenciação; o próprio signal admite que o leitor precisa 'checar em que plano está incluído' — não é acionável com o que foi publicado e não revela movimento estratégico específico.",
-      "violated_rule": "Critérios de seleção — não satisfaz 2 de 3 (acionável e sinal de mercado ausentes)"
+      "why_should_discard": "É benchmark/pesquisa sem capacidade concreta nomeada no título ou summary; a régua de PESQUISA pede capacidade ou resultado explícito, e o texto força uma aplicação ('usar como checklist') que não está no paper.",
+      "violated_rule": "PESQUISA — paper/benchmark sem capacidade concreta ou resultado explícito = descarte (nem radar)"
     }
   ],
   "prompt_hypotheses": [
     {
-      "hypothesis": "A regra de anti-signal para 'funding round' e 'resultado financeiro' não cobre explicitamente 'lançamento de modelo aberto recorrente' — o prompt não instrui a tratar saturação de tema como anti-signal.",
-      "evidence": "Qwen4 foi mantido como main_find apesar de o próprio reasoning reconhecer saturação (ed.254, ed.255).",
-      "suggested_fix": "Adicionar anti-signal: 'lançamento de modelo aberto da mesma família já coberto nas últimas 3 edições, sem mudança de categoria ou política'."
+      "hypothesis": "A régua de PESQUISA ('só passa se título ou summary nomeiam uma CAPACIDADE CONCRETA... ou trazem resultado explícito') não está sendo aplicada com rigor quando o paper tem tema aplicado (bancos, agentes).",
+      "evidence": "BankGateBench entrou como quick_find com justificativa de 'usar a lógica como checklist', que não é capacidade nem resultado do paper.",
+      "suggested_fix": "Reforçar no STEP de pesquisa que 'tema aplicado' não conta como capacidade concreta; exigir nome de capacidade ou número de resultado no título/summary."
     },
     {
-      "hypothesis": "O critério de 'acionável' não exige que a informação publicada permita ação imediata — releases sem preço/disponibilidade passam como acionáveis.",
-      "evidence": "Notion Notetaker entrou como quick_find mesmo com o signal pedindo para 'checar em que plano está incluído'.",
-      "suggested_fix": "Exigir que 'acionável' signifique: o leitor consegue agir hoje com a informação publicada (link, preço, disponibilidade ou passo concreto)."
+      "hypothesis": "O limite de 2 itens para 'desenvolvedores' está sendo contado só por primary_audience, sem considerar que itens de pesquisa também consomem o limite de pesquisa (máx. 2 quick_finds + radar).",
+      "evidence": "O reasoning afirma 'no máximo 2 de desenvolvedores — Qwen4 e BankGateBench', tratando o benchmark como item de audiência e não de pesquisa.",
+      "suggested_fix": "Separar explicitamente no prompt a contagem de audiência da contagem de pesquisa e exigir que o reasoning declare ambas."
     },
     {
-      "hypothesis": "A instrução da correspondent_intro não proíbe explicitamente teaser do main_find ('um deles é...'), permitindo que a intro anuncie o achado.",
-      "evidence": "Intro diz 'um deles é um modelo que você pode baixar agora', recontando o Qwen4 antes do título.",
-      "suggested_fix": "Adicionar à regra da intro: 'não usar construções de teaser (um deles é..., o destaque de hoje é...) que antecipem o main_find'."
+      "hypothesis": "A regra de diversidade geográfica ('mais de 2 itens da mesma região') não está sendo checada no reasoning, só a de fontes e audiência.",
+      "evidence": "Quatro itens dos EUA (Google, Notion, Figma/OpenAI, arXiv) sem menção no reasoning.",
+      "suggested_fix": "Adicionar ao checklist do reasoning uma linha obrigatória de contagem por região."
     }
   ],
   "overall_score": 3,
-  "top_issues_summary": "A edição tem boa diversidade de fontes e tom contido, mas falha em dois pontos: o main_find (Qwen4) é tema saturado mantido sem justificativa convincente, e a intro recontа o achado em vez de dar recorte. Há ainda um false positive claro (Notion Notetaker) e dois false negatives relevantes (depoimento de Jensen Huang ao Senado e MiniMax M4 com chips domésticos)."
+  "top_issues_summary": "A edição acerta no tom e na variedade de fontes, mas inclui um benchmark de pesquisa (BankGateBench) que não passa na régua de PESQUISA e concentra 4 dos 6 itens nos EUA. O main_find (Qwen4) é acionável para devs, mas o reasoning admite saturação do tema 'modelos abertos' sem justificar por que a magnitude supera isso, e a intro antecipa o achado principal."
 }

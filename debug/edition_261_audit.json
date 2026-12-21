@@ -1,104 +1,110 @@
 {
   "edition": "261",
-  "audited_at": "2026-12-12T18:25:07.595940-03:00",
+  "audited_at": "2026-12-21T12:43:06.306434-03:00",
+  "audit_version": "v2",
   "editorial_alignment": {
     "score": 2,
-    "rationale": "O main_find (HappyWan) passa no AI Gate e é acionável, mas o reasoning admite explicitamente que o Copilot Fusion era o main_find escolhido e foi trocado por 'repetição de edição recente' — sem que o reasoning mostre que o Fusion já apareceu em edição anterior. O quick_find do WhatsApp Scam Alert é anti-signal claro: recurso consumer de segurança, sem decisão de ferramenta ou workflow de tech/AI para o leitor. O quick_find do DeepSeek/Nvidia é rehashed de um caso de 2024 reportado agora sem fato novo verificável.",
+    "rationale": "O main_find (HappyWan) passa no AI Gate e no teste de decisão, mas o reasoning declara Copilot Fusion como main_find escolhido e o output entrega HappyWan — contradição que compromete a régua. Além disso, o quick_find do WhatsApp Scam Alert é recurso de consumidor sem decisão de trabalho (o próprio texto admite 'sem decisão de ferramenta a tomar agora'), e o item DeepSeek/Nvidia é movimento de negócio/regulação sem efeito nomeado para quem usa, tratado como quick_find com uma decisão genérica ('mapear fornecedor') que não decorre do fato.",
     "issues": [
-      "WhatsApp Scam Alert: recurso consumer de proteção contra golpes, sem AI Gate forte (AI é mecanismo interno não detalhado) e sem acionabilidade para o leitor de tech — anti-signal de feature consumer.",
-      "DeepSeek/Nvidia: 'DeepSeek disse ter usado tecnologia de acordo secreto em 2024' — evento de 2024 reaquecido, sem informação nova concreta sobre disponibilidade ou política; cheira a rehashed.",
-      "main_swaps troca Copilot Fusion por HappyWan alegando 'repetição de edição recente', mas o reasoning não demonstra que o Fusion já foi coberto — a justificativa é circular e não verificável no input."
+      "main_find entregue (HappyWan) difere do main_find declarado no reasoning (Copilot Fusion) — a régua de seleção não foi aplicada de forma consistente.",
+      "WhatsApp Scam Alert: recurso de consumidor; o próprio signal diz 'sem decisão de ferramenta a tomar agora' — falha no TESTE DE DECISÃO (não é regulação nem crítica relevante).",
+      "DeepSeek/Nvidia: movimento de negócio/regulação sem efeito nomeado para quem usa; o 'mapear fornecedor' é decisão genérica não ancorada no fato.",
+      "EdgeTal é pesquisa sem produto disponível; passa apenas porque nomeia capacidade concreta (RAG on-device), mas o texto admite 'sem produto disponível para testar' — no limite do critério de pesquisa."
     ]
   },
   "tone_accuracy": {
-    "score": 3,
-    "rationale": "O tom é contido e sem hype explícito, mas há problemas de precisão: o main_find repete 'Segundo o SCMP Tech' duas vezes no mesmo corpo e o bullet 1 duplica literalmente a primeira frase do body. O quick_find do DeepSeek transforma 'DeepSeek said' em afirmação categórica ('A DeepSeek afirmou... usou tecnologia') sem preservar o condicional do título original ('helped Chinese AI labs catch up').",
+    "score": 4,
+    "rationale": "O tom é factual e sem hype, com condicionais preservados ('pode ser golpe', 'sugere'). Há um detalhe não sustentado pelo input: o body afirma 'estende a geração contínua de 30 para 45 segundos', mas o summary só diz '50% leap over its predecessor' — o número 30 é inferido, não citado.",
     "issues": [
-      "main_find.body: 'Segundo o SCMP Tech' aparece duas vezes em três frases — redundância que soa a preenchimento.",
-      "main_find.bullets[0] é cópia literal da primeira frase do body — bullets deveriam acrescentar, não repetir.",
-      "quick_find DeepSeek: título original é 'Nvidia's secret deal... helped Chinese AI labs catch up' (relato), mas o signal afirma 'A DeepSeek afirmou... ter usado tecnologia' como fato estabelecido, elevando a certeza.",
-      "quick_find Cohere: 'Simon Willison relata que usou o Claude' — o input diz 'I had Claude Opus 5.5 help build', o que é fiel, mas o signal omite que é demo pessoal e apresenta como se fosse validação do modelo."
+      "main_find.body: 'de 30 para 45 segundos' — o input diz '50% leap over its predecessor', não '30 segundos'; o valor 30 foi inferido.",
+      "main_find.bullets repete quase literalmente o body (duplicação de conteúdo entre body e bullets)."
     ]
   },
   "diversity": {
-    "score": 3,
-    "rationale": "Fontes estão razoavelmente distribuídas (SCMP, Simon Willison, arXiv, Meta, TechCrunch no radar), sem mais de 2 do mesmo source entre main+quick. Audiência tem variedade (product managers, desenvolvedores, executivos, todos). Porém a geografia concentra: main_find (Alibaba/China) + quick_find DeepSeek/Nvidia (China) = 2 itens com eixo China, no limite.",
-    "issues": [
-      "Dois dos cinco itens principais (HappyWan, DeepSeek/Nvidia) giram em torno de players chineses — no limite do aceitável, mas vale notar."
-    ]
+    "score": 4,
+    "rationale": "Fontes variadas (SCMP, Simon Willison, arXiv, TechCrunch, Meta) sem repetição acima do limite; audiências incluem 'desenvolvedores', 'product managers e fundadores', 'executivos de negócio' e 'todos'. Geografia concentrada em China (HappyWan, DeepSeek) — dois itens, dentro do limite de 2.",
+    "issues": []
   },
   "correspondent_intro_quality": {
-    "score": 2,
-    "rationale": "A intro lista entidades ('Alibaba, Cohere, EdgeTal, DeepSeek e Meta') e menciona 'teste de recrutamento que roda sem sair do celular' — que é essencialmente o quick_find do EdgeTal recontado. Além disso, a headline da edição fala de 'agentes de código ficam mais baratos', mas o main_find é vídeo (HappyWan) — há desalinhamento entre headline, intro e achado principal.",
+    "score": 3,
+    "rationale": "A intro nomeia entidades e dá um recorte ('a escolha do modelo vira decisão de custo'), mas esse recorte corresponde ao Copilot Fusion (que não está na edição) e não ao main_find entregue (HappyWan/vídeo). A frase de volume está completa.",
     "issues": [
-      "Intro recontra o quick_find do EdgeTal ('teste de recrutamento que roda sem sair do celular') — deveria dar recorte, não adiantar achado secundário.",
-      "Headline 'Agentes de código ficam mais baratos e a escolha do modelo vira decisão de custo' não corresponde ao main_find (HappyWan, vídeo) — a headline descreve o Copilot Fusion que foi removido.",
-      "Intro é lista de nomes + volume; não articula o que liga os achados desta edição."
+      "O recorte 'escolha do modelo vira decisão de custo' não corresponde ao main_find entregue (HappyWan, geração de vídeo) — desalinhamento com o conteúdo real da edição.",
+      "Menciona 'Cohere, EdgeTal, DeepSeek e Meta' mas omite Alibaba, que é o main_find."
     ]
   },
   "reasoning_coherence": {
     "score": 2,
-    "rationale": "O reasoning é longo mas internamente contraditório: afirma que Copilot Fusion 'passa o TESTE DE DECISÃO com SIM' e o escolhe como main_find, mas o output entrega HappyWan como main_find e registra a troca em main_swaps com motivo 'repetição de edição recente' que o próprio reasoning não sustenta. Também lista itens como descartados por 'tema já coberto na ed.258' sem evidência no input. A justificativa do main_find real (HappyWan) não aparece no reasoning — ele só é mencionado como quick find.",
+    "rationale": "O reasoning é detalhado, mas contradiz o output: declara Copilot Fusion como main_find escolhido e depois o main_swaps troca para HappyWan com motivo 'repetição de edição recente' — motivo que não aparece no reasoning. O reasoning também afirma que o WhatsApp Scam Alert passa, enquanto o próprio signal admite ausência de decisão.",
     "issues": [
-      "Contradição direta: reasoning diz 'Main_find escolhido: Copilot Fusion', output entrega HappyWan.",
-      "main_swaps justifica troca por 'repetição de edição recente' sem que o reasoning mostre onde o Fusion apareceu antes.",
-      "Reasoning descarta 'Encryption and AI' e 'AI's cryptography scare' citando ed.258 — referência externa não verificável no input, usada como atalho.",
-      "Reasoning diz que Figma vídeo no agente foi 'descartado como follow-up' mas o input tem dois itens Figma distintos (vídeo no agente e canvas no ChatGPT) — tratamento confuso."
+      "reasoning declara 'Main_find escolhido: Copilot Fusion' mas o output entrega HappyWan — contradição direta.",
+      "main_swaps justifica a troca por 'repetição de edição recente', motivo ausente do reasoning e não verificável no input.",
+      "reasoning diz que o WhatsApp Scam Alert 'passa' apesar de o signal admitir 'sem decisão de ferramenta a tomar agora' — incoerência com o TESTE DE DECISÃO."
     ]
   },
   "false_negatives": [
     {
       "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
       "source": "The GitHub Blog",
-      "why_should_include": "Lançamento de produto com número concreto (1º no índice da Artificial Analysis, ~1/3 do custo), acionável para quem usa agente de código e sinal de mercado específico do GitHub. O próprio reasoning da AYA o elegeu como main_find e depois o removeu sem justificativa válida.",
+      "why_should_include": "Lançamento de produto com número concreto (1º no índice da Artificial Analysis, ~1/3 do custo) que muda decisão de ferramenta e custo para quem usa agentes de código — o próprio reasoning o reconhece como main_find legítimo.",
       "missed_criteria": [
         "AI Gate",
         "Acionável",
-        "Sinal de mercado"
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "Attach videos to the Figma agent",
+      "source": "Figma Release Notes",
+      "why_should_include": "Mudança concreta em ferramenta que quem usa IA no trabalho já usa (Figma agent aceita MP4 até 50 MB como referência visual) — decisão de fluxo de design.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "TESTE DE DECISÃO"
       ]
     },
     {
       "title": "Design with your team live on the Figma canvas inside ChatGPT",
       "source": "Figma Release Notes",
-      "why_should_include": "Integração concreta Figma–ChatGPT/Codex que muda workflow de design colaborativo; acionável e afeta como equipes trabalham com AI no dia a dia.",
+      "why_should_include": "Integração concreta Figma/ChatGPT (Codex) que altera fluxo de trabalho de times de produto — decisão de ferramenta.",
       "missed_criteria": [
         "AI Gate",
         "Acionável",
-        "Afeta workflows"
+        "TESTE DE DECISÃO"
       ]
     }
   ],
   "false_positives": [
     {
-      "title": "Introducing Scam Alert on WhatsApp",
+      "title": "WhatsApp ganha alerta de golpe em mensagens suspeitas",
       "field": "quick_finds",
-      "why_should_discard": "Feature consumer de segurança contra golpes; não há decisão de ferramenta ou workflow de tech/AI para o leitor, e o AI Gate é fraco (mecanismo não detalhado).",
-      "violated_rule": "Anti-signal — feature consumer sem acionabilidade para o leitor de tech/AI"
+      "why_should_discard": "Recurso de consumidor; o próprio signal admite 'sem decisão de ferramenta a tomar agora' — não passa no TESTE DE DECISÃO nem é regulação/crítica relevante.",
+      "violated_rule": "TESTE DE DECISÃO — item sem decisão de ferramenta, fluxo, fornecedor, custo, risco ou compliance"
     },
     {
-      "title": "DeepSeek takes stake in Shanghai robotics startup",
-      "field": "quick_finds (descartado no reasoning, mas o caso DeepSeek/Nvidia ficou)",
-      "why_should_discard": "O quick_find do DeepSeek/Nvidia se baseia em relato de evento de 2024 sem fato novo verificável — rehashed.",
-      "violated_rule": "Anti-signal — rehashed news sem informação nova"
+      "title": "DeepSeek diz ter treinado modelo com tecnologia de acordo secreto entre Nvidia e Pequim",
+      "field": "quick_finds",
+      "why_should_discard": "Movimento de negócio/regulação sem efeito nomeado para quem usa; a 'decisão' sugerida (mapear fornecedor) é genérica e não decorre do fato.",
+      "violated_rule": "MOVIMENTO DE NEGÓCIO sem efeito nomeado para quem usa — não é quick_find"
     }
   ],
   "prompt_hypotheses": [
     {
-      "hypothesis": "O STEP de ranking permite que o LLM troque o main_find depois de já tê-lo escolhido, sem exigir que a troca seja justificada com evidência do input.",
-      "evidence": "reasoning elege Copilot Fusion como main_find; output entrega HappyWan; main_swaps justifica com 'repetição de edição recente' sem prova.",
-      "suggested_fix": "Exigir que qualquer main_swap cite o item/edição anterior concreto ou seja rejeitado; proibir troca baseada em memória não verificável."
+      "hypothesis": "O STEP de seleção do main_find não exige que o reasoning e o output sejam consistentes; o modelo pode declarar um main_find e o pipeline de montagem trocar por outro (main_swaps) sem revalidar.",
+      "evidence": "reasoning declara Copilot Fusion como main_find; output entrega HappyWan com main_swaps 'repetição de edição recente'.",
+      "suggested_fix": "Exigir que main_swaps só ocorra se o reasoning for reescrito e o novo item for reavaliado contra o TESTE DE DECISÃO."
     },
     {
-      "hypothesis": "O AI Gate não tem teste explícito para features consumer de segurança (ex.: alerta de golpe) — o LLM as aceita porque 'tem AI por dentro'.",
-      "evidence": "WhatsApp Scam Alert entrou como quick_find com signal admitindo 'sem decisão de ferramenta a tomar agora'.",
-      "suggested_fix": "Adicionar ao AI Gate a exigência de que o item permita uma decisão concreta do leitor; features consumer sem ação devem ser descartadas."
+      "hypothesis": "A régua do TESTE DE DECISÃO não é aplicada com rigor a quick_finds de consumidor quando o item tem 'AI' no mecanismo (Scam Alert).",
+      "evidence": "WhatsApp Scam Alert entrou como quick_find apesar de o signal admitir ausência de decisão.",
+      "suggested_fix": "Reforçar que recurso de consumidor sem decisão de trabalho é descarte, mesmo com AI no mecanismo."
     },
     {
-      "hypothesis": "A regra de 'preservar nível de certeza' não é aplicada a quick_finds, só ao main_find.",
-      "evidence": "Título 'Nvidia's secret deal... helped' (relato) virou 'A DeepSeek afirmou... usou tecnologia' como fato no signal.",
-      "suggested_fix": "Estender a checagem de certeza a todos os campos (signal, bullets) e não só ao body do main_find."
+      "hypothesis": "Itens de release notes de ferramentas já usadas (Figma) são subvalorizados frente a notícias de imprensa, apesar de serem mais acionáveis.",
+      "evidence": "Figma agent (vídeo) e Figma/ChatGPT ficaram de fora enquanto HappyWan e DeepSeek entraram.",
+      "suggested_fix": "Priorizar lançamentos em ferramentas que o leitor já usa como candidatos a main_find/quick_find."
     }
   ],
   "overall_score": 2,
-  "top_issues_summary": "A edição tem contradição grave entre reasoning e output (main_find trocado sem justificativa válida), um false positive consumer (WhatsApp Scam Alert) e um rehashed (DeepSeek/Nvidia). A headline e a intro descrevem o Copilot Fusion que foi removido, deixando o pacote desalinhado com o main_find real (HappyWan)."
+  "top_issues_summary": "A edição tem contradição grave entre reasoning e output (main_find declarado Copilot Fusion, entregue HappyWan) e inclui quick_finds que não passam no TESTE DE DECISÃO (WhatsApp Scam Alert, DeepSeek/Nvidia). Ficaram de fora itens mais acionáveis (Copilot Fusion, releases do Figma). O tom é correto, mas há um número inferido no body do main_find."
 }

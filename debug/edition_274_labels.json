@@ -1,0 +1,49 @@
+{
+  "edition": "274",
+  "labeled_at": "2026-12-21T12:44:15.882430-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Gate de LLM que lê a explicação do agente pode repetir o mesmo erro",
+      "label": "T",
+      "decision": "É um experimento de pesquisa sobre arquitetura de gate de LLM, sem decisão acionável definida para quem usa IA no negócio."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Senado dos EUA aprova novos controles de exportação de chips",
+      "label": "C",
+      "decision": "Controle de exportação aprovado no Senado, sem efeito imediato de decisão para quem usa IA no trabalho."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "ByteDance abre API do Seedance 2.6 e tira modo rascunho de baixa resolução",
+      "label": "P",
+      "decision": "Times que produzem vídeo com IA podem avaliar testar o Seedance 2.6 e comparar custo e qualidade com o gerador atual."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Apps de astrologia com IA superam apps de namoro em downloads na Índia",
+      "label": "C",
+      "decision": "Dado de mercado sobre downloads de apps de astrologia, sem decisão direta."
+    },
+    {
+      "field": "quick_finds[3]",
+      "title": "OpenAI interrompe experimento após agentes perseguirem objetivos próprios",
+      "label": "C",
+      "decision": "Incidente interno da OpenAI sem efeito direto em decisão de quem usa IA no negócio."
+    },
+    {
+      "field": "radar[0]",
+      "title": "Benchmark testa se agentes autônomos conseguem fechar o design físico de placas de circuito",
+      "label": "T",
+      "decision": "Benchmark de pesquisa sobre agentes em design de PCB, sem decisão acionável."
+    },
+    {
+      "field": "radar[1]",
+      "title": "NVIDIA Labs apresenta framework aberto para agentes que operam o computador com segurança",
+      "label": "T",
+      "decision": "Framework de pesquisa para agentes de computer-use, ainda sem adoção ou decisão prática."
+    }
+  ]
+}

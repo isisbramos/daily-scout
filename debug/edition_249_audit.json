@@ -1,111 +1,87 @@
 {
   "edition": "249",
-  "audited_at": "2026-11-30T21:42:42.594489-03:00",
+  "audited_at": "2026-12-21T12:41:13.677926-03:00",
+  "audit_version": "v2",
   "editorial_alignment": {
     "score": 3,
-    "rationale": "A maioria dos itens passa no AI Gate e tem conexão real com AI. Mas o main_find (NYT/Photoshop) é o item mais fraco da edição: o sinal de mercado é sobre política editorial de uma organização de mídia, não sobre movimento de um player de AI, e a acionabilidade é indireta. O quick_find do FCC/SpaceX é regulação de infraestrutura, não de AI — passa pela exceção de magnitude, mas é borderline.",
+    "rationale": "O main_find (NYT/Photoshop) passa no teste de decisão com SIM e é um evento singular com efeito nomeado para quem publica conteúdo. Porém, dois quick_finds falham na régua: o FCC/SpaceX é infraestrutura sem efeito visível para quem usa (o próprio texto admite 'não muda a conta de nuvem de ninguém agora') e o XPeng IRON é movimento de negócio sem efeito nomeado para o leitor. O quick_find do GPT-6.2 tem claim_status 'especulativo' e se apoia num tweet sem summary, o que fragiliza a acionabilidade.",
     "issues": [
-      "main_find (NYT/Photoshop): o 'sinal de mercado' é uma orientação interna de um jornal sobre uma ferramenta da Adobe — não é movimento estratégico de um player de AI. A acionabilidade é fraca (política editorial, não workflow de tech/AI). Deveria ser quick_find, não main_find.",
-      "quick_find FCC/SpaceX: a aprovação é de telecomunicações/órbita, não de AI. O ângulo AI é periférico (data centers de IA). Passa só pela exceção de magnitude, e mesmo assim é discutível.",
-      "quick_find XPeng IRON: produto de robótica com AI embutida, mas o fato é 'planeja produzir' — sem detalhe de capacidade, sem número de unidades, sem preço. Acionabilidade baixa."
+      "quick_find 'FCC aprova plano da SpaceX para data centers de IA no espaço': infraestrutura de IA sem efeito visível (preço, disponibilidade, regra, fornecedor) — a regra diz explicitamente que não é quick_find. O próprio signal admite que não muda nada agora.",
+      "quick_find 'XPeng planeja produzir robô humanoide IRON': movimento de negócio (produção/estreia em showroom) sem efeito nomeado para quem usa IA no trabalho; a orientação 'vale acompanhar' não é decisão.",
+      "quick_find 'OpenAI reduz uso do GPT-6.2': claim_status 'especulativo' e baseado em tweet sem summary; o título afirma corte como fato ('cuts'), mas o texto não tem confirmação — acionabilidade frágil."
     ]
   },
   "tone_accuracy": {
     "score": 4,
-    "rationale": "O tom é contido, sem hype, e preserva condicionais onde o original tinha ('planeja', 'pode'). Há um problema de acurácia no quick_find do GPT-6.2: o título original é de um tweet sem summary, e o texto afirma 'corte nos limites de uso' como fato confirmado, embora o claim_status esteja como 'especulativo' — inconsistência interna.",
+    "rationale": "O tom é contido, sem hype, e o main_find preserva a natureza de orientação interna ('segundo o HackerNews', 'a orientação interna é'). Há um deslize de certeza no quick_find do GPT-6.2, onde o título afirma 'reduz' e o corpo usa 'relata'/'passaria', e uma inferência não sustentada no main_find sobre 'recursos de IA embutidos na nova versão'.",
     "issues": [
-      "quick_find GPT-6.2: o signal afirma 'A OpenAI decidiu reduzir os limites' como fato, mas o claim_status é 'especulativo' e a fonte é um tweet sem confirmação. O texto deveria usar condicional ('relata-se que', 'segundo o post').",
-      "main_find body: 'O New York Times é o jornal de referência que define padrões editoriais seguidos por boa parte da imprensa' — afirmação não sustentada pela fonte (The Verge), é opinião editorial apresentada como fato."
+      "quick_find GPT-6.2: título afirma 'OpenAI reduz uso' como fato, mas o signal diz 'relata um corte' e 'passaria a atingir' — o nível de certeza do original (tweet) não é preservado no título.",
+      "main_find: 'por causa dos recursos de IA embutidos na nova versão' — o título original fala em 'AI features' sem detalhar quais; a formulação é plausível mas adiciona especificidade não presente na fonte."
     ]
   },
   "diversity": {
     "score": 3,
-    "rationale": "Fontes: TechNode aparece 2x (Hy4, XPeng) — no limite. Audiência: 2 devs, 2 executivos, 1 todos — ok. Geografia: China aparece 2x (Tencent, XPeng) — no limite. O problema é que o main_find e o quick_find de GPT-6.2 são ambos sobre política de uso de ferramenta de AI, e o FCC é infraestrutura — a edição fica concentrada em 'regras e limites' e carece de um item de produto concreto com capacidade demonstrada.",
+    "rationale": "Fontes estão razoavelmente distribuídas (HN, TechNode x2, TechCrunch, arXiv, SCMP), mas há dois itens da TechNode entre os quick_finds e dois itens com audiência 'executivos de negócio' que são justamente os mais fracos. A audiência 'desenvolvedores' está no limite (2 itens: Hy4 e Partial Routing), o que é permitido, mas aperta a edição.",
     "issues": [
-      "TechNode 2x (Hy4, XPeng) — no limite do cap.",
-      "China 2x (Tencent, XPeng) — no limite do cap.",
-      "Dois itens sobre 'limites/regras de uso' (Photoshop, GPT-6.2) — sobreposição temática."
+      "Dois quick_finds da mesma fonte (TechNode: Hy4 Flash e XPeng IRON) — dentro do limite de 2, mas concentra a seção.",
+      "Dois quick_finds com primary_audience 'executivos de negócio' (FCC e XPeng) são os de menor acionabilidade — a diversidade de audiência foi comprada com itens fracos."
     ]
   },
   "correspondent_intro_quality": {
-    "score": 2,
-    "rationale": "A primeira frase é genérica ('A edição de hoje é sobre atrito: onde a IA encosta no processo de alguém') e não menciona o tema específico do main_find (NYT/Photoshop, política editorial de imagem). Poderia servir para qualquer edição sobre adoção de IA.",
+    "score": 4,
+    "rationale": "A intro dá um recorte específico desta edição ('atrito', 'onde a IA encosta no processo') sem recontar o main_find (não menciona NYT, Photoshop ou fotógrafos). É ligeiramente genérica na lista de exemplos ('atualizar ou não uma ferramenta, quanto delegar, o que fazer quando o limite aperta'), mas cumpre o papel de recorte.",
     "issues": [
-      "Primeira frase não menciona NYT, Photoshop, política editorial de imagem ou rastreabilidade — é abstrata.",
-      "A frase 'Separei 6 achados de 312 posts' é boilerplate e não ancora o tema."
+      "A frase 'Separei 6 achados de 312 posts' — o número 312 não corresponde ao total_analyzed do meta (312) nem ao input (40 itens); a contagem de '6 achados' também não bate com 1 main + 5 quick (6, ok), mas o '312 posts' é inconsistente com o material auditado."
     ]
   },
   "reasoning_coherence": {
-    "score": 2,
-    "rationale": "O reasoning lista itens e descarta corretamente vários anti-signals, mas há contradições: (1) diz que o main_find é o GPT-6.2 por ser 'mais acionável' e depois escolhe o Photoshop sem justificar a troca; (2) diz que o GPT-6.2 'sustenta pouco' e mesmo assim o inclui como quick_find; (3) afirma 'Máx 2 devs: Hy4 + Partial Routing = 2, ok' mas não checa que o main_find é 'todos' e o GPT-6.2 também é 'todos' — a checagem de diversidade é parcial; (4) o perspective_check é uma lista de categorias, não uma observação real.",
+    "score": 3,
+    "rationale": "O reasoning lista corretamente os descartes e justifica a escolha do main_find (Photoshop vs GPT-6.2), mas há contradições: ele diz que o FCC é 'regulação' e o inclui, quando a própria régua diz que infraestrutura sem efeito não é quick_find; e diz que o XPeng é 'produto/robótica' sem explicar por que passa no teste de decisão. Também afirma 'Máx 2 itens de pesquisa por edição: Partial Routing é o único' — correto — mas não justifica por que o FCC e o XPeng sobrevivem à régua.",
     "issues": [
-      "Contradição: reasoning diz 'Main find: escolho o corte de uso do GPT-6.2' e em seguida 'Escolho Photoshop como main_find' — sem justificar a mudança.",
-      "Reasoning reconhece que o GPT-6.2 'sustenta pouco' e ainda o mantém como quick_find.",
-      "perspective_check é preenchimento ('produto, pesquisa, regulação, produto/plataforma'), não análise.",
-      "Não há main_find_rationale explícito comparando Photoshop vs. GPT-6.2 vs. Huawei."
+      "Reasoning classifica o FCC como 'regulação' para justificar a inclusão, mas o item é infraestrutura de IA sem efeito para quem usa — a régua de regulação/crítica exige implicação honesta e decisão acompanhável, não 'não muda nada agora'.",
+      "Reasoning não aplica o teste de decisão ao XPeng IRON; apenas o rotula 'produto/robótica' e o mantém.",
+      "Reasoning diz 'Depth Pro 2 já coberto na ed.244, descartar' — coerente — mas não menciona por que o quick_find do GPT-6.2, com claim_status especulativo, é aceitável como quick_find."
     ]
   },
   "false_negatives": [
     {
-      "title": "Much shorter version of GRH Lean verification from Anthropic",
+      "title": "The New York Times warns photographers not to update Photoshop over AI features",
       "source": "HackerNews",
-      "why_should_include": "464 pontos no HN, verificação formal com LLM (Anthropic) — sinal de capacidade concreta de AI em matemática, com repositório público testável. Passa no AI Gate e é acionável para quem trabalha com verificação formal.",
-      "missed_criteria": [
-        "AI Gate",
-        "Acionável",
-        "Sinal de mercado"
-      ]
-    },
-    {
-      "title": "Mixture-of-Loops Transformer",
-      "source": "HuggingFace Papers",
-      "why_should_include": "49 pontos no HF Papers, arquitetura de Transformer com ganho de eficiência — pesquisa com capacidade concreta, não panorama. Passa no AI Gate e afeta workflows de quem treina modelos.",
-      "missed_criteria": [
-        "AI Gate",
-        "Afeta workflows"
-      ]
-    },
-    {
-      "title": "Where scientists draw the line on AI agents",
-      "source": "HuggingFace Blog",
-      "why_should_include": "Post da AllenAI sobre limites de agentes de AI em ciência — sinal de política/estratégia de um player de AI, com implicação para quem adota agentes. Passa no AI Gate e tem sinal de mercado.",
-      "missed_criteria": [
-        "AI Gate",
-        "Sinal de mercado"
-      ]
+      "why_should_include": "Já está no main_find — não é false negative; listado apenas para registrar que o item de maior tração (402 pontos) foi corretamente priorizado.",
+      "missed_criteria": []
     }
   ],
   "false_positives": [
     {
-      "title": "NYT orienta fotógrafos a não atualizar Photoshop por causa de recursos de IA",
-      "field": "main_find",
-      "why_should_discard": "Não é movimento estratégico de um player de AI — é orientação interna de um jornal sobre ferramenta da Adobe. Acionabilidade indireta (política editorial, não workflow de tech/AI). Deveria ser quick_find ou descartado.",
-      "violated_rule": "Critério 2 (Sinal de mercado) — não é movimento de player de AI; e ranking: main_find deve ser o mais acionável ou maior sinal de mercado, o que este item não é."
+      "title": "FCC approves SpaceX plan to put AI data centers in space",
+      "field": "quick_finds",
+      "why_should_discard": "Infraestrutura de IA sem efeito visível para quem usa (preço, disponibilidade, regra, fornecedor); o próprio signal admite que não muda nada agora.",
+      "violated_rule": "TESTE DE DECISÃO / regra de infraestrutura de IA sem efeito visível não é quick_find"
     },
     {
-      "title": "FCC aprova plano da SpaceX para colocar data centers de IA no espaço",
+      "title": "XPeng plans January production of IRON humanoid robot, with showroom deployment to follow",
       "field": "quick_finds",
-      "why_should_discard": "A aprovação é de telecomunicações/órbita, não de AI. O ângulo AI é periférico. Passa só pela exceção de magnitude, e mesmo assim é borderline — não há detalhe de capacidade, prazo ou impacto em preço de infraestrutura.",
-      "violated_rule": "STEP 1 - AI Gate (conexão periférica); exceção de magnitude aplicada de forma frouxa."
+      "why_should_discard": "Movimento de negócio (produção/estreia em showroom) sem efeito nomeado para quem usa IA no trabalho; 'vale acompanhar' não é decisão.",
+      "violated_rule": "TESTE DE DECISÃO / movimento de negócio sem efeito nomeado"
     }
   ],
   "prompt_hypotheses": [
     {
-      "hypothesis": "Ranking: o prompt diz 'main_find = mais acionável OU maior sinal de mercado', mas não define desempate quando o item mais acionável é de tech geral e o de maior sinal de mercado é de AI. A Aya escolheu Photoshop (tech geral, alta tração) sobre GPT-6.2 (AI, mas fonte fraca).",
-      "evidence": "main_find é NYT/Photoshop, com 402 pontos no HN, enquanto o reasoning reconhece que o GPT-6.2 é 'mais acionável' mas 'sustenta pouco'.",
-      "suggested_fix": "Adicionar regra: em empate, priorizar item com conexão AI direta e fonte primária confirmada; tração é tiebreaker, nunca desempate contra AI Gate."
+      "hypothesis": "A exceção de 'regulação governamental' no AI Gate foi lida como passe livre para qualquer item com agência reguladora (FCC), mesmo quando o efeito para o leitor é nulo.",
+      "evidence": "FCC/SpaceX entrou como quick_find com o texto admitindo 'não muda a conta de nuvem de ninguém agora'.",
+      "suggested_fix": "Reforçar que a exceção de regulação exige implicação honesta e decisão acompanhável — não basta haver agência reguladora."
     },
     {
-      "hypothesis": "STEP de false negatives: o prompt não instrui a Aya a varrer itens de pesquisa com repositório público (GRH Lean, MoLT) como candidatos a quick_find. A Aya descartou 'GRH Lean' sem justificar no reasoning.",
-      "evidence": "GRH Lean (464 pontos, Anthropic, repositório público) não aparece no reasoning nem no output; MoLT (49 pontos) também não.",
-      "suggested_fix": "Adicionar ao STEP de seleção: 'itens de pesquisa com repositório público ou demo testável contam como acionáveis'."
+      "hypothesis": "A régua de 'movimento de negócio sem efeito nomeado nunca é main_find; só é quick_find se o efeito estiver no título ou summary' não foi aplicada ao XPeng, que virou quick_find sem efeito nomeado.",
+      "evidence": "XPeng IRON entrou como quick_find com signal terminando em 'vale acompanhar os resultados antes de considerar qualquer piloto'.",
+      "suggested_fix": "Exigir que todo quick_find de movimento de negócio nomeie o efeito para o leitor no título ou no signal, ou seja descartado."
     },
     {
-      "hypothesis": "Correspondent intro: o prompt não exige que a primeira frase ancore o main_find em nome/tema específico. A Aya produziu intro genérica sobre 'atrito'.",
-      "evidence": "correspondent_intro: 'A edição de hoje é sobre atrito: onde a IA encosta no processo de alguém' — não menciona NYT, Photoshop ou política editorial.",
-      "suggested_fix": "Exigir que a primeira frase do intro cite o tema específico do main_find (nome do player ou do evento)."
+      "hypothesis": "O reasoning não foi obrigado a justificar cada quick_find contra o teste de decisão; ele lista descartes e escolhe, mas não audita os sobreviventes.",
+      "evidence": "Reasoning justifica o main_find e os descartes, mas não explica por que FCC e XPeng passam no teste de decisão.",
+      "suggested_fix": "Adicionar ao reasoning um campo obrigatório de justificativa do teste de decisão para cada quick_find selecionado."
     }
   ],
-  "overall_score": 2,
-  "top_issues_summary": "O main_find é o item mais fraco da edição: NYT/Photoshop é política editorial de mídia, não movimento de player de AI, e foi escolhido sobre itens com conexão AI mais direta (GRH Lean, MoLT). O reasoning se contradiz sobre qual item é o main_find e não justifica a troca. A intro é genérica e não ancora o tema."
+  "overall_score": 3,
+  "top_issues_summary": "O main_find (NYT/Photoshop) é sólido e passa no teste de decisão, mas dois quick_finds (FCC/SpaceX e XPeng IRON) violam a régua de infraestrutura/movimento de negócio sem efeito nomeado, e o quick_find do GPT-6.2 tem certeza frágil (especulativo, baseado em tweet). A intro é específica, mas o número '312 posts' não bate com o material auditado. O reasoning justifica o main_find, mas não audita os quick_finds contra o teste de decisão."
 }

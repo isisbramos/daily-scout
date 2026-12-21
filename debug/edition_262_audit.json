@@ -1,105 +1,125 @@
 {
   "edition": "262",
-  "audited_at": "2026-12-12T18:25:17.213807-03:00",
+  "audited_at": "2026-12-21T12:43:14.184297-03:00",
+  "audit_version": "v2",
   "editorial_alignment": {
     "score": 2,
-    "rationale": "O main_find (Nano Banana 3) passa no AI Gate e é acionável, mas o reasoning declarou WAG como main_find e o output entregou Nano Banana — contradição direta. Além disso, o quick_find do PL 6155/2026 (taxação de big techs) não tem conexão com AI/ML nem automação inteligente; é regulação fiscal genérica, e a exceção de 'regulação governamental' no AI Gate exige que a regulação seja sobre AI, não sobre tributação de plataformas. O quick_find do Alibaba é válido (reestruturação com produto nomeado), Copilot Fusion e Niantic Vega também.",
+    "rationale": "O main_find (Nano Banana 3) passa no AI Gate e no teste de decisão, mas o reasoning declara que o WAG era o main_find escolhido e depois o output o troca por 'repetição de edição recente' — sem que o WAG apareça em nenhum lugar do output. Além disso, o quick_find do PL 6155/2026 é regulação de big techs sem conexão com AI/ML e sem decisão direta nomeada, e o reasoning admite 'sem decisão a tomar hoje'. O quick_find da Niantic Vega é movimento de negócio/produto sem efeito nomeado para quem usa IA no trabalho.",
     "issues": [
-      "PL 6155/2026 (Câmara) não passa no AI Gate: é pacote fiscal/taxação de big techs, sem conexão com AI/ML ou decisão de empresa de AI. A exceção de 'regulação governamental' não se aplica porque a regulação não é sobre AI.",
-      "O reasoning declara main_find = WAG (Anthropic), mas o output entrega Nano Banana 3 como main_find. Incoerência entre decisão e entrega.",
-      "O reasoning lista WAG como 'produto/lançamento' no epistemic_distribution, mas WAG não aparece em nenhum campo do output — item selecionado no raciocínio e descartado na prática sem justificativa."
+      "WAG (Claude Blog) foi descrito no reasoning como main_find e desapareceu do output sem justificativa coerente; o main_swap diz 'repetição de edição recente', mas o reasoning não menciona edição anterior do WAG.",
+      "PL 6155/2026 (Agência Brasil): regulação de taxação de big techs sem conexão com AI/ML; o próprio signal admite 'sem decisão a tomar hoje'. Não passa no AI Gate nem no teste de decisão.",
+      "Niantic Spatial Vega: movimento de produto sem efeito nomeado para quem usa IA no trabalho (não há preço, disponibilidade, regra ou fornecedor); o signal só diz 'acompanhar se vira serviço'.",
+      "Alibaba: reestruturação interna sem efeito nomeado para o leitor; o signal especula 'costuma anteceder mudança de empacotamento e preço' — especulação, não efeito.",
+      "Copilot Fusion: é o único item para desenvolvedores, dentro do limite; mas o claim '#1 no índice' é auto-relatado pelo GitHub e o texto não sinaliza isso como alegação da empresa."
     ]
   },
   "tone_accuracy": {
     "score": 3,
-    "rationale": "O tom é contido, sem hype explícito ('revolucionário', 'incrível' etc. ausentes). Porém há um problema de certeza: o título original do quick_find da Câmara é factual ('Câmara aprova urgência'), mas o corpo do signal diz 'O projeto trata de taxação de big techs, tema que no Brasil costuma vir junto de discussões sobre serviços digitais' — inferência não sustentada pelo texto-fonte, que fala apenas de pacote fiscal. Também há repetição literal: o primeiro bullet do main_find repete quase palavra por palavra o body.",
+    "rationale": "O tom é contido e sem hype explícito, mas há problemas de acurácia: o main_find.body e os bullets são quase idênticos (repetição literal), e o texto atribui ao anúncio 'três fontes ao mesmo tempo' quando o input mostra cross_source_count=1 para o item HN e itens separados para Google/DeepMind — a formulação é imprecisa. O quick_find do Copilot Fusion transforma uma alegação do GitHub em fato ('ficou em primeiro lugar') sem marcar como claim da empresa.",
     "issues": [
-      "Quick_find PL 6155: 'tema que no Brasil costuma vir junto de discussões sobre serviços digitais' é generalização inventada, não presente no resumo da Agência Brasil.",
-      "main_find.bullets[0] duplica o body quase integralmente ('O anúncio apareceu em três fontes ao mesmo tempo — blog do Google, blog do DeepMind e HackerNews, onde somou 1.085 pontos...'), gerando redundância em vez de bullets informativos.",
-      "main_find.body atribui 'três fontes' ao anúncio, mas o input mostra cross_source_count=1 para o item HN e itens separados do Google/DeepMind — a contagem 'três fontes' é uma inferência editorial não confirmada pelo campo cross_source_count."
+      "main_find.body e main_find.bullets repetem as mesmas três frases quase literalmente — redundância editorial.",
+      "'O anúncio apareceu em três fontes ao mesmo tempo' não é sustentado pelo input: o item HN tem cross_source_count=1; os blogs Google/DeepMind são itens distintos, não cross-source do mesmo post.",
+      "Copilot Fusion: 'O GitHub afirma que ele ficou em primeiro lugar' está correto, mas o título do quick_find ('GitHub diz que...') e o signal misturam alegação com fato ao dizer 'a promessa de custo menor com a mesma qualidade é o número a verificar' — aceitável, mas o título poderia ser mais explícito sobre ser claim.",
+      "Niantic Vega: 'A empresa diz que o modelo serve para máquinas navegarem' preserva certeza; ok."
     ]
   },
   "diversity": {
     "score": 4,
-    "rationale": "Fontes bem distribuídas: HN, GitHub Blog, SCMP, Agência Brasil, MIT TR — nenhuma repetida mais de uma vez entre main_find + quick_finds. Audiência variada (todos, desenvolvedores, executivos de negócio). Geografia: um item chinês (Alibaba), um brasileiro (PL 6155), dois globais/EUA — dentro do limite.",
-    "issues": []
+    "rationale": "Fontes variadas (HN, GitHub Blog, SCMP, Agência Brasil, MIT TR) sem mais de 2 do mesmo source. Audiência diversa (todos, desenvolvedores, executivos de negócio). Geografia: 2 itens da China (Alibaba, ByteDance no radar) e 1 do Brasil — dentro do limite, mas o radar concentra dois itens asiáticos.",
+    "issues": [
+      "Radar tem 2 itens da China (ByteDance, China HBM) — não viola o limite de 3+, mas concentra a seção."
+    ]
   },
   "correspondent_intro_quality": {
     "score": 2,
-    "rationale": "A intro é genérica ('as grandes empresas estão colocando IA cada vez mais perto do trabalho real') e poderia servir para quase qualquer edição. Pior: ela anuncia 'quatro achados que tocam essa mesma disputa por espaço', mas o main_find entregue (Nano Banana 3) não é sobre 'disputa por espaço' — é sobre edição de imagem na Busca. A intro não dá recorte específico desta edição e ainda cria expectativa que o conteúdo não cumpre.",
+    "rationale": "A intro é genérica ('as grandes empresas estão colocando IA cada vez mais perto do trabalho real') e poderia servir para quase qualquer edição. Não nomeia entidades nem o recorte específico dos achados; a frase de volume está presente e completa, mas não compensa a genericidade.",
     "issues": [
-      "Frase genérica: 'as grandes empresas estão colocando IA cada vez mais perto do trabalho real' — aplicável a qualquer edição de tech.",
-      "Promete 'quatro achados que tocam essa mesma disputa por espaço', mas os quatro itens (Nano Banana, Copilot Fusion, Alibaba, PL 6155, Vega) não compartilham uma disputa comum — a moldura é artificial.",
-      "Não nomeia nenhuma entidade nem decisão concreta que ligue os achados; o recorte do dia fica vago."
+      "Intro genérica: 'da imagem dentro da Busca ao código, passando pela organização interna e pela regra que tenta alcançar as big techs' é uma lista de temas, não um recorte que ligue os achados desta edição.",
+      "Não menciona nenhuma entidade (Google, Alibaba, Câmara) nem o tipo de decisão que a edição toca."
     ]
   },
   "reasoning_coherence": {
     "score": 2,
-    "rationale": "O reasoning é detalhado, mas contradiz o output em pontos centrais: declara WAG como main_find e entrega Nano Banana; lista WAG em epistemic_distribution sem que ele exista no output; e afirma que 'Notion Notetaker e Figma vídeo já saíram (ed.257/258)' — justificativa de memória que não é verificável no input e não aparece no output como swap. O main_swaps registra a troca de WAG por Nano Banana com motivo 'repetição de edição recente', mas WAG nunca foi publicado antes segundo o próprio reasoning — a justificativa é incoerente.",
+    "rationale": "Há contradição direta: o reasoning declara 'Main_find: WAG' e justifica por que o WAG passa no teste de decisão, mas o output entrega Nano Banana 3 como main_find e o WAG não aparece em lugar nenhum. O main_swap atribui a troca a 'repetição de edição recente', mas o reasoning não menciona edição anterior do WAG — a justificativa não está no reasoning. Além disso, o reasoning lista itens como 'diretos e com potencial' que depois são descartados sem explicação (QuickBooks no Claude, gh secure, Anneal, dbshare.town, OpenAI vulnerability response, SPECTER3).",
     "issues": [
-      "reasoning.main_find = WAG; output.main_find = Nano Banana 3. Contradição direta.",
-      "main_swaps.from = 'Anthropic apresenta padrão aberto...' com reason 'repetição de edição recente' — mas o reasoning não afirma que WAG já saiu antes; a justificativa do swap não se sustenta.",
-      "reasoning lista WAG em epistemic_distribution como produto/lançamento, mas WAG não está em main_find nem quick_finds.",
-      "reasoning afirma que Notion Notetaker e Figma vídeo 'já saíram (ed.257/258)' — checagem de memória não evidenciada no input, usada como justificativa de descarte."
+      "Contradição main_find: reasoning diz WAG, output entrega Nano Banana 3; WAG some do output.",
+      "main_swap.reason ('repetição de edição recente') não tem respaldo no reasoning — o reasoning não cita edição anterior do WAG.",
+      "Reasoning lista QuickBooks no Claude, gh secure, Anneal, dbshare.town, OpenAI vulnerability response e SPECTER3 como 'diretos e com potencial' e não explica por que foram descartados.",
+      "Reasoning diz 'mantive só Alibaba' sobre geografia asiática, mas o radar inclui ByteDance e China HBM — contradição com a própria afirmação."
     ]
   },
   "false_negatives": [
     {
       "title": "Workload Authorization Grant: an open standard for secure agent access",
       "source": "Claude Blog",
-      "why_should_include": "Padrão aberto co-autorado pela Anthropic para autorização de agentes, com caso real (CVS Health) e beta no Claude Tag/Managed Agents — acionável para quem opera agentes e sinal de mercado específico (shift de política de identidade para agentes).",
+      "why_should_include": "Padrão aberto de autorização para agentes de IA, com caso real (CVS Health) e beta no Claude Tag/Managed Agents; quem opera agentes precisa rever gestão de credenciais — decisão concreta de segurança e fornecedor.",
       "missed_criteria": [
         "AI Gate",
         "Acionável",
-        "Sinal de mercado"
+        "Afeta workflows",
+        "TESTE DE DECISÃO"
       ]
     },
     {
       "title": "Bringing QuickBooks Financial Platform into Claude",
       "source": "Claude Blog",
-      "why_should_include": "Integração de produto nomeado (Intuit QuickBooks) no Claude — sinal de mercado específico de expansão de plataforma e acionável para quem usa Claude em fluxo financeiro.",
+      "why_should_include": "Integração de plataforma financeira no Claude muda fluxo de trabalho de quem usa IA para finanças/operações; decisão de ferramenta e fornecedor.",
       "missed_criteria": [
         "AI Gate",
         "Acionável",
-        "Sinal de mercado"
+        "Afeta workflows",
+        "TESTE DE DECISÃO"
       ]
     },
     {
       "title": "Canva launches Cora, a new AI assistant, after layoffs and slowing growth",
       "source": "TechCrunch",
-      "why_should_include": "Lançamento de produto de AI nomeado (Cora) por player relevante, com contexto de reestruturação — acionável para usuários de Canva e sinal de mercado específico.",
+      "why_should_include": "Lançamento de assistente de IA em ferramenta que muitos times de marketing/produto já usam; decisão de adotar/testar ou rever fornecedor de design.",
       "missed_criteria": [
         "AI Gate",
         "Acionável",
-        "Sinal de mercado"
+        "Afeta workflows",
+        "TESTE DE DECISÃO"
       ]
     }
   ],
   "false_positives": [
     {
-      "title": "Pacote fiscal: Câmara aprova urgência para PL que taxa big techs",
+      "title": "Câmara aprova urgência para PL que taxa big techs",
       "field": "quick_finds",
-      "why_should_discard": "Regulação fiscal/tributação de big techs sem conexão com AI/ML, automação inteligente ou decisão de empresa de AI. A exceção de 'regulação governamental' do AI Gate exige que a regulação seja sobre AI.",
-      "violated_rule": "AI Gate — exceção de regulação governamental não se aplica a tributação genérica"
+      "why_should_discard": "Regulação de taxação de big techs sem conexão com AI/ML e sem decisão direta nomeada; o próprio signal admite 'sem decisão a tomar hoje'.",
+      "violated_rule": "AI Gate + TESTE DE DECISÃO (regulação só passa com implicação honesta e decisão nomeada)"
+    },
+    {
+      "title": "Niantic Spatial apresenta Vega, modelo que transforma fotos e sensores em mapa 3D",
+      "field": "quick_finds",
+      "why_should_discard": "Movimento de produto sem efeito nomeado para quem usa IA no trabalho (sem preço, disponibilidade, regra ou fornecedor); o signal só pede para 'acompanhar se vira serviço'.",
+      "violated_rule": "MOVIMENTO DE NEGÓCIO sem efeito nomeado — não é quick_find"
+    },
+    {
+      "title": "Alibaba unifica DingTalk, QwenWork e Qoder em nova divisão de IA empresarial",
+      "field": "quick_finds",
+      "why_should_discard": "Reestruturação interna sem efeito nomeado; o signal especula que 'consolidação costuma anteceder mudança de empacotamento e preço' — especulação, não efeito.",
+      "violated_rule": "MOVIMENTO DE NEGÓCIO sem efeito nomeado — não é quick_find"
     }
   ],
   "prompt_hypotheses": [
     {
-      "hypothesis": "A exceção do AI Gate ('regulação governamental') está sendo lida como 'qualquer regulação que afete big techs', sem exigir que o objeto da regulação seja AI/ML.",
-      "evidence": "PL 6155/2026 entrou como quick_find mesmo sendo pacote fiscal/taxação de plataformas, sem menção a AI no resumo.",
-      "suggested_fix": "Explicitar no AI Gate que a exceção de regulação só vale quando a regulação trata diretamente de AI/ML ou de empresas de AI."
+      "hypothesis": "O STEP de seleção do main_find não exige que o reasoning e o output sejam consistentes; o modelo escolheu WAG no reasoning e depois trocou por Nano Banana 3 por tração (1.085 pts HN), violando 'tração é tiebreaker, nunca critério principal'.",
+      "evidence": "reasoning declara 'Main_find: WAG' e justifica; output entrega Nano Banana 3; main_swap.reason ('repetição de edição recente') não aparece no reasoning.",
+      "suggested_fix": "Adicionar regra explícita: o main_find do output deve ser o mesmo declarado no reasoning; qualquer troca deve ser justificada no reasoning com o motivo real."
     },
     {
-      "hypothesis": "O STEP de ranking/main_find não está sendo aplicado de forma consistente entre reasoning e output — o reasoning escolhe WAG, mas o output entrega Nano Banana, sugerindo que a etapa de seleção final não reconcilia com o raciocínio.",
-      "evidence": "reasoning.main_find = WAG; output.main_find = Nano Banana 3; main_swaps registra troca com motivo 'repetição de edição recente' não sustentado.",
-      "suggested_fix": "Adicionar verificação obrigatória de que o main_find do output é idêntico ao declarado no reasoning, ou que o swap tem justificativa factual verificável."
+      "hypothesis": "A regra de 'MOVIMENTO DE NEGÓCIO sem efeito nomeado: NUNCA é main_find; só é quick_find se o efeito estiver no título ou summary' não está sendo aplicada a quick_finds — o modelo aceita especulação ('costuma anteceder', 'acompanhar se vira serviço') como efeito.",
+      "evidence": "Alibaba e Niantic Vega entraram como quick_finds com signals que só especulam efeito futuro.",
+      "suggested_fix": "Reforçar no prompt: quick_find de movimento de negócio só entra se o efeito (preço, disponibilidade, regra, fornecedor) estiver explicitamente no título ou summary; especulação não conta."
     },
     {
-      "hypothesis": "A regra de 'preservar nível de certeza' não cobre inferências contextuais adicionadas ao signal, permitindo que o modelo acrescente generalizações ('tema que costuma vir junto...') não presentes na fonte.",
-      "evidence": "Quick_find PL 6155 acrescenta 'tema que no Brasil costuma vir junto de discussões sobre serviços digitais', ausente do resumo da Agência Brasil.",
-      "suggested_fix": "Instruir explicitamente que o signal não pode adicionar contexto inferido além do que está no título/resumo da fonte."
+      "hypothesis": "A exceção de regulação ('passa se o texto disser com honestidade que não há decisão direta e o que acompanhar') está sendo usada para admitir regulação sem conexão com AI/ML, ignorando o AI Gate.",
+      "evidence": "PL 6155/2026 entrou como quick_find com signal admitindo 'sem decisão a tomar hoje', mas sem conexão com AI/ML.",
+      "suggested_fix": "Esclarecer que a exceção de regulação só vale para regulação COM conexão com AI/ML (AI Gate continua obrigatório)."
     }
   ],
   "overall_score": 2,
-  "top_issues_summary": "A edição tem um false positive claro (PL 6155/2026, sem conexão com AI) e uma contradição grave entre reasoning e output: o reasoning declara WAG como main_find, mas o output entrega Nano Banana 3, com swap justificado por 'repetição' não sustentada. A intro é genérica e promete uma moldura ('disputa por espaço') que os itens não cumprem. Diversidade e tom são os pontos menos problemáticos, mas a coerência geral está comprometida."
+  "top_issues_summary": "A edição tem contradição grave entre reasoning e output: o WAG foi declarado main_find e desapareceu, enquanto Nano Banana 3 entrou como main_find sem justificativa coerente. Três quick_finds (PL 6155, Niantic Vega, Alibaba) não passam no teste de decisão por serem regulação sem AI ou movimento de negócio sem efeito nomeado. A intro é genérica e o main_find repete body e bullets literalmente."
 }

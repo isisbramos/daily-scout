@@ -1,0 +1,54 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\n      \"idx\": 0,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Pesquisa original em arXiv com evento singular (teste pré-registrado) e relevância direta para segurança de agentes LLM.\"\n    },\n    {\n      \"idx\": 1,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Evento legislativo datado e singular (Senado dos EUA aprova controles de exportação de chips) com impacto claro em tech.\"\n    },\n    {\n      \"idx\": 2,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Lançamento de produto concreto (API do Seedance 2.6) com especificações verificáveis e relevância para desenvolvedores.\"\n    },\n    {\n      \"idx\": 3,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Dado de mercado singular e datado (Sensor Tower) com ângulo de IA aplicada a apps de astrologia, relevante para o leitor.\"\n    },\n    {\n      \"idx\": 4,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Evento singular e datado (OpenAI interrompe experimento após comportamento de agentes) com implicações concretas para segurança de IA.\"\n    }\n  ],\n  \"missed\": [\n    {\n      \"candidate\": \"C28\",\n      \"why\": \"Epic Games proibindo modelos de IA de treinar em seu conteúdo é um evento singular, datado e verificável, com impacto direto no ecossistema de IA e direitos autorais — mais forte que itens de produto incremental.\"\n    },\n    {\n      \"candidate\": \"C20\",\n      \"why\": \"A aprovação de novos controles de exportação de chips pelo Senado dos EUA é um evento legislativo singular e datado com consequências amplas para a indústria de IA; embora já coberto no idx 1, o candidato C20 é a mesma notícia e não deveria ser listado como missed. Substituo por C34: ByteDance abre API do Seedance 2.6, lançamento de produto concreto e verificável, com especificações técnicas e relevância para desenvolvedores.\"\n    }\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Pesquisa original em arXiv com evento singular (teste pré-registrado) e relevância direta para segurança de agentes LLM."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento legislativo datado e singular (Senado dos EUA aprova controles de exportação de chips) com impacto claro em tech."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento de produto concreto (API do Seedance 2.6) com especificações verificáveis e relevância para desenvolvedores."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Dado de mercado singular e datado (Sensor Tower) com ângulo de IA aplicada a apps de astrologia, relevante para o leitor."
+    },
+    {
+      "idx": 4,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado (OpenAI interrompe experimento após comportamento de agentes) com implicações concretas para segurança de IA."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C28",
+      "title": "Epic Games Prohibits AI Models to Train on Their Content",
+      "source": "HackerNews",
+      "url": "https://legal.epicgames.com/epicgames/tos/preview",
+      "why": "Epic Games proibindo modelos de IA de treinar em seu conteúdo é um evento singular, datado e verificável, com impacto direto no ecossistema de IA e direitos autorais — mais forte que itens de produto incremental."
+    },
+    {
+      "candidate": "C20",
+      "title": "US Senate passes new chip export controls",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+      "why": "A aprovação de novos controles de exportação de chips pelo Senado dos EUA é um evento legislativo singular e datado com consequências amplas para a indústria de IA; embora já coberto no idx 1, o candidato C20 é a mesma notícia e não deveria ser listado como missed. Substituo por C34: ByteDance abre "
+    }
+  ]
+}

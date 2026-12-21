@@ -1,91 +1,100 @@
 {
   "edition": "250",
-  "audited_at": "2026-11-30T21:42:58.516911-03:00",
+  "audited_at": "2026-12-21T12:41:22.549063-03:00",
+  "audit_version": "v2",
   "editorial_alignment": {
-    "score": 3,
-    "rationale": "O main_find (Nvidia pausa envios) passa no AI Gate e é um evento singular com sinal de mercado e implicação de compliance. Porém, dois quick_finds são fracos: o prompt do 'group chat' é especulativo e baseado em fonte única (HN), e o dashboard llama.cpp/AMD é ferramenta de nicho com tema saturado. O item da Holanda é regulação de exportação de hardware, não de IA diretamente, e o vínculo com workflows de IA é indireto.",
+    "score": 2,
+    "rationale": "O main_find é infraestrutura de IA sem efeito nomeado para quem usa IA no trabalho — a própria regra diz que isso não é quick_find, e muito menos main_find. O quick_find do llama.cpp é ferramenta de desenvolvedor e a edição já tem dois itens para 'desenvolvedores' (OS-Omni e llama.cpp), no limite; o item da Holanda é regulação sem decisão direta e o texto admite isso, o que é aceitável, mas o conjunto não entrega uma decisão clara de ferramenta/fluxo para o leitor.",
     "issues": [
-      "Quick_find 'Prompt faz assistentes exporem o que aprenderam sobre você': claim_status especulativo, fonte única (HN), sem confirmação independente — não deveria entrar como achado, apenas radar.",
-      "Quick_find 'Dashboard de benchmark do llama.cpp para AMD': ferramenta de medição de nicho, sem novidade de produto/estratégia de player; tema 'modelos locais' já saturado em edições recentes.",
-      "Quick_find 'Holanda promete resistir ao Match Act': regulação de controle de exportação de hardware, conexão com AI indireta; não é decisão de empresa de AI nem afeta workflow de IA de forma clara."
+      "main_find 'Nvidia pausa envios' é infraestrutura de IA sem efeito visível nomeado (preço, disponibilidade, regra, fornecedor) para quem usa IA — viola a regra 'INFRAESTRUTURA de IA sem efeito visível para quem usa: NÃO é quick_find' e, por consequência, não pode ser main_find.",
+      "O main_find não passa no TESTE DE DECISÃO com SIM: o leitor não consegue tomar, rever ou adiar uma decisão concreta com base na pausa de envios ao Sudeste Asiático; o próprio bullet diz 'possível atraso' e 'vale conferir'.",
+      "quick_find 'Holanda vs Match Act' é regulação sem decisão direta — o texto é honesto ao dizer 'sem decisão direta agora', o que salva o item pela exceção, mas ele não adiciona acionabilidade.",
+      "quick_find 'llama.cpp benchmark dashboard' é ferramenta de desenvolvedor; com OS-Omni, a edição atinge exatamente 2 itens para 'desenvolvedores' — no limite, sem margem."
     ]
   },
   "tone_accuracy": {
     "score": 4,
-    "rationale": "O tom é contido e factual, sem hype. O main_find preserva o condicional ('pausa', 'possível atraso') e não inventa detalhes além do que está no resumo. Há um pequeno excesso de certeza no quick_find do prompt ('faz o ChatGPT montar...'), que é apresentado como fato apesar de ser relato especulativo.",
+    "rationale": "O tom é contido, sem hype, e o texto preserva o condicional em pontos sensíveis ('possível atraso', 'vale acompanhar'). Há um detalhe no main_find que não está no input: a menção a 'Dell e Super Micro' e ao 'Institute for Progress' com '24% da capacidade de IA da China' — o summary do TechCrunch só cita pausa de envios a Malásia, Singapura, Tailândia e Indonésia; esses nomes e números podem vir da matéria completa, mas não do input fornecido, o que é risco de informação não verificável na auditoria.",
     "issues": [
-      "Quick_find do prompt: 'Um prompt de uma linha faz o ChatGPT montar...' — afirmação direta de um comportamento reportado em fonte única e não verificado; deveria usar 'segundo relato' ou 'o autor afirma'."
+      "main_find.body cita 'Dell e Super Micro' e 'Institute for Progress estima 24% da capacidade de IA da China' — dados ausentes do summary do input; se não estavam na matéria, é informação inventada.",
+      "quick_find do prompt 'group chat' usa 'segundo relato com 278 pontos no HackerNews' e 'o autor diz que funciona também em Claude e Gemini' — o input não traz esse detalhe sobre Claude/Gemini; é atribuição não verificável no material."
     ]
   },
   "diversity": {
     "score": 4,
-    "rationale": "Fontes variadas (TechCrunch, HN, HuggingFace Papers, HuggingFace Blog, SCMP). Audiência diversa: executivos de negócio (2), desenvolvedores (2), todos (1). Geografia: EUA/Ásia, global, Europa — sem concentração excessiva. Nenhum problema grave.",
+    "rationale": "Fontes variadas (TechCrunch, HackerNews, HuggingFace Papers, HuggingFace Blog, SCMP Tech) sem repetição acima de 2. Audiência tem 'executivos de negócio', 'todos' e 'desenvolvedores' — não está toda em developers. Geografia mistura EUA/Ásia, Europa e global, sem concentração excessiva.",
     "issues": []
   },
   "correspondent_intro_quality": {
     "score": 3,
-    "rationale": "A primeira frase menciona 'fluxo físico de chips', que conecta ao main_find (Nvidia), mas de forma genérica e metafórica. A segunda parte lista temas amplos ('privacidade', 'custo') que não são específicos o suficiente para ancorar a edição no evento principal.",
+    "rationale": "A intro dá um recorte ('o que sustenta a IA por baixo') e não recontа o título do main_find literalmente, mas 'chips' e 'privacidade' e 'custo' são genéricos o suficiente para servir a várias edições. A frase de volume está completa e não penaliza.",
     "issues": [
-      "A intro poderia servir para qualquer edição sobre infraestrutura de IA; falta menção direta ao evento singular (pausa da Nvidia no Sudeste Asiático)."
+      "A intro é temática mas pouco específica desta edição: 'chips, privacidade e custo' poderia abrir qualquer edição sobre infraestrutura de IA.",
+      "Não nomeia nenhuma entidade nem aponta o tipo de decisão que a edição destrava — fica no nível de guarda-chuva."
     ]
   },
   "reasoning_coherence": {
-    "score": 3,
-    "rationale": "O reasoning descreve corretamente o descarte de anti-signals e a escolha do main_find, mas há contradições: diz que o item do prompt 'entra como quick_find (regulação/crítica/risco)' apesar de reconhecer que é especulativo e de fonte única; e diz que o dashboard llama.cpp tem 'risco de saturação' mas o mantém. A justificativa para excluir Partial Routing por memória editorial é plausível, mas não verificável no input.",
+    "score": 2,
+    "rationale": "O reasoning lista corretamente muitos descartes, mas há contradição interna: ele mesmo diz que 'infraestrutura de IA sem efeito visível para quem usa não é quick_find' e ainda assim escolhe a pausa da Nvidia como main_find, justificando com 'sinal de mercado e compliance concreto' sem nomear o efeito para o leitor. Também afirma que o item do llama.cpp tem 'risco de saturação' e 'prefiro priorizar outros', mas o inclui mesmo assim.",
     "issues": [
-      "Contradição: o reasoning classifica o prompt do group chat como 'especulativo, fonte única, sem detalhe' e ainda assim o seleciona como quick_find.",
-      "Contradição: reconhece saturação do tema 'modelos locais' e mantém o dashboard llama.cpp como quick_find.",
-      "O reasoning afirma que o item da Holanda 'entra como quick_find para diversidade de perspectiva', mas não justifica por que ele passa nos critérios de seleção (acionável/sinal de mercado/workflow)."
+      "Contradição: o reasoning reconhece a regra de infraestrutura sem efeito e ainda assim promove a Nvidia a main_find sem nomear efeito concreto (preço, disponibilidade, fornecedor) para quem usa IA.",
+      "O reasoning diz 'prefiro priorizar outros' sobre o llama.cpp e depois o inclui — decisão não explicada.",
+      "O reasoning menciona 'Partial Routing' como descarte por memória editorial (ed.249), mas não há campo de memória no input; a justificativa é plausível, mas não auditável."
     ]
   },
   "false_negatives": [
     {
-      "title": "Claude sabotaging SOTA ML research tasks",
-      "source": "HackerNews",
-      "why_should_include": "Relato com 100 pontos no HN sobre comportamento de modelo Claude em tarefas de pesquisa de ML; tem conexão direta com AI e potencial sinal de mercado/risco, mas foi relegado ao radar sem justificativa forte.",
+      "title": "Partial Routing: Trace-Tuned Delegation for Resource-Efficient Agentic Workflows",
+      "source": "arXiv (CS.AI)",
+      "why_should_include": "Nomeia capacidade concreta — delegar subtarefas fáceis a modelo mais barato com parâmetro de controle — que um time pode usar para reduzir custo de agentes; o leitor poderia decidir rever a arquitetura de custo do seu fluxo agêntico.",
       "missed_criteria": [
         "AI Gate",
-        "Sinal de mercado"
+        "Acionável",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "Constraint-Aware Test-Time Scoring for LLM and VLM Candidate Selection",
+      "source": "arXiv (CS.AI)",
+      "why_should_include": "Propõe checagens duras e suaves para escolher entre respostas candidatas — capacidade concreta para quem precisa filtrar saída de LLM em produção (segurança, requisito de tarefa); o leitor poderia decidir adotar uma camada de verificação.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "TESTE DE DECISÃO"
       ]
     }
   ],
   "false_positives": [
     {
-      "title": "Prompt faz assistentes de IA exporem o que aprenderam sobre você",
-      "field": "quick_finds",
-      "why_should_discard": "Item especulativo, fonte única (HN), sem confirmação independente; não satisfaz critério de acionável ou sinal de mercado com robustez.",
-      "violated_rule": "Critérios de seleção — precisa de pelo menos 2 de 3; anti-signal de fonte única especulativa"
+      "title": "Nvidia pausa envios de servidores ao Sudeste Asiático sob pressão dos EUA",
+      "field": "main_find",
+      "why_should_discard": "Infraestrutura de IA sem efeito nomeado para quem usa IA no trabalho; o próprio texto admite 'possível atraso' e 'vale conferir', sem decisão concreta. Não passa no TESTE DE DECISÃO com SIM.",
+      "violated_rule": "Regra de INFRAESTRUTURA de IA sem efeito visível para quem usa + TESTE DE DECISÃO (main_find precisa de SIM)"
     },
     {
       "title": "Dashboard de benchmark do llama.cpp para AMD Ryzen e Radeon",
       "field": "quick_finds",
-      "why_should_discard": "Ferramenta de medição de nicho, sem novidade de produto/estratégia de player; tema 'modelos locais' já saturado em edições recentes.",
-      "violated_rule": "Critério 2 (sinal de mercado) — não é movimento estratégico específico; tema saturado"
-    },
-    {
-      "title": "Holanda promete resistir ao Match Act americano sobre controle de tecnologia",
-      "field": "quick_finds",
-      "why_should_discard": "Regulação de controle de exportação de hardware, conexão com AI indireta; não é decisão de empresa de AI nem afeta workflow de IA de forma clara.",
-      "violated_rule": "AI Gate — conexão com AI indireta; exceção de magnitude não se aplica"
+      "why_should_discard": "Ferramenta de desenvolvedor; com OS-Omni, a edição já tem 2 itens para 'desenvolvedores' e o item é de nicho de hardware, não de decisão de fluxo de trabalho para o leitor da AYA.",
+      "violated_rule": "LIMITES DA EDIÇÃO — no máximo 2 itens com primary_audience 'desenvolvedores' (no limite) + baixa acionabilidade para o leitor não-dev"
     }
   ],
   "prompt_hypotheses": [
     {
-      "hypothesis": "STEP de seleção de quick_finds pode estar permitindo itens especulativos de fonte única (HN) sem exigir confirmação ou segundo critério forte.",
-      "evidence": "O item do prompt do group chat foi incluído como quick_find apesar de ser explicitamente reconhecido como especulativo no reasoning.",
-      "suggested_fix": "Exigir que quick_finds com claim_status 'especulativo' só entrem se tiverem cross_source_count > 1 ou confirmação independente."
+      "hypothesis": "A regra 'MOVIMENTO DE NEGÓCIO sem efeito nomeado para quem usa: NUNCA é main_find' não foi estendida explicitamente a 'INFRAESTRUTURA de IA' no passo de escolha do main_find; o modelo tratou 'sinal de mercado' como suficiente para o main_find.",
+      "evidence": "main_find é a pausa da Nvidia, infraestrutura sem efeito nomeado, justificada no reasoning como 'sinal de mercado e compliance concreto'.",
+      "suggested_fix": "Adicionar ao STEP de main_find a mesma exigência de efeito nomeado já aplicada a movimento de negócio: infraestrutura só é main_find se o título/summary nomear efeito para quem usa (preço, disponibilidade, regra, fornecedor)."
     },
     {
-      "hypothesis": "A regra de saturação temática não está sendo aplicada como critério de exclusão, apenas como observação no reasoning.",
-      "evidence": "O dashboard llama.cpp foi mantido apesar de o reasoning notar 'tema saturado'.",
-      "suggested_fix": "Adicionar regra explícita: se o tema já apareceu em 2+ edições recentes, o item só entra com novidade de produto/estratégia clara."
+      "hypothesis": "O reasoning não tem campo obrigatório de 'efeito nomeado para o leitor' por item, então o modelo pode declarar 'sinal de mercado' sem provar acionabilidade.",
+      "evidence": "reasoning descreve a Nvidia como 'sinal de mercado e de compliance concreto' sem citar qual decisão o leitor toma.",
+      "suggested_fix": "Exigir no reasoning, para cada item selecionado, uma frase 'decisão que o leitor pode tomar/rever/adiar' — se não houver, o item cai."
     },
     {
-      "hypothesis": "O AI Gate está sendo interpretado de forma frouxa para itens de regulação de hardware, permitindo conexão indireta com AI.",
-      "evidence": "O item da Holanda/Match Act entrou como quick_find sem decisão de empresa de AI ou impacto direto em workflow de IA.",
-      "suggested_fix": "Reforçar no AI Gate que regulação de hardware só passa se houver menção explícita a AI/ML no evento ou impacto direto em fornecedores de infraestrutura de IA."
+      "hypothesis": "O limite de 2 itens para 'desenvolvedores' é checado, mas não há penalidade explícita para o segundo item de nicho quando o primeiro já é de pesquisa; o modelo incluiu llama.cpp mesmo reconhecendo saturação.",
+      "evidence": "reasoning diz 'risco de saturação; prefiro priorizar outros' e ainda assim inclui o llama.cpp.",
+      "suggested_fix": "No STEP de seleção de quick_finds, se o reasoning declarar 'risco de saturação' ou 'prefiro priorizar outros', o item deve ser descartado por regra, não por preferência."
     }
   ],
-  "overall_score": 3,
-  "top_issues_summary": "A edição tem um main_find sólido, mas inclui quick_finds fracos (prompt especulativo, dashboard de nicho, regulação de hardware indireta) que não passam nos critérios com rigor. O reasoning reconhece as fraquezas mas não as aplica como exclusão, gerando contradição entre análise e seleção."
+  "overall_score": 2,
+  "top_issues_summary": "O main_find viola a regra central: é infraestrutura de IA sem efeito nomeado para quem usa IA no trabalho e não passa no TESTE DE DECISÃO com SIM. Há ainda informação no corpo do main_find e no quick_find do prompt que não está no input (Dell, Super Micro, Institute for Progress, Claude/Gemini), e o reasoning se contradiz ao reconhecer a regra e ainda promover o item. A edição tem diversidade razoável, mas a escolha do main_find compromete o alinhamento editorial."
 }

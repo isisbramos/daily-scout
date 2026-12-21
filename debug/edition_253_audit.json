@@ -1,97 +1,102 @@
 {
   "edition": "253",
-  "audited_at": "2026-11-30T21:43:40.988472-03:00",
+  "audited_at": "2026-12-21T12:41:54.181825-03:00",
+  "audit_version": "v2",
   "editorial_alignment": {
     "score": 3,
-    "rationale": "O main_find (Chatterfly) passa no AI Gate e é acionável, mas o critério 'sinal de mercado' é fraco: é lançamento de produto sem movimento estratégico específico demonstrado. Os quick_finds de pesquisa (PocketRL, REE) são legítimos, mas o REE é benchmark sem aplicação prática imediata — satisfaz 'afeta workflows' apenas de forma marginal. O China Telecom é o item mais forte em sinal de mercado e foi rebaixado a quick_find.",
+    "rationale": "O main_find (Chatterfly) passa no AI Gate e no teste de decisão: é ferramenta usável hoje em quatro sistemas operacionais, com efeito nomeado no fluxo de escrita. Os quick_finds, porém, têm problemas: o China Telecom é infraestrutura/geopolítica de chips sem efeito visível para quem usa IA no trabalho (preço, disponibilidade, regra, fornecedor), o que a régua classifica como não-quick_find; e o REE é benchmark sem capacidade concreta nem resultado explícito, admitido pelo próprio texto ('por ora não muda nenhuma decisão de ferramenta').",
     "issues": [
-      "REE (benchmark de agentes científicos) é acionável apenas para pesquisadores; para o leitor de produto/PM não muda decisão de ferramenta nem processo — critério 'afeta workflows' é marginal.",
-      "Chatterfly como main_find: é lançamento de produto sem evidência de adoção, preço ou disponibilidade fora da China; 'sinal de mercado' exige movimento estratégico específico, e o texto não demonstra qual é.",
-      "China Telecom (treino em Ascend 910C) tem sinal de mercado mais forte que o main_find escolhido e foi colocado em quick_find."
+      "quick_find 'China Telecom treina modelo Xing4.1-Preview só em chips Huawei Ascend': infraestrutura de IA sem efeito nomeado para o leitor (preço, disponibilidade, regra, fornecedor) — viola a regra de infraestrutura e o teste de decisão.",
+      "quick_find 'Benchmark REE': pesquisa sem capacidade concreta nem resultado explícito; o próprio signal admite que não muda decisão de ferramenta — deveria ser descarte, nem radar.",
+      "quick_find 'PocketRL': passa como pesquisa com capacidade concreta (treino de baixo custo), mas o texto admite 'ainda é pesquisa, não produto empacotado' — no limite do critério de pesquisa."
     ]
   },
   "tone_accuracy": {
     "score": 4,
-    "rationale": "O tom é contido e factual, sem hype explícito. Há, porém, uma inferência não sustentada no bullet do main_find sobre 'mudar o trabalho de quem dita atas' e uma afirmação de disponibilidade multiplataforma que vem do título, não do corpo verificado.",
+    "rationale": "O tom é factual e sem hype; não há 'revolucionário', 'massivo' ou superlativos. A certeza é preservada no main_find ('segundo o TechNode', 'a proposta é'). Há um pequeno excesso de detalhe não presente no input no bullet sobre a Tencent ('mensageria, jogos e nuvem') e no bullet sobre 'pós-processamento', que é inferência razoável mas não está no summary.",
     "issues": [
-      "Bullet do main_find: 'o que muda o trabalho de quem dita atas e relatórios' — afirmação de impacto sem evidência no texto-fonte.",
-      "Bullet do main_find: 'confira no anúncio oficial em quais idiomas o reconhecimento funciona' — o texto não menciona idiomas; a ressalva é razoável, mas o bullet sugere que há dúvida sobre algo não reportado.",
-      "Quick_find China Telecom: 'sem chips americanos' é inferência a partir de 'treinado inteiramente em Ascend'; o texto original diz 'entirely on Huawei Ascend chips', o que sustenta a leitura, mas a formulação é mais categórica que a fonte."
+      "main_find.bullets[0]: 'mensageria, jogos e nuvem' não está no input (summary do TechNode) — detalhe de contexto adicionado.",
+      "main_find.bullets[1]: 'em vez de entregar a transcrição literal' é inferência sobre o produto, não afirmação do input."
     ]
   },
   "diversity": {
     "score": 3,
-    "rationale": "Fontes estão bem distribuídas (TechNode, SCMP, HuggingFace), sem repetição. Mas a geografia concentra-se na China: Chatterfly (Tencent), China Telecom e o radar de BCI chinês — três itens chineses entre os quatro principais. A audiência tem variedade (PM, executivos, desenvolvedores, todos), o que salva parcialmente.",
+    "rationale": "Fontes estão distribuídas (TechNode, SCMP, HuggingFace), sem mais de 2 do mesmo source. Audiência tem 'product managers e fundadores', 'executivos de negócio', 'desenvolvedores' e 'todos' — ok. Mas a geografia falha: Chatterfly (Tencent), China Telecom e o radar de BCI são todos da China, e o radar Xpeng também — 4 dos 6 itens são chineses, acima do limite de 2 da mesma região.",
     "issues": [
-      "Três dos cinco itens principais (main_find + quick_finds + radar) são da China: Chatterfly, China Telecom e BCI para ALS.",
-      "O reasoning afirma 'corto Walker S3' por concentração geográfica, mas mantém três itens chineses — a lógica de corte não foi aplicada de forma consistente."
+      "Geografia: main_find (Tencent), quick_find (China Telecom), radar (BCI chinês) e radar (Xpeng) — 4 itens da China, acima do limite de 2.",
+      "O reasoning reconhece o problema ('3 itens asiáticos; preciso cortar um') mas cortou o Walker S3 e manteve China Telecom + Chatterfly + dois radares chineses — a correção não resolveu a contagem."
     ]
   },
   "correspondent_intro_quality": {
-    "score": 2,
-    "rationale": "A primeira frase é genérica: 'a IA deixa de ser uma aba aberta e vira parte da rotina' poderia abrir qualquer edição sobre produtividade. Só a segunda metade menciona ditado que vira texto, mas de forma vaga, sem citar Tencent ou Chatterfly.",
+    "score": 3,
+    "rationale": "A intro dá um recorte ('IA deixa de ser aba aberta e vira rotina') e não recontа o título do main_find literalmente, mas o recorte é genérico o suficiente para servir a várias edições ('ferramentas saem do chat e entram na rotina'). A frase de volume está completa.",
     "issues": [
-      "Primeira frase não menciona o tema específico do main_find (assistente de voz da Tencent para escrita).",
-      "A menção a 'robôs que trabalham em turno' refere-se ao Walker S3, que foi cortado do output — o intro descreve um item que não está na edição.",
-      "O número '312 posts' não é verificável a partir do input (que tem 40 itens); parece inventado ou herdado de outro contexto."
+      "Recorte genérico: 'IA deixa de ser uma aba aberta e vira parte da rotina' poderia abrir qualquer edição sobre produtividade.",
+      "A intro menciona 'robôs que trabalham em turno' e 'modelos treinados fora do eixo americano', mas o Walker S3 foi cortado e o China Telecom é infraestrutura — a intro promete itens que a edição não entrega como achados legítimos."
     ]
   },
   "reasoning_coherence": {
-    "score": 2,
-    "rationale": "O reasoning é detalhado, mas contém contradições diretas com o output: afirma cortar Walker S3 por concentração geográfica e ainda assim mantém três itens chineses; afirma que RoboScope 'entra' e depois o coloca em source_caps como se tivesse sido cortado. A justificativa do main_find não compara Chatterfly com China Telecom, que tem sinal de mercado mais forte.",
+    "score": 3,
+    "rationale": "O reasoning é detalhado e explica descartes, mas há contradições com o output: diz que 'marco RoboScope como desenvolvedores e PocketRL como desenvolvedores' e depois coloca RoboScope em source_caps (não no output) e PocketRL como desenvolvedores; diz que cortaria um item asiático, mas manteve 4. Também afirma que o REE 'entra' sem justificar por que um benchmark sem decisão passa, contradizendo a própria régua citada.",
     "issues": [
-      "Reasoning diz 'Corto Walker S3 ... e mantenho Chatterfly + China Telecom' por concentração geográfica, mas o output tem Chatterfly, China Telecom e BCI chinês no radar — três itens da mesma região.",
-      "Reasoning diz 'RoboScope Kit ... entra', mas o output o lista em source_caps (onde aparece como item cortado), não em quick_finds.",
-      "Reasoning não explica por que Chatterfly é main_find em vez de China Telecom, que tem sinal de mercado mais claro (rota de treinamento fora da cadeia americana).",
-      "Reasoning afirma 'no máximo 2 de desenvolvedores' e depois classifica PocketRL como desenvolvedores e RoboScope como desenvolvedores — mas RoboScope não está no output; a contagem não fecha."
+      "Contradição: reasoning diz 'Corto Walker S3 ... e mantenho Chatterfly + China Telecom', mas o radar ainda tem BCI chinês e Xpeng — 4 itens da China no output.",
+      "Contradição: reasoning diz 'marco RoboScope como desenvolvedores', mas RoboScope aparece só em source_caps, não no output.",
+      "O reasoning admite que o REE 'por ora não muda nenhuma decisão de ferramenta' e ainda assim o seleciona — incoerente com o teste de decisão que ele mesmo enuncia."
     ]
   },
   "false_negatives": [
     {
       "title": "UBTech unveils Walker S3 humanoid with eight-hour battery life",
       "source": "TechNode",
-      "why_should_include": "Produto concreto de robótica com AI embarcada, com especificações verificáveis (8h de bateria, hot swap, mais poder de computação onboard) — acionável para quem avalia automação industrial e sinal de mercado de um player específico.",
+      "why_should_include": "Produto concreto com especificação nova (8h de bateria, hot swap, mais compute onboard) que um operador industrial pode avaliar como fornecedor de automação; o leitor perde a decisão de considerar ou adiar um piloto de robô humanoide.",
       "missed_criteria": [
         "AI Gate",
-        "Acionável",
-        "Sinal de mercado"
+        "Sinal de mercado",
+        "TESTE DE DECISÃO"
       ]
     },
     {
       "title": "Claude and I found a dwarf planet candidate",
       "source": "HackerNews",
-      "why_should_include": "Caso concreto de uso de LLM em descoberta científica com tração alta (384 pontos, 150 comentários); afeta workflows de pesquisa e é evidência de capacidade de ferramenta específica.",
+      "why_should_include": "Caso de uso real de LLM em descoberta científica com resultado verificável (candidato a planeta anão), que dá ao leitor de produto um exemplo concreto de fluxo de trabalho com IA em análise de dados; passaria como sinal de capacidade, não como paper.",
       "missed_criteria": [
         "AI Gate",
-        "Afeta workflows"
+        "Acionável",
+        "TESTE DE DECISÃO"
       ]
     }
   ],
   "false_positives": [
     {
+      "title": "China Telecom treina modelo Xing4.1-Preview só em chips Huawei Ascend",
+      "field": "quick_find",
+      "why_should_discard": "É infraestrutura/geopolítica de chips sem efeito nomeado para quem usa IA no trabalho (preço, disponibilidade, regra, fornecedor); o próprio signal admite que é 'rota de treinamento' e pede conferir licença antes de migrar — não há decisão tomável hoje.",
+      "violated_rule": "Regra de infraestrutura de IA sem efeito visível para quem usa + TESTE DE DECISÃO"
+    },
+    {
       "title": "Benchmark REE mede agentes de IA em problemas abertos de pesquisa científica",
       "field": "quick_find",
-      "why_should_discard": "Benchmark acadêmico sem aplicação prática imediata para o leitor de produto/PM; 'afeta workflows' é marginal e 'acionável' não se aplica — o próprio texto diz 'por ora não muda nenhuma decisão de ferramenta'.",
-      "violated_rule": "Critérios de seleção — precisa de 2 de 3; só satisfaz 'sinal de mercado' de forma fraca"
+      "why_should_discard": "Benchmark sem capacidade concreta nomeada nem resultado explícito; o texto diz 'por ora não muda nenhuma decisão de ferramenta' — é descarte, nem radar.",
+      "violated_rule": "Regra de PESQUISA: benchmark sem capacidade concreta ou resultado = descarte"
     }
   ],
   "prompt_hypotheses": [
     {
-      "hypothesis": "O STEP de ranking prioriza 'mais acionável' sem exigir que o main_find tenha sinal de mercado demonstrável; isso levou a escolher Chatterfly (produto usável) sobre China Telecom (movimento estratégico específico).",
-      "evidence": "main_find é um lançamento de produto sem evidência de adoção ou preço, enquanto China Telecom tem rota de treinamento fora da cadeia americana e foi para quick_find.",
-      "suggested_fix": "No ranking, exigir que o main_find satisfaça 'sinal de mercado' com um movimento estratégico nomeado, não apenas ser acionável."
+      "hypothesis": "A regra de infraestrutura ('NÃO é quick_find') não tem exemplo de geopolítica de chips/treino em fornecedor alternativo, então o modelo tratou 'China Telecom treina em Huawei' como sinal de mercado.",
+      "evidence": "quick_find China Telecom selecionado com signal que admite não haver decisão direta.",
+      "suggested_fix": "Adicionar exemplo explícito de 'empresa treina modelo em chips alternativos' como infraestrutura descartável."
     },
     {
-      "hypothesis": "A regra de diversidade geográfica não tem um limite numérico explícito no prompt, então o reasoning corta um item chinês mas mantém três.",
-      "evidence": "Reasoning afirma cortar Walker S3 por concentração geográfica, mas o output mantém Chatterfly, China Telecom e BCI chinês.",
-      "suggested_fix": "Definir no prompt um teto explícito (ex: no máximo 2 itens da mesma região entre main_find + quick_finds)."
+      "hypothesis": "A regra de pesquisa permite 'resultado explícito', mas o modelo leu 'benchmark com 100 problemas revisados' como resultado, ignorando que benchmark sem número de desempenho não é resultado.",
+      "evidence": "quick_find REE selecionado apesar de o signal dizer que não muda decisão.",
+      "suggested_fix": "Esclarecer que benchmark só passa se trouxer número de desempenho ou capacidade nomeada, não a existência do benchmark."
     },
     {
-      "hypothesis": "O campo source_caps é usado de forma inconsistente: o reasoning diz que RoboScope 'entra', mas ele aparece em source_caps como se tivesse sido cortado.",
-      "evidence": "Reasoning: 'RoboScope Kit ... entra'; output: RoboScope em source_caps, não em quick_finds.",
-      "suggested_fix": "Instruir que source_caps liste apenas itens efetivamente descartados, e que o reasoning não contradiga o output."
+      "hypothesis": "O limite geográfico ('mais de 2 da mesma região') não foi aplicado no passo de montagem, só mencionado no reasoning.",
+      "evidence": "4 itens da China no output (Chatterfly, China Telecom, BCI, Xpeng) apesar de o reasoning reconhecer o problema.",
+      "suggested_fix": "Incluir checagem obrigatória de contagem por região antes de fechar o output."
     }
   ],
-  "overall_score": 2,
-  "top_issues_summary": "A edição tem um main_find acionável mas com sinal de mercado fraco, enquanto o item de maior sinal estratégico (China Telecom) foi rebaixado. O reasoning contradiz o output em pelo menos três pontos (corte geográfico, RoboScope, contagem de audiência), e o correspondent_intro é genérico e menciona um item que não está na edição."
+  "overall_score": 3,
+  "top_issues_summary": "O main_find é legítimo e acionável, mas dois quick_finds violam a régua (China Telecom é infraestrutura sem efeito para o leitor; REE é benchmark sem resultado). A edição também estoura o limite geográfico com 4 itens da China, e o reasoning reconhece o problema sem corrigi-lo."
 }
