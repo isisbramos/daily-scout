@@ -121,7 +121,28 @@ def collect_items(curation: dict) -> list[dict]:
     for i, rd in enumerate(curation.get("radar") or []):
         if isinstance(rd, dict) and rd.get("title"):
             items.append({"field": f"radar[{i}]", "title": rd["title"], "text": rd.get("why_watch", "")})
+    # Seção LANÇAMENTOS (desde 20/12, #122): rotulada à parte, como o radar.
+    for i, li in enumerate(curation.get("launches") or []):
+        if isinstance(li, dict) and li.get("title"):
+            items.append({"field": f"launches[{i}]", "title": li["title"], "text": li.get("line", "")})
     return items
+
+
+def labels_cover(ed: str, items: list[dict]) -> bool:
+    """Para --skip-existing: os labels salvos já cobrem todos os campos dos itens?
+
+    Labels gravados antes da seção Lançamentos não têm os campos launches[i]; nesse caso
+    a edição é rotulada de novo.
+    """
+    path = labels_path(ed)
+    if not os.path.exists(path):
+        return False
+    try:
+        with open(path, encoding="utf-8") as f:
+            saved = {it.get("field") for it in json.load(f).get("items", [])}
+    except (OSError, json.JSONDecodeError):
+        return False
+    return {it["field"] for it in items} <= saved
 
 
 def items_from_memory(record: dict) -> list[dict]:
@@ -133,6 +154,9 @@ def items_from_memory(record: dict) -> list[dict]:
     for i, qf in enumerate(record.get("quick_finds") or []):
         if qf.get("title"):
             items.append({"field": f"quick_finds[{i}]", "title": qf["title"], "text": ""})
+    for i, li in enumerate(record.get("launches") or []):
+        if isinstance(li, dict) and li.get("title"):
+            items.append({"field": f"launches[{i}]", "title": li["title"], "text": ""})
     return items
 
 
@@ -305,7 +329,7 @@ def main():
 
     client = None
     for ed, items, source in jobs:
-        if args.skip_existing and os.path.exists(labels_path(ed)):
+        if args.skip_existing and labels_cover(ed, items):
             logger.info("#%s já tem labels — pulando", ed)
             continue
         client = client or _make_client()

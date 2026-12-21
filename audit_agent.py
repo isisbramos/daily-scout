@@ -49,8 +49,12 @@ DEBUG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "debug")
 # DECISÃO e o recorte PM do prompt de curadoria (item A de data/roadmap.md). Notas de
 # Editorial (e o overall) de v1 e v2 NÃO são comparáveis. --skip-existing re-audita, uma
 # vez, os audits v1 a partir de REAUDIT_FROM (a 1ª edição da revisão de 07/12).
-AUDIT_VERSION = "v2"
+AUDIT_VERSION = "v2.1"
 REAUDIT_FROM = 245
+# [2026-12-21] v2.1 = v2 + a seção LANÇAMENTOS (ed. de 20/12, #122): itens em `launches`
+# estão publicados, então não são false negatives. A nota e as dimensões não mudam: v2 e
+# v2.1 são comparáveis. Só as edições com a seção (LAUNCHES_FROM em diante) são re-auditadas.
+LAUNCHES_FROM = 273
 
 # ── Audit Schema (structured output) ─────────────────────────────────
 
@@ -236,6 +240,9 @@ Para cada item no output (main_find + quick_finds), verifique:
 - O main_find passa no TESTE DE DECISÃO com SIM? Movimento de negócio sem efeito nomeado como main_find é falha: score no máximo 3.
 - Mais de 2 itens para "desenvolvedores" ou mais de 2 de pesquisa? É falha.
 Identifique qualquer item que não deveria ter sido selecionado (false positive).
+SEÇÃO LANÇAMENTOS (`launches` no OUTPUT, quando existir): é uma seção própria, publicada antes
+do Radar, com lançamentos de produto dos blogs oficiais. Esses itens ESTÃO na edição. Não avalie
+como main_find/quick_find e não liste como false negative.
 
 DIMENSÃO 2 — TOM E ACURÁCIA (score 1-5)
 Leia o main_find.body, main_find.bullets, e cada quick_find.signal.
@@ -266,7 +273,7 @@ Leia o campo reasoning.
 - Há contradição entre o que o reasoning descreve e o que foi efetivamente selecionado?
 
 FALSE NEGATIVES (até 3):
-Olhe os itens do INPUT que NÃO aparecem no output.
+Olhe os itens do INPUT que NÃO aparecem no output (nem em main_find, quick_finds, radar ou launches).
 Só conta como false negative um item que PASSARIA no AI Gate E satisfaria pelo menos 2 dos 3
 CRITÉRIOS DE SELEÇÃO E não é anti-signal E passaria no TESTE DE DECISÃO — a MESMA régua da
 DIMENSÃO 1, aplicada ao contrário. Pergunte: o leitor (quem USA IA no trabalho) perdeu uma
@@ -558,9 +565,13 @@ def needs_audit(edition: str, debug_dir: str | None = None) -> bool:
     if version == AUDIT_VERSION:
         return False
     try:
-        return int(edition) >= REAUDIT_FROM
+        n = int(edition)
     except ValueError:
         return False
+    if version == "v2":
+        # v2 e v2.1 só diferem na seção Lançamentos, que não existia antes de LAUNCHES_FROM.
+        return n >= LAUNCHES_FROM
+    return n >= REAUDIT_FROM
 
 
 # ── List available editions ────────────────────────────────────────────
