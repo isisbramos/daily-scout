@@ -13,7 +13,7 @@
 | 5 | [Manifesto](manifesto.md) | v1.0 aprovada |
 | 6 | [Constituição Editorial](constituicao-editorial.md) | v1.0 aprovada |
 | 7 | [Guia de Personalidade](personalidade.md) | v1.0 aprovada |
-| 8 | Modelo de Julgamento Editorial | Em investigação |
+| 8 | [Modelo de Julgamento Editorial](modelo-julgamento.md) | v0.1 em revisão · 5 de 5 exercícios concluídos |
 | 9 | Matriz de Autonomia | Pendente |
 | 10 | Biblioteca de Dilemas | Pendente |
 | 11 | Sistema de Avaliação | Pendente |
@@ -21,7 +21,7 @@
 
 ## Como retomar
 
-A primeira questão da etapa 8 é como escolher o destaque do dia entre notícias igualmente confiáveis que oferecem valores diferentes. A prioridade entre utilidade operacional, repertório, estratégia e potencial de transformação continua em aberto.
+Isis respondeu aos cinco exercícios. O [modelo v0.1](modelo-julgamento.md) aguarda revisão e aprovação. No quinto caso, permanece em discussão a proposta de destacar a descoberta e também cobrir o fato amplamente divulgado.
 
 ## Como registrar a evolução
 
