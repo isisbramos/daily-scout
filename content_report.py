@@ -1000,6 +1000,15 @@ def main():
         f.write(md)
     logger.info("Relatório salvo: %s", out_path)
 
+    if os.getenv("AYA_REPORT_COPY"):
+        try:
+            from report_email import snapshot
+            data = snapshot(editions, content, quality, decision, judge, _DIMS, md, fname)
+            with open(os.environ["AYA_REPORT_COPY"], "w", encoding="utf-8") as copy:
+                json.dump(data, copy)
+        except Exception:
+            logger.exception("Painel indisponível. Relatório salvo normalmente.")
+
     if not args.quiet:
         print_summary(content, quality, det, out_path)
 

@@ -121,6 +121,7 @@ jobs:
       - name: Generate content report
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          AYA_REPORT_COPY: ${{ runner.temp }}/aya-report.json
         run: python content_report.py --last ${{ github.event.inputs.last || '30' }} --quiet
 
       # Commita o relatório + o editions.jsonl enriquecido de volta. Defensivo: nunca
@@ -139,6 +140,15 @@ jobs:
           git commit -m "chore(report): relatório de conteúdo semanal $(date +%Y-%m-%d)" || { echo "nada a commitar"; exit 0; }
           git pull --rebase --autostash origin main || echo "pull --rebase falhou — seguindo para push"
           git push origin HEAD:main || echo "push falhou — relatório não persistido (sem impacto no pipeline)"
+
+      - name: Enviar Content Report à Isis
+        if: github.event_name == 'schedule' && github.run_attempt == 1
+        continue-on-error: true
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          DIGEST_EMAIL_TO: ${{ secrets.DIGEST_EMAIL_TO }}
+        run: python report_email.py "$RUNNER_TEMP/aya-report.json"
 
       - name: Upload report artifact
         if: always()
