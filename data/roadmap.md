@@ -1,6 +1,6 @@
 # Roadmap da AYA
 
-> last-reviewed: 2026-12-19 · **Fonte da verdade da evolução do produto**: o que a AYA é hoje, o que está mudando, o que vem depois e o que já foi entregue. O detalhe técnico fica nos arquivos de cada área, linkados em cada item: estado do pipeline em `data/estado-atual.md`, métricas em `data/metricas.md`, regras editoriais em `prompts/` (o porquê em `context/editorial.md`), fila editorial em `data/fila-editorial.md`. O `CLAUDE.md` só resume. Histórico anterior a nov/2026: `docs/historico/ROADMAP.md`, `docs/historico/EDITORIAL_IMPROVEMENT_PLAN.md`, `docs/EDITORIAL_RETROSPECTIVE.md`, `docs/DOC_PROCESSO_DAILY_SCOUT.md`.
+> last-reviewed: 2026-12-21 · **Fonte da verdade da evolução do produto**: o que a AYA é hoje, o que está mudando, o que vem depois e o que já foi entregue. O detalhe técnico fica nos arquivos de cada área, linkados em cada item: estado do pipeline em `data/estado-atual.md`, métricas em `data/metricas.md`, regras editoriais em `prompts/` (o porquê em `context/editorial.md`), fila editorial em `data/fila-editorial.md`. O `CLAUDE.md` só resume. Histórico anterior a nov/2026: `docs/historico/ROADMAP.md`, `docs/historico/EDITORIAL_IMPROVEMENT_PLAN.md`, `docs/EDITORIAL_RETROSPECTIVE.md`, `docs/DOC_PROCESSO_DAILY_SCOUT.md`.
 
 ## Como ler
 
@@ -24,7 +24,7 @@ Regras:
 
 ---
 
-## Painel — a AYA em 19/12/2026
+## Painel — a AYA em 21/12/2026
 
 **O que está rodando hoje.** Uma newsletter diária de IA para quem constrói **com** IA, com foco em Product Managers (recorte decidido em 15/11). Uma persona de IA escolhe e escreve a edição sem curadoria humana. O pipeline roda sozinho às 7h55 BRT: 28 fontes → pre-filter → curadoria por LLM com o TESTE DE DECISÃO → travas em código → envio pelo Buttondown. Duas vezes por semana a AYA manda por e-mail um brief (fato, implicação, tensão, perguntas) para a Isis escrever um post no LinkedIn pessoal, na voz dela. Todo sábado o Content Report avalia as últimas 30 edições. Detalhe técnico: `data/estado-atual.md`.
 
@@ -34,14 +34,14 @@ Regras:
 
 | Estado | Iniciativa | 1ª publicação real | Próximo passo / condição para avançar |
 | --- | --- | --- | --- |
-| 📏 Em produção, em medição | [Pauta repetida entre edições](#pauta-repetida-entre-edições): memória da chamada (#121), seção Lançamentos (#122, #123), coerência (#125); trava da fórmula "IA entra/sai/vira" (PR de 21/12, em revisão) | Ed. 273 (20/12), conferida no log | Ler as ed. de 20 a 24/12 no Content Report de 26/12; contar quantas chamadas caem no título do achado |
+| 📏 Em produção, em medição | [Pauta repetida entre edições](#pauta-repetida-entre-edições): memória da chamada (#121), seção Lançamentos (#122, #123), coerência (#125); trava da fórmula "IA entra/sai/vira" (#134, mergeado em 21/12; vale da ed. de 22/12) | Ed. 273 (20/12), conferida no log | Ler as ed. de 20 a 24/12 no Content Report de 26/12; contar quantas chamadas caem no título do achado |
 | 🔨 Em andamento | [Identidade e autonomia editorial da AYA](#identidade-e-autonomia-editorial-da-aya) · Discovery iniciado em 21/12 | — | Selecionar edições com Isis e identificar o que define a voz da AYA. |
-| 🔨 Em andamento | [Calibrar os instrumentos de avaliação](#calibrar-os-instrumentos-de-avaliação): judge v2 (#119), reauditoria (#127), P/T/C, revisor final | Audit v2 desde a ed. 266 | #129 mergeado em 19/12; rodar o Content Report de novo à mão (artifacts `debug-N` duram 30 dias; o da ed. 245 vence ~22/12) e conferir as ed. 245–265 em v2; depois, `decision_labels.py --calibrate` |
+| 🔨 Em andamento | [Calibrar os instrumentos de avaliação](#calibrar-os-instrumentos-de-avaliação): judge v2 (#119), reauditoria (#127, #129) ✓, juiz enxerga Lançamentos (v2.1, #135), P/T/C, revisor final | Audit v2 nas ed. 245–274 (Content Report de 21/12) | Content Report de 26/12 re-audita da ed. 273 em diante na v2.1; depois, `decision_labels.py --calibrate` |
 | 📏 Em produção, em medição | [Recorte PM: escrita e critério de curadoria](#recorte-pm-escrita-e-critério-de-curadoria) | Passo 1: 15/11 · passos 1.1 e 2: ed. 241 (18/11) | Leitura nunca fechada; medir o conjunto depois da calibração |
 | 📏 Em produção, em medição | [Mix de fontes e pesos](#mix-de-fontes-e-pesos): pesos (#88, #90), Meta (#92), `tecnoblog` (#117) | 02/12 a 15/12 (`tecnoblog`: ed. 268) | Ler junto com a seção Lançamentos no Content Report de 26/12 |
 | 📏 Em produção, em medição | [Feedback de leitor da ed. 262](#feedback-de-leitor-da-ed-262): B1, Q1, Q2 | Ed. de 10/12 (ed. 263) | Contam junto com o recorte PM |
 | 📏 Em produção, em medição | [Leitura para post pessoal no LinkedIn](#distribuição-leitura-para-post-pessoal-no-linkedin) (#131, substitui o #118) | 1º brief no formato novo: 19/12; publicação no LinkedIn a confirmar | Isis usa o brief em algumas publicações e diz o que ajustar |
-| 📏 Em produção, em medição | Checagem de cobertura, seção 2c do Content Report (#128) | Content Report de 19/12, 13h54 BRT | Lista de candidatos por palavras do título, sem veredito: conferir à mão se os casos são reais |
+| 📏 Em produção, em medição | Checagem de cobertura, seção 2c do Content Report (#128) | Content Report de 19/12, 13h54 BRT (2ª vez em 21/12: 30 de 50 lançamentos fora) | Lista de candidatos por palavras do título, sem veredito: conferir à mão se os casos são reais |
 | 📏 Em produção, em medição | Clique por achado (#102) | Ed. de 08/12 | Cliques reais na aba `clicks` a confirmar; não chegam ao repo |
 | ⏳ Aguardando decisão | [Como medir o leitor sem analytics](#passo-2-confirmar-quais-métricas-de-produto-existem) | — | Isis escolhe: plano pago, proxy com o clique por achado, ou só voto + cliques |
 | ⏳ Aguardando confirmação | Sequência de welcome no Buttondown | — | Isis confere no Buttondown (Q4 depende disso) |
@@ -50,36 +50,41 @@ Regras:
 | 📋 Planejado | Mapa dos grandes players: quais empresas movem decisão de PM (Apple de consumo, Google, OpenAI, Anthropic, Meta, Microsoft, Amazon…) e qual fonte da AYA cobre cada uma | — | Pedido da Isis em 21/12. A seção 2c de 21/12 mostrou lançamentos do Google (agente do Gemini, Gemini Live) e da Apple (iOS 27.3, Apple Intelligence na China) em 5 a 18 veículos sem chegar à curadoria. Depois de 24/12: montar o mapa empresa → fonte → peso, usar a 2c de 2 ou 3 semanas como evidência e decidir fonte nova ou peso (sem mexer no prompt) |
 | 📋 Planejado, sem prazo | [Deep dive autônomo](#marco-agente-deep-dive-autônomo) | — | É um agente: com calma, só depois da calibração (decisão da Isis, 19/12) |
 | 🎯 Avaliado | Envio às 7h55 BRT com disparo externo e guard (#59, #60, #120) | Ed. 241 (18/11) | Renovar o token `aya-dispatch` até meados de out/2027 |
-| 🎯 Avaliado | Diversidade por fonte na saída (#84) | Edição seguinte ao merge de 23/11 | Content Report de 19/12: nenhuma edição com 3 ou mais itens da mesma fonte. Manter |
+| 🎯 Avaliado | Diversidade por fonte na saída (#84) | Edição seguinte ao merge de 23/11 | Content Reports de 19/12 e 21/12: nenhuma edição com 3 ou mais itens da mesma fonte. Manter |
 | 🎯 Avaliado | Replay automático em PR que toca `prompts/` (#112) | 1º comentário conferido: PR #121 (19/12) | Roda e comenta (conferido nos PRs #121 e #122). Manter |
 | 🎯 Avaliado | Tokens e latência por chamada de LLM (#95) | Ed. de 08/12 | 12 edições em `memory/llm_usage.jsonl`. Usar quando o deep dive voltar |
 
 ### Próxima decisão
 
 1. **Como medir o leitor**, já que o plano free do Buttondown não tem analytics. Sem isso, nenhuma mudança editorial tem métrica de leitor além do voto e do clique por achado.
-2. ~~Rodar o Content Report de novo à mão~~ Feito em 21/12: ed. 245 a 274 na régua v2 (overall 2,8, sem tendência), base limpa. Juiz × leitor 0,03: a nota do juiz não prevê o voto. Próximo: o juiz enxergar a seção Lançamentos (audit v2.1, PR de 21/12), que hoje conta esses itens como esquecidos e fica fora do P/T/C.
+2. ~~Rodar o Content Report de novo à mão~~ Feito em 21/12: ed. 245 a 274 na régua v2 (overall 2,8, sem tendência), base limpa. Juiz × leitor 0,03: a nota do juiz não prevê o voto. O juiz passou a enxergar a seção Lançamentos (audit v2.1, #135, mergeado em 21/12): antes contava esses itens como esquecidos e os deixava fora do P/T/C. Vale a partir do Content Report de 26/12.
 3. **Depois de 24/12:** qual é a próxima hipótese editorial (C é a candidata já decidida em 07/12).
 
 ### Ciclo de medição: quando cada mudança pode ser avaliada
 
-| Mudança | Está no Content Report de 19/12? | Quando dá para avaliar |
+| Mudança | Está no Content Report de 21/12? | Quando dá para avaliar |
 | --- | --- | --- |
-| Pauta repetida (#121, #122, #123, #125) | Não. A janela vai até a ed. 272 (19/12) e a 1ª publicação é a de 20/12 | Content Report de 26/12, com as ed. de 20 a 24/12 (5 edições) |
-| Recorte PM + Q1/Q2 + fontes | Sim, mas misturados entre si e com mudanças posteriores | Só como conjunto, depois da calibração do P/T/C e da reauditoria |
+| Pauta repetida (#121, #122, #123, #125) | Só 2 edições (273 e 274), ainda sem a régua v2.1 que enxerga Lançamentos | Content Report de 26/12, com as ed. de 20 a 24/12 (5 edições) |
+| Trava da fórmula da chamada (#134) | Não (merge em 21/12) | Content Report de 26/12, com as ed. de 22 a 24/12; contar quantas vezes o título do achado vira assunto (`[HEADLINE]`) |
+| Recorte PM + Q1/Q2 + fontes | Sim, misturados entre si; reauditoria feita (30 edições na v2) | Só como conjunto, depois da calibração do P/T/C |
 | Brief do LinkedIn | Não (fica fora da edição) | Pela avaliação da Isis depois de algumas publicações; tráfego e assinaturas só com UTM e dado de inscrição, a confirmar no Buttondown |
-| Cobertura (2c) | Sim, 1ª vez | Depois de 2 ou 3 relatórios, conferindo à mão se os casos "fora" são reais |
+| Cobertura (2c) | Sim, 2ª vez | Depois de 2 ou 3 relatórios, conferindo à mão se os casos "fora" são reais |
 
 ### O que mudou recentemente (últimos 14 dias)
 
 | Data | Mudança | Estado | Ref. |
 | --- | --- | --- | --- |
+| 21/12 | Juiz e P/T/C enxergam a seção Lançamentos (audit v2.1) | 🚢 vale no Content Report de 26/12 | #135 |
+| 21/12 | Trava da chamada barra a fórmula "IA entra/sai/vira" | 🚢 vale da ed. de 22/12 | #134 |
+| 21/12 | Content Report rodado de novo: ed. 245–274 todas na régua v2 (overall 2,8) | 🎯 reauditoria concluída | #127, #129 |
+| 20/12 | Visual do brief do LinkedIn por e-mail (HTML) | 📏 | #132 |
 | 19/12 | Checagem de cobertura (seção 2c) | 📏 | #128 |
-| 19/12 | Reauditoria 245+ na régua v2 (correção do download) | 🔨 notas sobrescritas pela cobertura; corrigido no #129 | #127 |
+| 19/12 | Reauditoria 245+ na régua v2 (correção do download) | 🎯 conferida em 21/12 | #127 |
 | 19/12 | Coerência: chamada e Transmissão reescritas quando citam notícia que saiu | 🚢 | #125 |
 | 19/12 | Seção LANÇAMENTOS antes do Radar + trava por título | 🚢 | #122, #123 |
 | 19/12 | Memória da chamada (não repetir expressão das 14 últimas) | 🚢 | #121 |
 | 19/12 | LinkedIn: a AYA deixa de escrever o post e passa a mandar um brief para o post pessoal da Isis | 📏 | #131 |
-| 19/12 | Reauditoria: unzip só da própria edição (a cobertura sobrescrevia os audits v2) + cobertura com corte de 3 veículos | 🚢 falta rodar o relatório de novo | #129 |
+| 19/12 | Reauditoria: unzip só da própria edição (a cobertura sobrescrevia os audits v2) + cobertura com corte de 3 veículos | 🎯 conferida em 21/12 | #129 |
 | 14/12 | Cron nativo atrasado depois da meia-noite UTC não manda a edição do dia seguinte | 🎯 | #120 |
 | 14/12 | Judge com régua v2 (TESTE DE DECISÃO) | 🔨 | #119 |
 | 14/12 | Fonte `tecnoblog` (imprensa tech BR, tema IA) | 📏 2 quick finds na ed. 268 | #117 |
@@ -94,6 +99,8 @@ Lista completa e mais antiga: [Histórico de entregas](#4-histórico-de-entregas
 ---
 
 ## 1. Estado atual e mudanças em curso
+
+Regra de produção (`CLAUDE.md`): uma mudança editorial por vez, medida no Content Report seguinte. **Editorial congelado até 5 edições reais medidas**: a contagem prevista vai da ed. de 20/12 à de 24/12, a confirmar quando a 1ª publicação for conferida (#121 e #122 mudam `prompts/` e entram juntos com #123 e #125, então são medidos juntos).
 
 ### Identidade e autonomia editorial da AYA
 
@@ -118,11 +125,10 @@ Lista completa e mais antiga: [Histórico de entregas](#4-histórico-de-entregas
 
 O discovery preserva os prompts, as regras de produção e o envio atual.
 
-Regra de produção (`CLAUDE.md`): uma mudança editorial por vez, medida no Content Report seguinte. **Editorial congelado até 5 edições reais medidas**: a contagem prevista vai da ed. de 20/12 à de 24/12, a confirmar quando a 1ª publicação for conferida (#121 e #122 mudam `prompts/` e entram juntos com #123 e #125, então são medidos juntos).
 
 ### Pauta repetida entre edições
 
-📏 **Em produção, em medição.** Mergeado em 19/12; 1ª publicação real na ed. 273 (20/12), conferida no log. Ajuste da trava da chamada em revisão (PR de 21/12).
+📏 **Em produção, em medição.** Mergeado em 19/12; 1ª publicação real na ed. 273 (20/12), conferida no log. Ajuste da trava da chamada mergeado em 21/12 (#134), vale da ed. de 22/12.
 
 - **Problema:** edições seguidas soavam iguais. A Isis achou a 270 e a 271 iguais ("agentes dentro dos softwares").
 - **Decisão e motivo:** guardar a chamada e travar expressão repetida (#121); dar uma seção própria aos blogs oficiais de produto em vez de limitá-los (#122, decisão da Isis em 19/12); reescrever chamada e Transmissão quando um filtro tira uma notícia (#125). Evidência que levou à decisão: 5 de 20 chamadas usavam "sai do chat" (e o próprio prompt ensinava esse exemplo); a fatia dos blogs oficiais nos achados foi de 8% para 33% depois do passo 2.5; os filtros que rodam depois da IA tiravam notícias sem refazer a chamada.
@@ -132,7 +138,7 @@ Regra de produção (`CLAUDE.md`): uma mudança editorial por vez, medida no Con
 - **Próximo passo:** ler as 5 edições de 20 a 24/12 no Content Report de 26/12. Se o título do achado virar assunto com frequência, avaliar (fora do freeze, com replay) uma linha no prompt contra abrir com "a IA entra/sai/vira".
 - **Condição para reconsiderar:** se a seção Lançamentos virar lista sem curadoria, rever o teto de 4.
 - ❌ **Descartado no caminho:** agrupar temas por família antes de contar a saturação ("agentes" ficaria saturado em 15 de 16 edições).
-- **Referências:** PRs #121, #122, #123, #125 e o PR de 21/12 (trava da fórmula); `data/fila-editorial.md` (entradas de 19/12 e 21/12).
+- **Referências:** PRs #121, #122, #123, #125 e #134 (trava da fórmula); `data/fila-editorial.md` (entradas de 19/12 e 21/12).
 
 ### Recorte PM: escrita e critério de curadoria
 
@@ -142,7 +148,7 @@ Regra de produção (`CLAUDE.md`): uma mudança editorial por vez, medida no Con
 - **Decisão e motivo:** recorte decidido em 15/11 (`context/produto.md`). Escrita: cada achado ganha a linha "O que muda pra você?". Curadoria: o item precisa mudar uma decisão (TESTE DE DECISÃO).
 - **O que já foi implementado:** passos 1, 1.1, 2, 2.1, 2.2, 2.3 e 2.6 (tabela no [Histórico](#frente-editorial-pm-tabela-de-passos)).
 - **O que está mudando agora:** nada no recorte em si. Mas o prompt mudou em 03/12 (#91), 09/12 (#109) e 19/12 (#121, #122), e cada mudança reinicia a contagem de 5 edições. Na prática, a leitura isolada do passo 1.1 + 2 já não é possível; o que se mede é o conjunto.
-- **Evidência disponível:** seção 2b do Content Report de 19/12 (versão das 13h54 BRT) mostra 56% dos itens em P e o achado do dia em P em 22 de 28 edições. **Sinal inicial, não conclusão:** o juiz P/T/C ainda não foi calibrado contra a leitura humana. Linha de base humana (#234–#247): 42% em P.
+- **Evidência disponível:** seção 2b do Content Report de 21/12 (30 edições, todas na régua v2) mostra 54% dos itens em P e o achado do dia em P em 23 de 30 edições (em 19/12: 56% e 22 de 28). **Sinal inicial, não conclusão:** o juiz P/T/C ainda não foi calibrado contra a leitura humana. Linha de base humana (#234–#247): 42% em P.
 - **Critério de avaliação (hipóteses a calibrar):** ≥ 60% dos itens em P; achado do dia sempre P; no máximo 1 item T por edição; mais votos 🔥 e mais assinantes novos por semana (4 semanas antes × 4 depois, `context/produto.md`).
 - **Próximo passo:** calibrar o juiz P/T/C (passo 3 da ordem) e fechar a leitura do conjunto no Content Report de 26/12.
 - **Dependência:** uma forma de medir o leitor (passo 2 da ordem). O plano free do Buttondown não tem analytics; hoje sobram o voto 🔥/👍/😐 e o clique por achado.
@@ -154,7 +160,7 @@ Regra de produção (`CLAUDE.md`): uma mudança editorial por vez, medida no Con
 
 - **Problema:** papers e HN dominavam; lançamentos de produto e imprensa BR faltavam (caso Muse, 03/12: a notícia nunca entrou no pool).
 - **O que já foi implementado:** pesos de `arxiv_ai` e `huggingface_papers` de 1,3 para 0,9 (#88, 01/12); blogs oficiais de 0,8 para 1,2 e 4 fontes de lançamento (#90, 03/12); `meta_ai_blog` no Meta Newsroom (#92, 06/12); `tecnoblog` (#117, 14/12). Higiene de concentração: no máximo 2 itens por fonte na edição (#84, 23/11).
-- **Evidência disponível (Content Report de 19/12, 30 edições):** nenhuma edição com 3 ou mais itens da mesma fonte; 5 das 28 fontes nunca selecionadas (`anthropic_blog`, `ethan_mollick`, `reddit`, `rest_of_world`, `stratechery`); `tecnoblog` com 3 usos. O efeito colateral do #90 (blogs oficiais em 33% dos achados) virou a iniciativa "Pauta repetida".
+- **Evidência disponível (Content Reports de 19/12 e 21/12, 30 edições):** nenhuma edição com 3 ou mais itens da mesma fonte; 5 das 28 fontes nunca selecionadas (`anthropic_blog`, `ethan_mollick`, `reddit`, `rest_of_world`, `stratechery`); `tecnoblog` com 3 usos. O efeito colateral do #90 (blogs oficiais em 33% dos achados) virou a iniciativa "Pauta repetida".
 - **Critério de avaliação:** % de P na seção 2b; fonte com 0 itens no pool por 2 semanas → `scripts/check_feed.py` (`ops/fontes.md`).
 - **Próximo passo:** ler junto com a seção Lançamentos no Content Report de 26/12. Decidir o que fazer com as fontes nunca usadas fica para depois da calibração.
 - **Referências:** `ops/fontes.md`, `sources_config.json`, `data/fila-editorial.md`.
@@ -175,13 +181,13 @@ Leitor de fora, head de TI (Tech Operator, o público primário). Pediu texto ma
 
 ### Calibrar os instrumentos de avaliação
 
-🔨 **Em andamento.** Sem isso, nenhum número de qualidade editorial deve guiar uma decisão. 1ª publicação do audit v2: ed. 266 (Content Report de 19/12).
+🔨 **Em andamento.** Sem isso, nenhum número de qualidade editorial deve guiar uma decisão. 1ª publicação do audit v2: ed. 266 (Content Report de 19/12); ed. 245–274 todas na v2 desde o Content Report de 21/12.
 
 - **Problema:** a AYA tem três avaliadores de IA (audit, P/T/C e revisor final) e nenhum está validado. Na revisão de 07/12, o audit puxava papers e HN como false negatives (desalinhado do TESTE DE DECISÃO) e o revisor final aprovou 44 de 44 itens.
 - **O que já foi implementado:** judge com régua v2 (item A, #119, mergeado em 14/12); rótulos P/T/C e seção 2b (#85, 24/11); revisor final em `shadow` (não muda a edição).
-- **Evidência disponível:** as ed. 266 a 272 estão na régua v2; as 245 a 265 continuavam na v1 porque o workflow só baixava os dados de edições ainda sem auditoria. A correção (#127) foi mergeada em 19/12 e a reauditoria rodou (média das ed. 245–265 na régua v2: 2,9), mas o passo da cobertura (#128) sobrescreveu as notas novas com as antigas; corrigido no #129 (19/12), falta rodar o relatório de novo.
+- **Evidência disponível:** as ed. 266 a 272 estão na régua v2; as 245 a 265 continuavam na v1 porque o workflow só baixava os dados de edições ainda sem auditoria. A correção (#127) foi mergeada em 19/12 e a reauditoria rodou (média das ed. 245–265 na régua v2: 2,9), mas o passo da cobertura (#128) sobrescreveu as notas novas com as antigas; corrigido no #129 (19/12). **Content Report de 21/12:** as 30 edições (245–274) na régua v2, base limpa: overall 2,8, sem tendência; Reasoning 2,67 é a dimensão mais fraca. Juiz × leitor: correlação 0,03 em 16 edições (a nota do juiz não prevê o voto; amostra pequena). Revisor final reprovou 2 itens contra 57 falsos positivos apontados pelo audit. O audit ainda contava os lançamentos como false negatives (Figma e Claude Blog 9× cada); o #135 (v2.1) corrige isso a partir da ed. 273.
 - **Critério de conclusão:** todas as edições da janela na régua v2; concordância do juiz P/T/C com a leitura humana medida (`python decision_labels.py --from-memory 234-247`, depois `--calibrate`); voto da Isis separado do voto de leitor (G).
-- **Próximo passo e ordem:** (1) reauditoria 🔨 #127 mergeado em 19/12; #129 mergeado (a cobertura sobrescrevia as notas novas); falta rodar o relatório de novo antes de ~22/12; (2) calibrar P/T/C 📋; (3) G — separar o voto da Isis 📋; (4) B — calibrar o revisor final contra o audit v2 📋 (depois do 1). Promover o revisor para `enforce` só com concordância alta.
+- **Próximo passo e ordem:** (1) reauditoria 🎯 concluída em 21/12 (#127, #129) e régua v2.1 para a seção Lançamentos 🚢 (#135, vale em 26/12); (2) calibrar P/T/C 📋; (3) G — separar o voto da Isis 📋; (4) B — calibrar o revisor final contra o audit v2 📋 (depois do 1). Promover o revisor para `enforce` só com concordância alta.
 - **Referências:** `audit_agent.py` (`AUDIT_VERSION`, `REAUDIT_FROM`), `decision_labels.py`, `final_reviewer.py`, `data/metricas.md`.
 
 ---
@@ -330,7 +336,7 @@ Registradas para decisão, sem trabalho iniciado. Uma refatoração ampla só pe
 
 ## 4. Histórico de entregas e aprendizados
 
-Registro do que entrou, quando e o que se aprendeu. Os itens não são apagados: quando uma medição fecha, o resultado é anotado no próprio item. Neste bloco, ✅ só quer dizer **publicado** (fato de entrega). O estado atual de cada frente ativa é o do [Painel](#painel--a-aya-em-19122026).
+Registro do que entrou, quando e o que se aprendeu. Os itens não são apagados: quando uma medição fecha, o resultado é anotado no próprio item. Neste bloco, ✅ só quer dizer **publicado** (fato de entrega). O estado atual de cada frente ativa é o do [Painel](#painel--a-aya-em-21122026).
 
 ### Fundação (até out/2026)
 
@@ -377,7 +383,8 @@ Conclusão: a falta de trava na saída era real. **Correção de higiene (#84, s
 - ✅ / 📏 **09/12 — Feedback da ed. 262:** B1 (#108) ✅; Q1 (#109, sem replay) e Q2 (#110) 📏. **Replay automático em PR que toca `prompts/`** (#112) ✅.
 - 📏 **14/12 — `tecnoblog`** (#117). **Post do LinkedIn na voz da AYA** (#118; substituído em 19/12 pelo brief para o post pessoal da Isis, #131). 🔨 **Judge v2** (#119). ✅ **Cron atrasado depois da meia-noite UTC** (#120; a ed. 268 saiu às 23h33 BRT de 14/12).
 - 📏 **19/12 — Pauta repetida:** memória da chamada (#121), seção Lançamentos (#122, #123), coerência (#125); 1ª publicação na ed. 273 (20/12). **Aprendizado (21/12):** a repetição da chamada é de fórmula, não de palavras; trava ajustada em PR de 21/12.
-- 📏 **19/12 — Checagem de cobertura** (seção 2c, #128) e 🔨 **correção da reauditoria** (#127, #129; falta rodar o relatório de novo).
+- 📏 **19/12 — Checagem de cobertura** (seção 2c, #128) e 🎯 **correção da reauditoria** (#127, #129; conferida no Content Report de 21/12: ed. 245–274 na v2).
+- 🚢 **21/12 — Trava da fórmula da chamada** (#134) e **audit v2.1** com a seção Lançamentos (#135). 📏 **20/12 — brief do LinkedIn em HTML** (#132).
 
 #### Revisão de feedback das ed. 245–260 (07/12/2026)
 
@@ -387,7 +394,7 @@ Leitor real (ed. 257 e 260) e LLM-as-a-judge; detalhe em `data/fila-editorial.md
 | --- | --- | --- |
 | **C** — Transmissão só nomeia tema com item publicado | Editorial (prompt) | 📋 Decidido em 07/12; ver Planejado |
 | **E** — linha do link mostra o título original da peça | Higiene (template) | ✅ #101, 07/12 |
-| **A** — `audit_agent.py` usa o TESTE DE DECISÃO; re-auditar 245+ | Tooling | 🔨 Régua v2 mergeada em 14/12 (#119); correção do download em 19/12 (#127). Reauditoria rodou, mas o passo da cobertura (#128) sobrescreveu as notas novas com as antigas; corrigido no #129 (19/12), falta rodar o relatório de novo (ver "Calibrar os instrumentos"). Notas v1 e v2 não são comparáveis |
+| **A** — `audit_agent.py` usa o TESTE DE DECISÃO; re-auditar 245+ | Tooling | 🎯 Régua v2 mergeada em 14/12 (#119); correção do download (#127) e da sobrescrita pela cobertura (#129) em 19/12. Content Report de 21/12: ed. 245–274 todas na v2 (overall 2,8). Régua v2.1 com a seção Lançamentos em 21/12 (#135). Notas v1 e v2 não são comparáveis |
 | **H** — checagem de cobertura: lançamentos da semana nos agregadores (Google News pt-BR/en-US, HN) que não chegaram à curadoria; seção 2c (`coverage_check.py`) | Tooling, sem LLM, não muda a edição | 📏 #128, 1º relatório em 19/12. Casamento por palavras do título (lista a conferir, não veredito). Só os ~40 itens pré-filtrados de cada edição ficam guardados, então não distingue "nunca entrou no pool" de "cortado no pré-filtro" |
 | **G** — separar o voto da Isis do voto de leitor | Tooling | 📋 |
 | **D** — quick finds com a mesma régua do achado do dia | Editorial (prompt) | 📋 Depois do C medido |
