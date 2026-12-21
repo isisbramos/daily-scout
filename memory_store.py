@@ -178,6 +178,12 @@ _HEADLINE_CANON = {
 _HEADLINE_GENERIC = {"ia", "ai", "agente", "modelo", "ferramenta", "lanca", "anuncia"}
 
 
+# Fórmula "a IA entra/sai/vira/chega" (21/12/2026): em 9 das 26 chamadas da 249 à 274.
+_HEADLINE_SUBJECT = {"ia", "ai", "agente", "ferramenta"}
+_HEADLINE_MOVE = {"entra", "sai", "vira", "chega"}
+_HEADLINE_FORMULA = ("IA", "entra/sai/vira")
+
+
 def _plain(word: str) -> str:
     w = unicodedata.normalize("NFKD", word.lower())
     return "".join(c for c in w if not unicodedata.combining(c))
@@ -193,9 +199,20 @@ def headline_expressions(headline: str) -> set[tuple[str, str]]:
         w = _plain(_HEADLINE_CANON.get(w, w))
         if len(w) > 4 and w.endswith("s"):
             w = w[:-1]
+        # Infinitivo e plural do verbo viram a mesma palavra: "cobrar"/"cobram" = "cobra" (21/12).
+        if len(w) > 4 and w[-1] in "rm":
+            w = w[:-1]
         toks.append(w)
     pairs = {(toks[i], toks[i + 1]) for i in range(len(toks) - 1)}
-    return {p for p in pairs if not (set(p) & _HEADLINE_GENERIC)}
+    out = {p for p in pairs if not (set(p) & _HEADLINE_GENERIC)}
+    # Fórmula de movimento (21/12): chamada que ABRE com "IA/agentes/ferramentas" e traz
+    # entra/sai/vira/chega nas 3 palavras seguintes conta como a mesma expressão, troque as
+    # palavras como trocar. Na ed. 273 ("A IA entra na auditoria…") a trava por pares não viu
+    # a 271 ("A IA sai do chat e entra no atendimento…"). Só no começo: em "Confiança no
+    # fornecedor de IA vira…" quem vira é a confiança.
+    if toks and toks[0] in _HEADLINE_SUBJECT and any(w in _HEADLINE_MOVE for w in toks[1:4]):
+        out.add(_HEADLINE_FORMULA)
+    return out
 
 
 def repeated_headline_expression(headline: str, previous: list[dict]) -> str | None:

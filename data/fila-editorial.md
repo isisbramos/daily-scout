@@ -20,6 +20,11 @@ apague a entrada daqui — este arquivo é só a fila de coisas ainda não trata
 ---
 
 <!--
+## 2026-12-21 — ed. 273: chamada com a mesma fórmula da 271
+Tema/achado: "A IA entra na auditoria, no código e na pesquisa — e cobra regras" (273) repete a fórmula de "A IA sai do chat e entra no atendimento, no código e no contrato" (271) e o fim de "começam a cobrar regras" (259). A memória da chamada (#121) estava ativa e deixou passar.
+Por que não bateu: a trava compara pares de palavras iguais; a IA troca as palavras e mantém a fórmula. "IA/agentes + entra/sai/vira/chega" aparece em 9 das 26 chamadas da 249 à 274. E "cobra" e "cobrar" contavam como palavras diferentes.
+Critério novo (código, sem mudar prompt): a chamada que ABRE com IA/agentes/ferramentas e traz entra/sai/vira/chega nas 3 palavras seguintes conta como expressão repetida se outra das 14 últimas fez o mesmo; infinitivo e plural do verbo viram a mesma palavra. Histórico 155–274: pega 253, 256, 259 e 273 a mais, sem alarme falso ("Confiança no fornecedor de IA vira…" passa, porque quem vira é a confiança). Linha no prompt contra a fórmula fica para depois do freeze, com replay, se o fallback para o título do achado aparecer demais.
+
 ## 2026-12-19 — chamada e Transmissão falando de notícia que saiu da edição
 Tema/achado: no dry run de 19/12, a trava de repetição trocou o achado (GPT-6.3 e criptografia → PhotoPeel da Apple), a Transmissão foi reescrita, mas a chamada continuou falando de criptografia. Só não saiu errada porque a memória da chamada a barrou por outro motivo. O audit já tinha apontado Transmissão citando quick find removido (ed. 246, 252, 253).
 Por que não bateu: a IA escreve achados, Transmissão e chamada de uma vez; os filtros vêm depois. `coherence.py` (Rec. 6) só reescrevia a Transmissão, e só quando o achado do dia era trocado.
