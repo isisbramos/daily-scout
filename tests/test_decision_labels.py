@@ -144,3 +144,24 @@ def test_decision_block_handles_empty_and_filled():
     text = "\n".join(cr._decision_block(d))
     assert "## 2b. Relevância para PM" in text and "| #247 | 1 | 1 | 0 | P |" in text
     assert "hipótese" in text  # alvos de partida marcados como hipótese
+
+
+# ── Seção Lançamentos (desde 20/12) ───────────────────────────────────
+def test_launches_are_labeled_apart_and_relabel_old_labels(tmp_path, monkeypatch):
+    monkeypatch.setattr(dl, "DEBUG_DIR", str(tmp_path))
+    cur = {**CURATION, "launches": [{"title": "Notion lança Custom Blocks", "line": "dá para criar blocos"}]}
+    items = dl.collect_items(cur)
+    assert items[-1] == {"field": "launches[0]", "title": "Notion lança Custom Blocks", "text": "dá para criar blocos"}
+    assert dl.items_from_memory({"main_find": {"title": "M"}, "launches": [{"title": "L"}]})[-1]["field"] == "launches[0]"
+
+    old = [dict(i, label="P", decision="") for i in dl.collect_items(CURATION)]
+    dl.save_labels("273", old, "curation")
+    assert not dl.labels_cover("273", items)       # labels antigos não têm launches[0]: rotula de novo
+    dl.save_labels("273", [dict(i, label="P", decision="") for i in items], "curation")
+    assert dl.labels_cover("273", items)
+
+
+def test_aggregate_keeps_launches_out_of_main_count():
+    d = cr.aggregate_decision({"273": _doc(("main_find", "P"), ("quick_finds[0]", "C"), ("launches[0]", "P"))})
+    assert d["totals"] == {"P": 1, "T": 0, "C": 1} and d["launches"]["P"] == 1
+    assert "Seção Lançamentos" in "\n".join(cr._decision_block(d))

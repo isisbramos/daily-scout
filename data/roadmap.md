@@ -46,6 +46,7 @@ Regras:
 | ⏳ Aguardando confirmação | Sequência de welcome no Buttondown | — | Isis confere no Buttondown (Q4 depende disso) |
 | ⏳ Aguardando decisão | Q3 (explicação de termo no rodapé) | — | Resolver a tensão entre `system_instruction.txt` e a anti-persona de `context/produto.md` |
 | 📋 Planejado | C → D → passo 2.4 → pilar 5 (uma mudança editorial por vez) | — | Fim do freeze (5 edições a partir da 1ª publicação da pauta repetida) |
+| 📋 Planejado | Mapa dos grandes players: quais empresas movem decisão de PM (Apple de consumo, Google, OpenAI, Anthropic, Meta, Microsoft, Amazon…) e qual fonte da AYA cobre cada uma | — | Pedido da Isis em 21/12. A seção 2c de 21/12 mostrou lançamentos do Google (agente do Gemini, Gemini Live) e da Apple (iOS 27.3, Apple Intelligence na China) em 5 a 18 veículos sem chegar à curadoria. Depois de 24/12: montar o mapa empresa → fonte → peso, usar a 2c de 2 ou 3 semanas como evidência e decidir fonte nova ou peso (sem mexer no prompt) |
 | 📋 Planejado, sem prazo | [Deep dive autônomo](#marco-agente-deep-dive-autônomo) | — | É um agente: com calma, só depois da calibração (decisão da Isis, 19/12) |
 | 🎯 Avaliado | Envio às 7h55 BRT com disparo externo e guard (#59, #60, #120) | Ed. 241 (18/11) | Renovar o token `aya-dispatch` até meados de out/2027 |
 | 🎯 Avaliado | Diversidade por fonte na saída (#84) | Edição seguinte ao merge de 23/11 | Content Report de 19/12: nenhuma edição com 3 ou mais itens da mesma fonte. Manter |
@@ -55,7 +56,7 @@ Regras:
 ### Próxima decisão
 
 1. **Como medir o leitor**, já que o plano free do Buttondown não tem analytics. Sem isso, nenhuma mudança editorial tem métrica de leitor além do voto e do clique por achado.
-2. **Rodar o Content Report de novo à mão, antes de ~22/12.** A reauditoria das ed. 245 a 265 rodou depois do #127 (média nessas edições na régua v2: 2,9), mas o passo da cobertura (#128) sobrescreveu as notas novas com as antigas, e o relatório saiu com **2,63/5**, misturando duas réguas. O #129 (mergeado em 19/12) corrige isso; os artifacts da ed. 245 vencem em ~22/12. Até o relatório rodar de novo, esse número não serve como linha de base.
+2. ~~Rodar o Content Report de novo à mão~~ Feito em 21/12: ed. 245 a 274 na régua v2 (overall 2,8, sem tendência), base limpa. Juiz × leitor 0,03: a nota do juiz não prevê o voto. Próximo: o juiz enxergar a seção Lançamentos (audit v2.1, PR de 21/12), que hoje conta esses itens como esquecidos e fica fora do P/T/C.
 3. **Depois de 24/12:** qual é a próxima hipótese editorial (C é a candidata já decidida em 07/12).
 
 ### Ciclo de medição: quando cada mudança pode ser avaliada

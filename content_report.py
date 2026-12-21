@@ -371,6 +371,7 @@ def aggregate_decision(labels: dict[str, dict]) -> dict:
     totals = {"P": 0, "T": 0, "C": 0}
     lede = {"P": 0, "T": 0, "C": 0}
     radar = {"P": 0, "T": 0, "C": 0}
+    launches = {"P": 0, "T": 0, "C": 0}
     for ed, doc in sorted(labels.items()):
         counts = {"P": 0, "T": 0, "C": 0}
         lede_label = None
@@ -380,6 +381,9 @@ def aggregate_decision(labels: dict[str, dict]) -> dict:
                 continue
             if str(it.get("field", "")).startswith("radar"):
                 radar[lab] += 1
+                continue
+            if str(it.get("field", "")).startswith("launches"):
+                launches[lab] += 1
                 continue
             counts[lab] += 1
             if it.get("field") == "main_find":
@@ -400,6 +404,7 @@ def aggregate_decision(labels: dict[str, dict]) -> dict:
         "pct_p": round(100 * totals["P"] / n_items) if n_items else None,
         "lede": lede,
         "radar": radar,
+        "launches": launches,
         "editions_t_over": [r["edition"] for r in rows if r["T"] > TARGET_MAX_T_PER_EDITION],
         "rows": rows,
     }
@@ -422,6 +427,11 @@ def _decision_block(d: dict | None) -> list[str]:
     for k, name in (("P", "P — muda uma decisão"), ("T", "T — técnico"), ("C", "C — contexto sem decisão")):
         L.append(f"| {name} | {t[k]} | {round(100 * t[k] / d['n_items'])}% |")
     L.append("")
+    lc = d.get("launches") or {}
+    if sum(lc.values()):
+        L += [f"**Seção Lançamentos** (desde 20/12, fora da conta acima): P {lc['P']} · T {lc['T']} · C {lc['C']}. "
+              "Desde então, lançamento de blog oficial sai do achado e dos quick finds e vem para cá, "
+              "então o % de P acima pode cair sem a edição piorar.", ""]
     n_ed = d["n"]
     L += [
         f"**Achado do dia em P:** {d['lede']['P']} de {n_ed} edições. "

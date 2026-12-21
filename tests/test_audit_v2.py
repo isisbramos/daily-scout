@@ -44,3 +44,15 @@ def test_report_antigo_carrega_como_v1():
     raw = json.loads(open(sorted(__import__("glob").glob("debug/edition_*_audit.json"))[-1], encoding="utf-8").read())
     raw.pop("audit_version", None)
     assert aa.AuditReport(**raw).audit_version == "v1"
+
+
+def test_needs_audit_v2_so_reaudita_edicoes_com_lancamentos(tmp_path):
+    _write(tmp_path, "250", {"overall_score": 3, "audit_version": "v2"})
+    _write(tmp_path, "273", {"overall_score": 3, "audit_version": "v2"})
+    assert not aa.needs_audit("250", str(tmp_path))   # antes da seção: v2 vale como v2.1
+    assert aa.needs_audit("273", str(tmp_path))       # com a seção: audita de novo
+
+
+def test_prompt_do_audit_conhece_a_secao_lancamentos():
+    p = aa.build_audit_prompt("273", {"launches": [{"title": "X"}]}, [])
+    assert "SEÇÃO LANÇAMENTOS" in p and "nem em main_find, quick_finds, radar ou launches" in p
