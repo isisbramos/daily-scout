@@ -35,6 +35,7 @@ Regras:
 | Estado | Iniciativa | 1ª publicação real | Próximo passo / condição para avançar |
 | --- | --- | --- | --- |
 | 📏 Em produção, em medição | [Pauta repetida entre edições](#pauta-repetida-entre-edições): memória da chamada (#121), seção Lançamentos (#122, #123), coerência (#125); trava da fórmula "IA entra/sai/vira" (PR de 21/12, em revisão) | Ed. 273 (20/12), conferida no log | Ler as ed. de 20 a 24/12 no Content Report de 26/12; contar quantas chamadas caem no título do achado |
+| 🔨 Em andamento | [Identidade e autonomia editorial da AYA](#identidade-e-autonomia-editorial-da-aya) · Discovery iniciado em 21/12 | — | Selecionar edições com Isis e identificar o que define a voz da AYA. |
 | 🔨 Em andamento | [Calibrar os instrumentos de avaliação](#calibrar-os-instrumentos-de-avaliação): judge v2 (#119), reauditoria (#127), P/T/C, revisor final | Audit v2 desde a ed. 266 | #129 mergeado em 19/12; rodar o Content Report de novo à mão (artifacts `debug-N` duram 30 dias; o da ed. 245 vence ~22/12) e conferir as ed. 245–265 em v2; depois, `decision_labels.py --calibrate` |
 | 📏 Em produção, em medição | [Recorte PM: escrita e critério de curadoria](#recorte-pm-escrita-e-critério-de-curadoria) | Passo 1: 15/11 · passos 1.1 e 2: ed. 241 (18/11) | Leitura nunca fechada; medir o conjunto depois da calibração |
 | 📏 Em produção, em medição | [Mix de fontes e pesos](#mix-de-fontes-e-pesos): pesos (#88, #90), Meta (#92), `tecnoblog` (#117) | 02/12 a 15/12 (`tecnoblog`: ed. 268) | Ler junto com a seção Lançamentos no Content Report de 26/12 |
@@ -93,6 +94,29 @@ Lista completa e mais antiga: [Histórico de entregas](#4-histórico-de-entregas
 ---
 
 ## 1. Estado atual e mudanças em curso
+
+### Identidade e autonomia editorial da AYA
+
+**21/12/2026 · 🔨 Em andamento · Discovery · Prioridade alta · Sem prazo de implementação.** Origem na discussão do Content Report de 21/12 com Isis.
+
+**O que torna uma edição reconhecível como AYA, mesmo quando o assunto muda?** Investigar como a personalidade da AYA aparece na escolha e hierarquia das notícias, na voz, na maneira de lidar com incerteza e na conexão entre um fato e uma decisão de produto.
+
+**Quanto de autonomia editorial a AYA deve ter?** Se três pesquisas mudarem decisões distintas de produto no mesmo dia, vale ultrapassar o limite de duas? Comparar as duas versões da edição e identificar o que o leitor ganha e qual notícia perde espaço.
+
+**Sistema de regras acordado para o projeto**
+
+- **Inegociáveis** devem ser cumpridas sempre. Definir como corrigir uma falha antes do envio.
+- **Flexíveis** admitem exceções. Definir quem pode autorizá-las, quais evidências justificam a escolha e como registrar e revisar cada caso.
+- **Orientadoras** guiam o julgamento editorial. Documentar exemplos que expressem a voz da AYA e contraexemplos que ajudem a reconhecer quando ela se perde.
+
+**Próximos passos**
+
+1. Selecionar com Isis edições que representam bem a AYA e outras que soam genéricas. Explicitar os princípios por trás das diferenças.
+2. Mapear regras de marca, curadoria, escrita e avaliação. Registrar para cada uma o propósito, a categoria proposta, como é verificada hoje (código, IA ou revisão humana) e a frequência de desvios.
+3. Testar casos de conflito em edições passadas. Comparar relevância, diversidade, consistência da voz, custo e tempo de geração.
+4. Consolidar um guia editorial com exemplos e critérios de exceção. Decidir com Isis quais verificações automatizar após a janela de observação vigente.
+
+O discovery preserva os prompts, as regras de produção e o envio atual.
 
 Regra de produção (`CLAUDE.md`): uma mudança editorial por vez, medida no Content Report seguinte. **Editorial congelado até 5 edições reais medidas**: a contagem prevista vai da ed. de 20/12 à de 24/12, a confirmar quando a 1ª publicação for conferida (#121 e #122 mudam `prompts/` e entram juntos com #123 e #125, então são medidos juntos).
 
