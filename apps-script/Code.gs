@@ -32,7 +32,7 @@ function handleClick(p) { const to=String(p.to||""); if(!/^https?:\/\//i.test(to
 // coluna cujo cabeçalho é COMMENT_HEADER (a Isis cria essa coluna manualmente
 // na planilha) — não numa aba separada. Procura de baixo pra cima a última
 // linha dessa edição+rating ainda sem comentário e preenche nela.
-// feedback_join.py só lê colunas B/C (edition/rating) por índice, então essa
+// feedback_join.py só lê timestamp, edition, rating e referrer, então essa
 // coluna nunca quebra o cálculo de fire/solid/meh/n/avg, esteja ela onde estiver.
 // Falha muda (try/catch mudo), nunca sobe erro pro leitor.
 function handleComment(data) {

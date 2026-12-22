@@ -15,6 +15,13 @@ Este script agrega os ratings por edição e grava em cada registro do editions.
   "feedback_score": {"fire": 3, "solid": 1, "meh": 0, "n": 4, "avg": 1.75}
   (avg na escala fire=2 / solid=1 / meh=0 — quanto maior, melhor recepção)
 
+Origem do voto (22/12/2026): `feedback_score` continua somando TODOS os votos (o
+pre_filter usa esse número no peso por assunto). Quem mede leitor usa
+`score_without_editor()`, que desconta os votos da editora. Quando a origem é
+conhecida, o registro ganha também:
+  "feedback_by_origin": {"reader": {...}, "editor": {...}}   # mesmo formato do score
+A origem vem da coluna referrer (ver `vote_origin` e docs/FEEDBACK_SETUP.md).
+
 Fontes de dado (escolha uma):
   --csv-url URL     CSV export da planilha (precisa de "qualquer um com link pode ver")
   --csv-file PATH   CSV baixado manualmente
@@ -69,6 +76,11 @@ RATING_VALUE = {"fire": 2, "solid": 1, "meh": 0}
 # Cabeçalhos possíveis (a planilha pode ou não ter header; o Apps Script só dá appendRow).
 HEADER_HINTS = {"timestamp", "edition", "rating", "referrer", "date"}
 
+# Valores da coluna referrer que dizem de quem é o voto. "editor" é gravado pelo
+# feedback.html no navegador marcado; os "-manual" são digitados na planilha para votos antigos.
+EDITOR_MARK = "editor"
+MANUAL_ORIGIN = {"editor-manual": "editor", "leitor-manual": "reader"}
+
 
 # ── Leitura do CSV ─────────────────────────────────────────────────────
 def fetch_csv(csv_url: str | None, csv_file: str | None) -> str:
@@ -107,7 +119,7 @@ def fetch_csv(csv_url: str | None, csv_file: str | None) -> str:
 
 
 def parse_rows(raw: str) -> list[dict]:
-    """Parseia o CSV em [{edition:int, rating:str}], tolerante a header/sem header
+    """Parseia o CSV em [{edition:int, rating:str, ts:str, referrer:str}], tolerante a header/sem header
     e à ordem das colunas. Ignora linhas sem edição ou rating inválido."""
     reader = csv.reader(io.StringIO(raw))
     rows = [r for r in reader if any(c.strip() for c in r)]
@@ -117,13 +129,11 @@ def parse_rows(raw: str) -> list[dict]:
     # Detecta header: primeira linha tem palavras conhecidas e nenhuma edição numérica?
     first = [c.strip().lower() for c in rows[0]]
     has_header = any(h in HEADER_HINTS for h in first)
-    col = {"edition": None, "rating": None}
+    col = {"edition": None, "rating": None, "timestamp": 0, "referrer": 3}
     if has_header:
         for i, name in enumerate(first):
-            if name == "edition":
-                col["edition"] = i
-            elif name == "rating":
-                col["rating"] = i
+            if name in col:
+                col[name] = i
         data_rows = rows[1:]
     else:
         data_rows = rows
@@ -144,8 +154,66 @@ def parse_rows(raw: str) -> list[dict]:
         digits = "".join(ch for ch in str(ed_raw) if ch.isdigit())
         if not digits:
             continue
-        out.append({"edition": int(digits), "rating": rating})
+        ts, referrer = (r[col[k]].strip() if col[k] < len(r) else "" for k in ("timestamp", "referrer"))
+        out.append({"edition": int(digits), "rating": rating, "ts": ts, "referrer": referrer.lower()})
     return out
+
+
+# ── Origem do voto (editora × leitor) ──────────────────────────────────
+def vote_origin(row: dict, split_since: str | None) -> str | None:
+    """"editor", "reader" ou None (sem identificação).
+
+    Voto sem marca só conta como de leitor a partir do primeiro voto marcado da editora
+    (`split_since`): antes disso os dois se misturavam e não dá para saber de quem era.
+    """
+    referrer = row.get("referrer", "")
+    if referrer == EDITOR_MARK:
+        return "editor"
+    if referrer in MANUAL_ORIGIN:
+        return MANUAL_ORIGIN[referrer]
+    ts = row.get("ts", "")
+    return "reader" if split_since and ts and ts >= split_since else None
+
+
+def aggregate_by_origin(rows: list[dict]) -> dict[int, dict]:
+    """edição(int) → {"reader": score, "editor": score}, só com as origens conhecidas."""
+    split_since = min((r["ts"] for r in rows if r.get("referrer") == EDITOR_MARK and r.get("ts")),
+                      default=None)
+    out: dict[int, dict] = defaultdict(dict)
+    for origin in ("reader", "editor"):
+        for ed, score in aggregate([r for r in rows if vote_origin(r, split_since) == origin]).items():
+            out[ed][origin] = score
+    return dict(out)
+
+
+def score_without_editor(record: dict):
+    """`feedback_score` da edição sem os votos da editora; None se não sobrar voto.
+
+    Votos sem identificação continuam na conta (podem ser de leitor)."""
+    fb = record.get("feedback_score")
+    editor = (record.get("feedback_by_origin") or {}).get("editor")
+    if not isinstance(fb, dict) or not editor:
+        return fb
+    counts = {k: max(0, (fb.get(k) or 0) - editor[k]) for k in RATING_VALUE}
+    n = sum(counts.values())
+    if not n:
+        return None
+    return {**counts, "n": n, "avg": round(sum(RATING_VALUE[k] * v for k, v in counts.items()) / n, 2)}
+
+
+def count_origins(records: list[dict]) -> dict[str, int]:
+    """Total de votos por origem: {"reader", "editor", "unidentified"}."""
+    totals = {"reader": 0, "editor": 0, "unidentified": 0}
+    for r in records:
+        fb = r.get("feedback_score")
+        if not isinstance(fb, dict):
+            continue
+        known = 0
+        for origin, score in (r.get("feedback_by_origin") or {}).items():
+            totals[origin] += score["n"]
+            known += score["n"]
+        totals["unidentified"] += max(0, sum(fb.get(k) or 0 for k in RATING_VALUE) - known)
+    return totals
 
 
 # ── Agregação por edição ───────────────────────────────────────────────
@@ -189,7 +257,8 @@ def write_editions(path: str, records: list[dict]) -> None:
     os.replace(tmp, path)
 
 
-def join(records: list[dict], scores: dict[int, dict]) -> tuple[int, int]:
+def join(records: list[dict], scores: dict[int, dict],
+         origins: dict[int, dict] | None = None) -> tuple[int, int]:
     """Aplica os scores nos registros (match por edição como int). Retorna
     (n_atualizados, n_sem_match_no_sheet)."""
     updated = 0
@@ -200,9 +269,12 @@ def join(records: list[dict], scores: dict[int, dict]) -> tuple[int, int]:
             continue
         ed = int(digits)
         if ed in scores:
-            new = scores[ed]
-            if r.get("feedback_score") != new:
+            new, by_origin = scores[ed], (origins or {}).get(ed)
+            if r.get("feedback_score") != new or r.get("feedback_by_origin") != by_origin:
                 r["feedback_score"] = new
+                r.pop("feedback_by_origin", None)
+                if by_origin:
+                    r["feedback_by_origin"] = by_origin
                 updated += 1
     # ratings no Sheet sem edição correspondente no jsonl (edições antigas/fora da memória)
     jsonl_eds = {
@@ -238,7 +310,7 @@ def main():
         raise SystemExit(1)
 
     records = load_editions(args.editions_file)
-    updated, orphans = join(records, scores)
+    updated, orphans = join(records, scores, aggregate_by_origin(rows))
 
     # Resumo legível
     print(f"\n{'='*52}")
@@ -252,6 +324,9 @@ def main():
         ) else "· (sem match no jsonl)"
         print(f"  ed.{ed:>3}  🔥{s['fire']} 👍{s['solid']} 😐{s['meh']}  "
               f"avg={s['avg']}  n={s['n']}  {mark}")
+    o = count_origins(records)
+    print(f"\nOrigem: {o['reader']} de leitores, {o['editor']} da editora, "
+          f"{o['unidentified']} sem identificação.")
     print(f"\n{updated} edição(ões) atualizada(s); {orphans} sem match no jsonl.")
     print(f"{'='*52}\n")
 

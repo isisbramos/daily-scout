@@ -28,7 +28,7 @@ Regras:
 
 **O que está rodando hoje.** Uma newsletter diária de IA para quem constrói **com** IA, com foco em Product Managers (recorte decidido em 15/11). Uma persona de IA escolhe e escreve a edição sem curadoria humana. O pipeline roda sozinho às 7h55 BRT: 28 fontes → pre-filter → curadoria por LLM com o TESTE DE DECISÃO → travas em código → envio pelo Buttondown. Duas vezes por semana a AYA manda por e-mail um brief (fato, implicação, tensão, perguntas) para a Isis escrever um post no LinkedIn pessoal, na voz dela. Todo sábado o Content Report avalia as últimas 30 edições. Detalhe técnico: `data/estado-atual.md`.
 
-**O que ainda não se sabe.** Se a AYA entrega valor para o leitor. Abertura, CTR (taxa de clique), retenção e engaged subs **não existem hoje**: o plano free do Buttondown não tem analytics (confirmado pela Isis em 19/12). Sobram o voto 🔥/👍/😐 (que ainda mistura votos da Isis e de leitores) e o clique por achado (gravado na planilha, fora do repo). Os juízes de IA (audit e P/T/C) ainda não foram calibrados.
+**O que ainda não se sabe.** Se a AYA entrega valor para o leitor. Abertura, CTR (taxa de clique), retenção e engaged subs **não existem hoje**: o plano free do Buttondown não tem analytics (confirmado pela Isis em 19/12). Sobram o voto 🔥/👍/😐 (mistura votos da Isis e de leitores até ela marcar o navegador, item G) e o clique por achado (gravado na planilha, fora do repo). Os juízes de IA (audit e P/T/C) ainda não foram calibrados.
 
 ### Quadro por estado
 
@@ -193,7 +193,7 @@ Leitor de fora, head de TI (Tech Operator, o público primário). Pediu texto ma
 - **O que já foi implementado:** judge com régua v2 (item A, #119, mergeado em 14/12); rótulos P/T/C e seção 2b (#85, 24/11); revisor final em `shadow` (não muda a edição).
 - **Evidência disponível:** as ed. 266 a 272 estão na régua v2; as 245 a 265 continuavam na v1 porque o workflow só baixava os dados de edições ainda sem auditoria. A correção (#127) foi mergeada em 19/12 e a reauditoria rodou (média das ed. 245–265 na régua v2: 2,9), mas o passo da cobertura (#128) sobrescreveu as notas novas com as antigas; corrigido no #129 (19/12). **Content Report de 21/12:** as 30 edições (245–274) na régua v2, base limpa: overall 2,8, sem tendência; Reasoning 2,67 é a dimensão mais fraca. Juiz × leitor: correlação 0,03 em 16 edições (a nota do juiz não prevê o voto; amostra pequena). Revisor final reprovou 2 itens contra 57 falsos positivos apontados pelo audit. O audit ainda contava os lançamentos como false negatives (Figma e Claude Blog 9× cada); o #135 (v2.1) corrige isso a partir da ed. 273.
 - **Critério de conclusão:** todas as edições da janela na régua v2; concordância do juiz P/T/C com a leitura humana medida (`python decision_labels.py --from-memory 234-247`, depois `--calibrate`); voto da Isis separado do voto de leitor (G).
-- **Próximo passo e ordem:** (1) reauditoria 🎯 concluída em 21/12 (#127, #129) e régua v2.1 para a seção Lançamentos 🚢 (#135, vale em 26/12); (2) calibrar P/T/C 📋; (3) G — separar o voto da Isis 📋; (4) B — calibrar o revisor final contra o audit v2 📋 (depois do 1). Promover o revisor para `enforce` só com concordância alta.
+- **Próximo passo e ordem:** (1) reauditoria 🎯 concluída em 21/12 (#127, #129) e régua v2.1 para a seção Lançamentos 🚢 (#135, vale em 26/12); (2) calibrar P/T/C 📋; (3) G — separar o voto da Isis 🔨 (22/12, detalhe em Planejado); (4) B — calibrar o revisor final contra o audit v2 📋 (depois do 1). Promover o revisor para `enforce` só com concordância alta.
 - **Referências:** `audit_agent.py` (`AUDIT_VERSION`, `REAUDIT_FROM`), `decision_labels.py`, `final_reviewer.py`, `data/metricas.md`.
 
 ---
@@ -239,7 +239,7 @@ flowchart LR
 | **D** — quick finds com a mesma régua do achado do dia | Editorial (prompt, replay) | 📋 | C medido |
 | **Passo 2.4** — limpeza do prompt (voltar a ~4,5 mil palavras no `curation_template`), validada no replay. Itens P1 a P5 do backlog do projeto preparam esse passo | Editorial | 📋 | 5 edições medidas |
 | **Passo 3** — pilar 5 (IA, consciência e cultura), com evento âncora e no máximo 1 item por edição | Editorial (prompt) | 📋 jan/2027 | Um passo editorial por vez |
-| **G** — separar o voto da Isis do voto de leitor no feedback | Tooling | 📋 | — |
+| **G** — separar o voto da Isis do voto de leitor no feedback. O navegador dela é marcado uma vez (`feedback.html?origem=editora`) e o Content Report mostra leitores, editora e sem identificação. O peso por assunto do pre-filter segue usando todos os votos, para não mudar a edição durante a medição. Pronto quando um voto dela aparecer como "editora" no relatório | Tooling | 🔨 Em revisão (22/12) | Merge; Isis marcar cada navegador em que vota (`docs/FEEDBACK_SETUP.md`); conferir no primeiro Content Report depois disso |
 | **B** — revisor final calibrado contra o audit v2 | Tooling | 📋 | Reauditoria |
 | Calibrar o juiz P/T/C | Tooling | 📋 | — |
 | Replay retroativo do #91 e do #109 (entraram sem replay) | Avaliação | 📋 opcional | O workflow aceitar uma base anterior ao #91 |
@@ -402,7 +402,7 @@ Leitor real (ed. 257 e 260) e LLM-as-a-judge; detalhe em `data/fila-editorial.md
 | **E** — linha do link mostra o título original da peça | Higiene (template) | ✅ #101, 07/12 |
 | **A** — `audit_agent.py` usa o TESTE DE DECISÃO; re-auditar 245+ | Tooling | 🎯 Régua v2 mergeada em 14/12 (#119); correção do download (#127) e da sobrescrita pela cobertura (#129) em 19/12. Content Report de 21/12: ed. 245–274 todas na v2 (overall 2,8). Régua v2.1 com a seção Lançamentos em 21/12 (#135). Notas v1 e v2 não são comparáveis |
 | **H** — checagem de cobertura: lançamentos da semana nos agregadores (Google News pt-BR/en-US, HN) que não chegaram à curadoria; seção 2c (`coverage_check.py`) | Tooling, sem LLM, não muda a edição | 📏 #128, 1º relatório em 19/12. Casamento por palavras do título (lista a conferir, não veredito). Só os ~40 itens pré-filtrados de cada edição ficam guardados, então não distingue "nunca entrou no pool" de "cortado no pré-filtro" |
-| **G** — separar o voto da Isis do voto de leitor | Tooling | 📋 |
+| **G** — separar o voto da Isis do voto de leitor | Tooling | 🔨 Em revisão (22/12); ver Planejado |
 | **D** — quick finds com a mesma régua do achado do dia | Editorial (prompt) | 📋 Depois do C medido |
 | **B** — revisor final calibrado contra o audit realinhado | Tooling | 📋 Depois da reauditoria |
 | **F** — preço e comparativo em lançamento de modelo | Feature | 📋 Dentro do deep dive |
