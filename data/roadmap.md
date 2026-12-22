@@ -44,7 +44,7 @@ Regras:
 | 📏 Em produção, em medição | [Feedback de leitor da ed. 262](#feedback-de-leitor-da-ed-262): B1, Q1, Q2 | Ed. de 10/12 (ed. 263) | Contam junto com o recorte PM |
 | 📏 Em produção, em medição | [Leitura para post pessoal no LinkedIn](#distribuição-leitura-para-post-pessoal-no-linkedin) (#131, substitui o #118) | 1º brief no formato novo: 19/12; publicação no LinkedIn a confirmar | Isis usa o brief em algumas publicações e diz o que ajustar |
 | 📏 Em produção, em medição | Checagem de cobertura, seção 2c do Content Report (#128) | Content Report de 19/12, 13h54 BRT (2ª vez em 21/12: 30 de 50 lançamentos fora) | Lista de candidatos por palavras do título, sem veredito: conferir à mão se os casos são reais |
-| 📏 Em produção, em medição | Clique por achado (#102) | Ed. de 08/12 | Cliques reais na aba `clicks` a confirmar; não chegam ao repo |
+| 📏 Em produção, em medição | Clique por achado (#102) | Ed. de 08/12 | Cliques reais confirmados em 22/12. `click_join.py` em revisão: a ordem das notícias clicadas entra no repo, os totais só no painel por e-mail. Depois do merge, conferir no Content Report de 26/12 |
 | ⏳ Aguardando decisão | [Como medir o leitor sem analytics](#passo-2-confirmar-quais-métricas-de-produto-existem) | — | Isis escolhe: plano pago, proxy com o clique por achado, ou só voto + cliques |
 | ⏳ Aguardando confirmação | Sequência de welcome no Buttondown | — | Isis confere no Buttondown (Q4 depende disso) |
 | ⏳ Aguardando decisão | Q3 (explicação de termo no rodapé) | — | Resolver a tensão entre `system_instruction.txt` e a anti-persona de `context/produto.md` |
@@ -227,9 +227,9 @@ flowchart LR
 ⏳ **Aguardando decisão.** Estes itens dependem de configuração fora do repo (Buttondown, secrets, planilha).
 
 - ✅ **Confirmado em 19/12 (Isis):** o plano free do Buttondown **não tem analytics**. Abertura, CTR, unsubscribe, engaged subs e retenção não podem ser medidos hoje (`data/metricas.md`). Também não dá para medir o gate de personalização (250 engaged subs).
-- ⏳ **Decisão:** como medir o leitor. Opções: (a) plano pago do Buttondown, que também destrava a API acima de 100 assinantes; (b) usar o clique por achado como proxy de CTR, puxando a aba `clicks` para o repo; (c) ficar só com voto + cliques por enquanto e aceitar medir pouco. Sem custo, (b) é o caminho que já tem metade pronta.
+- ⏳ **Decisão:** como medir o leitor. Opções: (a) plano pago do Buttondown, que também destrava a API acima de 100 assinantes; (b) usar o clique por achado como proxy de CTR, com a leitura da aba `clicks` (`click_join.py`, em revisão); (c) ficar só com voto + cliques por enquanto e aceitar medir pouco. Sem custo, (b) é o caminho que já tem metade pronta.
 - Sequência de welcome no Buttondown existe? (O roadmap de maio dizia que o texto estava escrito.) Q4 depende disso.
-- Os cliques por achado (aba `clicks`) devem entrar no repo, como o `feedback_join.py` faz com os votos? Hoje não entram. Serve também ao ranking do brief do LinkedIn.
+- 🔨 **[22/12] Cliques por achado no repo, aprovado pela Isis, em revisão:** entra só a ordem (`clicks_rank`); os totais vão para o painel por e-mail, porque o repo é público. Pronto quando o Content Report de 26/12 trouxer a seção de cliques e o campo na memória. Usar no ranking do brief do LinkedIn fica para depois.
 
 ### Planejado (decidido, ainda não começou)
 

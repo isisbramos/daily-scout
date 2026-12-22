@@ -124,6 +124,22 @@ def render(d):
     else:
         note("Sem votos registrados ou dados de feedback indisponíveis.")
     add("</div>")
+    # Totais de clique só existem aqui: o repo é público e guarda apenas a ordem.
+    if d.get("clicks") is not None:
+        section("CLIQUES POR NOTÍCIA")
+        clicks = [c for c in d["clicks"] if start <= c["date"] <= end]
+        if clicks:
+            title("Quais notícias receberam mais cliques?")
+            for c in clicks[:5]:
+                n = c["clicks"]
+                add('<div style="background:#1b2940;padding:16px;margin:8px 0;border-radius:10px">'
+                    f'<b style="color:#64e6a1">#{escape(str(c["edition"]))}</b> · {escape(c["date"])} · '
+                    f'{n} {"clique" if n == 1 else "cliques"}<br>{escape(c["title"])}</div>')
+            note(f'{sum(c["clicks"] for c in clicks)} cliques em {len(clicks)} notícias, já sem robôs '
+                 'e repetições conhecidos. Pode incluir cliques internos.')
+        else:
+            note("Sem cliques registrados nesta janela.")
+        add("</div>")
     section("04 · PAUTAS E FONTES")
     title("Temas mais frequentes")
     for theme, n in d["themes"]:
@@ -143,6 +159,17 @@ def render(d):
     return f"AYA · Content Report · {end}", d["md"], "".join(parts)
 
 
+def load_clicks(path):
+    """Totais do click_join.py. Sem arquivo legível, o painel sai sem a seção."""
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
 if __name__ == "__main__":
-    if not send_email(*render(json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")))):
+    panel = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    if len(sys.argv) > 2:
+        panel["clicks"] = load_clicks(sys.argv[2])
+    if not send_email(*render(panel)):
         sys.exit("Entrega do Content Report não confirmada")
