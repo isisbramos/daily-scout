@@ -37,7 +37,7 @@ Regras:
 | 📏 Em produção, em medição | [Pauta repetida entre edições](#pauta-repetida-entre-edições): memória da chamada (#121), seção Lançamentos (#122, #123), coerência (#125); trava da fórmula "IA entra/sai/vira" (#134, mergeado em 21/12; vale da ed. de 22/12) | Ed. 273 (20/12), conferida no log | Ler as ed. de 20 a 24/12 no Content Report de 26/12; contar quantas chamadas caem no título do achado |
 | 🔨 Em andamento | Content Report por e-mail, V2 aprovada em 21/12. Facilitar a revisão de sábado com painel e ranking de votos, incluindo empates. | A confirmar | Em 21/12 o disparo manual pulou o envio (run 50851269834). Envio manual habilitado por padrão, além do sábado. Validar recebimento no endereço do briefing e conferir totais contra o relatório. Ver `report_email.py` e `content-report.yml`. |
 | 📋 Planejado, sem prazo | Histórico dos indicadores do Content Report (21/12). Acompanhar tendências após acumular relatórios comparáveis. | — | Usar relatórios arquivados, verificar disponibilidade de votos por edição em cada janela. Mostrar janela, denominadores, sobreposição e mudanças de régua. Validar séries contra os relatórios de origem. |
-| 🔨 Em andamento | [Identidade e autonomia editorial da AYA](#identidade-e-autonomia-editorial-da-aya) · [9 etapas concluídas](../context/identidade/README.md) | — | Etapa 10 de 14 · Revisar com Isis a [Biblioteca de Dilemas](../context/identidade/dilemas.md). |
+| 🔨 Em andamento | [Identidade e autonomia editorial da AYA](#identidade-e-autonomia-editorial-da-aya) · [10 etapas concluídas](../context/identidade/README.md) | — | Etapa 11 de 14 · Definir o Sistema de Avaliação. |
 | 🔨 Em andamento | [Calibrar os instrumentos de avaliação](#calibrar-os-instrumentos-de-avaliação): judge v2 (#119), reauditoria (#127, #129) ✓, juiz enxerga Lançamentos (v2.1, #135), P/T/C, revisor final | Audit v2 nas ed. 245–274 (Content Report de 21/12) | Content Report de 26/12 re-audita da ed. 273 em diante na v2.1; depois, `decision_labels.py --calibrate` |
 | 📏 Em produção, em medição | [Recorte PM: escrita e critério de curadoria](#recorte-pm-escrita-e-critério-de-curadoria) | Passo 1: 15/11 · passos 1.1 e 2: ed. 241 (18/11) | Leitura nunca fechada; medir o conjunto depois da calibração |
 | 📏 Em produção, em medição | [Mix de fontes e pesos](#mix-de-fontes-e-pesos): pesos (#88, #90), Meta (#92), `tecnoblog` (#117) | 02/12 a 15/12 (`tecnoblog`: ed. 268) | Ler junto com a seção Lançamentos no Content Report de 26/12 |
@@ -124,7 +124,9 @@ Regra de produção (`CLAUDE.md`): uma mudança editorial por vez, medida no Con
 
 **22/12 · Etapa 9 concluída.** A [Constituição v1.1](../context/identidade/constituicao-editorial.md) incorpora a independência epistemológica no art. 18-A. A [Matriz de Autonomia](../context/identidade/autonomia.md) registra a aprovação inicial de fontes e correções por Isis, com delegação progressiva. Cinco dilemas tratados. AYA pode questionar qualquer princípio. Para mudar um princípio, precisa de evidências em ambiente controlado e aprovação de Isis. Isis aprovou a matriz v1.0 com 15 competências e 5 níveis de autonomia.
 
-**Etapa 10 de 14.** [Biblioteca de Dilemas v0.1](../context/identidade/dilemas.md) em revisão, com 15 casos hipotéticos das etapas 6, 8 e 9.
+**22/12 · Etapa 10 concluída.** Isis aprovou a [Biblioteca de Dilemas v1.0](../context/identidade/dilemas.md), com 15 casos hipotéticos das etapas 6, 8 e 9. Nenhuma simulação foi executada.
+
+**Etapa 11 de 14 · Sistema de Avaliação.** Em investigação. Definir critérios para avaliar decisões e edições reais.
 
 **Etapa 12 · [Arquitetura de Memória e Conhecimento](../context/identidade/memoria.md).** Incluída no estudo em 22/12. Definir como registrar, indexar e recuperar decisões editoriais e suas evidências. Critérios de início e conclusão no plano da etapa.
 

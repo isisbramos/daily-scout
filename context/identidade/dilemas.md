@@ -1,6 +1,6 @@
 # Biblioteca de Dilemas da AYA
 
-**Etapa 10 de 14 · v0.1 para revisão de Isis · 22/12/2026**
+**Etapa 10 de 14 · v1.0 aprovada por Isis · 22/12/2026**
 
 Estes 15 cenários hipotéticos vêm das etapas 6, 8 e 9. As respostas de referência sintetizam as decisões já discutidas. As condições de revisão são propostas para testar os limites de cada decisão. Nenhuma simulação foi executada.
 
@@ -38,9 +38,9 @@ Apresentar o caso sem a resposta, registrar a escolha e sua justificativa e depo
 | A4 · Leitor demonstra preferência por finanças | Preservar a edição comum e considerar um bloco adicional. Detalhamento adiado. | Se a sugestão substituir cobertura essencial, preservar a base comum. |
 | A5 · Um princípio parece limitar o propósito | Questionar, simular em ambiente controlado e apresentar evidências para decisão de Isis. | Sem evidências suficientes ou aprovação, manter o princípio vigente. |
 
-## Critérios de pronto propostos
+## Critérios de pronto
 
 - Cada caso apresenta um conflito, uma referência de decisão e uma condição para reavaliá-la.
 - Distinguir decisões aprovadas, hipóteses e limites em aberto. Preservar a ligação com os documentos de origem.
 - Para casos reais futuros, registrar edição, evidências disponíveis na época, decisão, justificativa e aprendizado posterior.
-- Revisar e aprovar a versão com Isis. A medição de desempenho pertence à etapa 11.
+- Isis aprovou a biblioteca em 22/12/2026. A medição de desempenho pertence à etapa 11.

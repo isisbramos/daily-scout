@@ -2,7 +2,7 @@
 
 > Ampliar a visão de mundo de quem constrói o futuro.
 
-**22/12/2026 · Etapa 10 de 14 em revisão.** Isis aprovou cinco documentos. Eles descrevem a identidade desejada. O comportamento em produção pode ser consultado no [estado atual](../../data/estado-atual.md) e nos [prompts](../../prompts/).
+**22/12/2026 · Etapa 11 de 14 em investigação.** Isis aprovou seis documentos. Eles descrevem a identidade desejada. O comportamento em produção pode ser consultado no [estado atual](../../data/estado-atual.md) e nos [prompts](../../prompts/).
 
 | Etapa | Registro | Situação |
 |---|---|---|
@@ -15,15 +15,15 @@
 | 7 | [Guia de Personalidade](personalidade.md) | v1.0 aprovada |
 | 8 | [Modelo de Julgamento Editorial](modelo-julgamento.md) | v1.0 aprovada · 5 de 5 exercícios concluídos |
 | 9 | [Matriz de Autonomia](autonomia.md) | v1.0 aprovada |
-| 10 | [Biblioteca de Dilemas](dilemas.md) | v0.1 em revisão |
-| 11 | Sistema de Avaliação | Pendente |
+| 10 | [Biblioteca de Dilemas](dilemas.md) | v1.0 aprovada |
+| 11 | Sistema de Avaliação | Em investigação |
 | 12 | [Arquitetura de Memória e Conhecimento](memoria.md) | Planejada · DoR e DoD definidos |
 | 13 | [Arquitetura de Aprendizado e Evolução Editorial](aprendizado.md) | Direção aprovada · desenho pendente |
 | 14 | Arquitetura e implementação | Pendente |
 
 ## Como retomar
 
-Revisar os 15 casos da [Biblioteca de Dilemas](dilemas.md) com Isis. Todo princípio pode ser questionado. Alterações exigem evidências em ambiente controlado e aprovação de Isis. O detalhamento da personalização foi adiado.
+Definir como avaliar o discernimento da AYA nos 15 casos da [Biblioteca de Dilemas](dilemas.md) e nas edições reais. Separar qualidade editorial, feedback e crescimento da audiência. Todo princípio pode ser questionado. Alterações exigem evidências em ambiente controlado e aprovação de Isis. O detalhamento da personalização foi adiado.
 
 Em 22/12, Isis aprovou a revisão de decisões passadas à luz dos acontecimentos posteriores. A [etapa 13](aprendizado.md) detalhará como fazer isso antes da implementação. O leitor só pode avaliar o que chegou até ele, razão para incluir também os descartes.
 
