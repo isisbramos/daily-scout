@@ -37,7 +37,7 @@ Regras:
 | 📏 Em produção, em medição | [Pauta repetida entre edições](#pauta-repetida-entre-edições): memória da chamada (#121), seção Lançamentos (#122, #123), coerência (#125); trava da fórmula "IA entra/sai/vira" (#134, mergeado em 21/12; vale da ed. de 22/12) | Ed. 273 (20/12), conferida no log | Ler as ed. de 20 a 24/12 no Content Report de 26/12; contar quantas chamadas caem no título do achado |
 | 🔨 Em andamento | Content Report por e-mail, V2 aprovada em 21/12. Facilitar a revisão de sábado com painel e ranking de votos, incluindo empates. | A confirmar | Em 21/12 o disparo manual pulou o envio (run 50851269834). Envio manual habilitado por padrão, além do sábado. Validar recebimento no endereço do briefing e conferir totais contra o relatório. Ver `report_email.py` e `content-report.yml`. |
 | 📋 Planejado, sem prazo | Histórico dos indicadores do Content Report (21/12). Acompanhar tendências após acumular relatórios comparáveis. | — | Usar relatórios arquivados, verificar disponibilidade de votos por edição em cada janela. Mostrar janela, denominadores, sobreposição e mudanças de régua. Validar séries contra os relatórios de origem. |
-| 🔨 Em andamento | [Identidade e autonomia editorial da AYA](#identidade-e-autonomia-editorial-da-aya) · [8 etapas concluídas](../context/identidade/README.md) | — | Etapa 9 de 14 · Definir a autonomia para investigar e incorporar fontes. |
+| 🔨 Em andamento | [Identidade e autonomia editorial da AYA](#identidade-e-autonomia-editorial-da-aya) · [8 etapas concluídas](../context/identidade/README.md) | — | Etapa 9 de 14 · Retomar o dilema 5 e consolidar a [Matriz de Autonomia](../context/identidade/autonomia.md). |
 | 🔨 Em andamento | [Calibrar os instrumentos de avaliação](#calibrar-os-instrumentos-de-avaliação): judge v2 (#119), reauditoria (#127, #129) ✓, juiz enxerga Lançamentos (v2.1, #135), P/T/C, revisor final | Audit v2 nas ed. 245–274 (Content Report de 21/12) | Content Report de 26/12 re-audita da ed. 273 em diante na v2.1; depois, `decision_labels.py --calibrate` |
 | 📏 Em produção, em medição | [Recorte PM: escrita e critério de curadoria](#recorte-pm-escrita-e-critério-de-curadoria) | Passo 1: 15/11 · passos 1.1 e 2: ed. 241 (18/11) | Leitura nunca fechada; medir o conjunto depois da calibração |
 | 📏 Em produção, em medição | [Mix de fontes e pesos](#mix-de-fontes-e-pesos): pesos (#88, #90), Meta (#92), `tecnoblog` (#117) | 02/12 a 15/12 (`tecnoblog`: ed. 268) | Ler junto com a seção Lançamentos no Content Report de 26/12 |
@@ -122,7 +122,7 @@ Regra de produção (`CLAUDE.md`): uma mudança editorial por vez, medida no Con
 
 **Etapa 8 concluída.** Isis aprovou o [Modelo de Julgamento Editorial v1.0](../context/identidade/modelo-julgamento.md), incluindo a combinação de cobertura essencial e descoberta.
 
-**22/12 · Etapa 9 de 14 em andamento.** A [Constituição v1.1](../context/identidade/constituicao-editorial.md) incorpora a independência epistemológica no art. 18-A. A Matriz de Autonomia está no dilema 2, sobre fontes novas. A autonomia para alterar regras em produção segue em aberto.
+**22/12 · Etapa 9 de 14 em andamento.** A [Constituição v1.1](../context/identidade/constituicao-editorial.md) incorpora a independência epistemológica no art. 18-A. A [Matriz de Autonomia](../context/identidade/autonomia.md) registra a aprovação inicial de fontes e correções por Isis, com delegação progressiva. A autonomia para alterar regras em produção segue em aberto.
 
 **Etapa 12 · [Arquitetura de Memória e Conhecimento](../context/identidade/memoria.md).** Incluída no estudo em 22/12. Definir como registrar, indexar e recuperar decisões editoriais e suas evidências. Critérios de início e conclusão no plano da etapa.
 
@@ -307,9 +307,15 @@ Item **F** (preço e comparativo em lançamento de modelo) entra aqui, dentro do
 
 ## 3. Apostas futuras, pausados e descartados
 
+### Sinalização de erros e retificações
+
+**22/12 · Planejado, sem implementação.** Leitores e Isis poderão sinalizar possíveis erros por achado. A equipe poderá começar com esses relatos antes de existir detecção automática. Apurar e, uma vez confirmada e aprovada, publicar a correção na próxima edição. [Fluxo proposto e limites de autonomia](../context/identidade/autonomia.md#sinalizar-um-possível-erro).
+
 ### Apostas (não decididas)
 
 Possibilidades registradas. Nenhuma é compromisso nem tem trabalho iniciado.
+
+**22/12 · Direção para M3 a M5.** Preservar uma edição comum completa e explorar [acréscimos personalizados](../context/identidade/autonomia.md#personalização-complementar), como “Acho que você vai gostar de saber disso…”. As hipóteses anteriores abaixo ficam para reavaliação futura. O mecanismo de seleção e a autonomia sobre esses espaços continuam em aberto.
 
 | Aposta | Por quê | Gate ou dependência |
 | --- | --- | --- |

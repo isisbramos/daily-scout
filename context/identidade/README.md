@@ -14,7 +14,7 @@
 | 6 | [Constituição Editorial](constituicao-editorial.md) | v1.1 aprovada |
 | 7 | [Guia de Personalidade](personalidade.md) | v1.0 aprovada |
 | 8 | [Modelo de Julgamento Editorial](modelo-julgamento.md) | v1.0 aprovada · 5 de 5 exercícios concluídos |
-| 9 | Matriz de Autonomia | Em investigação |
+| 9 | [Matriz de Autonomia](autonomia.md) | Em investigação |
 | 10 | Biblioteca de Dilemas | Pendente |
 | 11 | Sistema de Avaliação | Pendente |
 | 12 | [Arquitetura de Memória e Conhecimento](memoria.md) | Planejada · DoR e DoD definidos |
@@ -23,7 +23,7 @@
 
 ## Como retomar
 
-Retomar o dilema 2 da Matriz de Autonomia. Até onde a AYA pode investigar, experimentar e incorporar uma fonte nova? No dilema 1, a evolução com fidelidade à identidade é um objetivo. A permissão para alterar regras em produção continua em aberto.
+Retomar o dilema 5 de 5 e consolidar a [Matriz de Autonomia](autonomia.md). A aprovação de fontes e correções será progressiva. A personalização complementar fica para uma fase futura. A permissão para alterar regras em produção continua em aberto.
 
 Em 22/12, Isis aprovou a revisão de decisões passadas à luz dos acontecimentos posteriores. A [etapa 13](aprendizado.md) detalhará como fazer isso antes da implementação. O leitor só pode avaliar o que chegou até ele, razão para incluir também os descartes.
 
