@@ -560,7 +560,7 @@ def render_html(content: dict, quality: dict, insights: list[str], cadence: dict
       {_stat(quality.get('overall_avg', '—'), "Score médio (0-5)",
              "Média do overall_score dado pelo audit_agent — julgamento de um LLM revisor, não uma nota objetiva.")}
       {_stat(content['n_rated'], "Editions com feedback",
-             "Edições com pelo menos 1 rating 🔥/👍/😐 de assinante, puxado via feedback_join.py.")}
+             "Edições com pelo menos 1 rating 🔥/👍/😐, sem os votos marcados como da editora (feedback_join.py).")}
       {_stat(f"{len(content['never_used_sources'])}/{content['n_enabled_sources']}", "Fontes ociosas",
              "Fontes habilitadas em sources_config.json que não tiveram nenhum item selecionado nesta janela.")}
     </div>
@@ -637,8 +637,8 @@ def render_html(content: dict, quality: dict, insights: list[str], cadence: dict
     </div>
     <div class="panel">
       <h2>Feedback (🔥/👍/😐)</h2>
-      {_hint("Distribuição total de ratings dados pelos assinantes no footer do email (Google Sheet → "
-             "feedback_join.py).")}
+      {_hint("Distribuição dos ratings do footer do email (Google Sheet → feedback_join.py), "
+             "sem os votos marcados como da editora.")}
       {render_feedback_bars(content['feedback'])}
     </div>
     <div class="panel">

@@ -6,13 +6,14 @@ from collections import Counter
 from html import escape
 from pathlib import Path
 
+from feedback_join import count_origins, score_without_editor
 from social.digest import send_email
 
 
 def snapshot(editions, content, quality, decision, judge, dims, md, filename):
     votes = []
     for ed in editions:
-        fb = ed.get("feedback_score")
+        fb = score_without_editor(ed)
         if not isinstance(fb, dict):
             continue
         counts = [fb.get(key, 0) for key in ("fire", "solid", "meh")]
@@ -20,7 +21,7 @@ def snapshot(editions, content, quality, decision, judge, dims, md, filename):
             votes.append([sum(counts), ed["edition"], ed["date"], counts,
                           (ed.get("main_find") or {}).get("title") or "Sem manchete"])
     return dict(md=md, filename=filename, dates=content["date_range"],
-                n=len(editions), votes=sorted(votes, reverse=True),
+                origins=count_origins(editions), n=len(editions), votes=sorted(votes, reverse=True),
                 scores=[[ed, a.get("overall_score")] for ed, a in quality.get("by_edition", [])
                         if a.get("overall_score") in range(1, 6)],
                 trend=quality.get("trend"), avg=quality.get("overall_avg"),
@@ -110,7 +111,7 @@ def render(d):
         sums = [sum(col) for col in zip(*(v[3] for v in votes))]
         title(f"{sum(sums[:2])} de {sum(sums)} votos positivos")
         add(f'<p>{reactions(sums)}</p>')
-        note(f'{len(votes)} de {d["n"]} edições com votos. Pode incluir votos internos.')
+        note(f'{len(votes)} de {d["n"]} edições com votos.')
         if d["correlation"] is not None:
             note(f'Correlação entre nota automática e voto médio de {fmt(d["correlation"])}.')
         title("Quais edições receberam mais votos?")
@@ -123,6 +124,10 @@ def render(d):
         note(f'{d["n"]-len(votes)} edições sem votos registrados. O voto vale para a edição inteira.')
     else:
         note("Sem votos registrados ou dados de feedback indisponíveis.")
+    o = d["origins"]
+    if any(o.values()):
+        note(f'Por origem: {o["reader"]} de leitores, {o["editor"]} da editora (fora desta conta) e '
+             f'{o["unidentified"]} sem identificação.')
     add("</div>")
     section("04 · PAUTAS E FONTES")
     title("Temas mais frequentes")

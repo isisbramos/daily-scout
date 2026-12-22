@@ -44,6 +44,7 @@
       <div class="emoji-big" id="confirm-emoji"></div>
       <div class="msg-primary" id="confirm-label"></div>
       <div class="edition-tag" id="confirm-edition-tag"></div>
+      <div class="msg-secondary" id="confirm-origin" hidden>voto da editora: não conta como leitor</div>
       <button id="confirm-btn" class="confirm-btn">confirmar voto</button>
       <div class="confirm-hint">Um clique seu vale mais que um scanner de segurança curioso.</div>
     </div>
@@ -63,6 +64,11 @@
       <div class="close-hint">Pode fechar essa aba.</div>
       <div class="tracking-status" id="tracking-status">syncing...</div>
     </div>
+    <div id="state-origin" class="state">
+      <div class="emoji-big" id="origin-emoji"></div>
+      <div class="msg-primary" id="origin-label"></div>
+      <div class="msg-secondary" id="origin-detail"></div>
+    </div>
     <div id="state-error" class="state">
       <div class="emoji-big">🛸</div>
       <div class="msg-error">Link inválido ou expirado.</div>
@@ -74,7 +80,17 @@
     const RATING_MAP={fire:{emoji:"🔥",label:"Loved it"},solid:{emoji:"👍",label:"Solid"},meh:{emoji:"😐",label:"Meh"}};
     const params=new URLSearchParams(window.location.search);
     const edition=params.get("edition"),rating=params.get("rating");
+    // Separa o voto da editora do voto de leitor. Abrir ?origem=editora marca ESTE navegador;
+    // ?origem=leitor desmarca. Regravar a cada visita adia a limpeza automática do navegador.
+    // Sem localStorage, o voto segue como antes (de leitor). A marca vai na coluna referrer.
+    const EDITOR_KEY="aya-voto-origem",origem=params.get("origem");
+    let isEditor=origem==="editora";
+    try{
+      if(origem==="leitor")localStorage.removeItem(EDITOR_KEY);
+      else if(isEditor||localStorage.getItem(EDITOR_KEY)==="editora"){localStorage.setItem(EDITOR_KEY,"editora");isEditor=localStorage.getItem(EDITOR_KEY)==="editora"}
+    }catch{isEditor=false}
     if(edition&&rating&&RATING_MAP[rating]){
+      document.getElementById("confirm-origin").hidden=!isEditor;
       // Voto só é gravado depois de um clique real neste botão — nunca no carregamento
       // da página. Scanners de segurança de email (Safe Links, Proofpoint etc.) pré-visitam
       // este link sozinhos para checar phishing/malware; se o POST disparasse no onload,
@@ -91,7 +107,7 @@
         document.getElementById("state-success").classList.add("active");
         document.getElementById("rating-emoji").textContent=RATING_MAP[rating].emoji;
         document.getElementById("edition-tag").textContent="edition #"+edition+" · "+RATING_MAP[rating].label;
-        (async()=>{const s=document.getElementById("tracking-status");try{const r=await fetch(APPS_SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({edition,rating,referrer:document.referrer||"email"})});if(r.ok){s.textContent="signal: synced ✓";s.classList.add("ok")}else throw new Error()}catch{try{new Image().src=APPS_SCRIPT_URL+"?edition="+edition+"&rating="+rating+"&referrer=email-fallback";s.textContent="signal: synced (fallback) ✓";s.classList.add("ok")}catch{s.textContent="signal: offline";s.classList.add("fail")}}})();
+        (async()=>{const s=document.getElementById("tracking-status");try{const r=await fetch(APPS_SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({edition,rating,referrer:isEditor?"editor":document.referrer||"email"})});if(r.ok){s.textContent="signal: synced ✓";s.classList.add("ok")}else throw new Error()}catch{try{new Image().src=APPS_SCRIPT_URL+"?edition="+edition+"&rating="+rating+"&referrer="+(isEditor?"editor":"email-fallback");s.textContent="signal: synced (fallback) ✓";s.classList.add("ok")}catch{s.textContent="signal: offline";s.classList.add("fail")}}})();
       }
       const commentBlock=document.getElementById("comment-block");
       const commentInput=document.getElementById("comment-input");
@@ -108,6 +124,11 @@
         catch{try{new Image().src=APPS_SCRIPT_URL+"?type=comment&edition="+encodeURIComponent(edition)+"&rating="+encodeURIComponent(rating)+"&comment="+encodeURIComponent(comment)}catch{}}
         commentBlock.innerHTML='<div class="comment-thanks">obrigada 🙏 — isso ajuda mais que o clique.</div>';
       });
+    }else if(origem==="editora"||origem==="leitor"){
+      document.getElementById("state-origin").classList.add("active");
+      document.getElementById("origin-emoji").textContent=isEditor?"✍️":"👋";
+      document.getElementById("origin-label").textContent=isEditor?"Navegador marcado como editora":"Navegador de leitor";
+      document.getElementById("origin-detail").textContent=isEditor?"Os votos feitos aqui não contam como voto de leitor.":"Os votos feitos aqui contam como voto de leitor.";
     }else{document.getElementById("state-error").classList.add("active")}
   </script>
 </body>

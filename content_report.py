@@ -45,6 +45,7 @@ from datetime import datetime, timezone, timedelta
 
 from llm_config import DEEPSEEK_MODEL, DEEPSEEK_EXTRA_BODY
 from audit_agent import AUDIT_DIMENSIONS
+from feedback_join import count_origins, score_without_editor
 
 logging.basicConfig(
     level=logging.INFO,
@@ -202,7 +203,7 @@ def aggregate_content(editions: list[dict], enabled_sources: set[str]) -> dict:
                         {"edition": ed.get("edition", "?"), "source": src, "items": n}
                     )
 
-        fb = ed.get("feedback_score")
+        fb = score_without_editor(ed)
         ed_avg = None
         if isinstance(fb, dict):
             for k in ("fire", "solid", "meh"):
@@ -253,6 +254,7 @@ def aggregate_content(editions: list[dict], enabled_sources: set[str]) -> dict:
         "claim_status": claim_status,
         "epistemic_pct": epistemic_pct,
         "feedback": feedback,
+        "feedback_origins": count_origins(editions),
         "n_rated": n_rated,
         "feedback_by_theme": {
             t: round(sum(v) / len(v), 2) for t, v in feedback_by_theme.items() if v
@@ -279,7 +281,7 @@ def judge_vs_feedback(editions: list[dict], audits: dict[str, dict]) -> dict:
         num = str(ed.get("edition", ""))
         if not num.isdigit() or int(num) < 169:
             continue
-        a, fb = audits.get(num), ed.get("feedback_score")
+        a, fb = audits.get(num), score_without_editor(ed)
         if not a or not isinstance(fb, dict) or not fb.get("n") or fb.get("avg") is None:
             continue
         score = a.get("overall_score")
@@ -820,6 +822,11 @@ def build_markdown(content: dict, quality: dict, det_insights: list[str], llm_te
               " · ".join(f"**{k}** {v}%" for k, v in content["epistemic_pct"].items()), ""]
 
     # Feedback
+    origins = content.get("feedback_origins") or {}
+    if any(origins.values()):
+        L += [f"_Votos por origem: {origins['reader']} de leitores · {origins['editor']} da editora "
+              f"(fora das contas abaixo) · {origins['unidentified']} sem identificação "
+              "(podem ser de qualquer um dos dois)._", ""]
     if content["feedback"]:
         emoji = {"fire": "🔥", "solid": "👍", "meh": "😐"}
         dist = " · ".join(f"{emoji.get(k, k)} {v}" for k, v in content["feedback"].items())
