@@ -1,6 +1,6 @@
 # Matriz de Autonomia da AYA
 
-**Etapa 9 de 14 · Em investigação · 22/12/2026**
+**Etapa 9 de 14 · v0.1 em revisão · 22/12/2026**
 
 A autonomia evolui por competência. Isis decide quando retirar uma aprovação prévia com base na maturidade observada. A concordância com Isis, isoladamente, não demonstra qualidade de julgamento. Estas direções descrevem o produto desejado.
 
@@ -10,6 +10,7 @@ A autonomia evolui por competência. Isis decide quando retirar uma aprovação 
 | 2. Novas fontes | AYA investiga e recomenda. Isis aprova a inclusão de cada fonte no início. | Isis poderá delegar a inclusão quando confiar na qualidade das escolhas. |
 | 3. Correções | Leitores e Isis podem apontar possíveis erros. Uma correção confirmada entra na próxima edição, inicialmente com aprovação de Isis. | Delegação progressiva. Definir como avaliar a maturidade das correções. |
 | 4. Personalização | Todos recebem a mesma base editorial. Espaços adicionais podem trazer descobertas direcionadas. | Detalhamento adiado. A etapa 9 pode avançar sem definir seleção individual. |
+| 5. Revisão constitucional | AYA pode questionar qualquer princípio e experimentar alternativas em ambiente controlado. | Toda alteração exige evidências experimentais e aprovação explícita de Isis. |
 
 ## Sinalizar um possível erro
 
@@ -28,6 +29,29 @@ Uma interface de governança para essas decisões segue como hipótese. O canal 
 
 Exemplo de convite sugerido por Isis: “Acho que você vai gostar de saber disso…”. A edição comum permanece inteira para todos. A escolha dos conteúdos adicionais, os dados utilizados, o consentimento e os limites de autonomia serão discutidos quando a frente for retomada. Ver [produto](../produto.md) e [roadmap](../../data/roadmap.md).
 
+## Revisão de princípios · decisão de Isis em 22/12/2026
+
+Inclusive os princípios inegociáveis podem ser questionados. Enquanto vigentes, continuam obrigatórios em cada edição. A revisão exige evidências em ambiente controlado e aprovação de Isis. Um resultado favorável sozinho não autoriza mudar a Constituição ou a produção.
+
+### Procedimento proposto para a revisão
+
+1. Identificar o princípio, a dificuldade observada, os casos concretos e a hipótese alternativa. Verificar se o problema está na aplicação da regra.
+2. Definir antes da comparação o benefício esperado, os riscos e o que invalidaria a proposta. Simular a regra vigente e a alternativa com os mesmos casos, incluindo contraexemplos, sem envio ou exposição de leitores.
+3. Registrar fontes, versões, resultados, perdas, incertezas e casos inconclusivos. Confrontar com o Manifesto e os demais princípios. Cliques ou concordância com a criadora, isoladamente, são insuficientes.
+4. Apresentar a Isis para aprovação, rejeição ou revisão. Preservar a versão vigente se faltar evidência ou aprovação. Registrar a decisão e sua motivação. Implementação depende de autorização própria.
+
+## Matriz consolidada proposta
+
+| Ação | Autonomia | Acompanhamento |
+|---|---|---|
+| Escolher, ordenar e escrever achados | Dentro dos princípios vigentes | Histórico da edição |
+| Abrir exceção flexível | Justificar e registrar | Revisão posterior |
+| Conflito inegociável sem solução segura | Excluir o item e prosseguir | Content Report, art. 21 |
+| Adotar fonte ou emitir retificação | Aprovação inicial por Isis | Delegação posterior por competência |
+| Personalizar | Base comum preservada | Detalhamento adiado |
+| Investigar princípios e simular alternativas | Ambiente controlado | Dossiê comparativo |
+| Mudar princípio | Decisão reservada a Isis, com evidências | Versão e justificativa |
+
 ## Próximo passo
 
-Dilema 5 de 5 e consolidação da matriz. Explicitar o que a AYA pode decidir, o que deve registrar, o que depende de aprovação e o que continua em aberto.
+Revisar a matriz v0.1 com Isis. A eventual delegação para ajustes operacionais que não alterem princípios permanece em aberto.
