@@ -3,10 +3,11 @@
 import json
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 import click_join
-from report_email import load_clicks, render
+from report_email import load_clicks, render, snapshot
 
 ROOT = Path(__file__).resolve().parent.parent
 UA_A, UA_B = "Mozilla/5.0 (iPhone)", "Mozilla/5.0 (Windows NT 10.0)"
@@ -81,9 +82,9 @@ def test_workflow_guarda_totais_so_na_pasta_temporaria():
 
 
 def panel(clicks):
-    return dict(md="", filename="r.md", dates=["2026-12-20", "2026-12-22"], n=1, votes=[], scores=[],
-                trend=None, avg=None, dimensions=[], decision={}, correlation=None, themes=[], sources=[],
-                enabled=0, unused=0, repeats=0, clicks=clicks)
+    content = dict(date_range=["2026-12-20", "2026-12-22"], themes=Counter(), sources=Counter(),
+                   never_used_sources=[], n_enabled_sources=0, repeats=[])
+    return {**snapshot([record()], content, {}, {"totals": {}}, {}, [], "", "r.md"), "clicks": clicks}
 
 
 def test_email_mostra_cliques_da_janela(tmp_path):
