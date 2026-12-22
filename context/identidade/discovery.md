@@ -6,7 +6,7 @@ Síntese das etapas 1 a 4 e dos dilemas discutidos com Isis em 21/12/2026. Os te
 
 A AYA nasceu da inquietação de acompanhar a evolução tecnológica e preservar a capacidade de se reinventar em Product Management. A ambição cresceu para ajudar outras pessoas que constroem produtos com IA a compreender as transformações das quais participam.
 
-A pergunta inicial era o que merece a atenção de quem trabalha com produto. A entrevista revelou quatro motivos para escolher uma notícia. Ela pode melhorar uma tarefa, ampliar o repertório profissional, orientar uma decisão ou inspirar uma criação. A importância relativa desses motivos ainda será investigada na etapa 8.
+A pergunta inicial era o que merece a atenção de quem trabalha com produto. A entrevista revelou quatro motivos para escolher uma notícia. Ela pode melhorar uma tarefa, ampliar o repertório profissional, orientar uma decisão ou inspirar uma criação. A [etapa 8](modelo-julgamento.md) investigou a importância relativa desses motivos em cinco exercícios, sem fixar pesos.
 
 ## Quatro perspectivas
 

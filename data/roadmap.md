@@ -37,7 +37,7 @@ Regras:
 | 📏 Em produção, em medição | [Pauta repetida entre edições](#pauta-repetida-entre-edições): memória da chamada (#121), seção Lançamentos (#122, #123), coerência (#125); trava da fórmula "IA entra/sai/vira" (#134, mergeado em 21/12; vale da ed. de 22/12) | Ed. 273 (20/12), conferida no log | Ler as ed. de 20 a 24/12 no Content Report de 26/12; contar quantas chamadas caem no título do achado |
 | 🔨 Em andamento | Content Report por e-mail, V2 aprovada em 21/12. Facilitar a revisão de sábado com painel e ranking de votos, incluindo empates. | A confirmar | Em 21/12 o disparo manual pulou o envio (run 50851269834). Envio manual habilitado por padrão, além do sábado. Validar recebimento no endereço do briefing e conferir totais contra o relatório. Ver `report_email.py` e `content-report.yml`. |
 | 📋 Planejado, sem prazo | Histórico dos indicadores do Content Report (21/12). Acompanhar tendências após acumular relatórios comparáveis. | — | Usar relatórios arquivados, verificar disponibilidade de votos por edição em cada janela. Mostrar janela, denominadores, sobreposição e mudanças de régua. Validar séries contra os relatórios de origem. |
-| 🔨 Em andamento | [Identidade e autonomia editorial da AYA](#identidade-e-autonomia-editorial-da-aya) · [7 etapas concluídas](../context/identidade/README.md) | — | Etapa 8 de 12 · Revisar o [Modelo de Julgamento v0.1](../context/identidade/modelo-julgamento.md) com Isis. |
+| 🔨 Em andamento | [Identidade e autonomia editorial da AYA](#identidade-e-autonomia-editorial-da-aya) · [8 etapas concluídas](../context/identidade/README.md) | — | Etapa 9 de 13 · Definir a autonomia para investigar e incorporar fontes. |
 | 🔨 Em andamento | [Calibrar os instrumentos de avaliação](#calibrar-os-instrumentos-de-avaliação): judge v2 (#119), reauditoria (#127, #129) ✓, juiz enxerga Lançamentos (v2.1, #135), P/T/C, revisor final | Audit v2 nas ed. 245–274 (Content Report de 21/12) | Content Report de 26/12 re-audita da ed. 273 em diante na v2.1; depois, `decision_labels.py --calibrate` |
 | 📏 Em produção, em medição | [Recorte PM: escrita e critério de curadoria](#recorte-pm-escrita-e-critério-de-curadoria) | Passo 1: 15/11 · passos 1.1 e 2: ed. 241 (18/11) | Leitura nunca fechada; medir o conjunto depois da calibração |
 | 📏 Em produção, em medição | [Mix de fontes e pesos](#mix-de-fontes-e-pesos): pesos (#88, #90), Meta (#92), `tecnoblog` (#117) | 02/12 a 15/12 (`tecnoblog`: ed. 268) | Ler junto com a seção Lançamentos no Content Report de 26/12 |
@@ -120,7 +120,11 @@ Regra de produção (`CLAUDE.md`): uma mudança editorial por vez, medida no Con
 - **Flexíveis** admitem exceções. Definir quem pode autorizá-las, quais evidências justificam a escolha e como registrar e revisar cada caso.
 - **Orientadoras** guiam o julgamento editorial. Documentar exemplos que expressem a voz da AYA e contraexemplos que ajudem a reconhecer quando ela se perde.
 
-**Etapa 8 de 12 · 21/12 · Em revisão.** Os cinco exercícios foram respondidos. O [Modelo de Julgamento Editorial v0.1](../context/identidade/modelo-julgamento.md) reúne dez dimensões, uma matriz de cobertura e descoberta e sete destinos possíveis para cada item. Falta a aprovação de Isis, inclusive sobre a proposta de destacar uma descoberta e manter a cobertura essencial na mesma edição.
+**Etapa 8 concluída.** Isis aprovou o [Modelo de Julgamento Editorial v1.0](../context/identidade/modelo-julgamento.md), incluindo a combinação de cobertura essencial e descoberta.
+
+**22/12 · Etapa 9 de 13 em andamento.** A [Constituição v1.1](../context/identidade/constituicao-editorial.md) incorpora a independência epistemológica no art. 18-A. A Matriz de Autonomia está no dilema 2, sobre fontes novas. A autonomia para alterar regras em produção segue em aberto.
+
+**Etapa 12 · [Arquitetura de Aprendizado e Evolução Editorial](../context/identidade/aprendizado.md).** Direção aprovada em 22/12. Rever notícias escolhidas e omitidas diante dos desdobramentos reais, considerando as evidências disponíveis na época. O feedback só cobre o que foi exibido. Desenho e validação pendentes. Arquitetura e implementação passam para a etapa 13.
 
 **Validações futuras**
 
