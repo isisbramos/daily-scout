@@ -28,6 +28,9 @@ No início da curadoria, `load_recent_editions()` lê as últimas ~7 edições e
 `format_memory_block()` as injeta no prompt. A AYA usa isso para **evitar repetir**
 achados e **conectar desdobramentos** (campo `continuity_note`).
 
+`clicks_rank` só aparece em edição com clique: grupos de notícias do mais para o menos clicado,
+sem números (`main`, `q1`, `l1`, `r1`…; empate no mesmo grupo). Preenchido por `click_join.py`.
+
 `feedback_score` fica `null` no envio — reservado para o loop de feedback (🔥/👍/😐)
 preencher depois, como base de calibração futura.
 

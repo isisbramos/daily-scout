@@ -51,6 +51,12 @@ jobs:
           FEEDBACK_CSV_URL: ${{ secrets.FEEDBACK_CSV_URL }}
         run: python feedback_join.py
 
+      # Cliques por notícia. No repo (público) entra só a ordem, em clicks_rank; os totais
+      # ficam num arquivo temporário e saem apenas no e-mail. Não-fatal, como o passo acima.
+      - name: Join clicks (Sheet → editions.jsonl)
+        continue-on-error: true
+        run: python click_join.py --private-out "$RUNNER_TEMP/aya-clicks.json"
+
       # Baixa os artifacts debug (curation+items) das edições recentes que ainda não
       # têm audit na régua atual (audit_agent.needs_audit), roda o audit_agent (LLM-as-judge) e popula o Scorecard de Qualidade.
       # Idempotente (--skip-existing) e não-fatal: falha aqui nunca bloqueia o relatório.
@@ -155,7 +161,7 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           DIGEST_EMAIL_TO: ${{ secrets.DIGEST_EMAIL_TO }}
-        run: python report_email.py "$RUNNER_TEMP/aya-report.json"
+        run: python report_email.py "$RUNNER_TEMP/aya-report.json" "$RUNNER_TEMP/aya-clicks.json"
 
       - name: Upload report artifact
         if: always()

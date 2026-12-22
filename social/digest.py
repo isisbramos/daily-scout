@@ -157,8 +157,8 @@ def load_archive_urls(path: Path | None = None) -> dict[str, str]:
 #   rótulo T (técnico)     -2   (como a IA funciona por dentro; pesa pouco para PM)
 #   sem rótulo              0
 # Empate: mais recente primeiro. Máximo de 2 itens por edição e 1 por fonte.
-# Cliques e feedback de leitor ainda não entram: os cliques não ficam no repo e o
-# feedback só existe por edição inteira, uma vez por semana.
+# Cliques e feedback de leitor ainda não entram: a ordem dos cliques (clicks_rank) e o
+# feedback, que só existe por edição inteira, chegam uma vez por semana.
 
 SCORE_MAIN_FIND = 2
 SCORE_BY_LABEL = {"P": 3, "C": 0, "T": -2}
