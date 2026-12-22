@@ -40,6 +40,7 @@ Em paralelo, três sistemas auxiliares fecham o loop de qualidade:
 - **`audit_agent.py`** — LLM-as-judge que audita uma edição por vez (alinhamento editorial, tom, diversidade, coerência do reasoning, false positives/negatives).
 - **`content_report.py`** — relatório semanal que olha a *série* de edições: tendências de conteúdo, scorecard de qualidade agregado, e insights priorizados de como melhorar a AYA.
 - **`feedback_join.py`** — junta o feedback de 1 clique (🔥/👍/😐) dos leitores com a memória editorial.
+- **`click_join.py`** — traz os cliques por notícia: a ordem vai para a memória editorial, os totais só para o painel por e-mail.
 
 ## Estrutura do repositório
 
@@ -58,6 +59,7 @@ social_post.py        # publicação direta antiga no LinkedIn (desligada)
 audit_agent.py        # LLM-as-judge por edição
 content_report.py     # relatório semanal através das edições
 feedback_join.py      # junta feedback dos leitores à memória
+click_join.py         # junta a ordem dos cliques por notícia à memória
 templates/            # template Jinja2 do e-mail
 prompts/              # system instruction + template de curadoria (texto puro)
 sources_config.json   # liga/desliga fontes sem mudar código
