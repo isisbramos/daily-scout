@@ -12,7 +12,7 @@ Newsletter diária de tech & IA, curada e escrita por uma persona de IA. O pipel
 
 > last-reviewed: 2026-12-21. Atualize esta seção sempre que algo aqui mudar.
 
-- **Identidade editorial (22/12):** [etapa 11 de 14](context/identidade/README.md), Biblioteca de Dilemas v1.0 aprovada e Sistema de Avaliação em investigação. Memória e indexação na etapa 12, aprendizado retrospectivo na 13 e implementação na 14. Documentação de intenção editorial, sem alteração no pipeline.
+- **Identidade editorial (22/12):** [etapa 12 de 14](context/identidade/README.md), Sistema de Avaliação v1.0 definido, com sinalização de quedas recorrentes. Memória e indexação na etapa 12, aprendizado retrospectivo na 13 e implementação na 14. Documentação de intenção editorial, sem alteração no pipeline.
 - **Visão do produto por estado** (planejado, em andamento, mergeado aguardando publicação, em produção em medição, avaliado, aguardando decisão, pausado) e **próxima decisão**: painel no topo de `data/roadmap.md`. Esta seção é só o resumo técnico; não copie o painel para cá.
 - **Medição da qualidade (21/12):** judge com régua v2 (#119, 14/12); reauditoria corrigida (#127, #129) e conferida no Content Report de 21/12: ed. 245–274 todas na v2, overall 2,8, sem tendência. Use esse relatório como linha de base, não o de 19/12 (misturava réguas). Régua v2.1 (#135, 21/12): juiz e P/T/C enxergam a seção Lançamentos, a partir do relatório de 26/12. P/T/C e revisor final seguem sem calibração (`data/roadmap.md`).
 
