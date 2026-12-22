@@ -64,4 +64,4 @@ Primeiro, verificar os princípios inegociáveis da [Constituição Editorial](c
 
 ## Ponto de retomada
 
-A [etapa 12](aprendizado.md) investigará como rever as escolhas com evidências posteriores. A validação em edições reais e a implementação seguem pendentes.
+A [etapa 13](aprendizado.md) investigará como rever as escolhas com evidências posteriores. A validação em edições reais e a implementação seguem pendentes.

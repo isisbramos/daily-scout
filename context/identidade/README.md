@@ -2,7 +2,7 @@
 
 > Ampliar a visão de mundo de quem constrói o futuro.
 
-**22/12/2026 · Etapa 9 de 13 em andamento.** Isis aprovou quatro documentos. Eles descrevem a identidade desejada. O comportamento em produção pode ser consultado no [estado atual](../../data/estado-atual.md) e nos [prompts](../../prompts/).
+**22/12/2026 · Etapa 9 de 14 em andamento.** Isis aprovou quatro documentos. Eles descrevem a identidade desejada. O comportamento em produção pode ser consultado no [estado atual](../../data/estado-atual.md) e nos [prompts](../../prompts/).
 
 | Etapa | Registro | Situação |
 |---|---|---|
@@ -17,14 +17,15 @@
 | 9 | Matriz de Autonomia | Em investigação |
 | 10 | Biblioteca de Dilemas | Pendente |
 | 11 | Sistema de Avaliação | Pendente |
-| 12 | [Arquitetura de Aprendizado e Evolução Editorial](aprendizado.md) | Direção aprovada · desenho pendente |
-| 13 | Arquitetura e implementação | Pendente |
+| 12 | [Arquitetura de Memória e Conhecimento](memoria.md) | Planejada · DoR e DoD definidos |
+| 13 | [Arquitetura de Aprendizado e Evolução Editorial](aprendizado.md) | Direção aprovada · desenho pendente |
+| 14 | Arquitetura e implementação | Pendente |
 
 ## Como retomar
 
 Retomar o dilema 2 da Matriz de Autonomia. Até onde a AYA pode investigar, experimentar e incorporar uma fonte nova? No dilema 1, a evolução com fidelidade à identidade é um objetivo. A permissão para alterar regras em produção continua em aberto.
 
-Em 22/12, Isis aprovou a revisão de decisões passadas à luz dos acontecimentos posteriores. A [etapa 12](aprendizado.md) detalhará como fazer isso antes da implementação. O leitor só pode avaliar o que chegou até ele, razão para incluir também os descartes.
+Em 22/12, Isis aprovou a revisão de decisões passadas à luz dos acontecimentos posteriores. A [etapa 13](aprendizado.md) detalhará como fazer isso antes da implementação. O leitor só pode avaliar o que chegou até ele, razão para incluir também os descartes.
 
 ## Como registrar a evolução
 

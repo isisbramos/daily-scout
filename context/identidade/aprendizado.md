@@ -1,6 +1,6 @@
 # Arquitetura de Aprendizado e Evolução Editorial
 
-**Etapa 12 de 13 · Direção aprovada por Isis em 22/12/2026 · Desenho pendente**
+**Etapa 13 de 14 · Direção aprovada por Isis em 22/12/2026 · Desenho pendente**
 
 ## Decisão
 
@@ -22,7 +22,7 @@ Uma pesquisa experimental pode merecer o Radar hoje e o destaque após validaç�
 ## Critérios de pronto propostos
 
 - Definir como selecionar casos, quando revisitá-los e como identificar acontecimentos que nem chegaram à curadoria.
-- Especificar o registro mínimo, a origem das evidências e como lidar com dados ausentes, vieses de seleção e de retrospectiva.
+- Usar o [registro da etapa 12](memoria.md) e detalhar a origem das evidências e como lidar com dados ausentes, vieses de seleção e de retrospectiva.
 - Demonstrar com um caso publicado e um omitido como separar qualidade da decisão, desfecho e utilidade percebida.
 - Definir o que o Sistema de Avaliação mede, o que o Content Report apresenta e quais mudanças exigem aprovação humana.
-- Estimar custo, tempo e esforço de revisão. Submeter o desenho à aprovação de Isis antes da etapa 13.
+- Estimar custo, tempo e esforço de revisão. Submeter o desenho à aprovação de Isis antes da etapa 14.
