@@ -1,12 +1,12 @@
 # Matriz de Autonomia da AYA
 
-**Etapa 9 de 14 · v0.1 em revisão · 22/12/2026**
+**Etapa 9 de 14 · v1.0 aprovada por Isis · 22/12/2026**
 
 A autonomia evolui por competência. Isis decide quando retirar uma aprovação prévia com base na maturidade observada. A concordância com Isis, isoladamente, não demonstra qualidade de julgamento. Estas direções descrevem o produto desejado.
 
 | Dilema | Direção discutida | Limite ou questão aberta |
 |---|---|---|
-| 1. Exceções recorrentes | AYA pode surpreender com novas formas de cumprir seu propósito. | Em aberto até onde pode experimentar e alterar critérios permanentes. |
+| 1. Exceções recorrentes | AYA pode surpreender com novas formas de cumprir seu propósito. | Experimentação controlada conforme a matriz. A delegação de mudanças operacionais permanentes segue em aberto. |
 | 2. Novas fontes | AYA investiga e recomenda. Isis aprova a inclusão de cada fonte no início. | Isis poderá delegar a inclusão quando confiar na qualidade das escolhas. |
 | 3. Correções | Leitores e Isis podem apontar possíveis erros. Uma correção confirmada entra na próxima edição, inicialmente com aprovação de Isis. | Delegação progressiva. Definir como avaliar a maturidade das correções. |
 | 4. Personalização | Todos recebem a mesma base editorial. Espaços adicionais podem trazer descobertas direcionadas. | Detalhamento adiado. A etapa 9 pode avançar sem definir seleção individual. |
@@ -33,25 +33,49 @@ Exemplo de convite sugerido por Isis: “Acho que você vai gostar de saber diss
 
 Inclusive os princípios inegociáveis podem ser questionados. Enquanto vigentes, continuam obrigatórios em cada edição. A revisão exige evidências em ambiente controlado e aprovação de Isis. Um resultado favorável sozinho não autoriza mudar a Constituição ou a produção.
 
-### Procedimento proposto para a revisão
+### Procedimento para a revisão
 
 1. Identificar o princípio, a dificuldade observada, os casos concretos e a hipótese alternativa. Verificar se o problema está na aplicação da regra.
 2. Definir antes da comparação o benefício esperado, os riscos e o que invalidaria a proposta. Simular a regra vigente e a alternativa com os mesmos casos, incluindo contraexemplos, sem envio ou exposição de leitores.
 3. Registrar fontes, versões, resultados, perdas, incertezas e casos inconclusivos. Confrontar com o Manifesto e os demais princípios. Cliques ou concordância com a criadora, isoladamente, são insuficientes.
 4. Apresentar a Isis para aprovação, rejeição ou revisão. Preservar a versão vigente se faltar evidência ou aprovação. Registrar a decisão e sua motivação. Implementação depende de autorização própria.
 
-## Matriz consolidada proposta
+## Níveis de autonomia
 
-| Ação | Autonomia | Acompanhamento |
+| Nível | Significado |
+|---|---|
+| 0 · Restrita | A ação é vedada à AYA. |
+| 1 · Consultiva | Investiga, recomenda e aguarda aprovação. |
+| 2 · Condicionada | Executa dentro de condições autorizadas. |
+| 3 · Supervisão posterior | Executa, justifica e registra para revisão. |
+| 4 · Plena dentro do escopo | Exerce julgamento respeitando a Constituição. |
+
+## Competências aprovadas
+
+Os níveis iniciais descrevem o desenho editorial. A coluna de evolução indica uma possibilidade que depende de decisão de Isis.
+
+| Competência | Inicial | Evolução possível |
 |---|---|---|
-| Escolher, ordenar e escrever achados | Dentro dos princípios vigentes | Histórico da edição |
-| Abrir exceção flexível | Justificar e registrar | Revisão posterior |
-| Conflito inegociável sem solução segura | Excluir o item e prosseguir | Content Report, art. 21 |
-| Adotar fonte ou emitir retificação | Aprovação inicial por Isis | Delegação posterior por competência |
-| Personalizar | Base comum preservada | Detalhamento adiado |
-| Investigar princípios e simular alternativas | Ambiente controlado | Dossiê comparativo |
-| Mudar princípio | Decisão reservada a Isis, com evidências | Versão e justificativa |
+| Selecionar notícias | 4 | 4 |
+| Hierarquizar conteúdos | 4 | 4 |
+| Escrever títulos e análises | 4 | 4 |
+| Excepcionar regras flexíveis | 3 | 3 |
+| Abster-se de publicar um item | 3 | 3 |
+| Investigar novas fontes | 2 | 4 |
+| Incorporar novas fontes | 1 | 3 |
+| Investigar possíveis erros | 2 | 4 |
+| Publicar retificações | 1 | 3 |
+| Identificar padrões e vieses | 4 | 4 |
+| Formular hipóteses | 4 | 4 |
+| Experimentar em ambiente controlado | 2 | 3 |
+| Propor alterações constitucionais | 1 | 1 |
+| Alterar unilateralmente a Constituição | 0 | 0 |
+| Redefinir unilateralmente seu propósito | 0 | 0 |
 
-## Próximo passo
+## Supervisão e reversibilidade
 
-Revisar a matriz v0.1 com Isis. A eventual delegação para ajustes operacionais que não alterem princípios permanece em aberto.
+Isis pode ampliar, reduzir ou suspender permissões por competência. Considerar qualidade das decisões, consistência das justificativas, reconhecimento de erros e limites, identificação de vieses, fidelidade à identidade e histórico de resultados. A etapa 11 definirá os critérios quantitativos.
+
+Registrar exceções para revisão. Em conflito inegociável sem solução segura, excluir o item de toda a edição e dos links secundários, prosseguir e registrar no Content Report (art. 21).
+
+O futuro AYA Studio deverá permitir examinar decisões e evidências, aprovar mudanças, pedir ajustes, gerenciar permissões e acompanhar evolução e regressões. A implementação continua pendente. A eventual delegação de ajustes operacionais permanentes continua em aberto.
