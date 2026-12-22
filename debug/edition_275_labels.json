@@ -1,0 +1,55 @@
+{
+  "edition": "275",
+  "labeled_at": "2026-12-22T17:37:31.189093-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "OpenAI afrouxa restrições de seus modelos para profissionais de cibersegurança",
+      "label": "P",
+      "decision": "Equipes de segurança cibernética que usam modelos da OpenAI para defesa revisam se as novas restrições liberam suas tarefas de teste e correção."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Epic Games proíbe treinamento de IA com jogos como Fortnite",
+      "label": "P",
+      "decision": "Empresas que usam assets de Fortnite ou Unreal Engine em projetos de IA revisam contratos e licenças diante dos novos termos da Epic."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "DeepSeek V4.1-Flash lidera benchmark de ciberataque a US$ 0,23 por sistema",
+      "label": "T",
+      "decision": ""
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Moonshot AI lança Kimi K3.2 Flash com contexto de 1 milhão de tokens",
+      "label": "P",
+      "decision": "Quem analisa documentos longos ou vídeos avalia o Kimi K3.2 Flash como opção de modelo com janela de 1 milhão de tokens."
+    },
+    {
+      "field": "quick_finds[3]",
+      "title": "CEO da Microsoft critica labs de IA por criar e lucrar com crise cibernética",
+      "label": "C",
+      "decision": ""
+    },
+    {
+      "field": "radar[0]",
+      "title": "Claude bloqueia auditoria de segurança em site próprio sem 'Defense Access'",
+      "label": "P",
+      "decision": "Quem usa o Claude para testes de segurança acompanha a política de 'Defense Access' antes de depender do modelo em auditorias."
+    },
+    {
+      "field": "radar[1]",
+      "title": "Pesquisa mostra que histórico de tela desvia cliques de agentes que operam computador",
+      "label": "T",
+      "decision": ""
+    },
+    {
+      "field": "launches[0]",
+      "title": "Meta lança Muse Network para conectar assistentes pessoais entre pessoas",
+      "label": "C",
+      "decision": ""
+    }
+  ]
+}

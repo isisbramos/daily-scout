@@ -1,0 +1,110 @@
+{
+  "edition": "275",
+  "audited_at": "2026-12-22T17:37:19.978596-03:00",
+  "audit_version": "v2.1",
+  "editorial_alignment": {
+    "score": 3,
+    "rationale": "O main_find passa no teste de decisão (mudança de política de uso da OpenAI para cibersegurança), mas a edição tem dois quick_finds que não deveriam estar lá: o benchmark do DeepSeek é pesquisa sem capacidade concreta para o leitor de negócios e o ensaio de Nadella é crítica sem decisão direta, embora o texto admita isso. Além disso, a edição usa dois itens para 'desenvolvedores' (DeepSeek e Kimi), no limite, e o quick_find do DeepSeek é o tipo de pesquisa que a régua manda descartar.",
+    "issues": [
+      "Quick_find 'DeepSeek V4.1-Flash lidera benchmark de ciberataque' é pesquisa/benchmark sem capacidade concreta nomeada para o leitor de negócios; o texto tenta justificar com 'vale revisar controles', mas isso é genérico e não é uma decisão que o item destrava.",
+      "Quick_find 'CEO da Microsoft critica labs de IA' é crítica/opinião sem decisão direta; o próprio texto admite 'sem decisão direta agora', o que é honesto, mas o item não é regulação nem crítica com implicação prática clara — é ensaio de blog corporativo.",
+      "O main_find é uma mudança de política de uso, mas o texto não nomeia o modelo, o preço ou a disponibilidade; a decisão fica no nível 'conferir se está disponível', o que é fraco para um main_find."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 4,
+    "rationale": "O tom é factual e sem hype, com frases curtas e verbos diretos. Há uma pequena inferência no main_find ao dizer que filtros 'atrapalham quem precisa testar vulnerabilidades', que é plausível mas não está no título/summary original; e o quick_find do DeepSeek usa 'capacidade ofensiva está acessível e barata', que é uma interpretação do benchmark, não um fato do título.",
+    "issues": [
+      "Main_find: 'Modelos de linguagem costumam ter filtros que bloqueiam pedidos com aparência de ataque — o que atrapalha quem precisa testar vulnerabilidades no próprio ambiente' é inferência não presente no summary original (que fala apenas em reclamações de clientes corporativos).",
+      "Quick_find DeepSeek: 'capacidade ofensiva está acessível e barata' extrapola o dado do benchmark (33,43 pontos e US$ 0,23 por sistema) para uma conclusão de risco que o título não afirma."
+    ]
+  },
+  "diversity": {
+    "score": 4,
+    "rationale": "Fontes variadas (TechCrunch, Tecnoblog, SCMP, TechNode, Meta, HackerNews, HuggingFace), audiências diferentes (PMs/fundadores, todos, desenvolvedores, executivos) e geografia equilibrada (dois itens asiáticos, dois americanos, um brasileiro). O único ponto é que dois quick_finds são para 'desenvolvedores', no limite permitido.",
+    "issues": [
+      "Dois quick_finds com primary_audience 'desenvolvedores' (DeepSeek e Kimi) — no limite de 2, mas ambos são de pesquisa/modelo aberto, o que concentra a edição em um perfil técnico."
+    ]
+  },
+  "correspondent_intro_quality": {
+    "score": 4,
+    "rationale": "A intro dá um recorte específico da edição ('quem paga a conta quando o modelo faz algo que a empresa não queria') e não reconta o main_find. É ligeiramente genérica ao falar em 'quatro achados', mas cumpre o papel de amarrar os temas.",
+    "issues": [
+      "A frase 'Separei quatro achados de 356 posts' é preenchimento de volume; não atrapalha, mas não acrescenta recorte."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 3,
+    "rationale": "O reasoning lista corretamente os descartes e justifica o main_find, mas há contradição: ele diz que 'pesquisa sem capacidade nomeada' foi descartada, e ainda assim inclui o benchmark do DeepSeek como quick_find. Também afirma que 'Claude Opus 5.6 aparece em vários posts, mas o ângulo escolhido é o bloqueio de pesquisa genealógica', mas esse item não aparece no output (nem em radar).",
+    "issues": [
+      "Contradição: o reasoning descarta 'pesquisa sem capacidade nomeada', mas o quick_find do DeepSeek é exatamente um benchmark sem capacidade concreta para o leitor.",
+      "O reasoning menciona 'o ângulo escolhido é o bloqueio de pesquisa genealógica' (Anthropic/Opus 5.6), mas esse item não está no output — o radar usa outro item do Claude (XSS audit), não o de genealogia.",
+      "O reasoning diz que 'Figma agent no Slack' já saiu na ed.270 e 'Notion Custom Blocks' na ed.273, mas não há verificação visível de que o item de genealogia não foi coberto antes."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "Claude 3D Builds transforma descrição em modelo 3D para impressão",
+      "source": "Claude Blog",
+      "why_should_include": "É um lançamento de ferramenta que o leitor pode testar hoje para criar objetos físicos a partir de texto — decisão de ferramenta de criação.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "ChatGPT repete Gemini e ganha vídeo no modo Live",
+      "source": "Tecnoblog",
+      "why_should_include": "Mudança de produto em ferramenta que o leitor já usa (ChatGPT) com nova capacidade de entrada de vídeo — decisão de fluxo de trabalho.",
+      "missed_criteria": [
+        "AI Gate",
+        "Afeta workflows",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "Figma’s agent is now in Slack",
+      "source": "Figma Release Notes",
+      "why_should_include": "Integração de agente de IA em ferramenta de trabalho (Slack) que muda o fluxo de feedback de produto — decisão de ferramenta.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "TESTE DE DECISÃO"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "DeepSeek V4.1-Flash lidera benchmark de ciberataque a US$ 0,23 por sistema",
+      "field": "quick_finds",
+      "why_should_discard": "É benchmark/pesquisa sem capacidade concreta nomeada para o leitor de negócios; a justificativa 'vale revisar controles' é genérica e não é uma decisão destravada pelo item.",
+      "violated_rule": "TESTE DE DECISÃO — pesquisa só passa com capacidade concreta ou resultado explícito"
+    },
+    {
+      "title": "CEO da Microsoft critica labs de IA por criar e lucrar com crise cibernética",
+      "field": "quick_finds",
+      "why_should_discard": "Ensaio de blog corporativo/opinião sem evento singular de produto, regulação ou mudança de política; o próprio texto admite 'sem decisão direta agora'.",
+      "violated_rule": "Anti-signal — blog corporativo de thought-leadership sem novidade concreta"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "A régua de pesquisa ('só passa se título ou summary nomeiam uma CAPACIDADE CONCRETA') não está sendo aplicada a benchmarks com número de score, que parecem 'resultado explícito' mas não são capacidade utilizável.",
+      "evidence": "O quick_find do DeepSeek foi incluído com base em um score de benchmark (33,43/100) e custo por sistema, sem capacidade nomeada para o leitor.",
+      "suggested_fix": "Explicitar que benchmark de capacidade ofensiva/defensiva sem ferramenta ou produto nomeado é descarte, mesmo com número."
+    },
+    {
+      "hypothesis": "A exceção 'regulação ou crítica relevante passa se o texto disser com honestidade que não há decisão direta' está sendo usada para incluir ensaios de blog corporativo, que são anti-signal.",
+      "evidence": "O quick_find de Nadella é um ensaio em blog pessoal, admitidamente sem decisão direta, e foi incluído como 'crítica'.",
+      "suggested_fix": "Restringir a exceção de crítica a casos com implicação prática nomeada (mudança de contrato, preço, política) e não a opinião de executivo."
+    },
+    {
+      "hypothesis": "O reasoning não é verificado contra o output final: itens citados como 'ângulo escolhido' (genealogia/Opus 5.6) não aparecem no output, e descartes declarados (pesquisa sem capacidade) contradizem itens incluídos.",
+      "evidence": "O reasoning menciona 'bloqueio de pesquisa genealógica' como ângulo escolhido, mas o output não o contém; e descarta pesquisa sem capacidade enquanto inclui o benchmark do DeepSeek.",
+      "suggested_fix": "Adicionar checagem de consistência entre reasoning e itens selecionados antes de publicar."
+    }
+  ],
+  "overall_score": 3,
+  "top_issues_summary": "A edição tem um main_find legítimo (mudança de política da OpenAI para cibersegurança), mas inclui dois quick_finds que violam a régua: um benchmark de pesquisa sem capacidade concreta (DeepSeek) e um ensaio de blog corporativo sem decisão (Nadella). O reasoning se contradiz ao descartar pesquisa sem capacidade e ao citar um ângulo (genealogia/Opus 5.6) que não está no output. Ficaram de fora lançamentos acionáveis como Claude 3D Builds e o vídeo no modo Live do ChatGPT."
+}

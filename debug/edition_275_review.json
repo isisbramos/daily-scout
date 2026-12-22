@@ -1,0 +1,54 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\"idx\": 0, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento singular e datado: a OpenAI afrouxou restrições de seus modelos para profissionais de cibersegurança, com fonte primária (TechCrunch) e relevância clara para o leitor.\"},\n    {\"idx\": 1, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento concreto e verificável: a Epic Games atualizou seus termos de serviço para proibir o treinamento de IA com conteúdos de seus jogos.\"},\n    {\"idx\": 2, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Achado singular e datado: o modelo DeepSeek V4.1-Flash lidera um benchmark de ciberataque com custo de US$ 0,23 por sistema, com fonte SCMP e dados concretos.\"},\n    {\"idx\": 3, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Lançamento de produto com especificações concretas (contexto de 1 milhão de tokens, entrada de imagem e vídeo) e fonte TechNode.\"},\n    {\"idx\": 4, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Declaração pública e datada do CEO da Microsoft criticando labs de IA, com evento singular (ensaio publicado) e fonte TechCrunch.\"}\n  ],\n  \"missed\": [\n    {\"candidate\": \"C12\", \"why\": \"Evento singular e verificável: a Xpeng abriu um serviço de robotaxi L4 ao público em Guangzhou, com fonte TechNode — mais forte que o item 4 (opinião de executivo) por ser um marco concreto de produto/operação.\"},\n    {\"candidate\": \"C38\", \"why\": \"Lançamento de modelo com suporte a chips Huawei e Alibaba, evento datado e relevante para o leitor de tech/AI, com fonte TechNode — mais forte que o item 4 por trazer novidade técnica e estratégica concreta.\"}\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado: a OpenAI afrouxou restrições de seus modelos para profissionais de cibersegurança, com fonte primária (TechCrunch) e relevância clara para o leitor."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento concreto e verificável: a Epic Games atualizou seus termos de serviço para proibir o treinamento de IA com conteúdos de seus jogos."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Achado singular e datado: o modelo DeepSeek V4.1-Flash lidera um benchmark de ciberataque com custo de US$ 0,23 por sistema, com fonte SCMP e dados concretos."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento de produto com especificações concretas (contexto de 1 milhão de tokens, entrada de imagem e vídeo) e fonte TechNode."
+    },
+    {
+      "idx": 4,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Declaração pública e datada do CEO da Microsoft criticando labs de IA, com evento singular (ensaio publicado) e fonte TechCrunch."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C12",
+      "title": "Xpeng opens L4 robotaxi service to the public in Guangzhou",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/12/22/xpeng-opens-l4-robotaxi-service-to-the-public-in-guangzhou/",
+      "why": "Evento singular e verificável: a Xpeng abriu um serviço de robotaxi L4 ao público em Guangzhou, com fonte TechNode — mais forte que o item 4 (opinião de executivo) por ser um marco concreto de produto/operação."
+    },
+    {
+      "candidate": "C38",
+      "title": "Moonshot AI launches Kimi K3.2 Flash with support for Huawei and Alibaba chips",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/12/22/moonshot-ai-launches-kimi-k3-2-flash-with-support-for-huawei-and-alibaba-chips/",
+      "why": "Lançamento de modelo com suporte a chips Huawei e Alibaba, evento datado e relevante para o leitor de tech/AI, com fonte TechNode — mais forte que o item 4 por trazer novidade técnica e estratégica concreta."
+    }
+  ]
+}
