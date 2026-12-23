@@ -1,8 +1,18 @@
 # Arquitetura de Memória e Conhecimento da AYA
 
-**Etapa 12 de 14 · Planejada em 22/12/2026 · Desenho pendente**
+**Etapa 12 de 14 · Em investigação · 23/12/2026**
 
 Como recuperar uma decisão editorial meses depois e reconstruir o que a AYA sabia quando decidiu? Esta etapa define o registro e a busca. A [etapa 13](aprendizado.md) avaliará as decisões. A implementação fica para a etapa 14. A memória autobiográfica permanece como possibilidade futura.
+
+## Repertório interno
+
+**Direção de Isis em 23/12 · [Backlog #144](https://github.com/isisbramos/daily-scout/issues/144).** A AYA pode reter uma descoberta mesmo que nunca a publique. A memória é interna. A seleção editorial e a retenção atendem a objetivos distintos.
+
+As seis dimensões propostas por Isis orientam o registro. A factual preserva o acontecimento, a temporal situa sua evolução e a relacional liga entidades e eventos. A editorial registra o destino do item e a decisória preserva a justificativa, as evidências e a confiança na data da escolha. A metacognitiva registra a avaliação posterior, vinculada ao original.
+
+**Primeiro teste proposto.** Selecionar de zero a cinco conhecimentos adicionais na mesma chamada de curadoria. Testar registros compactos, sem duplicação, e recuperação por tema e data. Comparar custo, latência, armazenamento e qualidade editorial com a versão anterior em ambiente controlado. Nenhuma alteração na edição enviada.
+
+**Hipótese futura.** Outro modelo poderia identificar lacunas compartilhadas pela curadoria e pela seleção de memórias. Em uma amostra com itens retidos e descartados, ocultar a primeira escolha do segundo avaliador. Examinar divergências à luz das fontes e de evidências posteriores. Medir descobertas úteis, ruído e custo adicional. Usar outra API não garante independência de vieses. Não há autorização para enviar dados a outro provedor.
 
 ## DoR · Quando começar
 

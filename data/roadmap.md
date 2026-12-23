@@ -311,6 +311,10 @@ Item **F** (preço e comparativo em lançamento de modelo) entra aqui, dentro do
 
 ## 3. Apostas futuras, pausados e descartados
 
+### Repertório interno da AYA
+
+📋 **23/12 · Planejado · [#144](https://github.com/isisbramos/daily-scout/issues/144).** Começar a guardar conhecimentos úteis, inclusive os que não entram na edição. Separar a decisão de guardar da decisão de publicar. Uso exclusivamente interno. Próximo passo no [desenho da etapa 12](../context/identidade/memoria.md#repertório-interno).
+
 ### Sinalização de erros e retificações
 
 **22/12 · Planejado, sem implementação.** Leitores e Isis poderão sinalizar possíveis erros por achado. A equipe poderá começar com esses relatos antes de existir detecção automática. Apurar e, uma vez confirmada e aprovada, publicar a correção na próxima edição. [Fluxo proposto e limites de autonomia](../context/identidade/autonomia.md#sinalizar-um-possível-erro).
@@ -318,6 +322,8 @@ Item **F** (preço e comparativo em lançamento de modelo) entra aqui, dentro do
 ### Apostas (não decididas)
 
 Possibilidades registradas. Nenhuma é compromisso nem tem trabalho iniciado.
+
+**23/12 · Segunda avaliação da seleção de memórias.** Considerar a API de outro modelo para detectar omissões em uma amostra de candidatos. Medir valor adicional e custo antes de decidir. Vinculada à [#144](https://github.com/isisbramos/daily-scout/issues/144).
 
 **22/12 · Direção para M3 a M5.** Preservar uma edição comum completa e explorar [acréscimos personalizados](../context/identidade/autonomia.md#personalização-complementar), como “Acho que você vai gostar de saber disso…”. As hipóteses anteriores abaixo ficam para reavaliação futura. O mecanismo de seleção e a autonomia sobre esses espaços continuam em aberto.
 
