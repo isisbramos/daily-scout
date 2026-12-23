@@ -18,12 +18,12 @@
 | 10 | [Biblioteca de Dilemas](dilemas.md) | v1.0 aprovada |
 | 11 | [Sistema de Avaliação](avaliacao.md) | v1.0 · Direção definida |
 | 12 | [Arquitetura de Memória e Conhecimento](memoria.md) | v1.0 aprovada |
-| 13 | [Arquitetura de Aprendizado e Evolução Editorial](aprendizado.md) | Em investigação · direção aprovada |
+| 13 | [Arquitetura de Aprendizado e Evolução Editorial](aprendizado.md) | v0.1 em revisão com Isis |
 | 14 | Arquitetura e implementação | Pendente |
 
 ## Como retomar
 
-Na [etapa 13](aprendizado.md), comparar a qualidade da decisão original, o desfecho e o valor percebido pelo leitor. O [teste de impacto](avaliacao.md#impacto-do-achado-do-dia) começa apenas pelo Achado do Dia. A primeira versão da avaliação apenas sinalizará quedas recorrentes. Todo princípio pode ser questionado. Alterações exigem evidências em ambiente controlado e aprovação de Isis. O detalhamento da personalização foi adiado.
+Revisar com Isis o [piloto da etapa 13](aprendizado.md#piloto-proposto-para-aprovação) antes de avançar para a etapa 14. O [teste de impacto](avaliacao.md#impacto-do-achado-do-dia) começa apenas pelo Achado do Dia. A primeira versão da avaliação apenas sinalizará quedas recorrentes. Todo princípio pode ser questionado. Alterações exigem evidências em ambiente controlado e aprovação de Isis. O detalhamento da personalização foi adiado.
 
 Em 22/12, Isis aprovou a revisão de decisões passadas à luz dos acontecimentos posteriores. A [etapa 13](aprendizado.md) detalhará como fazer isso antes da implementação. O leitor só pode avaliar o que chegou até ele, razão para incluir também os descartes.
 

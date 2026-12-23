@@ -1,6 +1,6 @@
 # Arquitetura de Aprendizado e Evolução Editorial
 
-**Etapa 13 de 14 · Direção aprovada por Isis em 22/12/2026 · Em investigação desde 23/12/2026**
+**Etapa 13 de 14 · Direção aprovada por Isis em 22/12/2026 · v0.1 para revisão de Isis · 23/12/2026**
 
 ## Decisão
 
@@ -60,6 +60,25 @@ Isis definiu a sequência B → C → D. Frequência, custo e critérios de tran
 **Exemplo de aplicação proposto.** No Achado do Dia sobre Figma e Slack, distinguir a capacidade documentada de editar um arquivo a partir de uma conversa da questão de governança que ela suscita. Investigar quem autoriza a edição antes de afirmar que houve mudança de responsabilidade. Um método sugere perguntas. Só evidências sustentam afirmações sobre o caso. Evitar exigir que toda notícia percorra todas as disciplinas.
 
 **Proposta em estudo · Base mínima interna.** Isis pode reunir perguntas de interesse, conceitos, sinônimos e referências com fonte, data e motivo. Ligar essas fichas à [memória](memoria.md) sem duplicar edições. Reservar parte da pesquisa externa para temas fora da seleção inicial. Comparar busca por termos com busca semântica usando casos conhecidos. Se esta recuperar conexões úteis com poucos falsos positivos, testar os trechos recuperados como contexto para uma análise com fontes (RAG). Nenhuma tecnologia ou integração aprovada nesta etapa.
+
+## Como incorporar aprendizados
+
+**Decisão de Isis · 23/12 · Opção D.** Classificar o aprendizado pelo efeito que terá sobre a AYA.
+
+| Tipo | Destino | Limite de autonomia |
+|---|---|---|
+| Conhecimento novo | Registrar na memória interna com fonte, data, evidência e grau de confiança. Preservar versões anteriores. | Pode incorporar sem aprovação individual, dentro das permissões vigentes. |
+| Hipótese ou padrão aparente | Guardar como hipótese e procurar contraexemplos. | Não converter em instrução editorial. |
+| Mudança de comportamento | Descrever o efeito esperado, testar em ambiente controlado e apresentar resultados a Isis. | Exige aprovação explícita antes de entrar em produção. |
+
+Exemplo da edição 276. Registrar a percepção de Isis de que o impacto ficou genérico é guardar feedback. Passar a exigir uma análise social em todo destaque seria mudar o comportamento, mesmo se essa instrução estivesse numa ficha de memória. A [Matriz de Autonomia](autonomia.md) continua valendo para fontes, correções e princípios.
+
+## Piloto proposto para aprovação
+
+- **Revisão mensal assistida.** Selecionar um Achado do Dia e uma omissão documentada. Alternar temas, fontes e destinos, incluindo casos sem repercussão. Priorizar prazos vencidos ou novos sinais registrados. Se não houver descarte documentado, marcar a lacuna e consultar a checagem de cobertura sem inferir o motivo da ausência.
+- **Tempo e custo estimados.** Reservar 10 minutos por caso e 10 para consolidar, total de 30 minutos mensais de análise. Participação de Isis facultativa na revisão. Usar registros e relatórios existentes e consulta manual de fontes abertas, sem novas chamadas pagas de IA ou busca nessa revisão. Medir esforço real. Orçar separadamente eventuais experimentos e a AYA paralela antes de ativá-los.
+- **Avaliação e relato.** Usar as seis dimensões do [Sistema de Avaliação](avaliacao.md). Proposta para o Content Report: resumir escolha, evidência da época, fato posterior, leitura atual, incerteza e eventual decisão pendente. Quedas recorrentes continuam gerando somente sinalização na primeira versão. A revisão mensal é separada do alerta automático.
+- **Experimento futuro.** Quando autorizado, usar a AYA paralela com os mesmos insumos, variar um critério por vez e comparar ganho, regressões, custo e tempo. No primeiro teste de impacto, limitar a variação ao Achado do Dia. Mostrar também um caso em que a utilidade imediata é maior. Se as evidências forem insuficientes, manter o comportamento vigente. Nenhum teste, envio ou mudança de produção ativado.
 
 ## Critérios de pronto propostos
 
