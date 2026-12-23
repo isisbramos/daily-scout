@@ -47,6 +47,18 @@ Isis definiu a sequência B → C → D. Frequência, custo e critérios de tran
 
 **Ponto de partida.** A [checagem atual](../../coverage_check.py) já cobre parte de B. Compara manchetes de lançamentos por palavras do título. Sem o conjunto anterior ao pré-filtro, uma ausência pode ter origem na coleta ou na filtragem. Registrar causa desconhecida quando faltarem evidências. Distinguir também a notícia coberta cujo impacto foi pouco explorado, como apontado por Isis na edição 276.
 
+## Formação intelectual da AYA
+
+**Direção aprovada por Isis em 23/12/2026.** Construir progressivamente uma base interna com três componentes complementares.
+
+| Componente | Conteúdo | Exemplo de uso |
+|---|---|---|
+| Conhecimento técnico | IA, tecnologia e gestão de produto | Identificar o que uma ferramenta permite fazer e sob quais condições. |
+| Repertório multidisciplinar | Filosofia, história, economia, geografia, psicologia e pensamento sistêmico | Investigar quem consegue usar a tecnologia e como o impacto varia entre grupos ou territórios. |
+| Métodos de análise | Modelos mentais, análise causal, efeitos de segunda ordem e busca de contraexemplos | Formular uma hipótese e identificar o que poderia refutá-la. |
+
+**Exemplo de aplicação proposto.** No Achado do Dia sobre Figma e Slack, distinguir a capacidade documentada de editar um arquivo a partir de uma conversa da questão de governança que ela suscita. Investigar quem autoriza a edição antes de afirmar que houve mudança de responsabilidade. Um método sugere perguntas. Só evidências sustentam afirmações sobre o caso. Evitar exigir que toda notícia percorra todas as disciplinas.
+
 **Proposta em estudo · Base mínima interna.** Isis pode reunir perguntas de interesse, conceitos, sinônimos e referências com fonte, data e motivo. Ligar essas fichas à [memória](memoria.md) sem duplicar edições. Reservar parte da pesquisa externa para temas fora da seleção inicial. Comparar busca por termos com busca semântica usando casos conhecidos. Se esta recuperar conexões úteis com poucos falsos positivos, testar os trechos recuperados como contexto para uma análise com fontes (RAG). Nenhuma tecnologia ou integração aprovada nesta etapa.
 
 ## Critérios de pronto propostos
