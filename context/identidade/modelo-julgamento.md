@@ -1,6 +1,6 @@
 # Modelo de Julgamento Editorial da AYA
 
-**Etapa 8 de 13 · v1.0 · Aprovado por Isis em 21/12/2026**
+**Etapa 8 de 14 · v1.0 · Aprovado por Isis em 21/12/2026**
 
 Síntese dos cinco exercícios de julgamento. As decisões abaixo ainda não alteram a curadoria em produção.
 
@@ -61,6 +61,10 @@ Primeiro, verificar os princípios inegociáveis da [Constituição Editorial](c
 | O que ficou de fora | Links confiáveis de interesse secundário para exploração voluntária. |
 | Descarte | Valor editorial insuficiente para justificar a inclusão. |
 | Abstenção | Conflito entre princípios inegociáveis sem solução segura. Excluir inclusive dos links secundários, seguir com a edição e registrar o caso no Content Report para revisão posterior, conforme previsto na Constituição. |
+
+## Aplicação ao Achado do Dia
+
+**23/12 · Escopo inicial definido por Isis.** A análise de impacto começa apenas pelo destaque. Perguntar o que passa a ser possível e qual consequência merece o espaço disponível. Preservar o ganho imediato quando ele for o maior valor. Quando o ganho for de compreensão, explicar a conexão com o fato e indicar o que ainda precisaria ocorrer para virar aplicação. [Caso de avaliação](avaliacao.md#impacto-do-achado-do-dia).
 
 ## Ponto de retomada
 

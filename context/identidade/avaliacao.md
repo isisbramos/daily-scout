@@ -30,3 +30,12 @@ Acompanhar a evolução por dimensão, sem nota única. Separar feedback, assina
 Mostrar dimensão, período, comparação com o período anterior e exemplos das edições afetadas. Antes de ativar alertas, calibrar com edições históricas a janela, a quantidade mínima de casos comparáveis e o critério de recorrência. Ausência de dados não caracteriza queda.
 
 No futuro, o AYA Studio poderá exibir o histórico e comparar leituras alternativas registradas na decisão. A [Biblioteca de Dilemas](dilemas.md) permitirá testar se o julgamento muda quando o contexto muda. Nenhum teste foi executado nesta etapa.
+
+
+## Impacto do Achado do Dia
+
+**23/12 · Teste proposto para a etapa 14.** Aplicar somente ao Achado do Dia. Usar as dimensões existentes de discernimento, pensamento sistêmico e confiabilidade.
+
+Comparar duas versões curtas com as mesmas fontes disponíveis na ocasião. Verificar se o leitor consegue explicar o que mudou, por que isso importa e qual consequência ainda depende de confirmação. Se a conclusão servir igualmente para muitas notícias, pedir a ligação concreta entre fato e impacto. Não premiar previsões, extensão ou número de camadas.
+
+Usar a [edição 276](../../data/fila-editorial.md) e um contraponto de utilidade direta, como a integração Figma e Slack da edição 270. Se faltar o material original, marcar o teste como simulação. Sem execução até aqui.

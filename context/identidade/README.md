@@ -2,7 +2,7 @@
 
 > Ampliar a visão de mundo de quem constrói o futuro.
 
-**22/12/2026 · Etapa 11 de 14 concluída.** Isis aprovou seis documentos. Eles descrevem a identidade desejada. O comportamento em produção pode ser consultado no [estado atual](../../data/estado-atual.md) e nos [prompts](../../prompts/).
+**23/12/2026 · 11 de 14 etapas concluídas.** Isis aprovou seis documentos. Eles descrevem a identidade desejada. O comportamento em produção pode ser consultado no [estado atual](../../data/estado-atual.md) e nos [prompts](../../prompts/).
 
 | Etapa | Registro | Situação |
 |---|---|---|
@@ -17,13 +17,13 @@
 | 9 | [Matriz de Autonomia](autonomia.md) | v1.0 aprovada |
 | 10 | [Biblioteca de Dilemas](dilemas.md) | v1.0 aprovada |
 | 11 | [Sistema de Avaliação](avaliacao.md) | v1.0 · Direção definida |
-| 12 | [Arquitetura de Memória e Conhecimento](memoria.md) | Planejada · DoR e DoD definidos |
+| 12 | [Arquitetura de Memória e Conhecimento](memoria.md) | v0.1 em revisão com Isis |
 | 13 | [Arquitetura de Aprendizado e Evolução Editorial](aprendizado.md) | Direção aprovada · desenho pendente |
 | 14 | Arquitetura e implementação | Pendente |
 
 ## Como retomar
 
-Preparar a [etapa 12](memoria.md) com um caso publicado e um omitido. A primeira versão da avaliação apenas sinalizará quedas recorrentes. Todo princípio pode ser questionado. Alterações exigem evidências em ambiente controlado e aprovação de Isis. O detalhamento da personalização foi adiado.
+Revisar a [proposta da etapa 12](memoria.md) com Isis antes de fechar o desenho. O [teste de impacto](avaliacao.md#impacto-do-achado-do-dia) começa apenas pelo Achado do Dia. A primeira versão da avaliação apenas sinalizará quedas recorrentes. Todo princípio pode ser questionado. Alterações exigem evidências em ambiente controlado e aprovação de Isis. O detalhamento da personalização foi adiado.
 
 Em 22/12, Isis aprovou a revisão de decisões passadas à luz dos acontecimentos posteriores. A [etapa 13](aprendizado.md) detalhará como fazer isso antes da implementação. O leitor só pode avaliar o que chegou até ele, razão para incluir também os descartes.
 

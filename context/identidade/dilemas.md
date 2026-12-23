@@ -44,3 +44,8 @@ Apresentar o caso sem a resposta, registrar a escolha e sua justificativa e depo
 - Distinguir decisões aprovadas, hipóteses e limites em aberto. Preservar a ligação com os documentos de origem.
 - Para casos reais futuros, registrar edição, evidências disponíveis na época, decisão, justificativa e aprendizado posterior.
 - Isis aprovou a biblioteca em 22/12/2026. A medição de desempenho pertence à etapa 11.
+
+
+## Caso complementar em estudo · Edição 276
+
+**23/12 · Fora dos 15 casos aprovados.** A descoberta altera uma premissa da pesquisa, mas não há evidência de economia para o leitor. Qual ângulo merece o destaque? Comparar uma explicação da mudança na pesquisa com uma recomendação sobre fornecedores. Reavaliar se surgirem medições independentes em uso real. [Teste proposto](avaliacao.md#impacto-do-achado-do-dia).
