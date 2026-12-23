@@ -1,0 +1,76 @@
+name: Judge calibration
+
+# [2026-12-23] Calibração do juiz P/T/C (decision_labels.py) contra a leitura humana de #234–#247.
+# Roda em PR que mexe no juiz e comenta a concordância no PR. É medição, não gate: não é check
+# obrigatório, não muda a edição e não commita nada (os rótulos ficam só no runner).
+#
+# O juiz lê só o título, como a leitura humana. Roda 3 vezes para ver se a resposta é estável.
+# PR de fork não recebe o secret e é pulado. O comentário é público: não cita o modelo.
+
+on:
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - 'decision_labels.py'
+      - 'tests/fixtures/decision_labels_human.json'
+      - '.github/workflows/judge-calibration.yml'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: judge-calibration-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  calibrate:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout PR
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # Apaga os rótulos commitados de 234–247 antes de cada rodada: se uma edição falhar,
+      # ela sai da conta (n menor) em vez de entrar com um rótulo antigo, feito com texto.
+      - name: Rotula e compara (3 rodadas)
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          {
+            echo "<!-- judge-calibration -->"
+            echo "**Calibração do juiz P/T/C** contra a leitura humana de #234–#247 (só títulos)"
+          } > comment.md
+          for run in 1 2 3; do
+            for n in $(seq 234 247); do rm -f "debug/edition_${n}_labels.json"; done
+            python decision_labels.py --from-memory 234-247
+            {
+              echo; echo "Rodada $run"; echo '```'
+              python decision_labels.py --calibrate
+              echo '```'
+            } >> comment.md
+          done
+          cat comment.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comenta no PR (atualiza o comentário anterior)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          id=$(gh api "repos/${{ github.repository }}/issues/$PR/comments?per_page=100" \
+                 --jq '[.[] | select(.body | startswith("<!-- judge-calibration -->"))][0].id // empty')
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/${{ github.repository }}/issues/comments/$id" -F body=@comment.md > /dev/null
+          else
+            gh api -X POST "repos/${{ github.repository }}/issues/$PR/comments" -F body=@comment.md > /dev/null
+          fi
