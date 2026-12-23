@@ -30,7 +30,24 @@ Retomar os [dois casos da memória v1.0](memoria.md#dois-exercícios-no-papel). 
 
 O caso da [edição 276](../../data/fila-editorial.md) traz outra possibilidade. Uma pauta pode ter merecido o destaque e o texto ter perdido o ângulo mais valioso. Registrar separadamente seleção, interpretação e clareza. A crítica de Isis é evidência da sua leitura. A percepção dos demais leitores continua em aberto.
 
-**Questão inicial.** Quando revisar um sinal experimental, qual evidência disponível na época distinguiria uma omissão justificável de uma oportunidade perdida de ampliar o repertório do leitor?
+## Decisões de Isis · 23/12
+
+- **Decisão individual.** No caso D-001, o descarte era justificável com as evidências da época. A replicação simulada altera a escolha atual. Preservar o julgamento original e anexar a revisão.
+- **Padrão coletivo.** Se vários descartes depois ganham relevância, investigar quais sinais estavam disponíveis. Comparar também os casos semelhantes que não avançaram. A frequência de sucessos posteriores, sozinha, não autoriza mudar o critério.
+
+## Lacunas de cobertura
+
+Isis definiu a sequência B → C → D. Frequência, custo e critérios de transição permanecem em estudo.
+
+| Fase | Capacidade | Resultado esperado |
+|---|---|---|
+| B · Pesquisa externa | Procurar periodicamente fatos relevantes além das fontes habituais. | Lista de possíveis lacunas com fonte, data e valor para o leitor. |
+| C · Comparação | Comparar a cobertura com newsletters, veículos, instituições e comunidades. | Identificar temas e perspectivas ausentes sem tomar popularidade como prova de valor. |
+| D · Investigação conjunta | Cruzar os dois levantamentos com o histórico das escolhas. | Investigar onde a lacuna surgiu e testar explicações concorrentes antes de propor mudanças. |
+
+**Ponto de partida.** A [checagem atual](../../coverage_check.py) já cobre parte de B. Compara manchetes de lançamentos por palavras do título. Sem o conjunto anterior ao pré-filtro, uma ausência pode ter origem na coleta ou na filtragem. Registrar causa desconhecida quando faltarem evidências. Distinguir também a notícia coberta cujo impacto foi pouco explorado, como apontado por Isis na edição 276.
+
+**Proposta em estudo · Base mínima interna.** Isis pode reunir perguntas de interesse, conceitos, sinônimos e referências com fonte, data e motivo. Ligar essas fichas à [memória](memoria.md) sem duplicar edições. Reservar parte da pesquisa externa para temas fora da seleção inicial. Comparar busca por termos com busca semântica usando casos conhecidos. Se esta recuperar conexões úteis com poucos falsos positivos, testar os trechos recuperados como contexto para uma análise com fontes (RAG). Nenhuma tecnologia ou integração aprovada nesta etapa.
 
 ## Critérios de pronto propostos
 
