@@ -1,6 +1,8 @@
 # Arquitetura de Memória e Conhecimento da AYA
 
-**Etapa 12 de 14 · v0.1 para revisão de Isis · 23/12/2026**
+**Etapa 12 de 14 · v1.0 aprovada por Isis · 23/12/2026**
+
+Isis aprovou a arquitetura conceitual e os exercícios no papel. A implementação, a calibração dos limites e os testes em produção permanecem pendentes. A segunda API continua como hipótese.
 
 Como recuperar uma decisão editorial meses depois e reconstruir o que a AYA sabia quando decidiu? Esta etapa define o registro e a busca. A [etapa 13](aprendizado.md) avaliará as decisões. A implementação fica para a etapa 14. A memória autobiográfica permanece como possibilidade futura.
 
@@ -20,7 +22,7 @@ As seis dimensões propostas por Isis orientam o registro. A factual preserva o 
 - Separar um caso publicado e um omitido, reais ou simulados, com as fontes e evidências disponíveis na data da escolha.
 - Listar as consultas necessárias para a revisão por prazo e por nova evidência.
 
-## Registro proposto
+## Registro de referência
 
 | Campo | Exemplo hipotético |
 |---|---|
@@ -38,7 +40,7 @@ As seis dimensões propostas por Isis orientam o registro. A factual preserva o 
 
 O registro deve distinguir publicação, Radar, descarte e abstenção. Cada revisão terá data, fonte, nova evidência e vínculo com a decisão original, preservando o histórico.
 
-## Desenho mínimo proposto
+## Desenho mínimo aprovado
 
 A [memória atual](../../memory/README.md) resume edições. O [pipeline](../../pipeline.py) consulta as últimas sete. Os [relatórios de auditoria](../../debug/edition_270_audit.json) podem preservar parte da justificativa, sem garantir uma explicação por descarte. Falta ligar cada escolha às evidências da época e às revisões.
 
@@ -69,7 +71,7 @@ Na etapa 13, avaliar a escolha original com a evidência original e depois o que
 - Relações entre empresas, pesquisas, tecnologias e acontecimentos, avaliando a utilidade de um grafo de conhecimento.
 - Histórico versionado para recuperar apenas as evidências conhecidas em cada data.
 
-## DoD · Quando concluir
+## Critérios de conclusão atendidos
 
 - Documentar os campos obrigatórios e opcionais, a origem dos dados e como indicar informações ausentes.
 - Definir quais índices são necessários na primeira versão e justificar o que pode esperar.
