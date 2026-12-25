@@ -34,7 +34,7 @@ Pós-processamento: `validate_tone()` (hype detector léxico).
 
 ## Fontes
 
-28 fontes habilitadas em `sources_config.json` (confirme com `python scripts/source_stats.py`) + 1 desabilitada (`qwen_blog` — feed parado desde set/2025, blog migrou para site sem RSS, PR #46).
+29 fontes habilitadas em `sources_config.json` (confirme com `python scripts/source_stats.py`) + 1 desabilitada (`qwen_blog` — feed parado desde set/2025, blog migrou para site sem RSS, PR #46).
 
 Pesos (`weight`) variam de 0.7 a 1.2 (`arxiv_ai` e `huggingface_papers` baixaram para 0.9 em 01/12; `anthropic_blog`, `openai_blog` e `github_blog` subiram para 1.2 em 03/12); `arxiv_ai` e `huggingface_papers` têm tier `T1` (pesquisa acadêmica original, isenta do STEP 1.5). Algumas fontes têm `recency_hours` próprio em vez do padrão de 24h: `apple_ml_research`, `github_blog`, `figma_releases`: 168h; `notion_releases`: 240h; `meta_ai_blog`, `ethan_mollick`, `claude_blog`, `google_ai_blog`: 72h. Como adicionar, trocar ou desligar uma fonte: `ops/fontes.md`.
 
@@ -86,4 +86,4 @@ Para religar (já feito em 07/12), nesta ordem: (1) colar o `apps-script/Code.gs
 
 ## Dependências externas
 
-DeepSeek (P0, curadoria), Buttondown (P0, entrega), GitHub Actions (P0, automação), cron-job.org (P0, disparo externo das 7h55; fallback no cron nativo), Reddit API (P1, 1 de 28 fontes), GitHub Pages (P2, site, feedback.html, archive e redirect `r/`), Google Sheets + Apps Script (P2, feedback e cliques), SMTP do Gmail (P2, e-mail do brief do LinkedIn), Tavily (reservado para o deep dive, sem uso no código ainda), LinkedIn API (desligado — ver Social posting acima). O estado de secrets e serviços externos não é verificável no repo: confirme no GitHub e no painel de cada serviço.
+DeepSeek (P0, curadoria), Buttondown (P0, entrega), GitHub Actions (P0, automação), cron-job.org (P0, disparo externo das 7h55; fallback no cron nativo), Reddit API (P1, 1 de 29 fontes), GitHub Pages (P2, site, feedback.html, archive e redirect `r/`), Google Sheets + Apps Script (P2, feedback e cliques), SMTP do Gmail (P2, e-mail do brief do LinkedIn), Tavily (reservado para o deep dive, sem uso no código ainda), LinkedIn API (desligado — ver Social posting acima). O estado de secrets e serviços externos não é verificável no repo: confirme no GitHub e no painel de cada serviço.
