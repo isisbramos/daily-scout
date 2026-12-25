@@ -65,7 +65,7 @@ COUNT_PATTERNS = [
 ]
 OFF_AXIS_PATTERNS = [
     re.compile(r"(\d+) estão fora do eixo"),
-    re.compile(r"(\d+) intencionalmente fora"),
+    re.compile(r"(\d+) intencionalmente (?:<em>)?fora"),
 ]
 
 
@@ -103,3 +103,21 @@ def test_off_axis_count_matches_sources_with_region():
         f"{real} fontes habilitadas têm `region` (fora do eixo US-EU), mas: {wrong}. "
         "Atualize o texto e a lista de nomes ao lado (index.html, about/index.html)."
     )
+
+
+# ── [2026-12-25] Número sozinho em bloco de estatística ───────────────────────
+# Em index.html o número ("23") e a palavra "Fontes" ficam em linhas separadas,
+# então os padrões por linha acima não viam o bloco. Ficou em 23 de 18/11 a 25/12.
+STAT_BLOCK = re.compile(
+    r'class="stat-value">\s*(\d+)\s*</div>\s*<div class="stat-label">\s*Fontes', re.IGNORECASE
+)
+
+
+def test_stat_blocks_match_config():
+    real = _enabled_source_count()
+    wrong = []
+    for rel in ("index.html", "about/index.html"):
+        text = (REPO_ROOT / rel).read_text(encoding="utf-8")
+        wrong += [f"{rel} bloco de estatística diz {m.group(1)}" for m in STAT_BLOCK.finditer(text)
+                  if int(m.group(1)) != real]
+    assert not wrong, f"sources_config.json tem {real} fontes habilitadas, mas: {wrong}."
