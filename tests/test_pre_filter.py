@@ -495,6 +495,19 @@ class TestPerSourceRecency:
         items = [self._item("qwen_blog", 50), self._item("techcrunch", 5)]
         assert [i.source_id for i in _filter_recency(items, 24, 0)] == ["techcrunch"]
 
+    @pytest.mark.parametrize("sid", ["anthropic_blog", "openai_blog"])
+    def test_midnight_dated_lab_post_survives_until_next_edition(self, sid):
+        # O feed data o post à 00:00 UTC, mas ele sai à tarde: no envio seguinte
+        # (10:55 UTC) já conta ~35h. Tem que entrar uma vez, e só uma.
+        import json
+        import os
+        from pre_filter import _filter_recency
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(root, "sources_config.json"), encoding="utf-8") as f:
+            hours = json.load(f)["sources"][sid]["recency_hours"]
+        assert len(_filter_recency([self._item(sid, 35)], 24, 0, {sid: hours})) == 1
+        assert _filter_recency([self._item(sid, 59)], 24, 0, {sid: hours}) == []
+
 
 class TestFundingDemotion:
     """Rec. 3: rodada/valuation/IPO é rebaixado no ranking, nunca excluído."""
