@@ -6,13 +6,14 @@ from collections import Counter
 from html import escape
 from pathlib import Path
 
+from feedback_join import count_origins, score_without_editor
 from social.digest import send_email
 
 
 def snapshot(editions, content, quality, decision, judge, dims, md, filename):
     votes = []
     for ed in editions:
-        fb = ed.get("feedback_score")
+        fb = score_without_editor(ed)
         if not isinstance(fb, dict):
             continue
         counts = [fb.get(key, 0) for key in ("fire", "solid", "meh")]
@@ -20,7 +21,7 @@ def snapshot(editions, content, quality, decision, judge, dims, md, filename):
             votes.append([sum(counts), ed["edition"], ed["date"], counts,
                           (ed.get("main_find") or {}).get("title") or "Sem manchete"])
     return dict(md=md, filename=filename, dates=content["date_range"],
-                n=len(editions), votes=sorted(votes, reverse=True),
+                origins=count_origins(editions), n=len(editions), votes=sorted(votes, reverse=True),
                 scores=[[ed, a.get("overall_score")] for ed, a in quality.get("by_edition", [])
                         if a.get("overall_score") in range(1, 6)],
                 trend=quality.get("trend"), avg=quality.get("overall_avg"),
@@ -110,7 +111,7 @@ def render(d):
         sums = [sum(col) for col in zip(*(v[3] for v in votes))]
         title(f"{sum(sums[:2])} de {sum(sums)} votos positivos")
         add(f'<p>{reactions(sums)}</p>')
-        note(f'{len(votes)} de {d["n"]} edições com votos. Pode incluir votos internos.')
+        note(f'{len(votes)} de {d["n"]} edições com votos.')
         if d["correlation"] is not None:
             note(f'Correlação entre nota automática e voto médio de {fmt(d["correlation"])}.')
         title("Quais edições receberam mais votos?")
@@ -123,7 +124,27 @@ def render(d):
         note(f'{d["n"]-len(votes)} edições sem votos registrados. O voto vale para a edição inteira.')
     else:
         note("Sem votos registrados ou dados de feedback indisponíveis.")
+    o = d["origins"]
+    if any(o.values()):
+        note(f'Por origem: {o["reader"]} de leitores, {o["editor"]} da editora (fora desta conta) e '
+             f'{o["unidentified"]} sem identificação.')
     add("</div>")
+    # Totais de clique só existem aqui: o repo é público e guarda apenas a ordem.
+    if d.get("clicks") is not None:
+        section("CLIQUES POR NOTÍCIA")
+        clicks = [c for c in d["clicks"] if start <= c["date"] <= end]
+        if clicks:
+            title("Quais notícias receberam mais cliques?")
+            for c in clicks[:5]:
+                n = c["clicks"]
+                add('<div style="background:#1b2940;padding:16px;margin:8px 0;border-radius:10px">'
+                    f'<b style="color:#64e6a1">#{escape(str(c["edition"]))}</b> · {escape(c["date"])} · '
+                    f'{n} {"clique" if n == 1 else "cliques"}<br>{escape(c["title"])}</div>')
+            note(f'{sum(c["clicks"] for c in clicks)} cliques em {len(clicks)} notícias, já sem robôs '
+                 'e repetições conhecidos. Pode incluir cliques internos.')
+        else:
+            note("Sem cliques registrados nesta janela.")
+        add("</div>")
     section("04 · PAUTAS E FONTES")
     title("Temas mais frequentes")
     for theme, n in d["themes"]:
@@ -143,6 +164,17 @@ def render(d):
     return f"AYA · Content Report · {end}", d["md"], "".join(parts)
 
 
+def load_clicks(path):
+    """Totais do click_join.py. Sem arquivo legível, o painel sai sem a seção."""
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
 if __name__ == "__main__":
-    if not send_email(*render(json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")))):
+    panel = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    if len(sys.argv) > 2:
+        panel["clicks"] = load_clicks(sys.argv[2])
+    if not send_email(*render(panel)):
         sys.exit("Entrega do Content Report não confirmada")
