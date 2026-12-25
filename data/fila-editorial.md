@@ -27,6 +27,14 @@ apague a entrada daqui — este arquivo é só a fila de coisas ainda não trata
 
 **Hipótese a testar.** O [teste de decisão](../prompts/curation_template.txt#L31) pode induzir uma utilidade profissional forçada. Verificar a evidência disponível na curadoria original antes de atribuir a causa. [Critério proposto](../context/identidade/avaliacao.md#impacto-do-achado-do-dia). Nenhuma alteração em produção.
 
+## 2026-12-25 · Janela de 48h para Anthropic e OpenAI (parâmetro, não muda o prompt)
+
+**Problema.** No mapa dos grandes players, `anthropic_blog` teve 0 itens na seleção em 17 edições (262 a 278), e o lançamento do Claude Opus 5.6 (21/12) não saiu em nenhuma. O feed data todo post à 00:00 UTC. O post sai à tarde e, no envio seguinte (10:55 UTC), já conta cerca de 35 horas: a janela de 24h o corta sempre. No `openai_blog`, parte dos posts tem a mesma data de meia-noite (ex.: ChatGPT for Marketing, 18/12).
+
+**Mudança.** `recency_hours` 48 nas duas fontes. Decisão da Isis em 25/12: esta correção primeiro; feed do Gemini e blog do Microsoft 365 depois, um de cada vez.
+
+**O que medir.** `anthropic_blog` deve aparecer em `Source distribution` no log em dias seguintes a um post. No Content Report, usos das duas fontes e, na seção 2c, lançamentos delas que ficaram fora. Vigiar repetição: post da OpenAI com hora real pode ser visto em duas edições seguidas (a trava de repetição cobre).
+
 <!--
 ## 2026-12-21 — ed. 273: chamada com a mesma fórmula da 271
 Tema/achado: "A IA entra na auditoria, no código e na pesquisa — e cobra regras" (273) repete a fórmula de "A IA sai do chat e entra no atendimento, no código e no contrato" (271) e o fim de "começam a cobrar regras" (259). A memória da chamada (#121) estava ativa e deixou passar.

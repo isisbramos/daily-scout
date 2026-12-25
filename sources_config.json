@@ -59,15 +59,18 @@
     "_comment_ai_labs": "AI Lab Blogs — pesos por fonte abaixo. anthropic_blog, openai_blog e github_blog subiram de 0.8 para 1.2 em 03/12/2026 (#90: trazem lançamento de produto); deepmind_blog segue 0.7. O STEP 1.5 do prompt ainda descarta post de marketing sem novidade testável.",
     "anthropic_blog": {
       "enabled": true,
-      "_comment": "anthropic.com/feed retorna 404 (sem RSS oficial). Feed da comunidade (Olshansk/rss-feeds), validado 2026-10-05: 265 posts, mais recente 02/10. Terceiro não controlado: se parar de atualizar, o WARNING 'feed respondeu mas sem posts' avisa. Alternativa mais robusta: ler anthropic.com/news direto.",
+      "_comment": "anthropic.com/feed retorna 404 (sem RSS oficial). Feed da comunidade (Olshansk/rss-feeds), validado 2026-10-05: 265 posts, mais recente 02/10. Terceiro não controlado: se parar de atualizar, o WARNING 'feed respondeu mas sem posts' avisa. Alternativa mais robusta: ler anthropic.com/news direto. [2026-12-25] recency_hours 48: o feed data todo post à 00:00 UTC; com 24h, o post publicado à tarde já tinha ~35h no envio seguinte (10:55 UTC) e era sempre cortado (0 itens no pool nas ed. 262 a 278, Claude Opus 5.6 perdido em 21/12).",
       "weight": 1.2,
       "limit": 15,
+      "recency_hours": 48,
       "rss_url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml"
     },
     "openai_blog": {
       "enabled": true,
+      "_comment": "[2026-12-25] recency_hours 48: parte dos posts vem datada à 00:00 UTC e era cortada pela janela de 24h antes de ser vista (ex.: ChatGPT for Marketing, 18/12).",
       "weight": 1.2,
       "limit": 15,
+      "recency_hours": 48,
       "rss_url": "https://openai.com/blog/rss.xml"
     },
     "deepmind_blog": {
