@@ -85,6 +85,8 @@ Quando o código e um doc discordarem, o código vence.
   - decisão com alternativas (stack, marca, posicionamento) → ADR no vault (`04-decisoes/`) + 1 linha em "Estado em 1 minuto" se mudar o estado
   - algo quebrou e foi resolvido → seção de troubleshooting do doc da área (`README.md` ou `scripts/README.md`)
   - mudou estado, modelo, fontes ou prioridade → "Estado em 1 minuto" acima
+  - mudou o andamento de uma iniciativa → `data/roadmap.md`
+  - mudou o funcionamento do pipeline → `data/estado-atual.md`
 - Antes de adicionar uma regra, procure uma parecida: edite, não duplique. Regras novas entram com data: `- [2026-11-15] ...`.
 - Write-back nunca altera `prompts/` ou o pipeline: isso é mudança de produção e segue as regras acima.
 
