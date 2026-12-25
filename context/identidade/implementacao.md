@@ -1,6 +1,6 @@
 # Etapa 14 · AYA paralela
 
-**v0.4 · 25/12/2026 · Fase A implementada para revisão. Ativação pendente.**
+**v0.5 · 25/12/2026 · Fase A integrada na PR #149. Primeira entrega privada a validar.**
 
 ## Operação da LAB
 
@@ -8,7 +8,7 @@ O [workflow da LAB](../../.github/workflows/aya-lab.yml) é independente do envi
 
 [O gerador](../../aya_lab.py) usa o HTML final e os dados salvos na mesma execução. Preserva assunto, abertura, título, corpo e demais seções. Só substitui o quadro “O que muda pra você?” do destaque. Acrescenta [AYA LAB] ao assunto e um aviso no corpo. Exclui votos e redirecionamentos de métricas, preservando links diretos. A versão inicial exige um quadro identificável. Se o template divergir, interromper e revisar. Não publica no site, não usa Buttondown e não grava memória editorial.
 
-**Antes de integrar.** Conferir SMTP_USER e SMTP_PASSWORD já usados nos relatórios. Configurar o secret AYA_LAB_TO com o endereço privado de Isis, sem listas ou nome de exibição. Nunca colocar o endereço no código. A LAB não assume o remetente como destino. O token de Actions precisa ler artefatos e criar a branch de reservas. A próxima execução oficial elegível após a integração poderá enviar a cópia. Para pausar, definir a variável AYA_LAB_PAUSED como true ou desabilitar o workflow. Para reverter, manter a pausa e reverter a PR da LAB.
+**Destino autorizado por Isis em 25/12.** Usar a mesma caixa privada da [leitura de LinkedIn](../../social/digest.py). O workflow resolve DIGEST_EMAIL_TO ou, quando vazio, SMTP_USER. AYA_LAB_TO é somente a variável interna que recebe esse valor. Não criar um novo secret. A LAB rejeita listas, nomes de exibição e endereços inválidos. Se a caixa do resumo mudar, a LAB acompanhará a mudança. Manter essa caixa exclusiva de Isis. O token de Actions precisa ler artefatos e criar a branch de reservas. A próxima execução oficial elegível após a integração poderá enviar a cópia. Para pausar, definir a variável AYA_LAB_PAUSED como true ou desabilitar o workflow. Para reverter, manter a pausa e reverter a PR da LAB.
 
 **Orçamento e limites.** Uma chamada adicional por tentativa elegível, sem nova busca ou repetição automática, até 8 mil caracteres de contexto e 400 tokens de saída. A entrada é um recorte do texto oficial e do resumo salvo. Não inclui necessariamente os trechos que o modelo original viu. O teste mede a edição da análise e não reproduz a curadoria inteira. Conferir uso e latência nos logs do workflow antes de ampliar. O texto experimental exige leitura humana para avaliar sustentação e coerência.
 
@@ -38,6 +38,12 @@ flowchart TD
 
 **C · Evolução.** Manter a edição oficial. Substituir o segundo e-mail completo por uma comparação dos dois destaques, com fontes e espaço para registrar preferência, empate ou perda de qualidade. A transição depende da avaliação de Isis. Não enviar os dois formatos de teste no mesmo dia.
 
+## Alcance do piloto e próxima decisão
+
+O formato A descreve a entrega de dois e-mails completos. O experimento inicial mantém a pauta e varia apenas o impacto para isolar o efeito dessa orientação. O formato C compara trechos. Nenhum dos dois formatos aciona por si só uma nova curadoria.
+
+**Proposta para revisão de Isis.** Após conferir o primeiro envio privado, produzir uma edição piloto inteira a partir dos candidatos salvos de um dia. Refazer escolha e ordem das notícias, assunto, abertura, destaque e demais seções segundo a identidade aprovada. Usar as mesmas evidências disponíveis e registrar lacunas nos insumos. Preservar o teste isolado como referência. Essa geração integral exige implementação e avaliação próprias. Não há data de envio definida.
+
 ## Primeiro experimento editorial
 
 O mesmo Achado do Dia fica mais útil quando a AYA pode explicar uma transformação ainda sem aplicação imediata? Manter a notícia, as fontes, o modelo e o espaço editorial iguais nas duas versões. Variar apenas a orientação para escolher e explicar o impacto. A seleção de pauta pode ser testada depois.
@@ -46,7 +52,7 @@ O mesmo Achado do Dia fica mais útil quando a AYA pode explicar uma transforma�
 
 - O [replay](../../scripts/prompt_replay.py) compara execuções repetidas com entradas fixas, usa a API paga e não envia newsletter nem grava memória. Verificar se as duas versões mantêm a pauta fixa. O replay de curadoria inteira, sozinho, não isola a qualidade do texto.
 - O [fluxo diário](../../.github/workflows/daily-scout.yml) configura retenção dos arquivos de saída e diagnóstico por 30 dias. O [pipeline](../../pipeline.py) pode enviar trechos de artigos ao modelo que não constam do arquivo de itens. O histórico disponível pode ser incompleto.
-- O [fluxo do resumo social](../../.github/workflows/social-digest.yml) exemplifica envio SMTP separado. Conferir o destinatário de teste de forma independente.
+- O [fluxo do resumo social](../../.github/workflows/social-digest.yml) exemplifica envio SMTP separado. Isis aprovou o mesmo destino privado para a LAB.
 
 ## Validação e evolução propostas
 
