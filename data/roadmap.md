@@ -78,6 +78,7 @@ Regras:
 
 | Data | Mudança | Estado | Ref. |
 | --- | --- | --- | --- |
+| 25/12 | Trava de repetição: empresa e produto principal (Anthropic/Claude, Google/Gemini…) contam como um nome só | 🔨 em revisão | PR de 25/12 |
 | 25/12 | Janela de 48h para os blogs da Anthropic e da OpenAI (posts eram cortados por data de meia-noite) | 🚢 vale da ed. de 26/12 | #153 |
 | 21/12 | Juiz e P/T/C enxergam a seção Lançamentos (audit v2.1) | 🚢 vale no Content Report de 26/12 | #135 |
 | 21/12 | Trava da chamada barra a fórmula "IA entra/sai/vira" | 🚢 vale da ed. de 22/12 | #134 |
@@ -209,7 +210,7 @@ O desenho conceitual preservou os prompts e o envio oficial.
 - **Evidência disponível (Content Reports de 19/12 e 21/12, 30 edições):** nenhuma edição com 3 ou mais itens da mesma fonte; nunca selecionadas, 5 de 28 (total de fontes na época): `anthropic_blog`, `ethan_mollick`, `reddit`, `rest_of_world`, `stratechery`; `tecnoblog` com 3 usos. O efeito colateral do #90 (blogs oficiais em 33% dos achados) virou a iniciativa "Pauta repetida".
 - **Mapa dos grandes players (25/12, pedido da Isis de 21/12):** nas ed. 249 a 278, OpenAI, Google e Anthropic aparecem bastante, mas com falhas; Meta, GitHub e Mistral estão cobertas; Microsoft, Apple e Amazon não têm fonte de produto (2 notícias cada). Achados: (1) `anthropic_blog` teve 0 itens na seleção em 17 edições (262 a 278) por causa da data de meia-noite, corrigido no #153; (2) lançamentos do Gemini saem em `blog.google/products/gemini/rss/`, que a AYA não lê (encaixe estimado: 12 de 20); (3) o blog do Microsoft 365 é candidato (6 de 10); (4) o Apple Newsroom fica abaixo do mínimo sem filtro (1 a 2 de 20); (5) feeds da AWS avaliados e fora; (6) `reddit` trouxe 0 posts nas mesmas 17 edições e o log diz "OK": causa a investigar. O encaixe foi lido só pelo título.
 - **Critério de avaliação:** % de P na seção 2b; fonte com 0 itens no pool por 2 semanas → `scripts/check_feed.py` (`ops/fontes.md`).
-- **Próximo passo:** ler junto com a seção Lançamentos no Content Report de 26/12. Confirmar o efeito do #153 antes de incluir o feed do Gemini. Fazer o erro do `reddit` aparecer no log. Decidir o que fazer com as outras fontes nunca usadas fica para depois da calibração.
+- **Próximo passo:** ler junto com a seção Lançamentos no Content Report de 26/12. Trava de repetição (25/12, em revisão): "Anthropic" + "Claude" bastavam para marcar uma notícia como repetida; 11 das 24 barradas nas ed. 262 a 278 eram outro assunto e passam com a regra nova. Confirmar o efeito dela e do #153 antes de incluir o feed do Gemini. Fazer o erro do `reddit` aparecer no log. Decidir o que fazer com as outras fontes nunca usadas fica para depois da calibração.
 - **Referências:** `ops/fontes.md`, `sources_config.json`, `data/fila-editorial.md`.
 
 ### Feedback de leitor da ed. 262

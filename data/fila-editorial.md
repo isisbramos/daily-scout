@@ -27,6 +27,18 @@ apague a entrada daqui — este arquivo é só a fila de coisas ainda não trata
 
 **Hipótese a testar.** O [teste de decisão](../prompts/curation_template.txt#L31) pode induzir uma utilidade profissional forçada. Verificar a evidência disponível na curadoria original antes de atribuir a causa. [Critério proposto](../context/identidade/avaliacao.md#impacto-do-achado-do-dia). Nenhuma alteração em produção.
 
+## 2026-12-25 · Trava de repetição confundia empresa com notícia (código, não muda o prompt)
+
+**Problema.** A trava marca repetição quando duas notícias têm 2 nomes em comum. "Anthropic" e "Claude" já somavam 2, então qualquer notícia do Claude contava como repetida por até 7 edições. O mesmo com OpenAI/ChatGPT, Google/Gemini e Meta/Muse. Nas ed. 262 a 278, a trava barrou 24 itens; 12 deles só por empresa + produto, todos de outro assunto (ex.: ed. 277, senhas salvas no Claude, barrada por causa da restrição de pesquisa da ed. 273, e era o achado do dia).
+
+**Mudança.** Empresa e produto principal contam como um nome só (`_FLAGSHIP_OF` em `memory_store.py`; inclui Microsoft/Copilot). Se for tudo o que as duas têm em comum, o título decide: muito parecido, ou com 2 palavras próprias em comum, segue barrada. Um terceiro nome em comum barra como antes.
+
+**Conferência.** Regra nova sobre os 24 itens: 11 passam, 13 seguem barrados (entre eles as 4 repetições reais do ASTRA-bench). Limite: o log guarda só o começo do título e os nomes em comum.
+
+**Fora desta mudança.** OpenAI/Codex (ed. 278) e Meta/WhatsApp (ed. 264) têm o mesmo sintoma, mas não são o produto principal. Decidir depois de medir.
+
+**O que medir.** Linhas `[REPETIÇÃO]` no log; se alguma notícia repetida passou; e se Anthropic e Google ficam frequentes demais na edição. Entra no mesmo período da janela de 48h: ler as duas juntas.
+
 ## 2026-12-25 · Janela de 48h para Anthropic e OpenAI (parâmetro, não muda o prompt)
 
 **Problema.** No mapa dos grandes players, `anthropic_blog` teve 0 itens na seleção em 17 edições (262 a 278), e o lançamento do Claude Opus 5.6 (21/12) não saiu em nenhuma. O feed data todo post à 00:00 UTC. O post sai à tarde e, no envio seguinte (10:55 UTC), já conta cerca de 35 horas: a janela de 24h o corta sempre. No `openai_blog`, parte dos posts tem a mesma data de meia-noite (ex.: ChatGPT for Marketing, 18/12).
