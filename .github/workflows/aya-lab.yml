@@ -1,0 +1,75 @@
+name: AYA LAB
+on:
+  workflow_run:
+    workflows: ["Daily Scout Pipeline"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: read
+  contents: write  # exclusivamente para a reserva na branch aya-lab-receipts
+
+concurrency:
+  group: aya-lab-private
+  cancel-in-progress: false
+
+jobs:
+  lab:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.path == '.github/workflows/daily-scout.yml' &&
+      (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch') &&
+      vars.AYA_LAB_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Conferir envio e ler somente dados da execução oficial
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID"
+          # O guard pula o job em duplicatas. O passo de memória é pulado em dry run.
+          ok=$(gh api "$api/jobs" --jq '[.jobs[] | select(.name=="run-pipeline" and .conclusion=="success") | .steps[] | select(.name=="Persist editorial memory" and .conclusion=="success")] | length')
+          if [[ "$ok" != 1 ]]; then echo "Sem envio oficial confirmado."; exit 0; fi
+          dir=$(mktemp -d)
+          gh api "$api/artifacts" > "$dir/list.json"
+          num=$(jq -r '.artifacts[] | .name | select(test("^debug-[0-9]{3,6}$")) | sub("^debug-";"")' "$dir/list.json")
+          [[ "$num" =~ ^[0-9]{3,6}$ ]]
+          for kind in debug edition; do
+            id=$(jq -r --arg name "$kind-$num" '.artifacts[] | select(.name==$name and .expired==false) | .id' "$dir/list.json")
+            [[ "$id" =~ ^[0-9]+$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$dir/$kind.zip"
+          done
+          for part in usage curation items; do
+            file="edition_${num}_${part}.json"
+            unzip -p "$dir/debug.zip" "$file" > "$dir/$file"
+          done
+          unzip -p "$dir/edition.zip" "edition_$num.html" > "$dir/edition_$num.html"
+          echo "folder=$dir" >> "$GITHUB_OUTPUT"
+          echo "edition=$num" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v7
+        if: steps.source.outputs.edition != ''
+        with:
+          python-version: '3.12'
+      - if: steps.source.outputs.edition != ''
+        run: python -m pip install -r requirements.txt
+      - name: Gerar e enviar somente para a caixa de homologação
+        if: steps.source.outputs.edition != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LAB_EDITION: ${{ steps.source.outputs.edition }}
+          LAB_INPUT: ${{ steps.source.outputs.folder }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          AYA_LAB_TO: ${{ secrets.AYA_LAB_TO }}
+        run: python aya_lab.py

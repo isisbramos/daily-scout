@@ -70,6 +70,8 @@ Para religar (já feito em 07/12), nesta ordem: (1) colar o `apps-script/Code.gs
 
 ## Automação (GitHub Actions)
 
+**Homologação privada.** [AYA LAB](../context/identidade/implementacao.md) acompanha a conclusão do envio em workflow separado. Primeira entrega privada pendente de validação.
+
 | Workflow | Trigger | O que faz |
 | --- | --- | --- |
 | `daily-scout.yml` | disparo externo 7h55 BRT via `workflow_dispatch` (setup em 16/11/2026, validado em 18/11; ver `ops/disparo-externo.md`) + cron nativo 06:37 UTC como fallback (atrasa 4,5–10h; desde 14/12 o guard conta o run de cron pelo dia agendado, #120) + manual | job `guard` (`scripts/edition_guard.py`: pula se a edição já está em `memory/editions.jsonl`, ou se o "transmissão parcial" do dia já saiu, em `memory/fallbacks.jsonl`, criado no primeiro fallback) → pipeline completo: busca → filtro → curadoria → envio. Persiste memória editorial, avisos e nota do vault de volta pro repo (cada passo isolado, `continue-on-error`). |

@@ -1,7 +1,20 @@
 # Etapa 14 · AYA paralela
 
-**Plano v0.3 · 25/12/2026 · Isis definiu a sequência A → C e a frequência diária. Implementação pendente.**  
-A [arquitetura de aprendizado](aprendizado.md) foi aprovada. O plano abaixo não ativa execução, alteração de prompts ou envio.
+**v0.4 · 25/12/2026 · Fase A implementada para revisão. Ativação pendente.**
+
+## Operação da LAB
+
+O [workflow da LAB](../../.github/workflows/aya-lab.yml) é independente do envio oficial. Acompanha o término do fluxo diário da main. A cada edição, verifica a etapa de persistência, os arquivos de uso, a curadoria e o título na memória. O arquivo de uso é gerado após a aceitação pelo serviço de envio, o que não comprova chegada na caixa postal. Não basta a execução oficial estar verde. Simulações, duplicatas do agendador e falhas de envio não devem gerar cópias.
+
+[O gerador](../../aya_lab.py) usa o HTML final e os dados salvos na mesma execução. Preserva assunto, abertura, título, corpo e demais seções. Só substitui o quadro “O que muda pra você?” do destaque. Acrescenta [AYA LAB] ao assunto e um aviso no corpo. Exclui votos e redirecionamentos de métricas, preservando links diretos. A versão inicial exige um quadro identificável. Se o template divergir, interromper e revisar. Não publica no site, não usa Buttondown e não grava memória editorial.
+
+**Antes de integrar.** Conferir SMTP_USER e SMTP_PASSWORD já usados nos relatórios. Configurar o secret AYA_LAB_TO com o endereço privado de Isis, sem listas ou nome de exibição. Nunca colocar o endereço no código. A LAB não assume o remetente como destino. O token de Actions precisa ler artefatos e criar a branch de reservas. A próxima execução oficial elegível após a integração poderá enviar a cópia. Para pausar, definir a variável AYA_LAB_PAUSED como true ou desabilitar o workflow. Para reverter, manter a pausa e reverter a PR da LAB.
+
+**Orçamento e limites.** Uma chamada adicional por tentativa elegível, sem nova busca ou repetição automática, até 8 mil caracteres de contexto e 400 tokens de saída. A entrada é um recorte do texto oficial e do resumo salvo. Não inclui necessariamente os trechos que o modelo original viu. O teste mede a edição da análise e não reproduz a curadoria inteira. Conferir uso e latência nos logs do workflow antes de ampliar. O texto experimental exige leitura humana para avaliar sustentação e coerência.
+
+**Proteção contra duplicação.** A [reserva](../../lab_receipts.py) cria um arquivo sem endereço ou conteúdo na branch separada aya-lab-receipts antes de chamar o SMTP. O nome contém somente o número da edição. Nunca integrar essa branch à main. Um erro após a reserva bloqueia a repetição automática mesmo se a mensagem não chegar. Conferir a caixa e o status antes de considerar qualquer reenvio. Uma nova tentativa pode consumir tokens mesmo sem novo envio.
+
+**Aceite.** Conferir no primeiro ciclo que somente Isis recebeu uma segunda edição, com o assunto correto, um único impacto alterado, links diretos e nenhuma votação. Se houver problemas, pausar a LAB. A troca de prompt em produção depende de aprovação separada.
 
 ## Homologação antes da publicação
 
@@ -35,12 +48,12 @@ O mesmo Achado do Dia fica mais útil quando a AYA pode explicar uma transforma�
 - O [fluxo diário](../../.github/workflows/daily-scout.yml) configura retenção dos arquivos de saída e diagnóstico por 30 dias. O [pipeline](../../pipeline.py) pode enviar trechos de artigos ao modelo que não constam do arquivo de itens. O histórico disponível pode ser incompleto.
 - O [fluxo do resumo social](../../.github/workflows/social-digest.yml) exemplifica envio SMTP separado. Conferir o destinatário de teste de forma independente.
 
-## Sequência proposta
+## Validação e evolução propostas
 
 1. **Preparar casos sem envio.** Usar as edições 270 (utilidade imediata) e 276 (impacto científico) como referências. Congelar os insumos disponíveis e registrar fonte, data, modelo e versão. Se faltarem evidências, reproduzir as duas variantes com o mesmo pacote reconstruído e identificar o exercício como simulação. Manter a edição histórica apenas como referência.
 2. **Comparar em ambiente isolado.** Comparar o destaque original e o experimental sobre o mesmo fato. No formato C, propor ordem alternada e identificação oculta até o fim da leitura. Repetir com outras edições. Registrar se houve ganho, empate ou perda, com uma frase de justificativa. Medir tokens, custo e tempo por execução antes de ampliar o piloto.
 3. **Validar o isolamento.** Simular destinatário ausente, divergente ou múltiplo e confirmar bloqueio. Sem credenciais de publicação, gravação na memória oficial, rastreamento de produção, atualização do site ou contagem de votos. A falha do teste não interrompe a edição normal.
-4. **Calibrar por e-mail após autorização.** Executar a homologação automaticamente todos os dias, inclusive aos fins de semana e sem mudanças novas, após a confirmação do envio oficial. Enviar somente a Isis, no máximo uma vez por edição, mesmo em caso de reexecução. A homologação não exige avaliação diária de Isis e não pode atrasar a edição oficial. Confirmar destinatário e limite de custo antes da ativação.
+4. **Calibrar por e-mail após autorização.** Executar a homologação automaticamente todos os dias, inclusive aos fins de semana e sem mudanças novas, após a confirmação do envio oficial. Enviar somente a Isis, no máximo uma vez por edição, mesmo em caso de reexecução. A homologação não exige avaliação diária de Isis e não pode atrasar a edição oficial. Conferir o destinatário e o orçamento antes da ativação.
 5. **Decidir a adoção.** Comparar com a [avaliação editorial](avaliacao.md). Exigir impacto sustentado pelas fontes, clareza e preservação da utilidade imediata. Revisar exemplos de regressão, custo e tempo. Preferência de Isis é evidência de calibração e não demonstra percepção dos leitores. Se inconclusivo, manter a edição vigente.
 
 ## Pronto para propor a troca
