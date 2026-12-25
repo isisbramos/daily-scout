@@ -1,6 +1,6 @@
 # Etapa 14 · AYA paralela
 
-**Plano v0.2 · 25/12/2026 · Sequência A → C definida por Isis. Implementação pendente.**  
+**Plano v0.3 · 25/12/2026 · Isis definiu a sequência A → C e a frequência diária. Implementação pendente.**  
 A [arquitetura de aprendizado](aprendizado.md) foi aprovada. O plano abaixo não ativa execução, alteração de prompts ou envio.
 
 ## Homologação antes da publicação
@@ -40,7 +40,7 @@ O mesmo Achado do Dia fica mais útil quando a AYA pode explicar uma transforma�
 1. **Preparar casos sem envio.** Usar as edições 270 (utilidade imediata) e 276 (impacto científico) como referências. Congelar os insumos disponíveis e registrar fonte, data, modelo e versão. Se faltarem evidências, reproduzir as duas variantes com o mesmo pacote reconstruído e identificar o exercício como simulação. Manter a edição histórica apenas como referência.
 2. **Comparar em ambiente isolado.** Comparar o destaque original e o experimental sobre o mesmo fato. No formato C, propor ordem alternada e identificação oculta até o fim da leitura. Repetir com outras edições. Registrar se houve ganho, empate ou perda, com uma frase de justificativa. Medir tokens, custo e tempo por execução antes de ampliar o piloto.
 3. **Validar o isolamento.** Simular destinatário ausente, divergente ou múltiplo e confirmar bloqueio. Sem credenciais de publicação, gravação na memória oficial, rastreamento de produção, atualização do site ou contagem de votos. A falha do teste não interrompe a edição normal.
-4. **Calibrar por e-mail após autorização.** Proposta de execução diária após o envio oficial, com no máximo um e-mail experimental por edição e versão para Isis. Bloquear reenvios acidentais. Confirmar destinatário, frequência e limite de custo antes de ativar. Nenhum experimento pode atrasar a edição oficial.
+4. **Calibrar por e-mail após autorização.** Executar a homologação automaticamente todos os dias, inclusive aos fins de semana e sem mudanças novas, após a confirmação do envio oficial. Enviar somente a Isis, no máximo uma vez por edição, mesmo em caso de reexecução. A homologação não exige avaliação diária de Isis e não pode atrasar a edição oficial. Confirmar destinatário e limite de custo antes da ativação.
 5. **Decidir a adoção.** Comparar com a [avaliação editorial](avaliacao.md). Exigir impacto sustentado pelas fontes, clareza e preservação da utilidade imediata. Revisar exemplos de regressão, custo e tempo. Preferência de Isis é evidência de calibração e não demonstra percepção dos leitores. Se inconclusivo, manter a edição vigente.
 
 ## Pronto para propor a troca
