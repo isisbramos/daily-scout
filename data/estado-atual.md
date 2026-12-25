@@ -30,7 +30,7 @@ Pós-processamento: `validate_tone()` (hype detector léxico).
 
 **Coerência depois dos filtros** (`coherence.py`): depois de todos os guards, se a Transmissão ou a chamada citam o que saiu da edição (main_find trocado pela repetição, barra do Reddit ou revisor em enforce, ou quick find removido), uma chamada curta ao LLM reescreve as duas, com as travas da chamada. Falha aberta: Transmissão no fallback; chamada que cita o que saiu é descartada e o assunto vira o título do achado. (19/12: antes só a Transmissão, e só na troca do destaque.)
 
-**Memória editorial** (`memory_store.py` + `memory/editions.jsonl`): injeta as últimas edições no prompt e bloqueia quick_finds repetidos (overlap ≥2 entidades) e temas saturados.
+**Memória editorial** (`memory_store.py` + `memory/editions.jsonl`): injeta as últimas edições no prompt e bloqueia quick_finds repetidos (overlap ≥2 entidades; empresa e produto principal, como Anthropic e Claude, contam como uma, e aí o título decide se é a mesma notícia) e temas saturados.
 
 ## Fontes
 

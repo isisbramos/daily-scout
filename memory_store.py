@@ -327,30 +327,74 @@ def record_social_outcome(edition: str, platform: str, outcome: dict) -> bool:
         return False
 
 
-def _covered_entities(records: list[dict]) -> list[tuple[str, set]]:
+# Empresa e seu produto principal contam como UM nome no guard de repetição (25/12/2026).
+# "Anthropic" + "Claude" sozinhos já davam 2 entidades em comum: nas ed. 262 a 278, 12
+# notícias de outro assunto foram barradas assim (ex.: senhas salvas no Claude × restrição de
+# pesquisa da Anthropic). Produto só entra aqui se aparece em quase toda notícia da empresa.
+_FLAGSHIP_OF = {
+    "claude": "anthropic",
+    "chatgpt": "openai",
+    "gemini": "google",
+    "muse": "meta",
+    "copilot": "microsoft",
+}
+# Quando só sobra empresa + produto, o título decide se é a mesma notícia.
+SAME_STORY_TITLE_SIMILARITY = 0.6
+SAME_STORY_SHARED_WORDS = 2
+
+
+def _story_words(title: str) -> set[str]:
+    """Radicais das palavras do título que identificam a notícia, sem empresa nem produto."""
+    names = set(_FLAGSHIP_OF) | set(_FLAGSHIP_OF.values())
+    words = re.findall(r"\w+", (title or "").lower())
+    return {
+        _plain(w)[:6] for w in words
+        if len(w) >= 4 and w not in _HEADLINE_STOP and w not in names
+    }
+
+
+def _same_story(title_a: str, title_b: str) -> bool:
+    a, b = (title_a or "").lower().strip(), (title_b or "").lower().strip()
+    if not a or not b:
+        return True  # sem título não dá para distinguir: mantém o bloqueio
+    if SequenceMatcher(None, a, b).ratio() >= SAME_STORY_TITLE_SIMILARITY:
+        return True
+    return len(_story_words(a) & _story_words(b)) >= SAME_STORY_SHARED_WORDS
+
+
+def _covered_entities(records: list[dict]) -> list[tuple[str, set, str]]:
     """Entidades de todos os achados (main_find + quick_finds) das edições recentes,
-    rotuladas pra debug. Base compartilhada por check_repetition e find_clean_quick_find."""
-    covered: list[tuple[str, set]] = []
+    rotuladas pra debug, com o título. Base compartilhada por check_repetition,
+    find_clean_quick_find e find_eligible_quick_find."""
+    covered: list[tuple[str, set, str]] = []
     for r in records:
         mf = r.get("main_find", {})
         covered.append(
             (f"ed.{r.get('edition', '?')} «{mf.get('title', '')[:40]}»",
-             {e.lower() for e in mf.get("entities", [])})
+             {e.lower() for e in mf.get("entities", [])}, mf.get("title", ""))
         )
         for qf in r.get("quick_finds", []):
             covered.append(
                 (f"ed.{r.get('edition', '?')} «{qf.get('title', '')[:40]}»",
-                 {e.lower() for e in qf.get("entities", [])})
+                 {e.lower() for e in qf.get("entities", [])}, qf.get("title", ""))
             )
     return covered
 
 
-def _overlap(entities: set, covered: list[tuple[str, set]], min_shared: int) -> tuple[list, str] | None:
+def _overlap(item: dict, covered: list[tuple[str, set, str]], min_shared: int) -> tuple[list, str] | None:
+    """Primeira notícia recente que o item repete: >= min_shared entidades em comum.
+
+    Se as entidades em comum são só a empresa e seu produto principal, elas valem como uma,
+    e o item só conta como repetido quando o título também indica a mesma notícia."""
+    entities = {e.lower() for e in item.get("entities", [])}
     if len(entities) < min_shared:
         return None
-    for label, cset in covered:
+    for label, cset, title in covered:
         shared = entities & cset
-        if len(shared) >= min_shared:
+        if len(shared) < min_shared:
+            continue
+        distinct = {_FLAGSHIP_OF.get(e, e) for e in shared}
+        if len(distinct) >= min_shared or _same_story(item.get("title", ""), title):
             return sorted(shared), label
     return None
 
@@ -361,6 +405,7 @@ def check_repetition(content: dict, records: list[dict], min_shared: int = 2) ->
     Compara as entidades dos achados selecionados hoje com as das edições recentes.
     Sobreposição de >= min_shared entidades sinaliza provável repetição. min_shared=2
     evita falso-positivo de uma entidade onipresente (ex: 'OpenAI' aparece todo dia).
+    Empresa + produto principal (ex: 'Anthropic' + 'Claude') contam como uma: ver _overlap.
 
     Retorna lista de hits estruturados (vazia se nada repetido):
       {where: 'main_find'|'quick_find', index: int|None, title, shared: [..], matched: label}
@@ -370,7 +415,7 @@ def check_repetition(content: dict, records: list[dict], min_shared: int = 2) ->
     covered = _covered_entities(records)
 
     def _match(item: dict) -> tuple[list, str] | None:
-        return _overlap({e.lower() for e in item.get("entities", [])}, covered, min_shared)
+        return _overlap(item, covered, min_shared)
 
     hits: list[dict] = []
 
@@ -435,7 +480,7 @@ def find_clean_quick_find(quick_finds: list[dict], records: list[dict], min_shar
     original repete um achado já publicado. Retorna None se todos também repetirem."""
     covered = _covered_entities(records)
     for i, qf in enumerate(quick_finds):
-        if _overlap({e.lower() for e in qf.get("entities", [])}, covered, min_shared) is None:
+        if _overlap(qf, covered, min_shared) is None:
             return i
     return None
 
@@ -469,7 +514,7 @@ def find_eligible_quick_find(quick_finds: list[dict], items_by_url: dict, record
     for i, qf in enumerate(quick_finds):
         if main_find_below_bar(qf, items_by_url, low_trust):
             continue
-        if covered and _overlap({e.lower() for e in qf.get("entities", [])}, covered, min_shared) is not None:
+        if covered and _overlap(qf, covered, min_shared) is not None:
             continue
         return i
     return None

@@ -5,6 +5,8 @@ post social (ex.: LinkedIn) no editions.jsonl, mesmo padrão de feedback_join.py
 
 import json
 
+import pytest
+
 import memory_store
 
 
@@ -223,6 +225,50 @@ class TestFollowUpExemptions:
         clean = {"title": "NYC discute multar chatbots", "entities": ["Nova York", "chatbot"]}
         hits, kept = self._run(_content(clean))
         assert hits == [] and kept == set()
+
+
+class TestCompanyAndFlagshipCountAsOne:
+    """25/12/2026: 'Anthropic' + 'Claude' barravam qualquer notícia nova da Anthropic."""
+
+    RECENT = [{
+        "edition": "273",
+        "main_find": {"title": "Anthropic restringe pesquisa de IA e levanta suspeita de proteção à concorrência",
+                      "entities": ["Anthropic", "Claude"]},
+        "quick_finds": [
+            {"title": "Claude ganha página Explore para times compartilharem artefatos prontos",
+             "entities": ["Anthropic", "Claude", "Explore"]},
+            {"title": "Google troca o modelo padrão do Gemini pelo Helium em cinco semanas",
+             "entities": ["Google", "Gemini"]},
+        ],
+    }]
+
+    def _hits(self, title, entities):
+        content = {"main_find": {"title": title, "entities": entities}, "quick_finds": []}
+        return memory_store.check_repetition(content, self.RECENT)
+
+    @pytest.mark.parametrize("title,entities", [
+        ("Claude passa a salvar senhas e fazer login automático", ["Anthropic", "Claude"]),
+        ("Funcionário da Anthropic confirma mudança no Opus 5.6", ["Claude", "Anthropic"]),
+        ("Google admite que resumos de IA reduzem cliques em sites", ["Google", "Gemini"]),
+    ])
+    def test_other_story_from_same_company_is_not_a_repeat(self, title, entities):
+        assert self._hits(title, entities) == []
+
+    def test_same_story_reworded_is_still_a_repeat(self):
+        hits = self._hits("Página Explore do Claude reúne artefatos da equipe", ["Anthropic", "Claude"])
+        assert len(hits) == 1
+
+    def test_a_third_shared_name_still_blocks(self):
+        hits = self._hits("Empresas testam novidade em piloto fechado", ["Anthropic", "Claude", "Explore"])
+        assert hits[0]["shared"] == ["anthropic", "claude", "explore"]
+
+    def test_missing_title_keeps_blocking(self):
+        assert len(self._hits("", ["Anthropic", "Claude"])) == 1
+
+    def test_replacement_search_uses_the_same_rule(self):
+        qf = {"title": "Claude passa a salvar senhas e fazer login automático",
+              "entities": ["Anthropic", "Claude"]}
+        assert memory_store.find_clean_quick_find([qf], self.RECENT) == 0
 
 
 class TestMemoryBlockFollowUpRule:
