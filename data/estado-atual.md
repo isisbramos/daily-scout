@@ -36,7 +36,7 @@ Pós-processamento: `validate_tone()` (hype detector léxico).
 
 29 fontes habilitadas em `sources_config.json` (confirme com `python scripts/source_stats.py`) + 1 desabilitada (`qwen_blog` — feed parado desde set/2025, blog migrou para site sem RSS, PR #46).
 
-Pesos (`weight`) variam de 0.7 a 1.2 (`arxiv_ai` e `huggingface_papers` baixaram para 0.9 em 01/12; `anthropic_blog`, `openai_blog` e `github_blog` subiram para 1.2 em 03/12); `arxiv_ai` e `huggingface_papers` têm tier `T1` (pesquisa acadêmica original, isenta do STEP 1.5). Algumas fontes têm `recency_hours` próprio em vez do padrão de 24h: `apple_ml_research`, `github_blog`, `figma_releases`: 168h; `notion_releases`: 240h; `meta_ai_blog`, `ethan_mollick`, `claude_blog`, `google_ai_blog`: 72h. Como adicionar, trocar ou desligar uma fonte: `ops/fontes.md`.
+Pesos (`weight`) variam de 0.7 a 1.2 (`arxiv_ai` e `huggingface_papers` baixaram para 0.9 em 01/12; `anthropic_blog`, `openai_blog` e `github_blog` subiram para 1.2 em 03/12); `arxiv_ai` e `huggingface_papers` têm tier `T1` (pesquisa acadêmica original, isenta do STEP 1.5). Algumas fontes têm `recency_hours` próprio em vez do padrão de 24h: `apple_ml_research`, `github_blog`, `figma_releases`: 168h; `notion_releases`: 240h; `meta_ai_blog`, `ethan_mollick`, `claude_blog`, `google_ai_blog`: 72h; `anthropic_blog`, `openai_blog`: 48h (posts datados à meia-noite, #153). Como adicionar, trocar ou desligar uma fonte: `ops/fontes.md`.
 
 ## Pre-filter e scoring (`pre_filter.py` + `sources_config.json`)
 
