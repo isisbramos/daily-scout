@@ -30,6 +30,7 @@ Mudança de fonte é **parâmetro**, não prompt: não quebra o freeze editorial
 5. **Teste.** Teste com HTTP mockado, no padrão de `tests/test_release_sources.py`: a fonte registra e lê o feed.
 6. **Números públicos.** Rode `python scripts/source_stats.py` e depois `pytest tests/test_docs_sync.py`. O teste aponta arquivo e linha de cada número desatualizado:
    - total de fontes em `README.md`, `CLAUDE.md`, `index.html`, `about/index.html`, `data/estado-atual.md` e `data/roadmap.md`;
+   - [2026-12-25] o bloco de estatística "Fontes globais / dia" de `index.html` (número e rótulo em linhas separadas; ficou em 23 de 18/11 a 25/12);
    - "N fora do eixo US-EU" (fontes com `region`) em `index.html` e `about/index.html`. **Atualize também a lista de nomes ao lado do número**, porque o teste só confere o número.
 
    Há ainda dois pontos que o teste não cobre:
