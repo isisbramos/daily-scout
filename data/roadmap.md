@@ -37,7 +37,8 @@ Regras:
 | 📏 Em produção, em medição | [Pauta repetida entre edições](#pauta-repetida-entre-edições): memória da chamada (#121), seção Lançamentos (#122, #123), coerência (#125); trava da fórmula "IA entra/sai/vira" (#134, mergeado em 21/12; vale da ed. de 22/12) | Ed. 273 (20/12), conferida no log | Ler as ed. de 20 a 24/12 no Content Report de 26/12; contar quantas chamadas caem no título do achado |
 | 🔨 Em andamento | Content Report por e-mail, V2 aprovada em 21/12. Facilitar a revisão de sábado com painel e ranking de votos, incluindo empates. | A confirmar | Em 21/12 o disparo manual pulou o envio (run 50851269834). Envio manual habilitado por padrão, além do sábado. Validar recebimento no endereço do briefing e conferir totais contra o relatório. Ver `report_email.py` e `content-report.yml`. |
 | 📋 Planejado, sem prazo | Histórico dos indicadores do Content Report (21/12). Acompanhar tendências após acumular relatórios comparáveis. | — | Usar relatórios arquivados, verificar disponibilidade de votos por edição em cada janela. Mostrar janela, denominadores, sobreposição e mudanças de régua. Validar séries contra os relatórios de origem. |
-| 🔨 Em andamento | [Identidade e autonomia editorial da AYA](#identidade-e-autonomia-editorial-da-aya) · [13 etapas concluídas](../context/identidade/README.md) | — | Etapa 14 de 14 · Validar a [homologação privada](../context/identidade/implementacao.md) da edição completa antes da comparação do destaque. |
+| 🎯 Avaliado | [Identidade e autonomia editorial](#identidade-e-autonomia-editorial-da-aya) · desenho das etapas 1 a 13 | Documentação | [Arquiteturas aprovadas](../context/identidade/README.md). A validação prática continua na etapa 14. |
+| 🔨 Em andamento | [Implementação da inteligência editorial](#implementação-da-inteligência-editorial) · etapa 14, dez entregas | LAB privada a confirmar | Confirmar a chegada da edição completa a Isis (14.1) e comparar a análise de impacto (14.2) antes de testar a voz (14.3). |
 | 🔨 Em andamento | [Calibrar os instrumentos de avaliação](#calibrar-os-instrumentos-de-avaliação): judge v2 (#119), reauditoria (#127, #129) ✓, juiz enxerga Lançamentos (v2.1, #135), P/T/C, revisor final | Audit v2 nas ed. 245–274 (Content Report de 21/12) | Content Report de 26/12 re-audita da ed. 273 em diante na v2.1; P/T/C calibrado pelo título em 23/12 (80%, PR #145), falta decidir se "enxergar antes" conta e conferir com o texto |
 | 📏 Em produção, em medição | [Recorte PM: escrita e critério de curadoria](#recorte-pm-escrita-e-critério-de-curadoria) | Passo 1: 15/11 · passos 1.1 e 2: ed. 241 (18/11) | Leitura nunca fechada; medir o conjunto depois da calibração |
 | 📏 Em produção, em medição | [Mix de fontes e pesos](#mix-de-fontes-e-pesos): pesos (#88, #90), Meta (#92), `tecnoblog` (#117) | 02/12 a 15/12 (`tecnoblog`: ed. 268) | Ler junto com a seção Lançamentos no Content Report de 26/12 |
@@ -107,7 +108,7 @@ Regra de produção (`CLAUDE.md`): uma mudança editorial por vez, medida no Con
 
 ### Identidade e autonomia editorial da AYA
 
-**21/12/2026 · 🔨 Em andamento · Discovery · Prioridade alta · Sem prazo de implementação.** Origem na discussão do Content Report de 21/12 com Isis.
+**25/12/2026 · 🎯 Avaliado · Desenho conceitual concluído.** As [etapas 1 a 13](../context/identidade/README.md) foram consolidadas nas PRs [#141](https://github.com/isisbramos/daily-scout/pull/141) e [#147](https://github.com/isisbramos/daily-scout/pull/147). A [implementação](#implementação-da-inteligência-editorial) tem acompanhamento próprio. Origem na discussão do Content Report de 21/12 com Isis.
 
 **Marco de 21/12.** Isis aprovou o [Manifesto](../context/identidade/manifesto.md), a [Constituição Editorial](../context/identidade/constituicao-editorial.md) e o [Guia de Personalidade](../context/identidade/personalidade.md) em v1.0. A [síntese do discovery](../context/identidade/discovery.md) separa decisões de hipóteses. A abstenção autônoma com revisão posterior no Content Report ainda depende de implementação.
 
@@ -135,8 +136,6 @@ Regra de produção (`CLAUDE.md`): uma mudança editorial por vez, medida no Con
 
 **Etapa 13 · [Arquitetura de Aprendizado e Evolução Editorial](../context/identidade/aprendizado.md).** Direção aprovada em 22/12. Rever notícias escolhidas e omitidas diante dos desdobramentos reais, considerando as evidências disponíveis na época. O feedback só cobre o que foi exibido. Isis aprovou a v1.0 e o desenho do piloto mensal em 23/12. Etapa concluída. Conhecimentos podem entrar na memória. Mudanças de comportamento exigem teste controlado e aprovação de Isis. Em 23/12, Isis definiu a [sequência para investigar lacunas](../context/identidade/aprendizado.md#lacunas-de-cobertura) começando pela pesquisa externa (B), seguida de comparação com outras coberturas (C) e investigação conjunta das causas (D). A checagem H já cobre parte de B. A [formação intelectual da AYA](../context/identidade/aprendizado.md#formação-intelectual-da-aya) reunirá conhecimentos técnicos, repertório multidisciplinar e métodos de análise. A escolha da tecnologia continua aberta.
 
-**Etapa 14 · [AYA paralela](../context/identidade/implementacao.md).** 25/12 · Fase A integrada na PR #149. Isis aprovou a caixa da leitura de LinkedIn para a LAB. Fluxo diário separado para enviar exclusivamente a Isis uma cópia completa com variação no impacto do destaque. Validar a primeira entrega privada e a qualidade editorial antes de passar ao formato C. Sem troca dos prompts oficiais.
-
 **Validações futuras**
 
 1. Selecionar com Isis edições que representam bem a AYA e outras que soam genéricas. Explicitar os princípios por trás das diferenças.
@@ -144,7 +143,32 @@ Regra de produção (`CLAUDE.md`): uma mudança editorial por vez, medida no Con
 3. Testar casos de conflito em edições passadas. Comparar relevância, diversidade, consistência da voz, custo e tempo de geração.
 4. Confrontar o guia aprovado com os exemplos reais e revisar critérios de exceção. Decidir com Isis quais verificações automatizar após a janela de observação vigente.
 
-O discovery preserva os prompts, as regras de produção e o envio atual.
+O desenho conceitual preservou os prompts e o envio oficial.
+
+### Implementação da inteligência editorial
+
+**Etapa 14 de 14 · 🔨 Em andamento · 25/12/2026.** Levar a [identidade aprovada](#identidade-e-autonomia-editorial-da-aya) à edição que o leitor recebe. Testar uma mudança por vez na [AYA LAB](../context/identidade/implementacao.md). Cada ganho aprovado passa a compor a próxima versão experimental. Uma regressão deve poder ser isolada e revertida.
+
+**Agora.** A [PR #149](https://github.com/isisbramos/daily-scout/pull/149) implementou a cópia privada diária e a variação do quadro de impacto. A [PR #151](https://github.com/isisbramos/daily-scout/pull/151) reutilizou o destino da leitura de LinkedIn. Ambas entraram na main. Primeiro recebimento e qualidade do texto experimental a confirmar. A edição dos assinantes permanece inalterada.
+
+| Entrega | Estado | Evidência para avançar |
+| --- | --- | --- |
+| 14.1 · Ambiente de homologação | 🚢 Integrado | Confirmar uma única cópia privada completa para Isis após o envio oficial, sem votos, rastreamento ou gravação na memória pública. Registrar edição e data. |
+| 14.2 · Impacto do Achado do Dia | 🚢 Integrado | Comparar o quadro “O que muda pra você?” em pautas de utilidade imediata e de impacto futuro. Registrar ganho, empate ou perda de clareza e sustentação factual. |
+| 14.3 · Personalidade e linguagem | 📋 Planejado | Comparar a redação da mesma pauta com o [guia de personalidade](../context/identidade/personalidade.md). Registrar onde a voz ficou mais reconhecível e onde perdeu precisão. |
+| 14.4 · Julgamento e curadoria | 📋 Planejado | Aplicar o [modelo de julgamento](../context/identidade/modelo-julgamento.md) ao mesmo conjunto de candidatos. Comparar escolhas, omissões, ordem e valor do destaque em uma edição integral. |
+| 14.5 · Constituição e autonomia | 📋 Planejado | Demonstrar que a AYA respeita a [matriz de autonomia](../context/identidade/autonomia.md), exclui itens em conflito insolúvel, registra abstenções e continua a edição. |
+| 14.6 · Avaliação e dilemas | 📋 Planejado | Executar os 15 [dilemas](../context/identidade/dilemas.md), conferir as seis dimensões de avaliação e demonstrar sinalização de regressões no Content Report. |
+| 14.7 · Seis memórias | 📋 Planejado | Reconstruir um caso publicado e outro omitido com os registros da época. Preservar as revisões em separado. Ver [memória v1.0](../context/identidade/memoria.md) e [#144](https://github.com/isisbramos/daily-scout/issues/144). |
+| 14.8 · Repertório e recuperação semântica | 📋 Planejado | Recuperar conexões entre temas com nomes diferentes. Medir acertos, falsos positivos, tempo e custo frente à busca simples antes de adotar RAG. |
+| 14.9 · Aprendizado e lacunas de cobertura | 📋 Planejado | Realizar a [revisão mensal](../context/identidade/aprendizado.md) e distinguir desfecho de qualidade da decisão. Evoluir da pesquisa externa à comparação de coberturas e depois à investigação conjunta. |
+| 14.10 · Governança pelo AYA Studio | 📋 Planejado | Demonstrar que Isis consegue consultar evidências, acompanhar regressões, aprovar, recusar ou pedir ajustes e revisar permissões com histórico. |
+
+**Ordem de trabalho.** A sequência é uma proposta incremental e pode mudar com os resultados. A fase A entrega a cópia completa. A fase C permite comparar os destaques. A redação da edição inteira e a nova curadoria serão avaliadas progressivamente em 14.3 e 14.4. A primeira cópia da LAB ainda usa a seleção oficial.
+
+**Critério comum de pronto.** Exigir testes aprovados, validação na LAB em casos comparáveis, ausência de regressões relevantes, custo e tempo medidos, aprovação de Isis, documentação atualizada e procedimento de reversão. Se a evidência for inconclusiva, manter a versão vigente. A promoção de cada mudança para produção exige autorização separada e pode ocorrer antes de concluir as dez entregas.
+
+**Como atualizar.** A cada avanço, atualizar o estado na linha correspondente e registrar a edição ou execução, a evidência, o resultado e a próxima decisão. Registrar a primeira publicação para assinantes separadamente do teste privado no [histórico](#4-histórico-de-entregas-e-aprendizados).
 
 
 ### Pauta repetida entre edições
@@ -321,7 +345,7 @@ Item **F** (preço e comparativo em lançamento de modelo) entra aqui, dentro do
 
 ### Repertório interno da AYA
 
-📋 **23/12 · Planejado · [#144](https://github.com/isisbramos/daily-scout/issues/144).** Começar a guardar conhecimentos úteis, inclusive os que não entram na edição. Separar a decisão de guardar da decisão de publicar. Uso exclusivamente interno. Próximo passo no [desenho da etapa 12](../context/identidade/memoria.md#repertório-interno).
+📋 **23/12 · Planejado · [#144](https://github.com/isisbramos/daily-scout/issues/144).** Começar a guardar conhecimentos úteis, inclusive os que não entram na edição. Separar a decisão de guardar da decisão de publicar. Uso exclusivamente interno. Acompanhar nas [entregas 14.7 e 14.8](#implementação-da-inteligência-editorial).
 
 ### Sinalização de erros e retificações
 
