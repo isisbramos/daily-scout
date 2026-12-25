@@ -2,6 +2,8 @@
 
 Leia este arquivo antes de qualquer outro. Ele diz o que existe no repo, onde está a verdade de cada assunto e quando ler cada coisa. Não varra o repo inteiro: abra só o que o assunto pede.
 
+- [2026-12-25] Antes de editar, leia [AGENTS.md](AGENTS.md) para coordenar branches, PRs e documentos compartilhados entre agentes.
+
 ## O que é a AYA
 
 Newsletter diária de tech & IA, curada e escrita por uma persona de IA. O pipeline roda sozinho todo dia às 7h55 BRT (GitHub Actions), cura com LLM e envia pelo Buttondown. Site: assineaya.com.br (GitHub Pages).
@@ -83,6 +85,8 @@ Quando o código e um doc discordarem, o código vence.
   - decisão com alternativas (stack, marca, posicionamento) → ADR no vault (`04-decisoes/`) + 1 linha em "Estado em 1 minuto" se mudar o estado
   - algo quebrou e foi resolvido → seção de troubleshooting do doc da área (`README.md` ou `scripts/README.md`)
   - mudou estado, modelo, fontes ou prioridade → "Estado em 1 minuto" acima
+  - mudou o andamento de uma iniciativa → `data/roadmap.md`
+  - mudou o funcionamento do pipeline → `data/estado-atual.md`
 - Antes de adicionar uma regra, procure uma parecida: edite, não duplique. Regras novas entram com data: `- [2026-11-15] ...`.
 - Write-back nunca altera `prompts/` ou o pipeline: isso é mudança de produção e segue as regras acima.
 
