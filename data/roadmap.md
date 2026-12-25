@@ -39,6 +39,7 @@ Regras:
 | 📋 Planejado, sem prazo | Histórico dos indicadores do Content Report (21/12). Acompanhar tendências após acumular relatórios comparáveis. | — | Usar relatórios arquivados, verificar disponibilidade de votos por edição em cada janela. Mostrar janela, denominadores, sobreposição e mudanças de régua. Validar séries contra os relatórios de origem. |
 | 🎯 Avaliado | [Identidade e autonomia editorial](#identidade-e-autonomia-editorial-da-aya) · desenho das etapas 1 a 13 | Documentação | [Arquiteturas aprovadas](../context/identidade/README.md). A validação prática continua na etapa 14. |
 | 🔨 Em andamento | [Implementação da inteligência editorial](#implementação-da-inteligência-editorial) · etapa 14, dez entregas | LAB privada a confirmar | Confirmar a chegada da edição completa a Isis (14.1) e comparar a análise de impacto (14.2) antes de testar a voz (14.3). |
+| 🔨 Em investigação | [Engenharia de prompts](#engenharia-de-prompts) · transversal à etapa 14 | Diagnóstico inicial | Rastrear como a seleção e a auditoria tratam notícias que ampliam a visão do leitor sem exigir ação imediata. |
 | 🔨 Em andamento | [Calibrar os instrumentos de avaliação](#calibrar-os-instrumentos-de-avaliação): judge v2 (#119), reauditoria (#127, #129) ✓, juiz enxerga Lançamentos (v2.1, #135), P/T/C, revisor final | Audit v2 nas ed. 245–274 (Content Report de 21/12) | Content Report de 26/12 re-audita da ed. 273 em diante na v2.1; P/T/C calibrado pelo título em 23/12 (80%, PR #145), falta decidir se "enxergar antes" conta e conferir com o texto |
 | 📏 Em produção, em medição | [Recorte PM: escrita e critério de curadoria](#recorte-pm-escrita-e-critério-de-curadoria) | Passo 1: 15/11 · passos 1.1 e 2: ed. 241 (18/11) | Leitura nunca fechada; medir o conjunto depois da calibração |
 | 📏 Em produção, em medição | [Mix de fontes e pesos](#mix-de-fontes-e-pesos): pesos (#88, #90), Meta (#92), `tecnoblog` (#117) | 02/12 a 15/12 (`tecnoblog`: ed. 268) | Ler junto com a seção Lançamentos no Content Report de 26/12 |
@@ -171,6 +172,12 @@ O desenho conceitual preservou os prompts e o envio oficial.
 **Critério comum de pronto.** Exigir testes aprovados, validação na LAB em casos comparáveis, ausência de regressões relevantes, custo e tempo medidos, aprovação de Isis, documentação atualizada e procedimento de reversão. Se a evidência for inconclusiva, manter a versão vigente. A promoção de cada mudança para produção exige autorização separada e pode ocorrer antes de concluir as dez entregas.
 
 **Como atualizar.** A cada avanço, atualizar o estado na linha correspondente e registrar a edição ou execução, a evidência, o resultado e a próxima decisão. Registrar a primeira publicação para assinantes separadamente do teste privado no [histórico](#4-histórico-de-entregas-e-aprendizados).
+
+#### Engenharia de prompts
+
+**25/12/2026 · 🔨 Em investigação.** Frente transversal às dez entregas da Etapa 14. Investigar como os princípios editoriais chegam à seleção, escrita e avaliação. O [inventário e a matriz inicial](../context/identidade/engenharia-prompts.md) começam pelo impacto do Achado do Dia. Próximo passo: rastrear uma pauta selecionada e outra descartada na mesma edição.
+
+**Pronto para decidir o primeiro teste** quando estiverem documentados o inventário, a rastreabilidade das regras, a arquitetura modular proposta, exemplos e contraexemplos, casos de referência e um protocolo de comparação entre versões. Coordenar com a limpeza do passo 2.4. A investigação preserva a rodada 14.1/14.2 e a ordem dos testes. Mudanças em produção dependem de aprovação separada.
 
 
 ### Pauta repetida entre edições
