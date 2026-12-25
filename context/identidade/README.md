@@ -19,7 +19,7 @@
 | 11 | [Sistema de Avaliação](avaliacao.md) | v1.0 · Direção definida |
 | 12 | [Arquitetura de Memória e Conhecimento](memoria.md) | v1.0 aprovada |
 | 13 | [Arquitetura de Aprendizado e Evolução Editorial](aprendizado.md) | v1.0 aprovada |
-| 14 | [Arquitetura e implementação](implementacao.md) | Homologação diária privada · fase A em revisão |
+| 14 | [Arquitetura e implementação](implementacao.md) | Fase A integrada · entrega privada a validar |
 
 ## Como retomar
 

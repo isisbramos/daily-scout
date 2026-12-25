@@ -70,7 +70,7 @@ Para religar (já feito em 07/12), nesta ordem: (1) colar o `apps-script/Code.gs
 
 ## Automação (GitHub Actions)
 
-**Homologação privada.** [AYA LAB](../context/identidade/implementacao.md) acompanha a conclusão do envio em workflow separado. Primeira entrega privada pendente de validação.
+**Homologação privada.** [AYA LAB](../context/identidade/implementacao.md) acompanha a conclusão do envio em workflow separado. Fase A integrada (#149). Ver configuração de destino no plano da LAB. Primeira entrega privada pendente de validação.
 
 | Workflow | Trigger | O que faz |
 | --- | --- | --- |

@@ -149,3 +149,10 @@ def test_wrong_private_address_never_connects(sample):
     with patch("smtplib.SMTP_SSL") as smtp, pytest.raises(ValueError):
         lab.mail("270", "Assunto", "Corpo", "other@example.org")
     smtp.assert_not_called()
+
+
+def test_lab_uses_private_digest_destination_without_extra_secret():
+    workflow = yaml.safe_load(Path(".github/workflows/aya-lab.yml").read_text())
+    step = workflow["jobs"]["lab"]["steps"][-1]
+    assert step["env"]["AYA_LAB_TO"] == "${{ secrets.DIGEST_EMAIL_TO || secrets.SMTP_USER }}"
+    assert "BUTTONDOWN_API_KEY" not in step["env"]
