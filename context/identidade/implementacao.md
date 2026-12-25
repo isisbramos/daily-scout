@@ -1,9 +1,31 @@
 # Etapa 14 · AYA paralela
 
-**Plano v0.1 · 23/12/2026 · Para revisão de Isis**  
+**Plano v0.3 · 25/12/2026 · Isis definiu a sequência A → C e a frequência diária. Implementação pendente.**  
 A [arquitetura de aprendizado](aprendizado.md) foi aprovada. O plano abaixo não ativa execução, alteração de prompts ou envio.
 
-## Primeira decisão de produto
+## Homologação antes da publicação
+
+Isis escolheu começar pelo formato A para acelerar a leitura da edição completa e evoluir para C, que facilita comparar apenas o que mudou. O ambiente deve permitir avaliar cada mudança futura em privado antes de decidir se ela chega aos leitores.
+
+```mermaid
+flowchart TD
+  O["Edição oficial do dia"] --> P["Envio normal aos assinantes"]
+  O -->|Cópia para leitura| H["Homologação isolada"]
+  V["Alteração em teste"] --> H
+  H --> A["A · Edição experimental completa para Isis"]
+  A -->|Evolução do formato| C["C · Comparação do Achado do Dia para Isis"]
+  A --> R{"Avaliação de Isis"}
+  C --> R
+  R -->|Ajustar| V
+  R -->|Inconclusiva| M["Manter versão atual"]
+  R -->|Aprovar| S["Preparar mudança separada para produção"]
+```
+
+**A · Primeiro formato.** Isis recebe a edição oficial pelo envio habitual e uma segunda newsletter completa, identificada como teste e exclusiva para ela. Para o primeiro piloto, propomos reaproveitar a edição final, substituir apenas o Achado do Dia e conferir a coerência com o assunto e a abertura. Remover rastreamento e ações de produção. Se houver incoerência, sinalizar para revisão. Assim a leitura testa o destaque no contexto da edição inteira.
+
+**C · Evolução.** Manter a edição oficial. Substituir o segundo e-mail completo por uma comparação dos dois destaques, com fontes e espaço para registrar preferência, empate ou perda de qualidade. A transição depende da avaliação de Isis. Não enviar os dois formatos de teste no mesmo dia.
+
+## Primeiro experimento editorial
 
 O mesmo Achado do Dia fica mais útil quando a AYA pode explicar uma transformação ainda sem aplicação imediata? Manter a notícia, as fontes, o modelo e o espaço editorial iguais nas duas versões. Variar apenas a orientação para escolher e explicar o impacto. A seleção de pauta pode ser testada depois.
 
@@ -16,9 +38,9 @@ O mesmo Achado do Dia fica mais útil quando a AYA pode explicar uma transforma�
 ## Sequência proposta
 
 1. **Preparar casos sem envio.** Usar as edições 270 (utilidade imediata) e 276 (impacto científico) como referências. Congelar os insumos disponíveis e registrar fonte, data, modelo e versão. Se faltarem evidências, reproduzir as duas variantes com o mesmo pacote reconstruído e identificar o exercício como simulação. Manter a edição histórica apenas como referência.
-2. **Comparar em ambiente isolado.** Gerar A e B sobre o mesmo fato, alternar a ordem e ocultar a versão durante a leitura. Repetir com outras edições. Registrar se houve ganho, empate ou perda, com uma frase de justificativa. Medir tokens, custo e tempo por execução antes de ampliar o piloto.
+2. **Comparar em ambiente isolado.** Comparar o destaque original e o experimental sobre o mesmo fato. No formato C, propor ordem alternada e identificação oculta até o fim da leitura. Repetir com outras edições. Registrar se houve ganho, empate ou perda, com uma frase de justificativa. Medir tokens, custo e tempo por execução antes de ampliar o piloto.
 3. **Validar o isolamento.** Simular destinatário ausente, divergente ou múltiplo e confirmar bloqueio. Sem credenciais de publicação, gravação na memória oficial, rastreamento de produção, atualização do site ou contagem de votos. A falha do teste não interrompe a edição normal.
-4. **Calibrar por e-mail após autorização.** Disparo manual, somente para o endereço de Isis previamente confirmado. Um e-mail identificado como teste por edição, duas versões curtas do destaque, fontes e opção de indicar empate. Evitar reenvio acidental. Sem agendamento inicial.
+4. **Calibrar por e-mail após autorização.** Executar a homologação automaticamente todos os dias, inclusive aos fins de semana e sem mudanças novas, após a confirmação do envio oficial. Enviar somente a Isis, no máximo uma vez por edição, mesmo em caso de reexecução. A homologação não exige avaliação diária de Isis e não pode atrasar a edição oficial. Confirmar destinatário e limite de custo antes da ativação.
 5. **Decidir a adoção.** Comparar com a [avaliação editorial](avaliacao.md). Exigir impacto sustentado pelas fontes, clareza e preservação da utilidade imediata. Revisar exemplos de regressão, custo e tempo. Preferência de Isis é evidência de calibração e não demonstra percepção dos leitores. Se inconclusivo, manter a edição vigente.
 
 ## Pronto para propor a troca
