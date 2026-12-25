@@ -182,6 +182,14 @@
       "region": "latam",
       "rss_url": "https://mittechreview.com.br/feed/"
     },
+    "camara_noticias": {
+      "enabled": true,
+      "_comment": "Agência Câmara (Câmara dos Deputados), adicionada em 25/12/2026 (ops/fontes.md). Pedido da Isis (21/12): acompanhar PLs que mudam o uso de IA; o marco legal da IA (PL 2338/2023) está na Câmara, votação adiada para fev/2027. Dois feeds (tema Ciência e Tecnologia + últimas notícias) e filtro só de termos de IA. Encaixe (passo 1b): 30 notícias de IA mais recentes de jul-dez/2026 → 11 na zona AYA (37%); conservador, juntando as 4 da votação do PL 2338 e tirando casos duvidosos, 6 de 27 (22%). Volume: ~1 item/semana. Senado avaliado e fora por ora: o feed guarda só ~7h de notícias. Peso 0,8, igual à Agência Brasil.",
+      "weight": 0.8,
+      "limit": 30,
+      "recency_hours": 72,
+      "region": "latam"
+    },
     "tecnoblog": {
       "enabled": true,
       "_comment": "Tecnoblog, editoria de IA (feed do tema, não o geral). Adicionado em 14/12/2026 (ops/fontes.md, 1ª fonte a seguir o checklist): a AYA perdeu o lançamento do Muse da Meta no Brasil (03/12) porque nenhuma fonte BR cobre lançamento de produto. O feed geral (tecnoblog.net/feed/) é firehose de ofertas, tutoriais e telecom (1 de 8 itens era IA na amostra de 11/12); o feed do tema IA trouxe 3 a 4 de 8 itens na zona AYA (lançamento ou efeito para quem usa IA) na amostra de 07-09/12. Peso 0,9, igual ao MIT TR Brasil: imprensa de segunda mão, não fonte primária.",

@@ -401,6 +401,59 @@ class AgenciaBrasilSource(BaseSource):
         return filtered
 
 
+# Câmara dos Deputados (25/12/2026): só termos de IA. Amostra de 2.490 notícias (jul–dez/2026):
+# "big techs", "plataformas digitais" e "dados pessoais" traziam imposto e moderação, que não
+# mudam decisão de PM, então ficaram fora (a Agência Brasil mantém a lista larga).
+_CAMARA_KEYWORDS = [
+    "inteligência artificial", "inteligencia artificial", "ia", "ia generativa",
+    "chatgpt", "openai", "marco legal da ia", "pl 2338",
+    "deepfake", "deepfakes", "algoritmo", "algoritmos",
+    "reconhecimento facial", "data center", "data centers",
+]
+
+
+@SourceRegistry.register
+class CamaraNoticiasSource(BaseSource):
+    """Agência Câmara: projetos de lei e votações que mudam o uso de IA.
+
+    Lê dois feeds: o tema Ciência e Tecnologia (~8 itens/semana) e as últimas notícias
+    (20 itens, ~1 dia), porque o tema sozinho perde PL de IA de outras áreas (ex.: o que
+    proíbe trocar professor por IA saiu em Educação). Filtro de keyword no título.
+    """
+
+    source_id = "camara_noticias"
+    source_name = "Agência Câmara (Câmara dos Deputados)"
+
+    def __init__(self, config: dict | None = None):
+        super().__init__(config)
+        self.limit = self.config.get("limit", 30)
+        self.feeds = self.config.get("feeds", {
+            "tema_ciencia_tecnologia": "https://www.camara.leg.br/noticias/rss/dinamico/CIENCIA-E-TECNOLOGIA",
+            "ultimas": "https://www.camara.leg.br/noticias/rss/ultimas-noticias",
+        })
+        self.keywords = [k.lower() for k in self.config.get("keywords", _CAMARA_KEYWORDS)]
+
+    def fetch(self) -> list[SourceItem]:
+        raw: list[SourceItem] = []
+        for feed_url in self.feeds.values():
+            raw.extend(_fetch_rss(
+                feed_url=feed_url,
+                source_id=self.source_id,
+                source_label="Agência Câmara",
+                limit=self.limit,
+                default_category="regulacao",
+            ))
+        seen: set[str] = set()
+        filtered: list[SourceItem] = []
+        for item in raw:
+            if item.url in seen or not _matches_keywords(item.title, self.keywords):
+                continue
+            seen.add(item.url)
+            filtered.append(item)
+        logger.info(f"  [{self.source_id}] {len(raw)} raw → {len(filtered)} após filtro de keywords")
+        return filtered
+
+
 @SourceRegistry.register
 class MITTechReviewBrasilSource(BaseSource):
     source_id = "mit_tech_review_brasil"
