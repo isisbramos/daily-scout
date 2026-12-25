@@ -19,6 +19,14 @@ apague a entrada daqui — este arquivo é só a fila de coisas ainda não trata
 
 ---
 
+## 2026-12-23 · Edição 276 · Impacto do Achado do Dia
+
+**Em aberto.** No achado sobre OpenAI e Anthropic, Isis considerou genérico o salto da descoberta teórica para custos e escolha de fornecedor. Queria entender como a IA pode mudar o ritmo da pesquisa e quais possibilidades se abrem para outros problemas. Aplicações e ganhos comerciais precisam de evidências próprias.
+
+**Escopo definido por Isis.** Começar apenas pelo Achado do Dia. Identificar a consequência mais relevante sustentada pelas fontes e distinguir efeito observado de possibilidade. Uma mudança de perspectiva pode ser suficiente mesmo sem ação imediata.
+
+**Hipótese a testar.** O [teste de decisão](../prompts/curation_template.txt#L31) pode induzir uma utilidade profissional forçada. Verificar a evidência disponível na curadoria original antes de atribuir a causa. [Critério proposto](../context/identidade/avaliacao.md#impacto-do-achado-do-dia). Nenhuma alteração em produção.
+
 <!--
 ## 2026-12-21 — ed. 273: chamada com a mesma fórmula da 271
 Tema/achado: "A IA entra na auditoria, no código e na pesquisa — e cobra regras" (273) repete a fórmula de "A IA sai do chat e entra no atendimento, no código e no contrato" (271) e o fim de "começam a cobrar regras" (259). A memória da chamada (#121) estava ativa e deixou passar.

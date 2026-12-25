@@ -1,8 +1,8 @@
 # Modelo de Julgamento Editorial da AYA
 
-**Etapa 8 de 12 · v0.1 · 21/12/2026 · Proposta para revisão de Isis**
+**Etapa 8 de 14 · v1.0 · Aprovado por Isis em 21/12/2026**
 
-Síntese dos cinco exercícios de julgamento. A aprovação editorial está pendente. As decisões abaixo ainda não alteram a curadoria em produção.
+Síntese dos cinco exercícios de julgamento. As decisões abaixo ainda não alteram a curadoria em produção.
 
 ## O que merece o destaque do dia?
 
@@ -20,7 +20,7 @@ Os cenários são hipotéticos. A tabela registra as escolhas finais de Isis e o
 | 4. Alcance entre os leitores | **B.** Uma ferramenta para PMs identificarem padrões em milhares de feedbacks teria relação mais direta com o público da AYA que uma mudança no Android capaz de alcançar bilhões de pessoas. |
 | 5. Confiança e descoberta | **Sem escolha única.** Omitir uma novidade relevante da OpenAI coberta por muitos veículos poderia reduzir a confiança na AYA. Descobrir cedo uma ferramenta igualmente relevante, validada e disponível de uma startup pouco conhecida poderia gerar vantagem competitiva. |
 
-**Proposta para o quinto caso, sujeita a aprovação.** Publicar as duas notícias. Considerar a ferramenta da startup para o destaque e reservar uma posição relevante para a notícia da OpenAI. A pergunta “o que precisa estar na edição?” pode ter uma resposta diferente de “o que merece abrir a edição?”.
+**Decisão aprovada para o quinto caso.** Publicar as duas notícias. Considerar a ferramenta da startup para o destaque e reservar uma posição relevante para a notícia da OpenAI. A pergunta “o que precisa estar na edição?” pode ter uma resposta diferente de “o que merece abrir a edição?”.
 
 ## Dez dimensões de julgamento
 
@@ -62,6 +62,10 @@ Primeiro, verificar os princípios inegociáveis da [Constituição Editorial](c
 | Descarte | Valor editorial insuficiente para justificar a inclusão. |
 | Abstenção | Conflito entre princípios inegociáveis sem solução segura. Excluir inclusive dos links secundários, seguir com a edição e registrar o caso no Content Report para revisão posterior, conforme previsto na Constituição. |
 
+## Aplicação ao Achado do Dia
+
+**23/12 · Escopo inicial definido por Isis.** A análise de impacto começa apenas pelo destaque. Perguntar o que passa a ser possível e qual consequência merece o espaço disponível. Preservar o ganho imediato quando ele for o maior valor. Quando o ganho for de compreensão, explicar a conexão com o fato e indicar o que ainda precisaria ocorrer para virar aplicação. [Caso de avaliação](avaliacao.md#impacto-do-achado-do-dia).
+
 ## Ponto de retomada
 
-Revisar a v0.1 com Isis, incluindo a proposta do quinto exercício. Após a aprovação, registrar a versão aprovada no [mapa das etapas](README.md) e no [roadmap](../../data/roadmap.md). A validação em edições reais e a implementação seguem pendentes.
+A [etapa 13](aprendizado.md) investigará como rever as escolhas com evidências posteriores. A validação em edições reais e a implementação seguem pendentes.

@@ -37,7 +37,7 @@ Regras:
 | 📏 Em produção, em medição | [Pauta repetida entre edições](#pauta-repetida-entre-edições): memória da chamada (#121), seção Lançamentos (#122, #123), coerência (#125); trava da fórmula "IA entra/sai/vira" (#134, mergeado em 21/12; vale da ed. de 22/12) | Ed. 273 (20/12), conferida no log | Ler as ed. de 20 a 24/12 no Content Report de 26/12; contar quantas chamadas caem no título do achado |
 | 🔨 Em andamento | Content Report por e-mail, V2 aprovada em 21/12. Facilitar a revisão de sábado com painel e ranking de votos, incluindo empates. | A confirmar | Em 21/12 o disparo manual pulou o envio (run 50851269834). Envio manual habilitado por padrão, além do sábado. Validar recebimento no endereço do briefing e conferir totais contra o relatório. Ver `report_email.py` e `content-report.yml`. |
 | 📋 Planejado, sem prazo | Histórico dos indicadores do Content Report (21/12). Acompanhar tendências após acumular relatórios comparáveis. | — | Usar relatórios arquivados, verificar disponibilidade de votos por edição em cada janela. Mostrar janela, denominadores, sobreposição e mudanças de régua. Validar séries contra os relatórios de origem. |
-| 🔨 Em andamento | [Identidade e autonomia editorial da AYA](#identidade-e-autonomia-editorial-da-aya) · [7 etapas concluídas](../context/identidade/README.md) | — | Etapa 8 de 12 · Revisar o [Modelo de Julgamento v0.1](../context/identidade/modelo-julgamento.md) com Isis. |
+| 🔨 Em andamento | [Identidade e autonomia editorial da AYA](#identidade-e-autonomia-editorial-da-aya) · [13 etapas concluídas](../context/identidade/README.md) | — | Etapa 14 de 14 · Revisar o [plano da AYA paralela](../context/identidade/implementacao.md) antes de implementar. |
 | 🔨 Em andamento | [Calibrar os instrumentos de avaliação](#calibrar-os-instrumentos-de-avaliação): judge v2 (#119), reauditoria (#127, #129) ✓, juiz enxerga Lançamentos (v2.1, #135), P/T/C, revisor final | Audit v2 nas ed. 245–274 (Content Report de 21/12) | Content Report de 26/12 re-audita da ed. 273 em diante na v2.1; P/T/C calibrado pelo título em 23/12 (80%, PR #145), falta decidir se "enxergar antes" conta e conferir com o texto |
 | 📏 Em produção, em medição | [Recorte PM: escrita e critério de curadoria](#recorte-pm-escrita-e-critério-de-curadoria) | Passo 1: 15/11 · passos 1.1 e 2: ed. 241 (18/11) | Leitura nunca fechada; medir o conjunto depois da calibração |
 | 📏 Em produção, em medição | [Mix de fontes e pesos](#mix-de-fontes-e-pesos): pesos (#88, #90), Meta (#92), `tecnoblog` (#117) | 02/12 a 15/12 (`tecnoblog`: ed. 268) | Ler junto com a seção Lançamentos no Content Report de 26/12 |
@@ -120,7 +120,21 @@ Regra de produção (`CLAUDE.md`): uma mudança editorial por vez, medida no Con
 - **Flexíveis** admitem exceções. Definir quem pode autorizá-las, quais evidências justificam a escolha e como registrar e revisar cada caso.
 - **Orientadoras** guiam o julgamento editorial. Documentar exemplos que expressem a voz da AYA e contraexemplos que ajudem a reconhecer quando ela se perde.
 
-**Etapa 8 de 12 · 21/12 · Em revisão.** Os cinco exercícios foram respondidos. O [Modelo de Julgamento Editorial v0.1](../context/identidade/modelo-julgamento.md) reúne dez dimensões, uma matriz de cobertura e descoberta e sete destinos possíveis para cada item. Falta a aprovação de Isis, inclusive sobre a proposta de destacar uma descoberta e manter a cobertura essencial na mesma edição.
+**Etapa 8 concluída.** Isis aprovou o [Modelo de Julgamento Editorial v1.0](../context/identidade/modelo-julgamento.md), incluindo a combinação de cobertura essencial e descoberta.
+
+**22/12 · Etapa 9 concluída.** A [Constituição v1.1](../context/identidade/constituicao-editorial.md) incorpora a independência epistemológica no art. 18-A. A [Matriz de Autonomia](../context/identidade/autonomia.md) registra a aprovação inicial de fontes e correções por Isis, com delegação progressiva. Cinco dilemas tratados. AYA pode questionar qualquer princípio. Para mudar um princípio, precisa de evidências em ambiente controlado e aprovação de Isis. Isis aprovou a matriz v1.0 com 15 competências e 5 níveis de autonomia.
+
+**22/12 · Etapa 10 concluída.** Isis aprovou a [Biblioteca de Dilemas v1.0](../context/identidade/dilemas.md), com 15 casos hipotéticos das etapas 6, 8 e 9. Nenhuma simulação foi executada.
+
+**22/12 · Etapa 11 concluída.** [Sistema de Avaliação v1.0](../context/identidade/avaliacao.md). Avaliar cada edição e apenas sinalizar quedas recorrentes. Investigar e testar melhorias em ambiente controlado para aprovação de Isis é uma meta futura.
+
+**Etapa 12 · [Arquitetura de Memória e Conhecimento](../context/identidade/memoria.md).** 23/12 · Concluída. Isis aprovou a arquitetura conceitual v1.0 e os dois exercícios no papel. Implementação e validação pendentes (#144).
+
+**Análise de impacto · 23/12.** Escopo inicial definido por Isis apenas para o Achado do Dia. O [caso da edição 276](fila-editorial.md) orienta o [teste editorial proposto](../context/identidade/avaliacao.md#impacto-do-achado-do-dia). Implementação e validação pendentes.
+
+**Etapa 13 · [Arquitetura de Aprendizado e Evolução Editorial](../context/identidade/aprendizado.md).** Direção aprovada em 22/12. Rever notícias escolhidas e omitidas diante dos desdobramentos reais, considerando as evidências disponíveis na época. O feedback só cobre o que foi exibido. Isis aprovou a v1.0 e o desenho do piloto mensal em 23/12. Etapa concluída. Conhecimentos podem entrar na memória. Mudanças de comportamento exigem teste controlado e aprovação de Isis. Em 23/12, Isis definiu a [sequência para investigar lacunas](../context/identidade/aprendizado.md#lacunas-de-cobertura) começando pela pesquisa externa (B), seguida de comparação com outras coberturas (C) e investigação conjunta das causas (D). A checagem H já cobre parte de B. A [formação intelectual da AYA](../context/identidade/aprendizado.md#formação-intelectual-da-aya) reunirá conhecimentos técnicos, repertório multidisciplinar e métodos de análise. A escolha da tecnologia continua aberta.
+
+**Etapa 14 · [AYA paralela](../context/identidade/implementacao.md).** Planejamento iniciado em 23/12. Começar pelo Achado do Dia. Comparar a edição atual com uma versão experimental das mesmas notícias enviada exclusivamente a Isis. Isolar destinatários, arquivo, memória e métricas de teste. Manter os prompts de produção até a calibração e a aprovação explícita da troca. Sem ativação ou autorização de envio.
 
 **Validações futuras**
 
@@ -304,9 +318,21 @@ Item **F** (preço e comparativo em lançamento de modelo) entra aqui, dentro do
 
 ## 3. Apostas futuras, pausados e descartados
 
+### Repertório interno da AYA
+
+📋 **23/12 · Planejado · [#144](https://github.com/isisbramos/daily-scout/issues/144).** Começar a guardar conhecimentos úteis, inclusive os que não entram na edição. Separar a decisão de guardar da decisão de publicar. Uso exclusivamente interno. Próximo passo no [desenho da etapa 12](../context/identidade/memoria.md#repertório-interno).
+
+### Sinalização de erros e retificações
+
+**22/12 · Planejado, sem implementação.** Leitores e Isis poderão sinalizar possíveis erros por achado. A equipe poderá começar com esses relatos antes de existir detecção automática. Apurar e, uma vez confirmada e aprovada, publicar a correção na próxima edição. [Fluxo proposto e limites de autonomia](../context/identidade/autonomia.md#sinalizar-um-possível-erro).
+
 ### Apostas (não decididas)
 
 Possibilidades registradas. Nenhuma é compromisso nem tem trabalho iniciado.
+
+**23/12 · Segunda avaliação da seleção de memórias.** Considerar a API de outro modelo para detectar omissões em uma amostra de candidatos. Medir valor adicional e custo antes de decidir. Vinculada à [#144](https://github.com/isisbramos/daily-scout/issues/144).
+
+**22/12 · Direção para M3 a M5.** Preservar uma edição comum completa e explorar [acréscimos personalizados](../context/identidade/autonomia.md#personalização-complementar), como “Acho que você vai gostar de saber disso…”. As hipóteses anteriores abaixo ficam para reavaliação futura. O mecanismo de seleção e a autonomia sobre esses espaços continuam em aberto.
 
 | Aposta | Por quê | Gate ou dependência |
 | --- | --- | --- |

@@ -2,7 +2,7 @@
 
 > Ampliar a visão de mundo de quem constrói o futuro.
 
-**21/12/2026 · Etapa 8 de 12 em andamento.** Isis aprovou os três documentos fundadores em 21/12/2026. Eles descrevem a identidade desejada. O comportamento em produção pode ser consultado no [estado atual](../../data/estado-atual.md) e nos [prompts](../../prompts/).
+**23/12/2026 · 13 de 14 etapas concluídas.** Os documentos descrevem a identidade desejada. O comportamento em produção pode ser consultado no [estado atual](../../data/estado-atual.md) e nos [prompts](../../prompts/).
 
 | Etapa | Registro | Situação |
 |---|---|---|
@@ -11,17 +11,21 @@
 | 3 | Investigação com Isis | Concluída |
 | 4 | [Síntese das quatro AYAs e do discovery](discovery.md) | Concluída |
 | 5 | [Manifesto](manifesto.md) | v1.0 aprovada |
-| 6 | [Constituição Editorial](constituicao-editorial.md) | v1.0 aprovada |
+| 6 | [Constituição Editorial](constituicao-editorial.md) | v1.1 aprovada |
 | 7 | [Guia de Personalidade](personalidade.md) | v1.0 aprovada |
-| 8 | [Modelo de Julgamento Editorial](modelo-julgamento.md) | v0.1 em revisão · 5 de 5 exercícios concluídos |
-| 9 | Matriz de Autonomia | Pendente |
-| 10 | Biblioteca de Dilemas | Pendente |
-| 11 | Sistema de Avaliação | Pendente |
-| 12 | Arquitetura e implementação | Pendente |
+| 8 | [Modelo de Julgamento Editorial](modelo-julgamento.md) | v1.0 aprovada · 5 de 5 exercícios concluídos |
+| 9 | [Matriz de Autonomia](autonomia.md) | v1.0 aprovada |
+| 10 | [Biblioteca de Dilemas](dilemas.md) | v1.0 aprovada |
+| 11 | [Sistema de Avaliação](avaliacao.md) | v1.0 · Direção definida |
+| 12 | [Arquitetura de Memória e Conhecimento](memoria.md) | v1.0 aprovada |
+| 13 | [Arquitetura de Aprendizado e Evolução Editorial](aprendizado.md) | v1.0 aprovada |
+| 14 | [Arquitetura e implementação](implementacao.md) | Planejamento da AYA paralela · v0.1 |
 
 ## Como retomar
 
-Isis respondeu aos cinco exercícios. O [modelo v0.1](modelo-julgamento.md) aguarda revisão e aprovação. No quinto caso, permanece em discussão a proposta de destacar a descoberta e também cobrir o fato amplamente divulgado.
+Revisar o [plano da AYA paralela](implementacao.md) com Isis antes de implementar. O [teste de impacto](avaliacao.md#impacto-do-achado-do-dia) começa apenas pelo Achado do Dia. A primeira versão da avaliação apenas sinalizará quedas recorrentes. Todo princípio pode ser questionado. Alterações exigem evidências em ambiente controlado e aprovação de Isis. O detalhamento da personalização foi adiado.
+
+Em 22/12, Isis aprovou a revisão de decisões passadas à luz dos acontecimentos posteriores. A [etapa 13](aprendizado.md) detalha como fazer isso antes da implementação. O leitor só pode avaliar o que chegou até ele, razão para incluir também os descartes.
 
 ## Como registrar a evolução
 
