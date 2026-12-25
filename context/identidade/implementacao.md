@@ -42,7 +42,7 @@ flowchart TD
 
 O formato A descreve a entrega de dois e-mails completos. O experimento inicial mantém a pauta e varia apenas o impacto para isolar o efeito dessa orientação. O formato C compara trechos. Nenhum dos dois formatos aciona por si só uma nova curadoria.
 
-**Proposta para revisão de Isis.** Após conferir o primeiro envio privado, produzir uma edição piloto inteira a partir dos candidatos salvos de um dia. Refazer escolha e ordem das notícias, assunto, abertura, destaque e demais seções segundo a identidade aprovada. Usar as mesmas evidências disponíveis e registrar lacunas nos insumos. Preservar o teste isolado como referência. Essa geração integral exige implementação e avaliação próprias. Não há data de envio definida.
+**Evolução incremental escolhida por Isis.** Após validar entrega e impacto, testar a voz com a pauta fixa (14.3). Em seguida, testar a curadoria integral a partir dos candidatos salvos de um dia (14.4). Refazer escolha e ordem das notícias, assunto, abertura, destaque e demais seções segundo a identidade aprovada. Usar as mesmas evidências disponíveis e registrar lacunas nos insumos. Preservar o teste isolado como referência. Essa geração integral exige implementação e avaliação próprias. Não há data de envio definida.
 
 ## Primeiro experimento editorial
 
@@ -68,4 +68,4 @@ Demonstrar isolamento com testes, evidências comparáveis em diferentes pautas,
 
 ## Depois do primeiro piloto
 
-Planejar o repertório interno [#144](https://github.com/isisbramos/daily-scout/issues/144), a revisão mensal de escolhas e omissões e a avaliação de lacunas. Decidir sobre busca semântica, RAG ou segunda API com base nas limitações observadas. A conclusão do piloto de impacto não encerra as demais entregas da etapa 14.
+O [roadmap da etapa 14](../../data/roadmap.md#implementação-da-inteligência-editorial) concentra as dez entregas, estados e critérios para avançar.
