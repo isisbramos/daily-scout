@@ -67,6 +67,23 @@ O [gerador](../../scripts/t2_report.py) alterna a flag apenas no processo local,
 
 **Ainda sem validação pública.** Verificar origens com textos reais da data, inclusive a correspondência entre alegação revisada e redação final. Não existe classificador automático de independência. Antes de ativar, demonstrar continuidade sem destaque e coerência de assunto, abertura e seções, tratar conflitos conforme arts. 21 e 22, medir custo e tempo pelo protocolo v1 e validar reversão em privado. O relatório não mede percepção de leitores. Para voltar à referência, remover a flag e reproduzir a captura T1. Manter a referência congelada. Produção exige outra mudança autorizada por Isis.
 
+#### Controles históricos da T2
+
+**26/12/2026 · Após o merge da [#166](https://github.com/isisbramos/daily-scout/pull/166).** [Registro do CI](../../ci/test_runs.jsonl) para 16aaa5c com 543 testes aprovados. A flag permanece desligada por padrão. Não houve teste com modelo, coleta adicional, ativação ou mudança da LAB.
+
+**Barreira do destaque.** Nos três pacotes de 17/11 ([A](../../tests/fixtures/replay/2026-11-17_a_items.json), [B](../../tests/fixtures/replay/2026-11-17_b_items.json) e [C](../../tests/fixtures/replay/2026-11-17_c_items.json)), testar cada item como candidato isolado, preservando URL, canal, contagem e canais agrupados. Comparar o bloqueio por `main_find_below_bar` com `reviews=None` e `reviews={}` (sem evidências revisadas). Contar URLs distintas no conjunto antes de interpretar.
+
+| Insumo | Ocorrências | URLs distintas | Resultado |
+|---|---:|---:|---|
+| Reddit | 10 | 6 | Ambas as versões bloqueiam todas para destaque |
+| Outros canais | 110 | 60 | Nenhum bloqueio por esta barreira específica |
+
+Nenhuma das 120 entradas tem contagem acima de um. São controles de preservação do comportamento. Não permitem estimar o efeito da correção sobre republicações nem provar que a candidata reconhece apuração independente em notícias reais. Não houve reconstrução das edições completas.
+
+**Texto publicado.** A [edição 221](https://buttondown.com/ramosdisis/archive/aya-221-gemini-4-carbon-assume-o-topo-do-indice/) no [arquivo](../../archive/editions.json) chamou blog oficial, Hacker News e Reddit de fontes independentes. A [memória](../../memory/editions.jsonl) aponta o blog da DeepMind como origem do destaque. O [revisor em observação](../../debug/edition_221_review.json) aprovou o item 0 e mencionou corroboração. O trecho não comprova três apurações independentes. Um índice externo pode sustentar a classificação do modelo sem confirmar três apurações sobre o lançamento. Não há base para declarar o fato falso ou atribuir o texto à barreira específica do Reddit. Usar como caso de redação.
+
+**Próxima evidência.** Recuperar, para a mesma alegação, os textos e referências datados de uma cadeia de republicação e de uma apuração independente. Julgar as origens antes da comparação. Separar a verificação da frase publicada da elegibilidade do destaque. Manter a validação aberta se os insumos originais estiverem ausentes.
+
 ## Operação da LAB
 
 O [workflow da LAB](../../.github/workflows/aya-lab.yml) é independente do envio oficial. Acompanha o término do fluxo diário da main. A cada edição, verifica a etapa de persistência, os arquivos de uso, a curadoria e o título na memória. O arquivo de uso é gerado após a aceitação pelo serviço de envio, o que não comprova chegada na caixa postal. Não basta a execução oficial estar verde. Simulações, duplicatas do agendador e falhas de envio não devem gerar cópias.

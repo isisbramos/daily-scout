@@ -179,7 +179,7 @@ O desenho conceitual preservou os prompts e o envio oficial.
 
 | Entrega | Implementação | Merge | Validação | Produção |
 |---|---|---|---|---|
-| T2 · art. 6º | Candidata isolada na branch feat/t2-art6 | Pendente de Isis | 12/12 sintéticos. Revisão editorial e casos reais pendentes | Desativada. Sem permissão de ativação |
+| T2 · art. 6º | Candidata isolada | [#166](https://github.com/isisbramos/daily-scout/pull/166) integrada por Isis em 26/12, 543 testes passaram | 12/12 sintéticos. [Controles históricos](../context/identidade/implementacao.md#controles-históricos-da-t2) sem divergência. Independência real ainda inconclusiva | Desativada. Sem permissão de ativação |
 
 [Decisões, critérios, geração do HTML e reversão](../context/identidade/implementacao.md#ensaio-t2). Para promover, fechar a observação anterior, avaliar a candidata separadamente e obter nova autorização. A ordem editorial continua na fila única.
 
