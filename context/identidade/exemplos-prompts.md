@@ -8,7 +8,7 @@ A [Biblioteca de Dilemas](dilemas.md) contém as decisões de referência aprova
 
 ## Uma notícia, três leituras
 
-**Escopo de J1.** Este exercício testa a escrita do impacto de uma pauta já escolhida e seu valor relativo. A elegibilidade para destaque depende da origem e do fato. Se a única novidade for a integração anunciada em figma_releases, a regra vigente a direciona a Lançamentos. Conferir os [casos 01 e 05](controles-curadoria.md) antes de testar seleção.
+**Escopo de J1.** Este exercício testa a escrita do impacto de uma pauta já escolhida e seu valor relativo. A elegibilidade para destaque depende da origem e do fato. Se a única novidade for a integração anunciada em figma_releases, a regra vigente a direciona a Lançamentos. A [decisão de 26/12](modelo-julgamento.md#promoção-excepcional-de-um-lançamento) admite uma nova exceção por valor excepcional. Comparar as versões nos [casos 01, 05, 09 e 10](controles-curadoria.md).
 
 **Cenário simulado para J1.** Um agente do Figma pode ser chamado explicitamente em uma conversa no Slack para agir sobre o feedback da equipe. A fonte não informa economia de tempo, aprovação automática ou mudança de permissões.
 

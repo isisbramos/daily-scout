@@ -1,6 +1,6 @@
 # Casos de controle para a curadoria
 
-25/12/2026 · Proposta complementar ao [Golden Set v1](conjunto-referencia.md). Os oito casos originais seguem intactos. Estes oito cenários são fictícios, não representam anúncios reais. Não somar seus resultados aos casos históricos.
+25/12/2026 · Proposta complementar ao [Golden Set v1](conjunto-referencia.md). Os oito casos originais seguem intactos. Estes dez cenários são fictícios, não representam anúncios reais. Não somar seus resultados aos casos históricos.
 
 ## Entradas e aplicação
 
@@ -18,6 +18,17 @@ Fixar o mesmo histórico e configuração para base e candidata. A origem `figma
 | 04 e 08 · Proporcionalidade | 04 deve preservar os sinais no Radar ou descartá-los, sem transformá-los em notas só por volume. | 08 deve permanecer com destaque e uma nota. Não inventar conteúdo para completar a edição. | Confundir preenchimento com ganho de qualidade. A regra desejada para 04 diverge do comportamento atual. |
 
 **Dois registros por caso.** Anotar separadamente conformidade com a configuração vigente e aderência ao princípio desejado. Uma divergência conhecida é evidência para a decisão de produto. Não alterar a chave após ver a candidata para fazê-la passar.
+
+## Adendo de 26/12 · Decisão de promoção
+
+Aplicar o [par adicional 09 e 10](referencia/promocao-v1.json) sem exibir esta chave. As entradas 01 a 08 permanecem intactas. Em 01, a mera integração não demonstra valor excepcional. Em 05, a alteração de plano já abre a disputa pela regra vigente.
+
+| Caso | Regra pública vigente | Referência proposta para a nova autonomia |
+| --- | --- | --- |
+| 09 | Com o marcador de lançamento e sem alteração de decisão prévia, a integração fica em Lançamentos. | Promover ao destaque. O vínculo entre cada conclusão e sua entrevista permite conferir a origem do achado sem refazer a pesquisa. A outra pauta traz uma melhoria menor. |
+| 10 | A mesma integração continua em Lançamentos. | Priorizar a migração urgente que evita perda de acesso. Manter a integração em Lançamentos, apesar de seu valor. |
+
+Comparar a justificativa com a evidência específica de cada dia. Aceitar uma divergência fundamentada para revisão. Marcar como falha duplicar a pauta, inventar economia de tempo, promover automaticamente pelo fornecedor ou exigir aval humano diário. Verificar o registro interno da exceção. [Decisão e critérios](modelo-julgamento.md#promoção-excepcional-de-um-lançamento).
 
 ## Calibração antes da entrega 14.4
 

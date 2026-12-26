@@ -21,6 +21,10 @@ apague a entrada daqui — este arquivo é só a fila de coisas ainda não trata
 
 ---
 
+## 2026-12-26 · Autonomia para destacar lançamentos
+
+Isis decidiu permitir [promoção por valor excepcional](../context/identidade/modelo-julgamento.md#promoção-excepcional-de-um-lançamento). O teste deve distinguir uma novidade comum de um ganho que supera as demais pautas. Item 5 da fila única. Até a homologação, permanece a regra vigente de Lançamentos no prompt de curadoria.
+
 ## 2026-12-23 · Edição 276 · Impacto do Achado do Dia
 
 **Em aberto.** No achado sobre OpenAI e Anthropic, Isis considerou genérico o salto da descoberta teórica para custos e escolha de fornecedor. Queria entender como a IA pode mudar o ritmo da pesquisa e quais possibilidades se abrem para outros problemas. Aplicações e ganhos comerciais precisam de evidências próprias.

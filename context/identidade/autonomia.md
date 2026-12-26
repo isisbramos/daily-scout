@@ -74,6 +74,8 @@ Os níveis iniciais descrevem o desenho editorial. A coluna de evolução indica
 
 ## Supervisão e reversibilidade
 
+**26/12/2026 · Decisão de Isis.** A [promoção excepcional de lançamento](modelo-julgamento.md#promoção-excepcional-de-um-lançamento) segue o nível 3 das exceções flexíveis. Uma vez habilitada, a AYA decide e registra o motivo sem aguardar aprovação por edição. Isis pode revisar e suspender a permissão. A regra ainda não está ativa no fluxo público.
+
 Isis pode ampliar, reduzir ou suspender permissões por competência. Considerar qualidade das decisões, consistência das justificativas, reconhecimento de erros e limites, identificação de vieses, fidelidade à identidade e histórico de resultados. A etapa 11 definirá os critérios quantitativos.
 
 Registrar exceções para revisão. Em conflito inegociável sem solução segura, excluir o item de toda a edição e dos links secundários, prosseguir e registrar no Content Report (art. 21).

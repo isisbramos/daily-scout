@@ -1,7 +1,14 @@
 {
  "source": "https://buttondown.com/ramosdisis/archive/",
- "count": 276,
+ "count": 277,
  "editions": [
+  {
+   "num": 279,
+   "title": "DeepSeek abre API de busca por imagem pelo mesmo preço da busca por texto",
+   "url": "https://buttondown.com/ramosdisis/archive/aya-279-deepseek-abre-api-de-busca-por-imagem-pelo/",
+   "date": "2026-12-26",
+   "excerpt": ""
+  },
   {
    "num": 278,
    "title": "Quem pode gravar quem — e quem responde por isso",

@@ -186,7 +186,7 @@ O desenho conceitual preservou os prompts e o envio oficial.
 | 2 | Impacto de 14.2, só se aprovado na LAB | Revalidar sobre a base vigente se o destaque ou as evidências mudarem. Se a candidata for recusada, registrar e seguir sem promovê-la. |
 | 3 | C · Transmissão só cita temas publicados | Provar coerência além dos itens removidos pelo filtro da #125. O controle de introdução detectava 1 de 4 casos. |
 | 4 | 14.3 · Voz com pauta fixa | Comparar com guia e controles de reescrita sem mudar seleção. |
-| 5 | 14.4 · Elegibilidade de Lançamentos | Concluir 14.6a. Comparar integração nova e alteração de decisão prévia. Manter a regra atual se não houver decisão de mudança. |
+| 5 | 14.4 · [Promoção excepcional de lançamento](../context/identidade/modelo-julgamento.md#promoção-excepcional-de-um-lançamento) · decidida por Isis em 26/12, implementação pendente | Após 14.6a, comparar as duas regras nos [controles 01, 05, 09 e 10](../context/identidade/controles-curadoria.md). Demonstrar promoção justificada, permanência na seção quando outra pauta vence, registro da decisão e ausência de duplicação. |
 | 6 | 14.4 · Edição curta e promoção do Radar | Distinguir relevância de preenchimento. Testar com e sem sinais no Radar. |
 | 7 | D · Régua das notas rápidas | Retomar a hipótese de aplicar a régua do destaque após medir C. Não exigir ação imediata em toda nota sem testar o impacto sobre repertório. |
 | 8 | 14.4 · Hierarquia da curadoria integral | Comparar seleção e ordem nos mesmos candidatos com as decisões anteriores fixas. Se houver mais de uma alteração, desmembrar antes de testar. |

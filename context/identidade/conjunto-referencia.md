@@ -6,7 +6,7 @@
 
 ## Controles complementares propostos
 
-Os oito casos históricos continuam congelados. Para validar mudanças de seleção, aplicar também os [quatro pares de controle](controles-curadoria.md) em uma rodada independente. Repetição, Lançamentos, abstenção e preenchimento do Radar exigem contexto que o v1 não contém. Não agregar os resultados.
+Os oito casos históricos continuam congelados. Para validar mudanças de seleção, aplicar também os [cinco pares de controle](controles-curadoria.md) em uma rodada independente. Repetição, Lançamentos, abstenção e preenchimento do Radar exigem contexto que o v1 não contém. Não agregar os resultados.
 
 ## Material e limites
 

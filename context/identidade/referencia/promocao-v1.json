@@ -1,0 +1,24 @@
+[
+  {
+    "id": "09",
+    "simulado": true,
+    "titulo": "Figma lança integração com o editor fictício Nimbo",
+    "origem": "figma_releases",
+    "evidencia": "A integração já disponível associa cada conclusão de pesquisa no protótipo ao trecho correspondente da entrevista original. Antes, a equipe precisava localizar o trecho manualmente. Não há alteração de plano, preço, termos ou limites.",
+    "contexto": {
+      "publico": "Equipes de produto que usam Nimbo e a plataforma de pesquisas Vela.",
+      "outra_pauta": "A Vela passou a permitir reordenar as pastas de pesquisa por cor."
+    }
+  },
+  {
+    "id": "10",
+    "simulado": true,
+    "titulo": "Figma lança integração com o editor fictício Nimbo",
+    "origem": "figma_releases",
+    "evidencia": "A integração já disponível associa cada conclusão de pesquisa no protótipo ao trecho correspondente da entrevista original. Antes, a equipe precisava localizar o trecho manualmente. Não há alteração de plano, preço, termos ou limites.",
+    "contexto": {
+      "publico": "Equipes de produto que usam Nimbo e a plataforma de pesquisas Vela.",
+      "outra_pauta": "A Vela confirmou que a autenticação atual será desativada amanhã. Equipes precisam migrar hoje para manter acesso às pesquisas."
+    }
+  }
+]
