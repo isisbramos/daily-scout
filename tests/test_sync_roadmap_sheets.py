@@ -1,4 +1,8 @@
-"""Sync do roadmap para o Google Sheets: parse do Markdown e gravação, sem rede."""
+"""Sync do roadmap para o Google Sheets: parse do Markdown e gravação, sem rede.
+
+Usa o data/roadmap.md real: se uma tabela que a planilha espelha mudar de nome ou de coluna,
+o erro aparece no PR, e não no sync depois do merge.
+"""
 
 import re
 from datetime import date
@@ -7,265 +11,252 @@ import pytest
 
 from scripts import sync_roadmap_sheets as s
 
-MD = """# Roadmap da AYA
+MD = s.ROADMAP.read_text(encoding="utf-8")
+TODAY = date(2026, 12, 26)
+BLOCK = {b.name: b for b in s.BLOCKS}
+BOARD = BLOCK["Quadro por estado"]
 
-## Painel — a AYA em 25/12/2026
 
-**O que está rodando hoje.** Uma newsletter **diária**. Outra frase.
-
-### Quadro por estado
-
-| Estado | Iniciativa | 1ª publicação real | Próximo passo |
-| --- | --- | --- | --- |
-| 📏 Em produção, em medição | [Pauta](#pauta): `a|b` | Ed. 273 | Medir |
-| ⏳ Aguardando decisão | Analytics | — | Isis escolhe |
-| 📋 Planejado | [Fila](#fila-única-de-mudanças-editoriais) | — | Medir |
-| 📋 Planejado, sem prazo | Deep dive | — | Calibrar |
-
-### Próxima decisão
-
-1. ~~Feita~~ Ok.
-2. **Como medir o leitor**, sem analytics. Mais texto.
-
-### Implementação da inteligência editorial
-
-| Entrega | Estado | DoR · Para iniciar | DoD · Para concluir |
-| --- | --- | --- | --- |
-| 14.1 · LAB | 🔨 Em validação | Envio | Cópia |
-
-#### Fila única de mudanças editoriais
-
-| Ordem | Mudança isolada | Condição |
-| --- | --- | --- |
-| 0 · Em observação | Pauta | Cinco edições |
-| 1 | Art. 6º | Origem |
-
-### Planejado (decidido, ainda não começou)
-
-| Item | Tipo | Estado | Depende de |
-| --- | --- | --- | --- |
-| **B** — revisor | Tooling | 📋 | Reauditoria |
-
-### Apostas (não decididas)
-
-| Aposta | Por quê | Gate |
-| --- | --- | --- |
-| M1 | Base | Passo 5 |
-
-### Pausados e descartados
-
-| Item | Estado | Motivo |
-| --- | --- | --- |
-| App mobile | ❌ | E-mail basta |
-
-## 4. Histórico de entregas e aprendizados
-
-### Balanço editorial de 26/12/2026
-
-- ✅ **01/12 — Fora** do histórico de entregas.
-
-### Fundação (até out/2026)
-
-- ✅ **Pipeline v5.x** com AI Gate.
-
-### Nov/2026 — envio
-
-- ✅ **15/11 — Recorte** (#50). **Aprendizado:** foco ajuda.
-- 📏 **16–18/11 — Disparo externo** (#59).
-"""
+def parse(md=MD):
+    return s.parse_roadmap(md, TODAY)
 
 
 class FakeSheet:
-    """Planilha em memória. Inserir linha expande as fórmulas, como no Sheets."""
+    """Planilha em memória, com as tabelas empilhadas. Inserir linha empurra o que está
+    abaixo e expande as fórmulas, como no Sheets."""
 
-    LEGACY = [["Semana 1 — Pipeline", 46104, "v1", "Início", "ok"],
-              ["Abril — Fontes", 46131, "Onda 1", "+4 fontes", "ok"]]
+    def __init__(self, filled=3):
+        self.tabs = {tab: {} for tab in s.TABS}
+        self.requests = []
+        next_row = dict.fromkeys(s.TABS, 20)
+        for (tab, cell), text in s.ANCHORS.items():
+            self.tabs[tab][int(cell[1:]), ord(cell[0]) - 65] = text
+        for block in s.BLOCKS:
+            cells, row = self.tabs[block.tab], next_row[block.tab]
+            for col, text in zip(block.cols, block.header):
+                cells[row, col] = text
+                for i in range(1, filled + 1):
+                    cells[row + i, col] = "velho"
+            if block is BOARD:
+                self.tabs[s.PANEL][5, 16] = f"=COUNTA('{block.tab}'!C{row + 1}:C{row + filled})"
+            row += filled + 1
+            if block.footer:
+                cells[row, 1] = block.footer + " (texto fixo)"
+                row += 1
+            next_row[block.tab] = row + block.gap
 
-    def __init__(self):
-        self.tabs = {t.name: {} for t in s.TABS} | {"Resumo": {}}
-        old = {s.SHIPPED: self.LEGACY, s.NOW: [["velho", "✅ x", "y"]] * 4,
-               s.NEXT: [["P1", "velho", "z", "z", "z"]] * 2, s.LATER: [["velho"] * 3] * 2,
-               s.OUT: [["velho"] * 2] * 2}
-        for i, (tab, rows) in enumerate(old.items()):
-            self.put(tab.name, tab.header_row, 2, [list(tab.header), *rows])
-            last = tab.header_row + len(rows)
-            name = f"'{tab.name}'" if " " in tab.name else tab.name
-            self.tabs["Resumo"][23 + i, 4] = f"=COUNTA({name}!B{tab.first_row}:B{last})"
-        for cell, label in s.LABELS.items():
-            self.put(*self.parse(cell)[:3], [[label]])
-        self.formats = []
-
-    @staticmethod
-    def parse(a1):
-        name, c1, r1, c2, r2 = re.fullmatch(r"'(.+)'!([A-Z])(\d+)(?::([A-Z])(\d+))?", a1).groups()
-        return (name, int(r1), ord(c1) - 64, int(r2 or r1), ord(c2 or c1) - 64)
-
-    def put(self, name, row, col, values):
-        for i, line in enumerate(values):
-            for j, value in enumerate(line):
-                self.tabs[name].pop((row + i, col + j), None)
-                if value != "":
-                    self.tabs[name][row + i, col + j] = value
-
-    def block(self, a1):
-        name, r1, c1, r2, c2 = self.parse(a1)
-        rows = []
-        for r in range(r1, r2 + 1):
-            line = [self.tabs[name].get((r, c), "") for c in range(c1, c2 + 1)]
-            while line and line[-1] == "":
-                line.pop()
-            rows.append(line)
-        while rows and not rows[-1]:
-            rows.pop()
-        return rows
+    def fetch_sheet_metadata(self):
+        return {"sheets": [{"properties": {"title": t, "sheetId": t}} for t in self.tabs]}
 
     def values_batch_get(self, ranges, params):
         assert params == {"valueRenderOption": "FORMULA"}
-        return {"valueRanges": [{"values": self.block(r)} for r in ranges]}
+        out = []
+        for a1 in ranges:
+            cells = self.tabs[re.fullmatch(r"'(.+)'!A1:Q1000", a1)[1]]
+            height = max((r for r, _ in cells), default=0)
+            out.append({"values": [[cells.get((r, c), "") for c in range(17)]
+                                   for r in range(1, height + 1)]})
+        return {"valueRanges": out}
 
     def values_batch_update(self, body):
         assert body["valueInputOption"] == "RAW"
         for item in body["data"]:
-            name, r1, c1, r2, _ = self.parse(item["range"])
-            assert len(item["values"]) == r2 - r1 + 1
+            tab, col, row, end = re.fullmatch(
+                r"'(.+)'!([A-Z])(\d+)(?::[A-Z](\d+))?", item["range"]).groups()
+            assert len(item["values"]) == int(end or row) - int(row) + 1
             for i, line in enumerate(item["values"]):
-                for j in range(len(line)):
-                    current = self.tabs[name].get((r1 + i, c1 + j), "")
-                    assert not str(current).startswith("="), "sobrescreveu fórmula"
-            self.put(name, r1, c1, item["values"])
-
-    def fetch_sheet_metadata(self):
-        return {"sheets": [{"properties": {"title": n, "sheetId": n}} for n in self.tabs]}
+                for j, value in enumerate(line):
+                    key = int(row) + i, ord(col) - 65 + j
+                    if value is None:
+                        continue
+                    assert not str(self.tabs[tab].get(key, "")).startswith("="), "apagou fórmula"
+                    self.tabs[tab].pop(key, None)
+                    if value != "":
+                        self.tabs[tab][key] = value
 
     def batch_update(self, body):
+        self.requests += body["requests"]
         for request in body["requests"]:
             if "insertDimension" not in request:
-                self.formats.append(request)
                 continue
             span = request["insertDimension"]["range"]
-            name, at, count = span["sheetId"], span["startIndex"], span["endIndex"] - span["startIndex"]
-            self.tabs[name] = {(r + count if r > at else r, c): v
-                               for (r, c), v in self.tabs[name].items()}
-            quoted = f"'{name}'" if " " in name else name
-            for key, value in self.tabs["Resumo"].items():
-                if str(value).startswith(f"=COUNTA({quoted}!"):
-                    end = int(re.search(r":B(\d+)", value)[1])
-                    if end > at:
-                        self.tabs["Resumo"][key] = value.replace(f":B{end}", f":B{end + count}")
+            tab, at, count = span["sheetId"], span["startIndex"], span["endIndex"] - span["startIndex"]
+            self.tabs[tab] = {(r + count if r > at else r, c): v
+                              for (r, c), v in self.tabs[tab].items()}
+            for cells in self.tabs.values():
+                for key, value in cells.items():
+                    if str(value).startswith("=") and f"'{tab}'!" in value:
+                        cells[key] = re.sub(r"\d+", lambda m: str(
+                            int(m[0]) + count * (int(m[0]) > at)), value)
 
-    def rows(self, tab):
-        return self.block(tab.a1(tab.first_row, 200))
+    def read(self, block):
+        """Linhas preenchidas da tabela, achada pelo cabeçalho."""
+        grid = s.Grid(self.values_batch_get(
+            [f"'{block.tab}'!A1:Q1000"], {"valueRenderOption": "FORMULA"})["valueRanges"][0]["values"])
+        header, _, before = s.locate(grid, block)
+        return [[grid.get(header + i, c) for c in block.cols] for i in range(1, before + 1)]
 
-    def covered(self, tab):
-        return s.formula_last_row(self.block("'Resumo'!A1:Z60"), tab)
 
-
-def run(sheet, md=MD):
-    roadmap = s.parse_roadmap(md)
-    s.write(sheet, s.build_plan(sheet, roadmap), s.text_cells(roadmap, date(2026, 12, 26)))
+def run(sheet, roadmap=None):
+    roadmap = roadmap or parse()
+    plans = s.build_plan(sheet, roadmap)
+    s.write(sheet, plans, roadmap.cells)
     return roadmap
 
 
-def test_parse_now_usa_os_icones_que_o_resumo_conta():
-    assert s.parse_roadmap(MD).rows[s.NOW] == [
-        ["Pauta: a|b", "✅ Em produção, em medição", "Medir · 1ª publicação: Ed. 273"],
-        ["Analytics", "⏸ Aguardando decisão", "Isis escolhe"],
-    ]
+# ── Parse ─────────────────────────────────────────────────────────────────────
 
 
-def test_parse_next_junta_fila_etapa_planejado_e_sem_prazo():
-    assert [row[:4] for row in s.parse_roadmap(MD).rows[s.NEXT]] == [
-        ["P1", "Fila editorial · 0", "🛠 Em observação", "Pauta"],
-        ["P1", "Fila editorial · 1", "📋 Na fila", "Art. 6º"],
-        ["P1", "Etapa 14 · 14.1 · LAB", "🛠 Em validação", "DoD: Cópia"],
-        ["P2", "Tooling", "📋 Planejado", "B — revisor"],
-        ["P3", "Deep dive", "📋 Planejado, sem prazo", "Calibrar"],
-    ]
+def test_roadmap_real_preenche_todas_as_tabelas():
+    roadmap = parse()
+    assert roadmap.warnings == []
+    for block in s.BLOCKS:
+        rows = roadmap.rows[block.name]
+        assert rows, block.name
+        assert {len(row) for row in rows} == {len(block.header)}, block.name
 
 
-def test_parse_shipped_datas_e_aprendizado():
-    rows = s.parse_roadmap(MD).rows[s.SHIPPED]
-    assert [row[1:3] for row in rows] == [
-        ["", "Pipeline v5.x"], [s.serial(date(2026, 11, 15)), "Recorte"],
-        ["16–18/11", "Disparo externo"]]
-    assert rows[1][4] == "Concluído. Aprendizado: foco ajuda."
+@pytest.mark.parametrize("text, expected", [
+    ("📋", "📋 Planejado"),
+    ("📏 Em produção, em medição", "📏 Em produção, em medição"),
+    ("**🔨 Em validação**", "🔨 Em validação"),
+])
+def test_estado(text, expected):
+    assert s.state(text) == expected
 
 
-def test_foco_pula_decisao_ja_tomada():
-    roadmap = s.parse_roadmap(MD)
-    assert roadmap.focus == "Próxima decisão: Como medir o leitor, sem analytics."
-    assert roadmap.mode == "Uma newsletter diária."
+@pytest.mark.parametrize("text, expected", [
+    ("📏 #109, 09/12. Sem replay", ("📏 #109", "09/12. Sem replay")),
+    ("✅ #101", ("✅ #101", "")),
+])
+def test_estado_separado_do_detalhe(text, expected):
+    assert s.state_and_detail(text) == expected
 
 
-def test_status_desconhecido_vira_aviso():
-    roadmap = s.parse_roadmap(MD.replace("⏳ Aguardando decisão", "Em dúvida"))
-    assert roadmap.rows[s.NOW][1][1] == "Em dúvida"
-    assert len(roadmap.warnings) == 1
+def test_datas():
+    assert s.to_serial("15/11/2026") == s.serial(date(2026, 11, 15)) == 46341
+    assert s.to_serial("15/11", "2026") == 46341
+    assert s.to_serial("16–18/11", "2026") == "16–18/11"
+
+
+def test_dezembro_visto_em_janeiro_e_do_ano_anterior():
+    md = ("## Painel — a AYA em 05/01/2027\n\n### O que mudou recentemente\n\n"
+          "| Data | Mudança | Estado | Ref. |\n| --- | --- | --- | --- |\n"
+          "| 03/01 | a | 🎯 | #1 |\n| 30/12 | b | 🎯 | #2 |\n")
+    assert [row[0] for row in s.recent(md)] == [
+        s.serial(date(2027, 1, 3)), s.serial(date(2026, 12, 30))]
+
+
+def test_decisao_riscada_esta_concluida():
+    md = "### Próxima decisão\n\n1. ~~Feita~~ Ok.\n2. **Medir** o leitor.\n\n### Outra\n"
+    assert [row[2] for row in s.decisions(md)] == ["✅ Concluído", "⏳ Em aberto"]
+
+
+def test_historico_ignora_balanco_e_avisa_do_que_nao_entendeu():
+    md = ("\n## 4. Histórico\n\n### Balanço editorial\n\n- ✅ **01/12 — Fora**\n\n"
+          "### Nov/2026 — envio\n\n- ✅ **15/11 — Recorte** (#50). **Aprendizado:** foco.\n"
+          "- sem formato\n")
+    warnings = []
+    assert s.history(md, warnings) == [[46341, "✅ Concluído", "Recorte (#50).", "foco."]]
+    assert len(warnings) == 1
+
+
+def test_paragrafo_corta_em_frase_inteira():
+    md = "**Título.** Uma frase. Outra frase. Mais uma.\n"
+    assert s.paragraph(md, "Título", limit=25) == "Uma frase. Outra frase."
 
 
 @pytest.mark.parametrize("old, new", [
     ("### Quadro por estado", "### Outro título"),
-    ("| M1 | Base | Passo 5 |", "| M1 | Base |"),
-    ("| M1 | Base | Passo 5 |\n", ""),
+    ("| Estado | Iniciativa |", "| Situação | Iniciativa |"),
+    ("**O que está rodando hoje", "**Outro"),
 ])
 def test_markdown_fora_do_formato_para_antes_de_gravar(old, new):
+    assert old in MD
     with pytest.raises(s.SyncError):
-        s.parse_roadmap(MD.replace(old, new))
+        parse(MD.replace(old, new))
 
 
-def test_grava_expande_formulas_e_limpa_excedente():
+# ── Gravação ──────────────────────────────────────────────────────────────────
+
+
+@pytest.mark.parametrize("filled", [1, 3, 60])  # crescer e encolher
+def test_grava_todas_as_tabelas(filled):
+    sheet = FakeSheet(filled)
+    roadmap = run(sheet)
+    for block in s.BLOCKS:
+        assert sheet.read(block) == roadmap.rows[block.name], block.name
+    assert "velho" not in [v for cells in sheet.tabs.values() for v in cells.values()]
+    footers = [v for v in sheet.tabs[s.STAGE].values() if "(texto fixo)" in str(v)]
+    assert len(footers) == 2
+
+
+def test_formula_cobre_as_linhas_novas():
     sheet = FakeSheet()
     roadmap = run(sheet)
-    assert sheet.rows(s.NEXT) == [[c for c in r] if r[-1] else r[:-1]
-                                  for r in roadmap.rows[s.NEXT]]
-    assert sheet.covered(s.NEXT) == s.NEXT.header_row + 5   # 2 → 5 linhas
-    assert len(sheet.rows(s.NOW)) == 2                      # 4 → 2: sobra limpa
-    assert sheet.covered(s.NOW) == s.NOW.header_row + 4     # fórmula intacta
-    for tab in s.TABS:
-        assert sheet.block(tab.a1(tab.header_row, tab.header_row)) == [list(tab.header)]
+    first, last = map(int, re.findall(r"C(\d+)", sheet.tabs[s.PANEL][5, 16]))
+    assert last - first + 1 == len(roadmap.rows[BOARD.name])
 
 
-def test_shipped_preserva_o_historico_antigo():
-    sheet = FakeSheet()
-    run(sheet)
-    rows = sheet.rows(s.SHIPPED)
-    assert rows[:2] == FakeSheet.LEGACY
-    assert len(rows) == 5
-    assert sheet.covered(s.SHIPPED) == s.SHIPPED.header_row + 5
+def test_linha_nova_do_painel_e_mesclada():
+    sheet = FakeSheet(1)
+    roadmap = run(sheet)
+    merged = [r for r in sheet.requests if "mergeCells" in r]
+    expected = sum((len(roadmap.rows[b.name]) - 1) * sum(x[0] != x[1] for x in b.spans)
+                   for b in s.BLOCKS)
+    assert len(merged) == expected > 0
 
 
 def test_rodar_de_novo_nao_muda_nada():
     sheet = FakeSheet()
     run(sheet)
-    before = {name: dict(cells) for name, cells in sheet.tabs.items()}
+    before = {tab: dict(cells) for tab, cells in sheet.tabs.items()}
     run(sheet)
     assert sheet.tabs == before
 
 
 def test_encolher_e_crescer_de_novo():
+    sheet, roadmap = FakeSheet(), parse()
+    run(sheet, roadmap)
+    rows = roadmap.rows[BOARD.name]
+    run(sheet, s.Roadmap(roadmap.rows | {BOARD.name: rows[:5]}, roadmap.cells, []))
+    assert sheet.read(BOARD) == rows[:5]
+    run(sheet, roadmap)
+    assert sheet.read(BOARD) == rows
+
+
+def rename_tab(sheet):
+    sheet.tabs["Outra"] = sheet.tabs.pop(s.BETS)
+
+
+def change_header(sheet):
+    sheet.tabs[BOARD.tab][20, 2] = "Situação"
+
+
+def formula_in_table(sheet):
+    sheet.tabs[BOARD.tab][21, 2] = "=A1"
+
+
+def short_formula(sheet):
+    sheet.tabs[s.PANEL][5, 16] = f"=COUNTA('{BOARD.tab}'!C21:C22)"
+
+
+@pytest.mark.parametrize("change, message", [
+    (rename_tab, "Abas não encontradas na planilha: Apostas"),
+    (change_header, "Quadro por estado"),
+    (formula_in_table, "há fórmula na tabela"),
+    (short_formula, "cobre só parte"),
+])
+def test_layout_diferente_para_antes_de_gravar(change, message):
     sheet = FakeSheet()
-    run(sheet)
-    run(sheet, MD.replace("| 1 | Art. 6º | Origem |\n", ""))
-    assert len(sheet.rows(s.NEXT)) == 4
-    run(sheet)
-    assert len(sheet.rows(s.NEXT)) == 5
-    assert sheet.covered(s.NEXT) == s.NEXT.header_row + 5
+    change(sheet)
+    with pytest.raises(s.SyncError, match=message):
+        s.build_plan(sheet, parse())
 
 
-@pytest.mark.parametrize("tab, row, col", [("Later", 2, 2), ("Resumo", 16, 2)])
-def test_layout_diferente_para_antes_de_gravar(tab, row, col):
-    sheet = FakeSheet()
-    sheet.tabs[tab][row, col] = "mudou"
-    with pytest.raises(s.SyncError):
-        s.build_plan(sheet, s.parse_roadmap(MD))
-
-
-def test_dry_run_sem_secrets_so_confere_o_parse(monkeypatch, tmp_path, capsys):
-    path = tmp_path / "roadmap.md"
-    path.write_text(MD, encoding="utf-8")
-    monkeypatch.setattr(s, "ROADMAP", path)
+def test_dry_run_sem_secrets_so_confere_o_parse(monkeypatch, capsys):
     monkeypatch.delenv("GCP_SA_KEY", raising=False)
     monkeypatch.delenv("ROADMAP_SHEET_ID", raising=False)
     assert s.main(["--dry-run"]) == 0
-    assert "Next: 5 linhas" in capsys.readouterr().out
+    assert "só o parse foi conferido" in capsys.readouterr().out
     assert s.main([]) == 1

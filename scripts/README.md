@@ -115,19 +115,18 @@ Limite conhecido: as 3 entradas atuais são do mesmo dia (17/11) e as mais antig
 
 Espelha `data/roadmap.md` na planilha "AYA's Daily — Roadmap". O Markdown continua sendo a fonte da verdade: a planilha é só para leitura. Roda em `sync-roadmap-sheets.yml` a cada push na `main` que mude o roadmap ou o script.
 
-| Aba | Origem em `data/roadmap.md` |
-| --- | --- |
-| Now | "Quadro por estado", menos os 📋 |
-| Next | "Fila única" e Etapa 14 (P1), "Planejado (decidido…)" (P2), 📋 do quadro (P3) |
-| Later | "Apostas (não decididas)" |
-| Fora do Roadmap | "Pausados e descartados" |
-| Shipped | Seção 4, blocos "Fundação" e mensais (`Nov/2026`…). As linhas de mar–jun/2026, que só existem na planilha, são mantidas |
-| Resumo | Aviso, data do sync, modo, foco e descrições. As fórmulas não são tocadas |
+| Aba | Tabelas sincronizadas (mesmo nome em `data/roadmap.md`) | Continua manual |
+| --- | --- | --- |
+| Painel | "O que está rodando hoje", "O que ainda não se sabe", próximas decisões, ciclo de medição, "Como ler" e data do sync | Regras de evidência no rodapé. KPIs e gráficos são fórmulas |
+| Quadro Geral | Quadro por estado e "O que mudou recentemente" | — |
+| Etapa 14 & Fila | Entregas da etapa 14, T2 e fila única | Textos do topo, backlog do AYA Studio e regra de saída |
+| Frentes Ativas | Ordem de execução, feedback da ed. 262 e planejado | Passo 2, quadro de frentes, etapas do deep dive e do LinkedIn |
+| Apostas & Descartados | Apostas, pausados e descartados, propostas técnicas | Tabela do topo |
+| Histórico & Balanço | Entregas da seção 4 ("Fundação" e meses), feedback das ed. 245–260 e frente editorial PM | Balanço editorial do topo |
 
-- O roadmap não tem P1, P2 e P3: a prioridade vem da seção de origem.
-- ✅ e ⏸ em Now seguem a convenção que as fórmulas do Resumo já contam: ✅ ativo ou concluído, ⏸ aguardando.
-- Se faltam linhas, o script insere dentro do intervalo das fórmulas, que se expandem sozinhas. Se sobram, limpa os valores.
-- Se uma seção, coluna ou rótulo muda de nome, o script para antes de gravar e diz qual.
+- "Continua manual" são textos resumidos à mão, sem uma tabela equivalente no Markdown. O sync não os atualiza.
+- Cada tabela é achada pelo cabeçalho. Pode mudar de linha, mas não de nome: se uma aba, seção ou coluna for renomeada, o script para antes de gravar e diz qual.
+- Se faltam linhas, o script insere dentro da tabela, e as fórmulas e os gráficos se expandem sozinhos. Se sobram, limpa os valores.
 
 ### Setup (uma vez)
 
