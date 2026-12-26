@@ -143,8 +143,9 @@ def test_estado(text, expected):
 
 
 @pytest.mark.parametrize("text, expected", [
-    ("📏 #109, 09/12. Sem replay", ("📏 #109", "09/12. Sem replay")),
-    ("✅ #101", ("✅ #101", "")),
+    ("📏 #109, 09/12. Sem replay", ("📏 Em produção, em medição", "#109, 09/12. Sem replay")),
+    ("🔨 Em revisão (22/12); ver Planejado", ("🔨 Em revisão (22/12)", "ver Planejado")),
+    ("✅ #101", ("✅ Concluído", "#101")),
 ])
 def test_estado_separado_do_detalhe(text, expected):
     assert s.state_and_detail(text) == expected
