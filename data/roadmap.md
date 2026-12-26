@@ -34,7 +34,7 @@ Regras:
 
 | Estado | Iniciativa | 1ª publicação real | Próximo passo / condição para avançar |
 | --- | --- | --- | --- |
-| 📏 Em produção, em medição | [Pauta repetida entre edições](#pauta-repetida-entre-edições): memória da chamada (#121), seção Lançamentos (#122, #123), coerência (#125); trava da fórmula "IA entra/sai/vira" (#134, mergeado em 21/12; vale da ed. de 22/12) | Ed. 273 (20/12), conferida no log | Ler as ed. de 20 a 24/12 no Content Report de 26/12; contar quantas chamadas caem no título do achado |
+| 📏 Em produção, em medição | [Pauta repetida entre edições](#pauta-repetida-entre-edições): memória da chamada (#121), seção Lançamentos (#122, #123), coerência (#125); trava da fórmula "IA entra/sai/vira" (#134, mergeado em 21/12; vale da ed. de 22/12) | Ed. 273 (20/12), conferida no log | [Ciclo de 26/12](#balanço-editorial-de-26122026) · concentração reduzida. Verificar repetição, coerência e promoções do Radar antes de encerrar o pacote. |
 | 🔨 Em andamento | Content Report por e-mail, V2 aprovada em 21/12. Facilitar a revisão de sábado com painel e ranking de votos, incluindo empates. | A confirmar | Em 21/12 o disparo manual pulou o envio (run 50851269834). Envio manual habilitado por padrão, além do sábado. Validar recebimento no endereço do briefing e conferir totais contra o relatório. Ver `report_email.py` e `content-report.yml`. |
 | 📋 Planejado, sem prazo | Histórico dos indicadores do Content Report (21/12). Acompanhar tendências após acumular relatórios comparáveis. | — | Usar relatórios arquivados, verificar disponibilidade de votos por edição em cada janela. Mostrar janela, denominadores, sobreposição e mudanças de régua. Validar séries contra os relatórios de origem. |
 | 🎯 Avaliado | [Identidade e autonomia editorial](#identidade-e-autonomia-editorial-da-aya) · desenho das etapas 1 a 13 | Documentação | [Arquiteturas aprovadas](../context/identidade/README.md). A validação prática continua na etapa 14. |
@@ -42,11 +42,11 @@ Regras:
 | 🔨 Em investigação | [Engenharia de prompts](#engenharia-de-prompts) · transversal à etapa 14 | [Arquitetura aprovada](../context/identidade/arquitetura-prompts.md) e [exemplos](../context/identidade/exemplos-prompts.md) | [Golden Set v1 aprovado](../context/identidade/conjunto-referencia.md). Revisar o [protocolo](../context/identidade/protocolo-comparacao.md) antes de testar a montagem. |
 | 🔨 Em andamento | [Calibrar os instrumentos de avaliação](#calibrar-os-instrumentos-de-avaliação): judge v2 (#119), reauditoria (#127, #129) ✓, juiz enxerga Lançamentos (v2.1, #135), P/T/C, revisor final | Audit v2 nas ed. 245–274 (Content Report de 21/12) | Content Report de 26/12 re-audita da ed. 273 em diante na v2.1; P/T/C calibrado pelo título em 23/12 (80%, PR #145), falta decidir se "enxergar antes" conta e conferir com o texto |
 | 📏 Em produção, em medição | [Recorte PM: escrita e critério de curadoria](#recorte-pm-escrita-e-critério-de-curadoria) | Passo 1: 15/11 · passos 1.1 e 2: ed. 241 (18/11) | Leitura nunca fechada; medir o conjunto depois da calibração |
-| 📏 Em produção, em medição | [Mix de fontes e pesos](#mix-de-fontes-e-pesos): pesos (#88, #90), Meta (#92), `tecnoblog` (#117) | 02/12 a 15/12 (`tecnoblog`: ed. 268) | Ler junto com a seção Lançamentos no Content Report de 26/12 |
+| 📏 Em produção, em medição | [Mix de fontes e pesos](#mix-de-fontes-e-pesos): pesos (#88, #90), Meta (#92), `tecnoblog` (#117) | 02/12 a 15/12 (`tecnoblog`: ed. 268) | 1 de 22 achados de fontes de Lançamentos em 20–24/12. Acompanhar novas janelas antes de trocar pesos. |
 | 📏 Em produção, em medição | [Feedback de leitor da ed. 262](#feedback-de-leitor-da-ed-262): B1, Q1, Q2 | Ed. de 10/12 (ed. 263) | Contam junto com o recorte PM |
 | 📏 Em produção, em medição | [Leitura para post pessoal no LinkedIn](#distribuição-leitura-para-post-pessoal-no-linkedin) (#131, substitui o #118) | 1º brief no formato novo: 19/12; publicação no LinkedIn a confirmar | Isis usa o brief em algumas publicações e diz o que ajustar |
 | 📏 Em produção, em medição | Checagem de cobertura, seção 2c do Content Report (#128) | Content Report de 19/12, 13h54 BRT (2ª vez em 21/12: 30 de 50 lançamentos fora) | Lista de candidatos por palavras do título, sem veredito: conferir à mão se os casos são reais |
-| 📏 Em produção, em medição | Clique por achado (#102) | Ed. de 08/12 | Cliques reais confirmados em 22/12. `click_join.py` em revisão: a ordem das notícias clicadas entra no repo, os totais só no painel por e-mail. Depois do merge, conferir no Content Report de 26/12 |
+| 📏 Em produção, em medição | Clique por achado (#102) | Ed. de 08/12 | Ranking confirmado na memória e seção conferida no painel privado. Validar origem e possíveis cliques internos. |
 | ⏳ Aguardando decisão | [Como medir o leitor sem analytics](#passo-2-confirmar-quais-métricas-de-produto-existem) | — | Isis escolhe: plano pago, proxy com o clique por achado, ou só voto + cliques |
 | ⏳ Aguardando confirmação | Sequência de welcome no Buttondown | — | Isis confere no Buttondown (Q4 depende disso) |
 | ⏳ Aguardando decisão | Q3 (explicação de termo no rodapé) | — | Resolver a tensão entre `system_instruction.txt` e a anti-persona de `context/produto.md` |
@@ -62,18 +62,18 @@ Regras:
 ### Próxima decisão
 
 1. **Como medir o leitor**, já que o plano free do Buttondown não tem analytics. Sem isso, nenhuma mudança editorial tem métrica de leitor além do voto e do clique por achado.
-2. ~~Rodar o Content Report de novo à mão~~ Feito em 21/12: ed. 245 a 274 na régua v2 (overall 2,8, sem tendência), base limpa. Juiz × leitor 0,03: a nota do juiz não prevê o voto. O juiz passou a enxergar a seção Lançamentos (audit v2.1, #135, mergeado em 21/12): antes contava esses itens como esquecidos e os deixava fora do P/T/C. Vale a partir do Content Report de 26/12.
+2. ~~Rodar o Content Report de novo à mão~~ Feito em 21/12: ed. 245 a 274 na régua v2 (overall 2,8, sem tendência), base limpa. Juiz × leitor 0,03: a nota do juiz não prevê o voto. O juiz passou a enxergar a seção Lançamentos (audit v2.1, #135, mergeado em 21/12): antes contava esses itens como esquecidos e os deixava fora do P/T/C. Confirmado no [ciclo de 26/12](#balanço-editorial-de-26122026).
 3. **Depois de 24/12:** qual é a próxima hipótese editorial (C é a candidata já decidida em 07/12).
 
 ### Ciclo de medição: quando cada mudança pode ser avaliada
 
-| Mudança | Está no Content Report de 21/12? | Quando dá para avaliar |
+| Mudança | Situação em 21/12 | Resultado ou pendência em 26/12 |
 | --- | --- | --- |
-| Pauta repetida (#121, #122, #123, #125) | Só 2 edições (273 e 274), ainda sem a régua v2.1 que enxerga Lançamentos | Content Report de 26/12, com as ed. de 20 a 24/12 (5 edições) |
-| Trava da fórmula da chamada (#134) | Não (merge em 21/12) | Content Report de 26/12, com as ed. de 22 a 24/12; contar quantas vezes o título do achado vira assunto (`[HEADLINE]`) |
+| Pauta repetida (#121, #122, #123, #125) | Só 2 edições (273 e 274), ainda sem a régua v2.1 que enxerga Lançamentos | Cinco edições conferidas. Concentração avaliada, coerência e preenchimento em aberto. |
+| Trava da fórmula da chamada (#134) | Não (merge em 21/12) | De 22 a 24/12, nenhum assunto igual ao título. Na #279 houve coincidência. Conferir o motivo no log. |
 | Recorte PM + Q1/Q2 + fontes | Sim, misturados entre si; reauditoria feita (30 edições na v2) | Só como conjunto, depois da calibração do P/T/C |
 | Brief do LinkedIn | Não (fica fora da edição) | Pela avaliação da Isis depois de algumas publicações; tráfego e assinaturas só com UTM e dado de inscrição, a confirmar no Buttondown |
-| Cobertura (2c) | Sim, 2ª vez | Depois de 2 ou 3 relatórios, conferindo à mão se os casos "fora" são reais |
+| Cobertura (2c) | Sim, 2ª vez | 21 alertas, 15 visíveis na seção 2c. Investigar por etapa, sem inferir perda de cobertura pela manchete. |
 
 ### O que mudou recentemente (últimos 14 dias)
 
@@ -81,7 +81,7 @@ Regras:
 | --- | --- | --- | --- |
 | 25/12 | Trava de repetição: empresa e produto principal (Anthropic/Claude, Google/Gemini…) contam como um nome só | 🔨 em revisão | PR de 25/12 |
 | 25/12 | Janela de 48h para os blogs da Anthropic e da OpenAI (posts eram cortados por data de meia-noite) | 🚢 vale da ed. de 26/12 | #153 |
-| 21/12 | Juiz e P/T/C enxergam a seção Lançamentos (audit v2.1) | 🚢 vale no Content Report de 26/12 | #135 |
+| 21/12 | Juiz e P/T/C enxergam a seção Lançamentos (audit v2.1) | 🎯 Lançamentos visíveis no relatório de 26/12 | #135 |
 | 21/12 | Trava da chamada barra a fórmula "IA entra/sai/vira" | 🚢 vale da ed. de 22/12 | #134 |
 | 21/12 | Content Report rodado de novo: ed. 245–274 todas na régua v2 (overall 2,8) | 🎯 reauditoria concluída | #127, #129 |
 | 20/12 | Visual do brief do LinkedIn por e-mail (HTML) | 📏 | #132 |
@@ -107,7 +107,7 @@ Lista completa e mais antiga: [Histórico de entregas](#4-histórico-de-entregas
 
 ## 1. Estado atual e mudanças em curso
 
-Regra de produção (`CLAUDE.md`): uma mudança editorial por vez, medida no Content Report seguinte. **Editorial congelado até 5 edições reais medidas**: a contagem prevista vai da ed. de 20/12 à de 24/12, a confirmar quando a 1ª publicação for conferida (#121 e #122 mudam `prompts/` e entram juntos com #123 e #125, então são medidos juntos).
+Regra de produção (`CLAUDE.md`): uma mudança editorial por vez, medida no Content Report seguinte. As cinco edições de 20 a 24/12 foram observadas. O [balanço de 26/12](#balanço-editorial-de-26122026) fecha a medição de concentração. A janela cumprida não libera automaticamente a próxima mudança pública.
 
 ### Identidade e autonomia editorial da AYA
 
@@ -189,7 +189,7 @@ O desenho conceitual preservou os prompts e o envio oficial.
 - **O que já foi implementado:** passos 2.7 (Lançamentos), 2.8 (memória da chamada) e 2.9 (coerência), todos mergeados em 19/12. Detalhe em [Histórico](#frente-editorial-pm-tabela-de-passos).
 - **Evidência disponível:** ed. 273 (20/12): 4 lançamentos, todos produtos; nenhum achado de blog oficial; a trava de repetição tirou um quick find repetido da 270 e a coerência não precisou agir. A chamada ("A IA entra na auditoria, no código e na pesquisa — e cobra regras") passou pela trava, mas repetia a fórmula da 271. Ed. 274 (21/12): sem lançamento nas fontes oficiais, seção vazia como esperado. **Aprendizado (21/12):** a repetição era de fórmula, não de palavras: "IA/agentes + entra/sai/vira/chega" em 9 das 26 chamadas da 249 à 274. A trava passa a reconhecer essa fórmula no começo da chamada e a juntar formas do mesmo verbo ("cobra"/"cobrar"); no histórico 155–274, pega 4 a mais, sem alarme falso. Risco: mais dias com o título do achado como assunto (9 de 26 desde a 249, contra 5).
 - **Critério de avaliação:** nenhuma chamada repetindo expressão das 14 anteriores; fatia dos blogs oficiais nos achados bem abaixo dos 33% (meta a validar com a Isis), com os lançamentos na seção própria; nenhuma Transmissão ou chamada citando item que saiu. Onde ver: `[HEADLINE]`, `[LANÇAMENTO]` e `Coerência` no log do run.
-- **Próximo passo:** ler as 5 edições de 20 a 24/12 no Content Report de 26/12. Se o título do achado virar assunto com frequência, avaliar (fora do freeze, com replay) uma linha no prompt contra abrir com "a IA entra/sai/vira".
+- **Próximo passo.** Conferir nas cinco edições se a chamada ou a Transmissão ainda mencionam itens removidos, se há repetição nas 14 chamadas anteriores e quais notas vieram do Radar. Conferir `[HEADLINE]` na edição 279 antes de atribuir a coincidência à trava.
 - **Condição para reconsiderar:** se a seção Lançamentos virar lista sem curadoria, rever o teto de 4.
 - ❌ **Descartado no caminho:** agrupar temas por família antes de contar a saturação ("agentes" ficaria saturado em 15 de 16 edições).
 - **Referências:** PRs #121, #122, #123, #125 e #134 (trava da fórmula); `data/fila-editorial.md` (entradas de 19/12 e 21/12).
@@ -217,7 +217,7 @@ O desenho conceitual preservou os prompts e o envio oficial.
 - **Evidência disponível (Content Reports de 19/12 e 21/12, 30 edições):** nenhuma edição com 3 ou mais itens da mesma fonte; nunca selecionadas, 5 de 28 (total de fontes na época): `anthropic_blog`, `ethan_mollick`, `reddit`, `rest_of_world`, `stratechery`; `tecnoblog` com 3 usos. O efeito colateral do #90 (blogs oficiais em 33% dos achados) virou a iniciativa "Pauta repetida".
 - **Mapa dos grandes players (25/12, pedido da Isis de 21/12):** nas ed. 249 a 278, OpenAI, Google e Anthropic aparecem bastante, mas com falhas; Meta, GitHub e Mistral estão cobertas; Microsoft, Apple e Amazon não têm fonte de produto (2 notícias cada). Achados: (1) `anthropic_blog` teve 0 itens na seleção em 17 edições (262 a 278) por causa da data de meia-noite, corrigido no #153; (2) lançamentos do Gemini saem em `blog.google/products/gemini/rss/`, que a AYA não lê (encaixe estimado: 12 de 20); (3) o blog do Microsoft 365 é candidato (6 de 10); (4) o Apple Newsroom fica abaixo do mínimo sem filtro (1 a 2 de 20); (5) feeds da AWS avaliados e fora; (6) `reddit` trouxe 0 posts nas mesmas 17 edições e o log diz "OK": causa a investigar. O encaixe foi lido só pelo título.
 - **Critério de avaliação:** % de P na seção 2b; fonte com 0 itens no pool por 2 semanas → `scripts/check_feed.py` (`ops/fontes.md`).
-- **Próximo passo:** ler junto com a seção Lançamentos no Content Report de 26/12. Trava de repetição (25/12, em revisão): "Anthropic" + "Claude" bastavam para marcar uma notícia como repetida; 11 das 24 barradas nas ed. 262 a 278 eram outro assunto e passam com a regra nova. Confirmar o efeito dela e do #153 antes de incluir o feed do Gemini. Fazer o erro do `reddit` aparecer no log. Decidir o que fazer com as outras fontes nunca usadas fica para depois da calibração.
+- **Próximo passo:** acompanhar se a queda de concentração persiste. Trava de repetição (25/12, em revisão): "Anthropic" + "Claude" bastavam para marcar uma notícia como repetida; 11 das 24 barradas nas ed. 262 a 278 eram outro assunto e passam com a regra nova. Confirmar o efeito dela e do #153 antes de incluir o feed do Gemini. Fazer o erro do `reddit` aparecer no log. Decidir o que fazer com as outras fontes nunca usadas fica para depois da calibração.
 - **Referências:** `ops/fontes.md`, `sources_config.json`, `data/fila-editorial.md`.
 
 ### Feedback de leitor da ed. 262
@@ -245,7 +245,7 @@ Leitor de fora, head de TI (Tech Operator, o público primário). Pediu texto ma
   - **Limites:** uma avaliadora, que o repo não identifica. O teste foi só com título, e no Content Report o juiz lê também o texto da AYA, que inclui a linha "→ No seu trabalho:" e pode puxar para P. Com texto, só há 12 notícias comparáveis (10 de 12 iguais).
   - **Falta:** (a) Isis decidir se "enxergar antes" conta; (b) conferir uma amostra de edições recentes com o texto.
 - **Critério de conclusão:** todas as edições da janela na régua v2; concordância do juiz P/T/C com a leitura humana medida (`python decision_labels.py --from-memory 234-247`, depois `--calibrate`); voto da Isis separado do voto de leitor (G).
-- **Próximo passo e ordem:** (1) reauditoria 🎯 concluída em 21/12 (#127, #129) e régua v2.1 para a seção Lançamentos 🚢 (#135, vale em 26/12); (2) calibrar P/T/C 🔨 (1ª rodada em 23/12, abaixo); (3) G — separar o voto da Isis 🔨 (22/12, detalhe em Planejado); (4) B — calibrar o revisor final contra o audit v2 📋 (depois do 1). Promover o revisor para `enforce` só com concordância alta.
+- **Próximo passo.** Reauditoria e separação dos votos da editora verificadas no [ciclo de 26/12](#balanço-editorial-de-26122026). Priorizar avaliação de omissões com memória, conferir P/T/C com o texto e calibrar revisor e auditoria contra leitura humana. Manter o revisor em observação.
 - **Referências:** `audit_agent.py` (`AUDIT_VERSION`, `REAUDIT_FROM`), `decision_labels.py`, `final_reviewer.py`, `data/metricas.md`.
 
 ---
@@ -281,7 +281,7 @@ flowchart LR
 - ✅ **Confirmado em 19/12 (Isis):** o plano free do Buttondown **não tem analytics**. Abertura, CTR, unsubscribe, engaged subs e retenção não podem ser medidos hoje (`data/metricas.md`). Também não dá para medir o gate de personalização (250 engaged subs).
 - ⏳ **Decisão:** como medir o leitor. Opções: (a) plano pago do Buttondown, que também destrava a API acima de 100 assinantes; (b) usar o clique por achado como proxy de CTR, com a leitura da aba `clicks` (`click_join.py`, em revisão); (c) ficar só com voto + cliques por enquanto e aceitar medir pouco. Sem custo, (b) é o caminho que já tem metade pronta.
 - Sequência de welcome no Buttondown existe? (O roadmap de maio dizia que o texto estava escrito.) Q4 depende disso.
-- 🔨 **[22/12] Cliques por achado no repo, aprovado pela Isis, em revisão:** entra só a ordem (`clicks_rank`); os totais vão para o painel por e-mail, porque o repo é público. Pronto quando o Content Report de 26/12 trouxer a seção de cliques e o campo na memória. Usar no ranking do brief do LinkedIn fica para depois.
+- 🎯 **26/12 · Cliques por achado.** Ranking `clicks_rank` confirmado na memória e seção conferida no painel privado. Não publicar totais privados. Atribuição e uso no ranking do brief permanecem pendentes.
 
 ### Planejado (decidido, ainda não começou)
 
@@ -407,6 +407,17 @@ Registradas para decisão, sem trabalho iniciado. Uma refatoração ampla só pe
 ## 4. Histórico de entregas e aprendizados
 
 Registro do que entrou, quando e o que se aprendeu. Os itens não são apagados: quando uma medição fecha, o resultado é anotado no próprio item. Neste bloco, ✅ só quer dizer **publicado** (fato de entrega). O estado atual de cada frente ativa é o do [Painel](#painel--a-aya-em-21122026).
+
+### Balanço editorial de 26/12/2026
+
+**Decisão de Isis em 26/12.** Manter Lançamentos, encerrar a medição específica de concentração e priorizar a confiabilidade da avaliação antes de mudar a curadoria. O [Content Report](../reports/content_report_20261226.md) abrange as edições 250 a 279. O [plano de evolução do relatório](../context/identidade/avaliacao.md#evolução-do-content-report) define critérios de aceite. Este registro não muda a ordem de publicação da Etapa 14.
+
+- **Janela de 20 a 24/12, edições 273 a 277.** Pela [memória das edições](../memory/editions.jsonl), 1 de 22 destaques e notas rápidas (4,5%) veio das [fontes configuradas para Lançamentos](../sources_config.json), frente à referência histórica de 33%. Sete itens ficaram na seção própria. O período curto não isola causalidade. Nenhuma das cinco chamadas coincidiu literalmente com o título do destaque. Isso não prova ausência de repetição semântica ou de referência a item removido.
+- **30 edições.** Nenhuma com três ou mais itens da mesma fonte na métrica do relatório. Média da auditoria 2,70/5, com tom 3,87, diversidade 3,73, introdução 3,20, alinhamento 2,70 e coerência das justificativas 2,53. Auditoria v2.1 confirmada de 273 a 279. Não interpretar a diferença para 21/12 como efeito de uma intervenção. A janela e a régua mudaram. A versão privada da LAB não entra nesta medição.
+- **Instrumentos.** O revisor reprovou dois itens. A auditoria apontou 56 inclusões questionáveis e houve uma coincidência. Manter o modo de observação. A correlação entre nota e voto foi 0,06 em 16 edições. Há três votos identificados da editora, excluídos do agregado. Os 18 positivos entre 20 votos restantes são de origem desconhecida. Nenhum foi identificado como voto de leitor. Não ajustar temas por essa amostra.
+- **Cobertura.** O comparador encontrou correspondência para 12 de 33 acontecimentos monitorados na semana. Os 21 restantes são candidatos à investigação. O relatório exibe apenas 15. Os 61 pares de edições com entidades em comum também não comprovam repetição de notícia.
+
+**Próximos passos aprovados.** P0 · T3 e 14.6a, conferir omissões com histórico e calibrar a régua. P1 · 14.6a, verificar justificativas contra a edição final. 14.9, investigar os 21 alertas. Audiência, validar atribuição de votos e cliques. P2 · 14.3, comparar introduções. Acompanhar a LAB na janela vigente. Não endurecer automaticamente pesquisa ou diversidade, mudar pesos, ativar fontes ou promover o revisor.
 
 ### Fundação (até out/2026)
 
