@@ -18,14 +18,34 @@ class Evidence:
     independent: bool = False
 
 
-def origins(item, reviews):
-    """Exigir a alegação do vencedor e outra apuração revisada no mesmo grupo."""
+@dataclass(frozen=True)
+class ReviewedClaims:
+    """Recorte revisado da edição. Uma URL pode sustentar alegações distintas."""
+    selected: dict[str, str]  # URL candidata -> afirmação sob avaliação
+    evidence: dict[str, dict[str, Evidence]]  # afirmação -> URL -> revisão
+
+
+def origins(item, reviews, package=()):
+    """Apenas uma chave explícita permite cruzar grupos do mesmo pacote."""
+    urls = dict.fromkeys((item.url, *getattr(item, "_t2_urls", ())))
+    if isinstance(reviews, ReviewedClaims):
+        claim = reviews.selected.get(item.url)
+        if not claim or not claim.strip():
+            return ()
+        reviews = reviews.evidence.get(claim, {})
+        if item.url not in reviews or reviews[item.url].claim != claim:
+            return ()
+        # Só URLs que sobreviveram ao filtro ou pertencem a um grupo sobrevivente.
+        # A chave nunca vem do feed ou da resposta do modelo.
+        for member in package:
+            urls[member.url] = None
+            urls.update(dict.fromkeys(getattr(member, "_t2_urls", ())))
     anchor = reviews.get(item.url)
     if not anchor or not anchor.claim.strip():
         return ()
     found = set()
     references = set()
-    for url in (item.url, *getattr(item, "_t2_urls", ())):
+    for url in urls:
         record = reviews.get(url)
         if (record and record.claim == anchor.claim and record.independent is True
                 and record.origin.strip() and record.reference.strip()):

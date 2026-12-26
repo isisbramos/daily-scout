@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AYA • T2 | Independência das fontes</title>
+<title>AYA • T2.1 | Independência das fontes</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#060a09;color:#f4f2ea;font:16px/1.54 system-ui,sans-serif}
 main{width:min(1000px,90%);margin:36px auto 68px}header,nav,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -9,38 +9,43 @@ h1,h2{font:normal clamp(35px,5vw,60px)/1.09 Georgia;margin:28px 0 16px}h2{font-s
 p{max-width:78ch;color:#ccdad2;margin:8px 0 18px}i,a,b{color:#1fe070}em,.loss{color:#ffc186;font-style:normal}
 article{background:#0e1612;border:1px solid #294438;border-radius:16px;padding:21px;margin:12px 0}
 article.alert{border-color:#ab7942}article h2{margin:8px 0 10px;font-size:25px}
-dl{display:grid;grid-template-columns:repeat(4,1fr);margin:0;gap:10px}dt{border-top:1px solid #304b3c;padding-top:10px}dd{margin:5px 0}
+dl{display:grid;grid-template-columns:repeat(5,1fr);margin:0;gap:10px}dt{border-top:1px solid #304b3c;padding-top:10px}dd{margin:5px 0}
 button{border-radius:30px;border:1px solid #638070;padding:7px 14px;background:transparent;cursor:pointer}
 button[aria-pressed=true]{background:#1fe070;color:#060a09}footer{margin:24px 0}a{text-underline-offset:4px}
-@media(max-width:690px){dl{grid-template-columns:1fr 1fr}article{padding:16px}}
+@media(max-width:810px){dl{grid-template-columns:1fr 1fr}article{padding:16px}}
 @media print{body,article{background:white;color:black}p,small,dt,em,b,i,a,.loss{color:#234}article,article[hidden]{display:block;break-inside:avoid}nav{display:none}}
 </style><main>
-<header><strong>AYA</strong><span>Art. 6º / T2 · 26 dez 2026</span><em>Ativação bloqueada</em></header>
+<header><strong>AYA</strong><span>Art. 6º / T2.1 · 26 dez 2026</span><em>Ativação bloqueada</em></header>
 <h1>Quando duas fontes<br><i>contam como uma?</i></h1>
 <p>O Reddit compartilhou o teste do Guardian. A Ars Technica fez seu próprio teste. Em janeiro de 2025, as duas redações observaram pelo menos uma recusa do DeepSeek ao perguntar sobre Tiananmen. As perguntas eram diferentes. O resultado não se estende a toda resposta do modelo.</p>
-<article class="alert"><small>Decisão editorial · manter a flag desligada</small><h2>O título deixou uma evidência de fora.</h2>
-<p>A candidata evita contar o mesmo teste duas vezes, mas perde a confirmação da Ars. A versão atual libera o destaque mesmo sem essa segunda apuração. No segundo cenário, ela acerta a decisão por coincidência.</p></article>
+
+{% set ns=namespace(misses=0) %}{% for r in rows %}{% if r.after!=r.expected %}{% set ns.misses=ns.misses+1 %}{% endif %}{% endfor %}
+<article><small>Simulação · vínculos revisados por afirmação</small>
+<h2>{{rows|length - ns.misses}} de {{rows|length}} decisões conforme o esperado</h2>
+<p>A versão anterior só procurava evidências no grupo de títulos. A T2.1 também consulta vínculos revisados em outros grupos do mesmo pacote. Os títulos e as pontuações permanecem intactos.</p>
+<small>Implementação em teste · Merge da T2.1 pendente · Validação parcial · Flag desligada</small></article>
 <h2>Dois cenários e dois controles</h2>
 <p>“Liberar” significa passar pela regra específica do Reddit. As quatro variações usam o mesmo assunto. Não representam quatro notícias independentes.</p>
-<nav><button aria-pressed="true">Todos</button><button aria-pressed="false">Só divergências da candidata</button></nav>
-{% for r in rows %}{% set loss=r.after!=r.expected %}<article data-loss="{{loss}}" class="{{'alert' if loss}}">
+<nav><button aria-pressed="true">Todos</button><button aria-pressed="false">Mudança da T2 para a T2.1</button><button aria-pressed="false">Divergências da T2.1</button></nav><p id="info" aria-live="polite"></p>
+{% for r in rows %}{% set loss=r.after!=r.expected %}<article data-loss="{{loss}}" data-changed="{{r.previous!=r.after}}" class="{{'alert' if loss}}">
 <small>0{{loop.index}} / {{'Títulos originais' if loop.index<=2 else 'Controle'}} · {{r.count}} de {{r.total}} itens no grupo</small>
 <h2>{{r.title}}</h2><p>{{r.note}}</p>
-<dl>{% for title,val in [('Atual',r.before),('Esperado',r.expected),('Candidata',r.after)] %}
+<dl>{% for title,val in [('Produção',r.before),('T2',r.previous),('Esperado',r.expected),('T2.1',r.after)] %}
 <div><dt>{{title}}</dt><dd>{{'Liberar' if val else 'Bloquear'}}</dd></div>{% endfor %}
-<div><dt>Resultado</dt><dd><b class="{{'loss' if loss}}">{{'Regressão' if loss else 'Correção' if r.before!=r.after else 'Estável'}}</b></dd></div></dl>
+<div><dt>Resultado</dt><dd><b class="{{'loss' if loss}}">{{'Regressão' if loss else 'Correção' if r.previous!=r.after else 'Estável'}}</b></dd></div></dl>
 <small>Origens reconhecidas · {{r.found|join(' + ') or 'nenhuma'}}</small></article>{% endfor %}
 <h2>Outra afirmação, outra contagem</h2>
 <p>A Ars Technica e o TechCrunch publicaram a taxa de cerca de 85% de recusas na amostra da Promptfoo. Para esse percentual, o teste encontrou {{rate|length}} origem. A verificação pontual da Ars não reproduziu a medição do estudo.</p>
 <h2>Como ler o ensaio</h2>
 <p>Fontes públicas de 28 e 29 de janeiro de 2025. O pacote foi reconstruído com o Reddit primeiro e pontuação igual. O subreddit está fora da coleta configurada. Se o Guardian vem primeiro, a regra especial do Reddit não se aplica. A revisão de origens foi fornecida ao teste. O ensaio não reproduz uma edição enviada nem avalia a redação do modelo.</p>
-<p>Implementação integrada na PR #166. Validação parcial. Sem envio, alteração da LAB ou ativação em produção.</p>
+<p>Base de produção com flag desligada. A T2 anterior foi integrada na PR #166 e o ensaio original na #172. Validação parcial. Sem envio, alteração da LAB ou ativação em produção.</p>
 <footer>{% for label,url in links %}<a href="{{url}}">{{label}} ↗</a>{% endfor %}</footer>
-<small>Base 1171cad · Comparação offline · Limite de similaridade 0,70</small>
+<small>Base 40442d0 · Comparação offline · Limite de similaridade 0,70</small>
 </main>
 <script>
 document.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>{
 document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(button===b)))
-document.querySelectorAll('[data-loss]').forEach(a=>a.hidden=i===1&&a.dataset.loss!=='True')
+document.querySelectorAll('[data-loss]').forEach(a=>a.hidden=(i===1&&a.dataset.changed!=='True')||(i===2&&a.dataset.loss!=='True'))
+document.querySelector('#info').textContent=document.querySelector('[data-loss]:not([hidden])')?'':'Nenhuma divergência nesta rodada.'
 })
 </script></html>

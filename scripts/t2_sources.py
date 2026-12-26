@@ -5,7 +5,7 @@ import sys
 
 from jinja2 import Environment, FileSystemLoader
 
-from corroboration import Evidence, origins
+from corroboration import Evidence, ReviewedClaims, origins
 from memory_store import main_find_below_bar
 from pre_filter import _dedup_by_title_with_cross_source, _dedup_by_url
 from sources.base import SourceItem
@@ -36,7 +36,14 @@ RATE = {url: Evidence("Cerca de 85% na amostra da Promptfoo", "Promptfoo", STUDY
         for url in (TECH, ARS)}
 
 
-def compare(urls, *, aligned=False, reviewed=True):
+def review_for(claim):
+    return ReviewedClaims(
+        selected={url: claim for url in (*REVIEW, TECH)},
+        evidence={REFUSAL: REVIEW, RATE[ARS].claim: RATE},
+    )
+
+
+def compare(urls, *, aligned=False, reviewed=True, linked=True):
     threshold = json.loads((ROOT / "sources_config.json").read_text(encoding="utf-8"))[
         "pre_filter"]["dedup_similarity_threshold"]
     results = []
@@ -46,11 +53,15 @@ def compare(urls, *, aligned=False, reviewed=True):
         groups = _dedup_by_title_with_cross_source(_dedup_by_url(items), threshold,
                                                    track_origins=trial)
         winner = groups[0]
-        reviews = (REVIEW if reviewed else {}) if trial else None
+        reviews = None
+        if trial:
+            reviews = review_for(REFUSAL) if linked else REVIEW
+            if not reviewed:
+                reviews = {}
         reason = main_find_below_bar({"url": winner.url}, {i.url: i for i in groups},
                                      reviews=reviews)
         results.append((not reason, winner.cross_source_count, winner.source_id,
-                        origins(winner, reviews or {})))
+                        origins(winner, reviews or {}, package=groups)))
     base, candidate = results
     if base[1:3] != candidate[1:3]:
         raise AssertionError("Regressão na circulação ou na escolha do vencedor")
@@ -62,7 +73,7 @@ def rate_origins():
     items = [SourceItem("Taxa de recusas", url, channel, channel)
              for url, channel in [(TECH, "techcrunch"), (ARS, "ars")]]
     group, = _dedup_by_title_with_cross_source(items, track_origins=True)
-    return origins(group, RATE)
+    return origins(group, review_for(RATE[ARS].claim), package=items)
 
 
 def rows():
@@ -72,7 +83,7 @@ def rows():
         ("Compartilhamento", pair, False, True, False,
          "O post só encaminha a reportagem. Dois links levam ao teste do Guardian."),
         ("Segundo teste, títulos originais", triple, False, True, True,
-         "A Ars também observou uma recusa. Seu título fica em outro grupo. A candidata perde a confirmação."),
+         "A Ars fica em outro grupo de títulos. A revisão liga seu teste à mesma afirmação e recupera a segunda origem."),
         ("Segundo teste, título comum", triple, True, True, True,
          "Com um título comum atribuído no ensaio, o grupo alcança as duas apurações. A regra reconhece ambas."),
         ("Sem revisão, título comum", triple, True, False, False,
@@ -80,7 +91,8 @@ def rows():
     ]
     for title, urls, aligned, reviewed, expected, note in cases:
         before, after, count, found = compare(urls, aligned=aligned, reviewed=reviewed)
-        yield dict(title=title, before=before, after=after, expected=expected, note=note,
+        previous = compare(urls, aligned=aligned, reviewed=reviewed, linked=False)[1]
+        yield dict(title=title, before=before, previous=previous, after=after, expected=expected, note=note,
                    count=count, found=found, total=len(urls), reviewed=reviewed)
 
 
