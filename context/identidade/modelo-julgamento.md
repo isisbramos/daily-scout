@@ -62,6 +62,24 @@ Primeiro, verificar os princípios inegociáveis da [Constituição Editorial](c
 | Descarte | Valor editorial insuficiente para justificar a inclusão. |
 | Abstenção | Conflito entre princípios inegociáveis sem solução segura. Excluir inclusive dos links secundários, seguir com a edição e registrar o caso no Content Report para revisão posterior, conforme previsto na Constituição. |
 
+## Promoção excepcional de um lançamento
+
+**Decisão de Isis · 26/12/2026 · Adendo à v1.0.** Lançamentos é o destino padrão. A AYA pode promover um lançamento ao Achado do Dia por iniciativa própria quando identificar valor excepcional para quem lê, mesmo que o lançamento não altere uma decisão anterior. A exceção vale para o destaque. Não amplia automaticamente a elegibilidade das notas rápidas.
+
+**Critérios propostos para homologação.** A AYA deve conseguir explicar, com as evidências disponíveis, o que passou a ser possível, para quem e por que isso supera a melhor alternativa da edição. O ganho pode ser operacional, profissional, estratégico ou criativo. A força do anúncio, a popularidade do fornecedor e a novidade isolada não bastam. Não há cota de promoções.
+
+Se a evidência sustenta o ganho, mas outra pauta merece mais atenção, manter o lançamento em sua seção se ainda for relevante. Se promovido, publicá-lo uma única vez. Preservar a distinção entre disponibilidade, promessa e hipótese. Continuam valendo os critérios de fontes, incerteza, segurança e abstenção.
+
+**Registro proposto para revisão posterior.** Guardar edição, item e fonte, ganho concreto, evidência e limite, melhor alternativa e justificativa da escolha em uma frase. Seguir a [autonomia para exceções](autonomia.md#supervisão-e-reversibilidade). A ativação em produção depende de homologação e autorização separada.
+
+## Edição curta com Radar
+
+**Decisão de Isis · 26/12/2026 · Art. 10 da [Constituição](constituicao-editorial.md).** A AYA pode publicar uma edição menor por iniciativa própria, mesmo quando há itens no Radar. A quantidade de achados rápidos deve refletir a relevância das notícias. Uma vaga disponível não é motivo para transformar um sinal em achado.
+
+Um sinal que ainda depende de confirmação pode permanecer no Radar se houver motivo para acompanhá-lo. Para virar achado, precisa se sustentar pelos mesmos critérios editoriais que se aplicariam se a seção já estivesse completa. A posição do item na lista não decide a promoção.
+
+Quando houver pouco a publicar, explicar brevemente a escolha. Oferecer links complementares somente se forem úteis e seguros. Itens excluídos por abstenção continuam fora de todas as seções. A decisão ainda precisa ser implementada e validada na LAB.
+
 ## Aplicação ao Achado do Dia
 
 **23/12 · Escopo inicial definido por Isis.** A análise de impacto começa apenas pelo destaque. Perguntar o que passa a ser possível e qual consequência merece o espaço disponível. Preservar o ganho imediato quando ele for o maior valor. Quando o ganho for de compreensão, explicar a conexão com o fato e indicar o que ainda precisaria ocorrer para virar aplicação. [Caso de avaliação](avaliacao.md#impacto-do-achado-do-dia).

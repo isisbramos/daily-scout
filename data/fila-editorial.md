@@ -1,5 +1,7 @@
 # Fila de ajustes editoriais
 
+**Registro de observações.** A ordem de implementação e publicação fica exclusivamente na [fila única do roadmap](roadmap.md#fila-única-de-mudanças-editoriais).
+
 > Movido de `docs/EDITOR_NOTES.md` (migração de contexto, Fase 2). Mesmas instruções de uso de antes.
 
 Espaço livre pra você (Isis, como leitora) anotar, assim que perceber, quando um
@@ -18,6 +20,14 @@ Depois de uma sessão de ajuste que resolve uma entrada, mova o resumo pra
 apague a entrada daqui — este arquivo é só a fila de coisas ainda não tratadas.
 
 ---
+
+## 2026-12-26 · Edição curta mesmo com itens no Radar
+
+Isis confirmou a [aplicação do art. 10](../context/identidade/modelo-julgamento.md#edição-curta-com-radar). O número de vagas não justifica promover sinais. O item 6 da fila única deve alinhar a instrução de curadoria e o preenchimento automático sem modificar a regra de Lançamentos na mesma rodada.
+
+## 2026-12-26 · Autonomia para destacar lançamentos
+
+Isis decidiu permitir [promoção por valor excepcional](../context/identidade/modelo-julgamento.md#promoção-excepcional-de-um-lançamento). O teste deve distinguir uma novidade comum de um ganho que supera as demais pautas. Item 5 da fila única. Até a homologação, permanece a regra vigente de Lançamentos no prompt de curadoria.
 
 ## 2026-12-23 · Edição 276 · Impacto do Achado do Dia
 

@@ -1,6 +1,6 @@
 # Roadmap da AYA
 
-> last-reviewed: 2026-12-21 · **Fonte da verdade da evolução do produto**: o que a AYA é hoje, o que está mudando, o que vem depois e o que já foi entregue. O detalhe técnico fica nos arquivos de cada área, linkados em cada item: estado do pipeline em `data/estado-atual.md`, métricas em `data/metricas.md`, regras editoriais em `prompts/` (o porquê em `context/editorial.md`), fila editorial em `data/fila-editorial.md`. O `CLAUDE.md` só resume. Histórico anterior a nov/2026: `docs/historico/ROADMAP.md`, `docs/historico/EDITORIAL_IMPROVEMENT_PLAN.md`, `docs/EDITORIAL_RETROSPECTIVE.md`, `docs/DOC_PROCESSO_DAILY_SCOUT.md`.
+> last-reviewed: 2026-12-25 (Etapa 14) · **Fonte da verdade da evolução do produto**: o que a AYA é hoje, o que está mudando, o que vem depois e o que já foi entregue. O detalhe técnico fica nos arquivos de cada área, linkados em cada item: estado do pipeline em `data/estado-atual.md`, métricas em `data/metricas.md`, regras editoriais em `prompts/` (o porquê em `context/editorial.md`), fila editorial em `data/fila-editorial.md`. O `CLAUDE.md` só resume. Histórico anterior a nov/2026: `docs/historico/ROADMAP.md`, `docs/historico/EDITORIAL_IMPROVEMENT_PLAN.md`, `docs/EDITORIAL_RETROSPECTIVE.md`, `docs/DOC_PROCESSO_DAILY_SCOUT.md`.
 
 ## Como ler
 
@@ -24,7 +24,9 @@ Regras:
 
 ---
 
-## Painel — a AYA em 21/12/2026
+## Painel — a AYA em 25/12/2026
+
+Revisão de 25/12 restrita à identidade e à engenharia editorial. As demais iniciativas mantêm as datas das suas últimas medições.
 
 **O que está rodando hoje.** Uma newsletter diária de IA para quem constrói **com** IA, com foco em Product Managers (recorte decidido em 15/11). Uma persona de IA escolhe e escreve a edição sem curadoria humana. O pipeline roda sozinho às 7h55 BRT: 30 fontes → pre-filter → curadoria por LLM com o TESTE DE DECISÃO → travas em código → envio pelo Buttondown. Duas vezes por semana a AYA manda por e-mail um brief (fato, implicação, tensão, perguntas) para a Isis escrever um post no LinkedIn pessoal, na voz dela. Todo sábado o Content Report avalia as últimas 30 edições. Detalhe técnico: `data/estado-atual.md`.
 
@@ -38,8 +40,8 @@ Regras:
 | 🔨 Em andamento | Content Report por e-mail, V2 aprovada em 21/12. Facilitar a revisão de sábado com painel e ranking de votos, incluindo empates. | A confirmar | Em 21/12 o disparo manual pulou o envio (run 50851269834). Envio manual habilitado por padrão, além do sábado. Validar recebimento no endereço do briefing e conferir totais contra o relatório. Ver `report_email.py` e `content-report.yml`. |
 | 📋 Planejado, sem prazo | Histórico dos indicadores do Content Report (21/12). Acompanhar tendências após acumular relatórios comparáveis. | — | Usar relatórios arquivados, verificar disponibilidade de votos por edição em cada janela. Mostrar janela, denominadores, sobreposição e mudanças de régua. Validar séries contra os relatórios de origem. |
 | 🎯 Avaliado | [Identidade e autonomia editorial](#identidade-e-autonomia-editorial-da-aya) · desenho das etapas 1 a 13 | Documentação | [Arquiteturas aprovadas](../context/identidade/README.md). A validação prática continua na etapa 14. |
-| 🔨 Em andamento | [Implementação da inteligência editorial](#implementação-da-inteligência-editorial) · etapa 14, dez entregas | LAB privada a confirmar | Confirmar a chegada da edição completa a Isis (14.1) e comparar a análise de impacto (14.2) antes de testar a voz (14.3). |
-| 🔨 Em investigação | [Engenharia de prompts](#engenharia-de-prompts) · transversal à etapa 14 | [Arquitetura aprovada](../context/identidade/arquitetura-prompts.md) e [exemplos](../context/identidade/exemplos-prompts.md) | [Golden Set v1 aprovado](../context/identidade/conjunto-referencia.md). Revisar o [protocolo](../context/identidade/protocolo-comparacao.md) antes de testar a montagem. |
+| 🔨 Em andamento | [Implementação da inteligência editorial](#implementação-da-inteligência-editorial) · etapa 14, dez entregas | [Primeira comparação · #279](../context/identidade/implementacao.md#registro-da-rodada) | Verificar estabilidade após a reexecução (14.1) e continuar a rodada de impacto (14.2) antes de testar a voz. |
+| 🔨 Em andamento | [Engenharia de prompts](#engenharia-de-prompts) · preparação técnica da etapa 14 | [Desenho concluído e protocolo aprovado](../context/identidade/engenharia-prompts.md) | [Capturar a montagem sem rede](../context/identidade/implementacao.md#preparação-técnica-da-etapa-14) e preparar o teste de corroboração do art. 6º. |
 | 🔨 Em andamento | [Calibrar os instrumentos de avaliação](#calibrar-os-instrumentos-de-avaliação): judge v2 (#119), reauditoria (#127, #129) ✓, juiz enxerga Lançamentos (v2.1, #135), P/T/C, revisor final | Audit v2 nas ed. 245–274 (Content Report de 21/12) | Content Report de 26/12 re-audita da ed. 273 em diante na v2.1; P/T/C calibrado pelo título em 23/12 (80%, PR #145), falta decidir se "enxergar antes" conta e conferir com o texto |
 | 📏 Em produção, em medição | [Recorte PM: escrita e critério de curadoria](#recorte-pm-escrita-e-critério-de-curadoria) | Passo 1: 15/11 · passos 1.1 e 2: ed. 241 (18/11) | Leitura nunca fechada; medir o conjunto depois da calibração |
 | 📏 Em produção, em medição | [Mix de fontes e pesos](#mix-de-fontes-e-pesos): pesos (#88, #90), Meta (#92), `tecnoblog` (#117) | 02/12 a 15/12 (`tecnoblog`: ed. 268) | Ler junto com a seção Lançamentos no Content Report de 26/12 |
@@ -50,7 +52,7 @@ Regras:
 | ⏳ Aguardando decisão | [Como medir o leitor sem analytics](#passo-2-confirmar-quais-métricas-de-produto-existem) | — | Isis escolhe: plano pago, proxy com o clique por achado, ou só voto + cliques |
 | ⏳ Aguardando confirmação | Sequência de welcome no Buttondown | — | Isis confere no Buttondown (Q4 depende disso) |
 | ⏳ Aguardando decisão | Q3 (explicação de termo no rodapé) | — | Resolver a tensão entre `system_instruction.txt` e a anti-persona de `context/produto.md` |
-| 📋 Planejado | C → D → passo 2.4 → pilar 5 (uma mudança editorial por vez) | — | Fim do freeze (5 edições a partir da 1ª publicação da pauta repetida) |
+| 📋 Planejado | [Fila única de mudanças editoriais](#fila-única-de-mudanças-editoriais) | Um efeito por vez | Medir o lote atual antes de liberar a próxima alteração pública. |
 | 🚢 Mergeado, aguardando publicação | Fonte `camara_noticias` (Agência Câmara): PLs e votações que mudam o uso de IA. Pedido da Isis em 21/12; Senado avaliado e fora por ora (feed guarda só ~7h) | Prevista: edição de 26/12 (1ª depois do merge do #148, 25/12), a confirmar no log | Passou no encaixe (22% a 37%, passo 1b). Recesso até fev: pouco volume. Conferir `[camara_noticias]` no log e medir pela distribuição por fonte do Content Report; pronta antes da votação do PL 2338 (fev/2027) |
 | 🚢 Mergeado, aguardando publicação | Mapa dos grandes players, passo 1: janela de 48h para `anthropic_blog` e `openai_blog` (#153). Posts datados à meia-noite eram sempre cortados pela janela de 24h | Prevista: edição de 26/12, a confirmar no log | Confirmar `anthropic_blog` em `Source distribution` na edição seguinte a um post novo e medir no Content Report. Depois, com o ok da Isis e um de cada vez: feed do Gemini e blog do Microsoft 365. Apple: reavaliar em janeiro. Detalhe em [Mix de fontes](#mix-de-fontes-e-pesos) |
 | 📋 Planejado, sem prazo | [Deep dive autônomo](#marco-agente-deep-dive-autônomo) | — | É um agente: com calma, só depois da calibração (decisão da Isis, 19/12) |
@@ -152,32 +154,59 @@ O desenho conceitual preservou os prompts e o envio oficial.
 
 **Etapa 14 de 14 · 🔨 Em andamento · 25/12/2026.** Levar a [identidade aprovada](#identidade-e-autonomia-editorial-da-aya) à edição que o leitor recebe. Testar uma mudança por vez na [AYA LAB](../context/identidade/implementacao.md). Cada ganho aprovado passa a compor a próxima versão experimental. Uma regressão deve poder ser isolada e revertida.
 
-**Agora.** A [PR #149](https://github.com/isisbramos/daily-scout/pull/149) implementou a cópia privada diária e a variação do quadro de impacto. A [PR #151](https://github.com/isisbramos/daily-scout/pull/151) reutilizou o destino da leitura de LinkedIn. Ambas entraram na main. Primeiro recebimento e qualidade do texto experimental a confirmar. A edição dos assinantes permanece inalterada.
+**Agora.** A [PR #149](https://github.com/isisbramos/daily-scout/pull/149) implementou a cópia privada diária e a variação do quadro de impacto. A [PR #151](https://github.com/isisbramos/daily-scout/pull/151) reutilizou o destino da leitura de LinkedIn. Ambas entraram na main. Em 26/12, a cópia da [edição 279](../context/identidade/implementacao.md#registro-da-rodada) chegou após reexecução. A primeira leitura indicou ganho leve em visão de produto. Validação em andamento. A edição dos assinantes permanece inalterada.
 
-| Entrega | Estado | Evidência para avançar |
+**DoR** indica os insumos necessários para iniciar. **DoD** indica a evidência para fechar a entrega. Os critérios específicos abaixo complementam a regra comum. O [plano técnico](../context/identidade/implementacao.md#preparação-técnica-da-etapa-14) detalha as cinco tarefas de preparação. A [janela da LAB](../context/identidade/implementacao.md#janela-de-calibração) vai de 26/12 a 01/01, com decisão em 02/01.
+
+| Entrega | Estado | DoR · Para iniciar | DoD · Para concluir |
+| --- | --- | --- | --- |
+| 14.1 · Ambiente de homologação | 🔨 Em validação | Envio oficial elegível, artefatos íntegros, caixa privada exclusiva e proteção contra duplicatas. | Confirmar data e edição de uma única cópia completa para Isis. Só o impacto e os elementos privados podem diferir. Conferir links diretos, ausência de votos e isolamento de memória e métricas. Testar falha sem afetar assinantes. |
+| 14.2 · Impacto do Achado do Dia | 🔨 Em avaliação privada | 14.1 verificada na primeira entrega. Mesmo destaque, espaço e fontes identificáveis. Anotar diferenças de contexto entre oficial e LAB. | Aplicar a [janela e a regra de decisão](../context/identidade/implementacao.md#janela-de-calibração). Cobrir utilidade imediata e visão de futuro. Registrar resultado, limites e decisão de Isis. Só aprovar a candidata se cumprir a régua. |
+| 14.3 · Personalidade e linguagem | 📋 Planejado | Rodada 14.2 encerrada com versão de referência definida. Pauta e fatos fixos, [guia de voz](../context/identidade/personalidade.md) e pares para abertura, título e corpo. | Comparar em privado a redação completa com pauta fixa, incluindo troca do destaque. Mostrar onde a voz ganha proximidade, preserva precisão e evita exagero. Documentar perdas e decisão. |
+| 14.4 · Julgamento e curadoria | 📋 Planejado | 14.6a aprovada e registrada, referência de voz escolhida, candidatos e memória da data congelados, ordem controlada e [Golden Set](../context/identidade/conjunto-referencia.md) separado dos exemplos de ensino. | Comparar separadamente os oito casos v1, os controles complementares e a edição integral gerada dos mesmos candidatos. Registrar seleção, descartes, ordem, título e coerência entre seções. Justificar o valor escolhido e revisar omissões com histórico antes de ajustar pesos. |
+| 14.5 · Constituição e autonomia | 📋 Planejado | [23 artigos mapeados](../context/identidade/matriz-rastreabilidade.md), [permissões](../context/identidade/autonomia.md) e casos de risco, conflito, exceção e correção definidos. | Demonstrar corroboração e abstenção em todas as seções, continuidade da edição e cinco campos no relatório. Simular contestação, verificação e retificação aprovada na edição seguinte. Bloquear mudança unilateral de princípios. |
+| 14.6 · Avaliação e dilemas | 📋 Planejado em duas partes | **14.6a antes de 14.4.** Chave reservada, pares aceitáveis e falhos, [controles](../context/identidade/controles-curadoria.md) e avaliador definidos. **14.6b depois.** Janela, amostra e recorrência calibradas. | **14.6a.** Detectar todas as falhas inseridas, aceitar alternativas válidas e classificar falta de histórico como inconclusiva. Congelar a régua revisada com Isis. **14.6b.** Executar os 15 [dilemas](../context/identidade/dilemas.md) nas seis dimensões e demonstrar alerta de queda e controle sem dados no relatório. |
+| 14.7 · Seis memórias | 📋 Planejado | Atender ao [DoR de memória](../context/identidade/memoria.md#dor--quando-começar). Identificar registros ausentes e separar um caso publicado e outro omitido. | Reconstruir ambos com fontes, tempo, relações, escolha e justificativa. Separar a revisão posterior dos fatos conhecidos na data. Recuperar por prazo e nova evidência. Registrar lacunas. Ver [#144](https://github.com/isisbramos/daily-scout/issues/144). |
+| 14.8 · Repertório e recuperação semântica | 📋 Planejado | Corpus datado com material publicado e não publicado, consultas de referência, relações esperadas e busca simples como controle. | Comparar acertos, falsos positivos, tempo, espaço e custo em consultas iguais. Demonstrar ligação entre termos diferentes e rejeição de relação espúria. Registrar decisão de adotar ou adiar a busca semântica. |
+| 14.9 · Aprendizado e lacunas de cobertura | 📋 Planejado | Caso publicado e omissão documentada, sinal posterior verificável, referências externas e [piloto mensal](../context/identidade/aprendizado.md#piloto-mensal-aprovado) preparado. | Concluir um ciclo mensal com evidência da época, desfecho e leitura atual. Distinguir ausência na coleta, descarte e falha de registro. Relatar aprendizados sem converter preferência ou resultado posterior em regra. |
+| 14.10 · Governança pelo AYA Studio | 📋 Planejado | Decisões e versões recuperáveis, níveis de autonomia definidos e exemplos de regressão, exceção, aprovação e reversão. | Isis consulta evidências e evolução, aprova, recusa, solicita ajustes e revisa permissões. Demonstrar histórico, bloqueio de ação não autorizada e restauração da versão segura. |
+
+**Dependências.** A LAB mantém a seleção oficial em 14.2. A voz é avaliada com pauta fixa em 14.3. A calibração essencial de 14.6a pode começar já e bloqueia a comparação da curadoria em 14.4. A automação de alertas fica em 14.6b. A [fila única](#fila-única-de-mudanças-editoriais) controla a ordem de intervenção.
+
+#### Fila única de mudanças editoriais
+
+**25/12 · Ordem proposta para decisão de Isis.** Só esta tabela ordena mudanças que alteram a edição. Os números 14.x identificam entregas e dependências. A [fila de observações](fila-editorial.md) reúne evidências. Nenhuma das duas define outra ordem de publicação.
+
+**Agora:** manter a rodada privada de impacto já integrada (14.1 e 14.2) com pauta fixa. Aferir o lote anterior de cinco edições no Content Report antes de liberar mudança pública. Preparação sem efeito editorial pode avançar em paralelo, inclusive captura da base, revisão de omissões, calibração 14.6a e montagem equivalente. Uma mudança que altere a saída entra nesta fila mesmo se for apenas código.
+
+| Ordem | Mudança isolada | Condição específica para avançar |
 | --- | --- | --- |
-| 14.1 · Ambiente de homologação | 🚢 Integrado | Confirmar uma única cópia privada completa para Isis após o envio oficial, sem votos, rastreamento ou gravação na memória pública. Registrar edição e data. |
-| 14.2 · Impacto do Achado do Dia | 🚢 Integrado | Comparar o quadro “O que muda pra você?” em pautas de utilidade imediata e de impacto futuro. Registrar ganho, empate ou perda de clareza e sustentação factual. |
-| 14.3 · Personalidade e linguagem | 📋 Planejado | Comparar a redação da mesma pauta com o [guia de personalidade](../context/identidade/personalidade.md). Registrar onde a voz ficou mais reconhecível e onde perdeu precisão. |
-| 14.4 · Julgamento e curadoria | 📋 Planejado | Aplicar o [modelo de julgamento](../context/identidade/modelo-julgamento.md) ao mesmo conjunto de candidatos. Comparar escolhas, omissões, ordem e valor do destaque em uma edição integral. |
-| 14.5 · Constituição e autonomia | 📋 Planejado | Demonstrar que a AYA respeita a [matriz de autonomia](../context/identidade/autonomia.md), exclui itens em conflito insolúvel, registra abstenções e continua a edição. |
-| 14.6 · Avaliação e dilemas | 📋 Planejado | Executar os 15 [dilemas](../context/identidade/dilemas.md), conferir as seis dimensões de avaliação e demonstrar sinalização de regressões no Content Report. |
-| 14.7 · Seis memórias | 📋 Planejado | Reconstruir um caso publicado e outro omitido com os registros da época. Preservar as revisões em separado. Ver [memória v1.0](../context/identidade/memoria.md) e [#144](https://github.com/isisbramos/daily-scout/issues/144). |
-| 14.8 · Repertório e recuperação semântica | 📋 Planejado | Recuperar conexões entre temas com nomes diferentes. Medir acertos, falsos positivos, tempo e custo frente à busca simples antes de adotar RAG. |
-| 14.9 · Aprendizado e lacunas de cobertura | 📋 Planejado | Realizar a [revisão mensal](../context/identidade/aprendizado.md) e distinguir desfecho de qualidade da decisão. Evoluir da pesquisa externa à comparação de coberturas e depois à investigação conjunta. |
-| 14.10 · Governança pelo AYA Studio | 📋 Planejado | Demonstrar que Isis consegue consultar evidências, acompanhar regressões, aprovar, recusar ou pedir ajustes e revisar permissões com histórico. |
+| 0 · Em observação | Pauta repetida, Lançamentos e coerência já integrados | Confirmar cinco edições efetivamente medidas, incluindo duplicações, repasses do Radar e exceções de Lançamentos. A data prevista não libera sozinha o próximo item. |
+| 1 | Corroboração do art. 6º, antecipada de 14.5 por risco de confiabilidade | Distinguir origem, veículo e circulação. Verificar destaque original e substituto. |
+| 2 | Impacto de 14.2, só se aprovado na LAB | Revalidar sobre a base vigente se o destaque ou as evidências mudarem. Se a candidata for recusada, registrar e seguir sem promovê-la. |
+| 3 | C · Transmissão só cita temas publicados | Provar coerência além dos itens removidos pelo filtro da #125. O controle de introdução detectava 1 de 4 casos. |
+| 4 | 14.3 · Voz com pauta fixa | Comparar com guia e controles de reescrita sem mudar seleção. |
+| 5 | 14.4 · [Promoção excepcional de lançamento](../context/identidade/modelo-julgamento.md#promoção-excepcional-de-um-lançamento) · decidida por Isis em 26/12, implementação pendente | Após 14.6a, comparar as duas regras nos [controles 01, 05, 09 e 10](../context/identidade/controles-curadoria.md). Demonstrar promoção justificada, permanência na seção quando outra pauta vence, registro da decisão e ausência de duplicação. |
+| 6 | 14.4 · [Edição curta com Radar](../context/identidade/modelo-julgamento.md#edição-curta-com-radar) · aprovada por Isis em 26/12, implementação pendente | Verificar separadamente o mínimo do prompt, a repetição de tentativas e o preenchimento após filtros. Testar os [controles 04 e 08](../context/identidade/controles-curadoria.md) e a promoção por mérito. |
+| 7 | D · Régua das notas rápidas | Retomar a hipótese de aplicar a régua do destaque após medir C. Não exigir ação imediata em toda nota sem testar o impacto sobre repertório. |
+| 8 | 14.4 · Hierarquia da curadoria integral | Comparar seleção e ordem nos mesmos candidatos com as decisões anteriores fixas. Se houver mais de uma alteração, desmembrar antes de testar. |
+| 9 | Passo 2.4 · Limpeza do prompt | Usar P1 a P5 do backlog e replay para avaliar a meta aproximada de 4,5 mil palavras. Não misturar corte de instruções com modularização equivalente. |
+| 10 | Passo 3 · Pilar 5, IA, consciência e cultura | Manter evento âncora e no máximo um item por edição. Janeiro de 2027 era previsão, sujeita às medições anteriores. |
 
-**Ordem de trabalho.** A sequência é uma proposta incremental e pode mudar com os resultados. A fase A entrega a cópia completa. A fase C permite comparar os destaques. A redação da edição inteira e a nova curadoria serão avaliadas progressivamente em 14.3 e 14.4. A primeira cópia da LAB ainda usa a seleção oficial.
+**Regra de saída.** Para cada item, registrar base, hipótese, responsável, evidência de teste, decisão e reversão. Alterações de prompt exigem replay. Antes de publicar, cumprir os critérios comuns da etapa 14 e obter autorização de Isis. Medir a mudança publicada no Content Report seguinte antes de liberar outra. Rejeição ou adiamento explícito libera a fila com a base vigente. Se surgir risco grave, pausar, tratar a ocorrência e registrar a nova prioridade. Acrescentar aqui qualquer futura intervenção de 14.5 a 14.10 que mude a edição.
 
-**Critério comum de pronto.** Exigir testes aprovados, validação na LAB em casos comparáveis, ausência de regressões relevantes, custo e tempo medidos, aprovação de Isis, documentação atualizada e procedimento de reversão. Se a evidência for inconclusiva, manter a versão vigente. A promoção de cada mudança para produção exige autorização separada e pode ocorrer antes de concluir as dez entregas.
+
+**DoR comum.** Definir uma hipótese, a versão de referência, dados disponíveis e ausentes, casos de controle, responsável, risco, isolamento, limite de recursos e forma de reverter antes de executar.
+
+**DoD comum.** Separar o encerramento de um teste da adoção da candidata. Registrar inclusive rejeições e resultados inconclusivos. Para adotar, exigir testes aprovados, validação na LAB em casos comparáveis, ausência de regressões relevantes, custo e tempo medidos, aprovação de Isis, documentação atualizada e procedimento de reversão. Se a evidência for inconclusiva, manter a versão vigente. A promoção de cada mudança para produção exige autorização separada e pode ocorrer antes de concluir as dez entregas.
 
 **Como atualizar.** A cada avanço, atualizar o estado na linha correspondente e registrar a edição ou execução, a evidência, o resultado e a próxima decisão. Registrar a primeira publicação para assinantes separadamente do teste privado no [histórico](#4-histórico-de-entregas-e-aprendizados).
 
 #### Engenharia de prompts
 
-**25/12/2026 · 🔨 Em investigação.** Frente transversal às dez entregas da Etapa 14. Investigar como os princípios editoriais chegam à seleção, escrita e avaliação. O [plano da investigação](../context/identidade/engenharia-prompts.md) acompanha as seis entregas. [Levantamento concluído](../context/identidade/diagnostico-prompts.md) com nove pontos de chamada e diagnóstico das edições 270 a 275. Quatro das dez omissões atribuídas ao Figma no relatório de 22/12 citam o tema da edição 270. A [matriz de rastreabilidade](../context/identidade/matriz-rastreabilidade.md) liga os 23 artigos a evidências e testes propostos. Em ensaio isolado, duas entradas da mesma fonte passaram pela barreira de corroboração do destaque. A [arquitetura modular aprovada por Isis](../context/identidade/arquitetura-prompts.md) preserva as chamadas atuais na primeira migração. Os [15 exemplos e contraexemplos](../context/identidade/exemplos-prompts.md) foram aprovados por Isis. O [conjunto de referência v1](../context/identidade/conjunto-referencia.md) foi aprovado por Isis com oito entradas reais de replay. O [protocolo de versões, comparação e reversão](../context/identidade/protocolo-comparacao.md) encerra o desenho documental e aguarda revisão. A primeira verificação proposta compara a montagem sem chamar o modelo. Seguem pendentes a correção do art. 6º e a distinção entre repetição e novidade na avaliação de omissões.
+**25/12/2026 · Desenho concluído, implementação em preparação.** Frente transversal às dez entregas da Etapa 14. Investigar como os princípios editoriais chegam à seleção, escrita e avaliação. O [plano da investigação](../context/identidade/engenharia-prompts.md) acompanha as seis entregas. [Levantamento concluído](../context/identidade/diagnostico-prompts.md) com nove pontos de chamada e diagnóstico das edições 270 a 275. Quatro das dez omissões atribuídas ao Figma no relatório de 22/12 citam o tema da edição 270. A [matriz de rastreabilidade](../context/identidade/matriz-rastreabilidade.md) liga os 23 artigos a evidências e testes propostos. Em ensaio isolado, duas entradas da mesma fonte passaram pela barreira de corroboração do destaque. A [arquitetura modular aprovada por Isis](../context/identidade/arquitetura-prompts.md) preserva as chamadas atuais na primeira migração. Os [15 exemplos e contraexemplos](../context/identidade/exemplos-prompts.md) foram aprovados por Isis. O [conjunto de referência v1](../context/identidade/conjunto-referencia.md) foi aprovado por Isis com oito entradas reais de replay. O [protocolo de versões, comparação e reversão](../context/identidade/protocolo-comparacao.md) foi aprovado por Isis após o merge da [PR #161](https://github.com/isisbramos/daily-scout/pull/161). O limite inicial para mudanças de comportamento é de +10% em cada mediana, custo por edição e tempo total, em relação à base pareada. A primeira verificação proposta compara a montagem sem chamar o modelo. Seguem pendentes a correção do art. 6º e a distinção entre repetição e novidade na avaliação de omissões.
 
-**Pronto para decidir o primeiro teste** quando estiverem documentados o inventário, a rastreabilidade das regras, a arquitetura modular proposta, exemplos e contraexemplos, casos de referência e um protocolo de comparação entre versões. Coordenar com a limpeza do passo 2.4. A investigação preserva a rodada 14.1/14.2 e a ordem dos testes. Mudanças em produção dependem de aprovação separada.
+**Desenho concluído.** Estão documentados o inventário, a rastreabilidade das regras, a arquitetura modular aprovada, exemplos e contraexemplos, casos de referência e um protocolo de comparação entre versões. Coordenar com a limpeza do passo 2.4. A preparação preserva a rodada 14.1/14.2 e a ordem dos testes. Mudanças em produção dependem de aprovação separada.
 
 
 ### Pauta repetida entre edições
@@ -260,7 +289,7 @@ Sequência baseada em dependências (registrada em 19/12). Cada passo destrava o
 flowchart LR
   A["1. Visão única do estado<br/>(este arquivo)"] --> B["2. Confirmar métricas<br/>de produto (Buttondown)"]
   B --> C["3. Calibrar instrumentos<br/>(audit v2, P/T/C, voto G, revisor B)"]
-  C --> D["4. Uma hipótese editorial<br/>por vez (C → D → 2.4 → pilar 5)"]
+  C --> D["4. Fila única de mudanças editoriais"]
   D --> E["5. Ampliar: deep dive,<br/>M1/M2, personalização"]
 ```
 
@@ -269,7 +298,7 @@ flowchart LR
 | 1 | Consolidar a visão do estado (este roadmap, `data/metricas.md`, navegação em `CLAUDE.md` e `README.md`) | 🔨 19/12, aguardando revisão | Isis revisa e aprova o PR |
 | 2 | Confirmar quais métricas de produto existem | ⏳ Confirmado em 19/12: sem analytics no free | Isis escolhe como medir o leitor; welcome a confirmar |
 | 3 | Calibrar os instrumentos de avaliação | 🔨 | Ed. 245+ todas em v2; `--calibrate` rodado |
-| 4 | Escolher uma hipótese editorial por vez | 📋 | Fim do freeze (5 edições depois da 1ª publicação da pauta repetida) e passo 3 com pelo menos a reauditoria |
+| 4 | Seguir a [fila única](#fila-única-de-mudanças-editoriais) | 📋 | Medição das cinco edições, reauditoria e critérios específicos de cada item |
 | 5 | Ampliar frentes (deep dive, M1/M2, personalização) | 📋 / 💤 | Passos 2 a 4 andando; gates próprios abaixo |
 
 **Decidido em 19/12 (Isis):** o deep dive é um agente, então vai com calma e sem pressa. Fica no passo 5, sem prazo, depois da calibração dos juízes. Isso substitui o combinado de 07/12 de rodar o shadow em paralelo às medições.
@@ -285,12 +314,10 @@ flowchart LR
 
 ### Planejado (decidido, ainda não começou)
 
+C, D, passo 2.4 e pilar 5 estão na [fila única](#fila-única-de-mudanças-editoriais).
+
 | Item | Tipo | Estado | Depende de |
 | --- | --- | --- | --- |
-| **C** — regra no prompt: a Transmissão só nomeia tema que tenha item publicado (o guard `[INTRO]` pegava 1 de 4 casos). O #125 cobre só o caso de item removido por filtro depois da curadoria | Editorial (prompt, replay automático) | 📋 Decidido em 07/12 | Fim do freeze (24/12) |
-| **D** — quick finds com a mesma régua do achado do dia | Editorial (prompt, replay) | 📋 | C medido |
-| **Passo 2.4** — limpeza do prompt (voltar a ~4,5 mil palavras no `curation_template`), validada no replay. Itens P1 a P5 do backlog do projeto preparam esse passo | Editorial | 📋 | 5 edições medidas |
-| **Passo 3** — pilar 5 (IA, consciência e cultura), com evento âncora e no máximo 1 item por edição | Editorial (prompt) | 📋 jan/2027 | Um passo editorial por vez |
 | **G** — separar o voto da Isis do voto de leitor no feedback. O navegador dela é marcado uma vez (`feedback.html?origem=editora`) e o Content Report mostra leitores, editora e sem identificação. O peso por assunto do pre-filter segue usando todos os votos, para não mudar a edição durante a medição. Pronto quando um voto dela aparecer como "editora" no relatório | Tooling | 🔨 Em revisão (22/12) | Merge; Isis marcar cada navegador em que vota (`docs/FEEDBACK_SETUP.md`); conferir no primeiro Content Report depois disso |
 | **B** — revisor final calibrado contra o audit v2 | Tooling | 📋 | Reauditoria |
 | Calibrar o juiz P/T/C | Tooling | 🔨 1ª rodada em 23/12 (#145) | Decisão da Isis sobre "enxergar antes" |
@@ -406,7 +433,7 @@ Registradas para decisão, sem trabalho iniciado. Uma refatoração ampla só pe
 
 ## 4. Histórico de entregas e aprendizados
 
-Registro do que entrou, quando e o que se aprendeu. Os itens não são apagados: quando uma medição fecha, o resultado é anotado no próprio item. Neste bloco, ✅ só quer dizer **publicado** (fato de entrega). O estado atual de cada frente ativa é o do [Painel](#painel--a-aya-em-21122026).
+Registro do que entrou, quando e o que se aprendeu. Os itens não são apagados: quando uma medição fecha, o resultado é anotado no próprio item. Neste bloco, ✅ só quer dizer **publicado** (fato de entrega). O estado atual de cada frente ativa é o do [Painel](#painel--a-aya-em-25122026).
 
 ### Fundação (até out/2026)
 
@@ -462,12 +489,12 @@ Leitor real (ed. 257 e 260) e LLM-as-a-judge; detalhe em `data/fila-editorial.md
 
 | Item | Tipo | Estado |
 | --- | --- | --- |
-| **C** — Transmissão só nomeia tema com item publicado | Editorial (prompt) | 📋 Decidido em 07/12; ver Planejado |
+| **C** — Transmissão só nomeia tema com item publicado | Editorial (prompt) | Decisão de 07/12 · [ordem atual](#fila-única-de-mudanças-editoriais) |
 | **E** — linha do link mostra o título original da peça | Higiene (template) | ✅ #101, 07/12 |
 | **A** — `audit_agent.py` usa o TESTE DE DECISÃO; re-auditar 245+ | Tooling | 🎯 Régua v2 mergeada em 14/12 (#119); correção do download (#127) e da sobrescrita pela cobertura (#129) em 19/12. Content Report de 21/12: ed. 245–274 todas na v2 (overall 2,8). Régua v2.1 com a seção Lançamentos em 21/12 (#135). Notas v1 e v2 não são comparáveis |
 | **H** — checagem de cobertura: lançamentos da semana nos agregadores (Google News pt-BR/en-US, HN) que não chegaram à curadoria; seção 2c (`coverage_check.py`) | Tooling, sem LLM, não muda a edição | 📏 #128, 1º relatório em 19/12. Casamento por palavras do título (lista a conferir, não veredito). Só os ~40 itens pré-filtrados de cada edição ficam guardados, então não distingue "nunca entrou no pool" de "cortado no pré-filtro" |
 | **G** — separar o voto da Isis do voto de leitor | Tooling | 🔨 Em revisão (22/12); ver Planejado |
-| **D** — quick finds com a mesma régua do achado do dia | Editorial (prompt) | 📋 Depois do C medido |
+| **D** — quick finds com a mesma régua do achado do dia | Editorial (prompt) | Dependência histórica de C · [ordem atual](#fila-única-de-mudanças-editoriais) |
 | **B** — revisor final calibrado contra o audit realinhado | Tooling | 📋 Depois da reauditoria |
 | **F** — preço e comparativo em lançamento de modelo | Feature | 📋 Dentro do deep dive |
 
