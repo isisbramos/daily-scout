@@ -117,17 +117,26 @@ Espelha `data/roadmap.md` na planilha "AYA's Daily — Roadmap". O Markdown cont
 
 | Aba | Origem em `data/roadmap.md` |
 | --- | --- |
-| Now | "Quadro por estado", menos os 📋 |
-| Next | "Fila única" e Etapa 14 (P1), "Planejado (decidido…)" (P2), 📋 do quadro (P3) |
-| Later | "Apostas (não decididas)" |
-| Fora do Roadmap | "Pausados e descartados" |
-| Shipped | Seção 4, blocos "Fundação" e mensais (`Nov/2026`…). As linhas de mar–jun/2026, que só existem na planilha, são mantidas |
-| Resumo | Aviso, data do sync, modo, foco e descrições. As fórmulas não são tocadas |
+| Painel | "O que está rodando hoje", "O que ainda não se sabe", próxima decisão, ciclo de medição e "Como ler" com as regras. KPIs e gráficos são fórmulas |
+| Quadro Geral | Quadro por estado e "O que mudou recentemente" |
+| Etapa 14 & Fila | Identidade, engenharia de prompts, entregas da etapa 14, T2, backlog do AYA Studio, fila única e regra de saída |
+| Frentes Ativas | Ordem de execução, passo 2, as 4 frentes em medição ou andamento, feedback da ed. 262, planejado, deep dive e LinkedIn |
+| Apostas & Descartados | Repertório interno, retificações, apostas, pausados e descartados, propostas técnicas |
+| Histórico & Balanço | Balanço editorial, entregas da seção 4, feedback das ed. 245–260 e frente editorial PM |
+| Roadmap completo | O arquivo inteiro, uma linha por parágrafo, item ou linha de tabela. O script cria a aba se ela não existir |
 
-- O roadmap não tem P1, P2 e P3: a prioridade vem da seção de origem.
-- ✅ e ⏸ em Now seguem a convenção que as fórmulas do Resumo já contam: ✅ ativo ou concluído, ⏸ aguardando.
-- Se faltam linhas, o script insere dentro do intervalo das fórmulas, que se expandem sozinhas. Se sobram, limpa os valores.
-- Se uma seção, coluna ou rótulo muda de nome, o script para antes de gravar e diz qual.
+- Trechos de texto corrido entram resumidos em frases inteiras. O texto completo está em "Roadmap completo".
+- Cada tabela é achada pelo cabeçalho. Pode mudar de linha, mas não de nome: se uma aba, tabela ou coluna for renomeada, o script para antes de gravar e diz qual.
+- Se um trecho de texto corrido mudar de nome no roadmap, o sync não para: a célula aponta para "Roadmap completo" e o log avisa.
+- Se faltam linhas, o script insere dentro da tabela, e as fórmulas e os gráficos se expandem sozinhos. Se sobram, limpa os valores.
+- O "Quadro Kanban de Produto" não é alterado pelo script.
+
+### Regras de uso da planilha
+
+- **Ler, filtrar e comentar:** livre. Para filtrar ou ordenar, use uma visualização com filtro, que não mexe nas linhas.
+- **Mudar algo:** comente na célula e avise no projeto. O pedido é avaliado e, se aprovado pela Isis, entra em `data/roadmap.md` por PR. O sync leva de volta para a planilha.
+- **Editar células:** evite. O próximo sync sobrescreve. O script liga um aviso de edição do Google em cada aba que grava.
+- **Renomear ou apagar abas, tabelas e colunas:** só junto com o script.
 
 ### Setup (uma vez)
 
