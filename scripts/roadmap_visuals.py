@@ -99,6 +99,7 @@ class Canvas:
     def __init__(self, title, subtitle, widths):
         self.widths = (21, *widths)
         self.cells, self.merges, self.heights = {}, [], {}
+        self.notes = {}  # texto que aparece ao passar o mouse
         self.row = 1
         for text, size, color, bold, height in (
                 (title, 16, LIGHT, True, 40),
@@ -108,8 +109,10 @@ class Canvas:
             self.next(height)
         self.next(12)
 
-    def put(self, col, text, fmt, runs=None):
+    def put(self, col, text, fmt, runs=None, note=None):
         self.cells[self.row, col] = (str(text), fmt, runs)
+        if note:
+            self.notes[self.row, col] = note
 
     def span(self, first, last, text, fmt):
         for col in range(first, last + 1):
@@ -130,7 +133,7 @@ class Canvas:
     def requests(self, sheet_id):
         """Limpa a aba e redesenha. Os textos vão como texto, nunca como fórmula."""
         whole = {"sheetId": sheet_id}
-        fields = "userEnteredValue,userEnteredFormat,textFormatRuns"
+        fields = "userEnteredValue,userEnteredFormat,textFormatRuns,note"
         rows = []
         for r in range(self.row):
             line = []
@@ -138,7 +141,8 @@ class Canvas:
                 text, fmt, runs = self.cells.get((r, c), ("", None, None))
                 line.append({**({"userEnteredValue": {"stringValue": text}} if text else {}),
                              **({"userEnteredFormat": fmt} if fmt else {}),
-                             **({"textFormatRuns": runs} if runs else {})})
+                             **({"textFormatRuns": runs} if runs else {}),
+                             **({"note": self.notes[r, c]} if (r, c) in self.notes else {})})
             rows.append({"values": line})
 
         def size(dimension, start, pixels):
@@ -180,7 +184,8 @@ def trail(canvas, title, rows, news, headers=("Item", "Tipo", "Observação")):
     canvas.put(NOTE, headers[2], head)
     canvas.next(32)
     for (name, kind, state, note), new in zip(rows, news):
-        canvas.put(1, short(name, 80), style(NEWS_COLORS[new], bold=True, borders=UNDERLINE))
+        canvas.put(1, short(name, 80), style(NEWS_COLORS[new], bold=True, borders=UNDERLINE),
+                   note=details((headers[0], name), ("Estado", state), (headers[2], note)))
         canvas.put(2, short(kind, 40), style(color=MUTED, size=9, borders=UNDERLINE))
         canvas.put(NOTE, short(note, 110), style(color="#475569", size=9, borders=UNDERLINE))
         stage, icon = current_stage(state)
@@ -205,19 +210,25 @@ def trail(canvas, title, rows, news, headers=("Item", "Tipo", "Observação")):
 # ── Cards ─────────────────────────────────────────────────────────────────────
 
 
-def card(canvas, col, title, detail, icon, new=0):
-    """Card numa célula só: título em negrito e uma linha de detalhe."""
-    title, detail = short(title, 58), short(detail, 60) if detail not in ("", "—") else ""
+def details(*pairs):
+    """Segunda camada: o texto inteiro do roadmap, em blocos "Rótulo: texto"."""
+    return "\n\n".join(f"{label}: {text}" for label, text in pairs if text not in ("", "—"))
+
+
+def card(canvas, col, title, detail, icon, new=0, note=None):
+    """Card numa célula só: título em negrito e o detalhe embaixo."""
     text = f"{title}\n{detail}" if detail else title
     color = CHIP_COLORS.get(icon, NO_CHIP)[1]
     line = edge("#cbd5e1")
-    fmt = style(NEWS_COLORS[new], bold=True, borders={"left": edge(color, "SOLID_THICK"), "top": line,
-                                    "right": line, "bottom": line})
+    fmt = style(NEWS_COLORS[new], bold=True, borders={"left": edge(color, "SOLID_THICK"),
+                                                      "top": line,
+                                                      "right": line, "bottom": line})
     start = len(title.encode("utf-16-le")) // 2  # a API conta em UTF-16
     runs = [{"startIndex": 0, "format": {"bold": True}},
             {"startIndex": start, "format": {
-                "bold": False, "fontSize": 9, "foregroundColor": rgb("#334155" if new else MUTED)}}] if detail else None
-    canvas.put(col, text, fmt, runs)
+                "bold": False, "fontSize": 9,
+                "foregroundColor": rgb("#334155")}}] if detail else None
+    canvas.put(col, text, fmt, runs, note)
 
 
 def spaced(width, count):
@@ -229,20 +240,27 @@ def grid(canvas, title, cards, count):
     """Cards (título, detalhe, ícone, destaque) lado a lado, `count` por linha."""
     canvas.heading(title)
     for i in range(0, len(cards), count):
-        for j, item in enumerate(cards[i:i + count]):
-            card(canvas, 1 + 2 * j, *item)
+        for j, (title, detail, icon, new) in enumerate(cards[i:i + count]):
+            card(canvas, 1 + 2 * j, short(title, 58),
+                 "" if detail in ("", "—") else short(detail, 60), icon, new,
+                 details(("Item", title), ("Detalhe", detail)))
         canvas.next(76)
         canvas.next(8)
 
 
-def board(rows, news, subtitle, changes, changes_news):
+def board(rows, cards, news, subtitle, changes, changes_news):
+    """`cards`: (título, o que é, o que falta) de cada linha, ou None se o roadmap não tiver."""
     columns = {icon: [] for icon, _ in COLUMNS}
     stopped = []
-    for (_, state, name, _, step), new in zip(rows, news):
+    for (_, state, name, published, step), text, new in zip(rows, cards, news):
         icon = split_icon(state)[0]
         icon = "🎯" if icon == "✅" else icon
-        columns.get(icon, stopped).append((name, step, icon, new))
-    canvas = Canvas("Quadro Geral", subtitle, spaced(205, len(COLUMNS)))
+        title, what, now = text or (short(name, 58), "", short(step, 60))
+        columns.get(icon, stopped).append((
+            title, "\n".join(x for x in (what, f"→ Agora: {now}") if x), icon, new,
+            details(("Iniciativa", name), ("Estado", state), ("1ª publicação real", published),
+                    ("Próximo passo", step))))
+    canvas = Canvas("Quadro Geral", subtitle, spaced(215, len(COLUMNS)))
     for i, (icon, label) in enumerate(COLUMNS):
         canvas.put(1 + 2 * i, f"{icon} {label} · {len(columns[icon])}",
                    style(*CHIP_COLORS[icon], 11, True))
@@ -252,16 +270,22 @@ def board(rows, news, subtitle, changes, changes_news):
         for i, (icon, _) in enumerate(COLUMNS):
             if r < len(columns[icon]):
                 card(canvas, 1 + 2 * i, *columns[icon][r])
-        canvas.next(88)
+        canvas.next()
         canvas.next(8)
     if stopped:
-        grid(canvas, "Fora do fluxo", stopped, len(COLUMNS))
+        canvas.heading("Fora do fluxo")
+        for i, item in enumerate(stopped):
+            card(canvas, 1 + 2 * (i % len(COLUMNS)), *item)
+            if (i + 1) % len(COLUMNS) == 0 or i + 1 == len(stopped):
+                canvas.next()
+                canvas.next(8)
     canvas.heading("O que mudou recentemente")
     last = 2 * len(COLUMNS) - 1
     for (when, change, state, _), new in zip(changes, changes_news):
         canvas.put(1, day(when), style(color=MUTED, borders=UNDERLINE))
         canvas.span(2, last - 3, short(change, 110),
                     style(NEWS_COLORS[new], bold=True, borders=UNDERLINE))
+        canvas.notes[canvas.row, 2] = change
         canvas.span(last - 2, last, state,
                     style(*CHIP_COLORS.get(split_icon(state)[0], NO_CHIP), 9, True,
                           borders=UNDERLINE))
@@ -294,12 +318,12 @@ def legend(news, day):
     return " · ".join(parts)
 
 
-def draw(rows, synced, news=None, since=""):
+def draw(rows, cards, synced, news=None, since=""):
     """{aba: Canvas} a partir das linhas de cada tabela (nome do bloco → linhas).
 
     `news`: nome do bloco → nível de destaque de cada linha; None se não há com o que comparar."""
     def sub(*blocks):
-        line = f"{synced} · Texto inteiro na aba Roadmap completo"
+        line = f"{synced} · Passe o mouse sobre um item para ver o texto inteiro"
         return line if news is None else (
             f"{line}\n{legend([n for name in blocks for n in news[name]], since)}")
 
@@ -389,7 +413,7 @@ def draw(rows, synced, news=None, since=""):
           new["Feedback das ed. 245–260"])
 
     states, recent = "Quadro por estado", "O que mudou recentemente"
-    return {BOARD: board(rows[states], new[states], sub(states, recent), rows[recent],
+    return {BOARD: board(rows[states], cards, new[states], sub(states, recent), rows[recent],
                          new[recent]),
             STAGE: stage, FRONTS: fronts, BETS: bets, HISTORY: past}
 

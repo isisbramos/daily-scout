@@ -127,6 +127,8 @@ Espelha `data/roadmap.md` na planilha "AYA's Daily — Roadmap". O Markdown cont
 | Roadmap completo | O arquivo inteiro, uma linha por parágrafo, item ou linha de tabela. O script cria a aba se ela não existir |
 
 - O topo de cada aba mostra, em horário de Brasília, quando o roadmap mudou pela última vez na `main` e quando foi o último sync. Os dois diferem quando o sync roda sem mudança no roadmap (disparo manual ou mudança no script).
+- **Texto dos cards do Quadro Geral:** vem da coluna "No quadro" da tabela "Quadro por estado". Se faltar, o card usa um resumo automático e o log avisa.
+- **Texto inteiro ao passar o mouse:** cada item das abas visuais tem uma nota do Google Sheets com o texto do roadmap, sem cortes.
 - **Destaque do que mudou:** o script compara o roadmap com as versões anteriores no Git. Lilás é o que mudou na última atualização; lilás claro, o que mudou antes, no mesmo dia. O topo do Painel diz em quais abas olhar. Vale para itens novos e alterados: item removido e simples troca de ordem não são marcados. Rodar o sync de novo sem mudança no roadmap mantém o destaque.
 - **Abas visuais** (`roadmap_visuals.py`): as cinco abas de board e trilha são redesenhadas inteiras a cada sync, com textos curtos. Na primeira gravação, as abas que tinham as tabelas são renomeadas para "… (detalhe)" e ocultadas. As fórmulas acompanham a mudança. Para ver uma tabela completa: menu ☰ no rodapé da planilha → aba "… (detalhe)".
 - Na trilha, a etapa acesa é a atual. Se o estado tem mais de um ícone, vale o menos avançado.
