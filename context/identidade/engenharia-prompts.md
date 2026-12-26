@@ -40,11 +40,11 @@ Teste de especificidade sugerido para a avaliação humana. Se a frase couber em
 | --- | --- |
 | [Inventário, concluído](diagnostico-prompts.md) | Listar instruções ativas em arquivos e em código, entradas, saídas, ponto de execução e alcance. Identificar caminhos opcionais e experimentais. |
 | [Matriz de rastreabilidade, concluída](matriz-rastreabilidade.md) | Ligar princípios prioritários a instruções, exemplos, verificações e lacunas. Justificar cada proposta de preservar, reformular, consolidar, retirar ou mover para código, memória ou avaliação. |
-| Arquitetura modular | Definir o que é comum e o que depende da tarefa, precedência em conflitos e limites de custo e latência. Um módulo não exige uma chamada adicional. |
-| Exemplos e contraexemplos, iniciados | Documentar pares com justificativa e limites de inferência para cada comportamento em teste. |
+| [Arquitetura modular, direção aprovada por Isis em 25/12](arquitetura-prompts.md) | Definir o que é comum e o que depende da tarefa, precedência em conflitos e limites de custo e latência. Um módulo não exige uma chamada adicional. |
+| [Exemplos e contraexemplos, primeira versão para revisão](exemplos-prompts.md) | Documentar pares com justificativa e limites de inferência para cada comportamento em teste. |
 | Conjunto de referência | Fixar casos reais de utilidade imediata, impacto emergente, evidência insuficiente e descarte, com fontes disponíveis à época e critérios para aceitar leituras diferentes. |
 | Versões e comparação | Especificar como reproduzir a versão de referência, comparar qualidade, regressões, custo e tempo e reverter uma candidata. Registrar o que depende de validação futura. |
 
-**Próxima entrega.** Arquitetura modular, com base nas tensões e lacunas da [matriz](matriz-rastreabilidade.md). A validação dos comportamentos segue aberta.
+**Próxima entrega.** Conjunto de referência com entradas datadas e independentes dos [exemplos de ensino](exemplos-prompts.md). A [arquitetura](arquitetura-prompts.md) foi aprovada como direção, sem autorização para alterar a produção. A validação dos comportamentos segue aberta.
 
 **Resultado do rastreamento.** A edição 273 destacou a Anthropic. O revisor e a auditoria pediram a integração Figma e Slack, já destacada na 270. A causa da exclusão não está registrada. A [análise das 30 auditorias](diagnostico-prompts.md) propõe conferir as omissões com o histórico de cada dia antes de ajustar a seleção.
