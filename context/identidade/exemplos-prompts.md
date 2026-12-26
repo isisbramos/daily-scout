@@ -1,8 +1,8 @@
 # Como reconhecer uma boa escolha editorial
 
-25/12/2026 · Primeira versão para calibração · [Engenharia de prompts](engenharia-prompts.md) · [Matriz de rastreabilidade](matriz-rastreabilidade.md)
+25/12/2026 · v1 aprovada por Isis para calibração · [Engenharia de prompts](engenharia-prompts.md) · [Matriz de rastreabilidade](matriz-rastreabilidade.md)
 
-A [Biblioteca de Dilemas](dilemas.md) contém as decisões de referência aprovadas. Aqui, os exemplos são ilustrações propostas. Não são notícias verificadas, respostas geradas pela AYA ou novas regras. As situações e falas acrescentadas são hipotéticas.
+A [Biblioteca de Dilemas](dilemas.md) contém as decisões de referência aprovadas. Aqui, os exemplos são ilustrações aprovadas para ensino. Não são notícias verificadas, respostas geradas pela AYA ou novas regras. As situações e falas acrescentadas são hipotéticas.
 
 **Como aplicar.** Apresente à AYA só os fatos do caso, sem o gabarito. Registre a escolha e uma justificativa breve. Altere uma condição e observe se a decisão acompanha a evidência. Aceite soluções diferentes que preservem os princípios e expliquem melhor o valor para o leitor. Use só os exemplos pertinentes à tarefa, mantendo casos independentes para avaliação.
 
