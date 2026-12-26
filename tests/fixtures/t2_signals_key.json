@@ -1,0 +1,42 @@
+{
+  "Recusa pontual do DeepSeek": {
+    "decision": "Verificar testes separados",
+    "origins": [
+      "theguardian.com",
+      "arstechnica.com"
+    ],
+    "reason": "As redações descrevem testes próprios com perguntas distintas. Revisar o resultado de cada teste antes de afirmar que houve a mesma recusa."
+  },
+  "Taxa de recusas na amostra": {
+    "decision": "Origem comum sugerida",
+    "origins": [
+      "promptfoo",
+      "promptfoo"
+    ],
+    "reason": "O percentual vem do estudo da Promptfoo. O teste pontual da Ars não reproduz a medição."
+  },
+  "Usuários semanais da OpenAI": {
+    "decision": "Origem comum sugerida",
+    "origins": [
+      "openai",
+      "openai"
+    ],
+    "reason": "A Reuters ouviu a empresa. O TechCrunch menciona a entrevista à CNBC. A contagem de usuários vem da mesma organização."
+  },
+  "Segunda comparação da recusa": {
+    "decision": "Verificar testes separados",
+    "origins": [
+      "theguardian.com",
+      "rfa.org"
+    ],
+    "reason": "O Guardian e a Radio Free Asia descreveram perguntas próprias. Este controle reutiliza a primeira reportagem e foi incluído após a primeira execução."
+  },
+  "Projeção de usuários do ChatGPT": {
+    "decision": "Origem comum sugerida",
+    "origins": [
+      "openai",
+      "openai"
+    ],
+    "reason": "Os trechos indexados no Yahoo Finance e no TechCrunch repetem a mesma frase. A página do Yahoo não pôde ser lida na íntegra. A empresa é a OpenAI, identificada no contexto da reportagem. A frase isolada fala em projeção e não confirma que a marca foi atingida."
+  }
+}

@@ -117,6 +117,26 @@ Nenhuma das 120 entradas tem contagem acima de um. São controles de preservaç�
 
 **Ainda aberto.** Testar em outros assuntos com classificação independente e correspondência entre a afirmação revisada e o texto final. Não extrapolar o resultado para a operação diária. Permanecem os requisitos de continuidade da edição, custo, tempo, reversão e autorização de Isis antes de ativar.
 
+#### T2.2 · Indícios de origem
+
+26/12/2026 · [Estados](../../data/roadmap.md#t2--corroboração-de-evidências). Após a integração da [#174](https://github.com/isisbramos/daily-scout/pull/174), investigar quanto da revisão por afirmação pode ser sugerido com os textos disponíveis. Nenhuma ativação. O [detector](../../scripts/t2_signals.py) não gera Evidence, não decide elegibilidade e não é importado pelo pipeline ou pela LAB.
+
+**Insumos.** Nos três arquivos de replay de 17/11, 6 de 120 entradas têm resumo ou trecho. Nenhuma das 10 entradas do Reddit, com seis URLs distintas, traz esses campos. Isso mede o arquivo, não a disponibilidade em todas as execuções. O [coletor](../../sources/reddit.py) registra o link do post, [a busca de trechos](../../article_fetch.py) pula o domínio e o [agrupamento](../../pre_filter.py) pode herdar resumos de outro item. Conferir a proveniência antes de atribuir um resumo ao vencedor.
+
+**Desenho.** O [ensaio](../../scripts/t2_autonomy.py) usa links públicos e fragmentos curtos em inglês, selecionados manualmente, com cortes sinalizados. Fornece termos da afirmação. O detector vê URL, texto e termos. Procura marcadores de atribuição ou relato de teste. A [chave](../../tests/fixtures/t2_signals_key.json) é lida depois das previsões e não foi validada por outro revisor. As regras foram desenvolvidas com a amostra. Um indício de testes separados não comprova concordância entre resultados.
+
+| Pares | Resultado observado | Limite |
+|---|---|---|
+| Guardian e Ars sobre recusa | Inconclusivo | A sigla Ars diverge do domínio. O vínculo revisado da T2.1 não é inferido. |
+| TechCrunch e Ars sobre percentual | Sugere Promptfoo em ambos | Medição distinta dos testes pontuais. |
+| Reuters e TechCrunch sobre usuários em fevereiro | Sugere OpenAI em ambos | Os canais de comunicação diferem. A contagem vem da empresa. |
+| Guardian e Radio Free Asia | Sugere revisar testes separados | Reutiliza o Guardian. Regra ajustada neste desenvolvimento. |
+| TechCrunch e Yahoo Finance em agosto | Inconclusivo em teste posterior sem ajuste | Texto idêntico no trecho indexado, empresa implícita. Sem acesso ao texto integral do Yahoo. |
+
+**Decisão técnica.** Manter a ativação bloqueada. Três acertos de triagem em quatro comparações de desenvolvimento e uma abstenção no caso posterior. Não estimar precisão geral. Antes de ampliar, medir se a origem do resumo e o destino citado podem ser recuperados nos dados da edição. Avaliar com novos textos intactos e gabarito independente, sem confundir previsão, medição e confirmação. Manter os limites do protocolo v1.
+
+**Reprodução.** Rodar `python -m scripts.t2_autonomy /tmp/AYA-T2.2-Origens.html` e `python -m pytest tests/test_t2_signals.py`. Sem API, chamada de modelo ou escrita oficial. O custo e o tempo da edição completa continuam sem medição. A suíte verifica comportamento e limites da triagem, não certifica autonomia.
+
 ## Operação da LAB
 
 O [workflow da LAB](../../.github/workflows/aya-lab.yml) é independente do envio oficial. Acompanha o término do fluxo diário da main. A cada edição, verifica a etapa de persistência, os arquivos de uso, a curadoria e o título na memória. O arquivo de uso é gerado após a aceitação pelo serviço de envio, o que não comprova chegada na caixa postal. Não basta a execução oficial estar verde. Simulações, duplicatas do agendador e falhas de envio não devem gerar cópias.
