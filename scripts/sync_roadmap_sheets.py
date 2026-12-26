@@ -21,6 +21,7 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import sys
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
@@ -585,18 +586,41 @@ class Roadmap:
     full: list       # o Markdown inteiro, para a aba FULL
 
 
-def parse_roadmap(md, today):
+def last_change():
+    """Quando a versão atual do roadmap entrou no branch; None se o Git não souber dizer."""
+    def git(*args):
+        return subprocess.run(["git", "-C", str(ROADMAP.parent), *args], check=True, text=True,
+                              capture_output=True).stdout.strip()
+    try:
+        # Num clone raso, o Git atribuiria o arquivo ao commit mais recente, seja qual for.
+        if git("rev-parse", "--is-shallow-repository") != "false":
+            return None
+        # --first-parent: vale a hora do merge, não a do commit dentro do PR.
+        when = git("log", "-1", "--first-parent", "--format=%cI", "--", str(ROADMAP))
+        return datetime.fromisoformat(when) if when else None
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def sync_line(now, changed):
+    def stamp(when):
+        return f"{when.astimezone(BRT):%d/%m/%Y às %H:%M}"
+
+    updated = f"Roadmap atualizado em {stamp(changed)} · " if changed else ""
+    return f"{updated}Último sync em {stamp(now)} (horário de Brasília)"
+
+
+def parse_roadmap(md, now, changed=None):
     warnings = []
     rows = {b.name: b.rows(md, warnings) if b.prose else b.rows(md) for b in BLOCKS}
     history(md, warnings)
     for row in rows["Quadro por estado"]:
         if split_icon(row[1])[0] not in LABELS:
             warnings.append(f'Estado sem ícone conhecido, fora dos KPIs: "{row[1]}"')
-    reviewed = re.search(r"^> last-reviewed: (.+?) · ", md, re.M)
     where = re.search(r"(O detalhe técnico fica.+)$", md, re.M)
-    if not reviewed or not where:
-        raise SyncError("Cabeçalho do roadmap sem last-reviewed ou sem os arquivos de detalhe.")
-    synced = f"last-reviewed: {reviewed[1]} · Sincronizado de data/roadmap.md em {today:%d/%m/%Y}"
+    if not where:
+        raise SyncError("Cabeçalho do roadmap sem os arquivos de detalhe.")
+    synced = sync_line(now, changed)
     cells = {
         (PANEL, "B3"): synced,
         (PANEL, "B4"): brief(where[1], 330),  # cabem duas linhas
@@ -947,6 +971,7 @@ def connect(key, sheet_id, read_only):
 
 
 def print_parse(roadmap):
+    print(roadmap.cells[PANEL, "B3"])
     for block in BLOCKS:
         rows = roadmap.rows[block.name]
         print(f"\n{block.tab} · {block.name}: {len(rows)} linhas")
@@ -1005,7 +1030,7 @@ def main(argv=None):
     key = os.environ.get("GCP_SA_KEY", "").strip()
     sheet_id = os.environ.get("ROADMAP_SHEET_ID", "").strip()
     try:
-        roadmap = parse_roadmap(ROADMAP.read_text(encoding="utf-8"), datetime.now(BRT).date())
+        roadmap = parse_roadmap(ROADMAP.read_text(encoding="utf-8"), datetime.now(BRT), last_change())
         print_parse(roadmap)
         if not (key and sheet_id):
             if args.dry_run:

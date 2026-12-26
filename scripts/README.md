@@ -126,6 +126,7 @@ Espelha `data/roadmap.md` na planilha "AYA's Daily — Roadmap". O Markdown cont
 | "… (detalhe)", ocultas | As tabelas completas de cada uma das cinco abas acima. Alimentam as fórmulas do Painel |
 | Roadmap completo | O arquivo inteiro, uma linha por parágrafo, item ou linha de tabela. O script cria a aba se ela não existir |
 
+- O topo de cada aba mostra, em horário de Brasília, quando o roadmap mudou pela última vez na `main` e quando foi o último sync. Os dois diferem quando o sync roda sem mudança no roadmap (disparo manual ou mudança no script).
 - **Abas visuais** (`roadmap_visuals.py`): as cinco abas de board e trilha são redesenhadas inteiras a cada sync, com textos curtos. Na primeira gravação, as abas que tinham as tabelas são renomeadas para "… (detalhe)" e ocultadas. As fórmulas acompanham a mudança. Para ver uma tabela completa: menu ☰ no rodapé da planilha → aba "… (detalhe)".
 - Na trilha, a etapa acesa é a atual. Se o estado tem mais de um ícone, vale o menos avançado.
 - Trechos de texto corrido entram resumidos em frases inteiras. O texto completo está em "Roadmap completo".
