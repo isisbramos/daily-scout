@@ -4,12 +4,14 @@ Usa o data/roadmap.md real: se uma tabela que a planilha espelha mudar de nome o
 o erro aparece no PR, e não no sync depois do merge.
 """
 
+import copy
 import re
 from dataclasses import replace
 from datetime import date
 
 import pytest
 
+from scripts import roadmap_visuals as v
 from scripts import sync_roadmap_sheets as s
 
 MD = s.ROADMAP.read_text(encoding="utf-8")
@@ -24,7 +26,8 @@ def parse(md=MD):
 
 class FakeSheet:
     """Planilha em memória, com as tabelas empilhadas. Inserir linha empurra o que está
-    abaixo e expande as fórmulas, como no Sheets."""
+    abaixo e expande as fórmulas, como no Sheets. Nasce com os nomes de antes das abas visuais.
+    `order` guarda [id, nome, oculta] na ordem das abas; `drawn`, o que `updateCells` escreveu."""
 
     def __init__(self, filled=3):
         self.tabs = {tab: {} for tab in s.TABS}
@@ -50,10 +53,31 @@ class FakeSheet:
             cells = self.tabs[note.tab]
             if not any(c == 1 and str(v).startswith(note.label) for (_, c), v in cells.items()):
                 cells[max(r for r, _ in cells) + 4, 1] = note.label
+        self.order = [[i, tab, False] for i, tab in enumerate(s.TABS)]
+        self.drawn = {}
+        for tab in s.TABS:
+            self.rename(tab, s.legacy_name(tab))
+
+    def rename(self, old, new):
+        """Troca o nome da aba e as fórmulas que a citam."""
+        self.tabs[new] = self.tabs.pop(old)
+        next(x for x in self.order if x[1] == old)[1] = new
+        for cells in self.tabs.values():
+            for key, value in cells.items():
+                if str(value).startswith("="):
+                    cells[key] = value.replace(f"'{old}'!", f"'{new}'!")
+
+    def title(self, sheet_id):
+        return next(x[1] for x in self.order if x[0] == sheet_id)
+
+    def texts(self, tab):
+        return [cell["userEnteredValue"]["stringValue"] for row in self.drawn[tab]
+                for cell in row["values"] if "userEnteredValue" in cell]
 
     def fetch_sheet_metadata(self):
-        return {"sheets": [{"properties": {"title": t, "sheetId": t},
-                            "protectedRanges": self.guards.get(t, [])} for t in self.tabs]}
+        return {"sheets": [{"properties": {"title": t, "sheetId": n, "index": i, "hidden": h},
+                            "protectedRanges": self.guards.get(n, [])}
+                           for i, (n, t, h) in enumerate(self.order)]}
 
     def values_batch_get(self, ranges, params):
         assert params == {"valueRenderOption": "FORMULA"}
@@ -86,10 +110,19 @@ class FakeSheet:
         replies = []
         for request in body["requests"]:
             if "addSheet" in request:
-                title = request["addSheet"]["properties"]["title"]
-                assert title not in self.tabs
-                self.tabs[title] = {}
-                replies.append({"addSheet": {"properties": {"sheetId": title}}})
+                new = request["addSheet"]["properties"]
+                assert new["title"] not in self.tabs
+                self.tabs[new["title"]], number = {}, len(self.order)
+                self.order.insert(new.get("index", number), [number, new["title"], False])
+                replies.append({"addSheet": {"properties": {"sheetId": number}}})
+            if "updateSheetProperties" in request:
+                change = request["updateSheetProperties"]["properties"]
+                self.rename(self.title(change["sheetId"]), change["title"])
+                next(x for x in self.order if x[0] == change["sheetId"])[2] = change["hidden"]
+            if "rows" in request.get("updateCells", {}):
+                tab = self.title(request["updateCells"]["start"]["sheetId"])
+                assert tab in v.VISUALS
+                self.drawn[tab] = request["updateCells"]["rows"]
             if "addProtectedRange" in request:
                 guard = request["addProtectedRange"]["protectedRange"]
                 assert guard["warningOnly"]
@@ -97,7 +130,8 @@ class FakeSheet:
             if "insertDimension" not in request:
                 continue
             span = request["insertDimension"]["range"]
-            tab, at, count = span["sheetId"], span["startIndex"], span["endIndex"] - span["startIndex"]
+            tab, at = self.title(span["sheetId"]), span["startIndex"]
+            count = span["endIndex"] - at
             self.tabs[tab] = {(r + count if r > at else r, c): v
                               for (r, c), v in self.tabs[tab].items()}
             for cells in self.tabs.values():
@@ -266,7 +300,7 @@ def test_aba_completa_e_aviso_de_edicao_sao_criados_uma_vez():
     full = sheet.tabs[s.FULL]
     assert [[full.get((s.FULL_FIRST + i, c), "") for c in range(1, 5)]
             for i in range(len(roadmap.full))] == roadmap.full
-    assert set(sheet.guards) == {*s.TABS, s.FULL}
+    assert {sheet.title(n) for n in sheet.guards} == {*s.TABS, *v.VISUALS, s.FULL}
     assert all(len(g) == 1 for g in sheet.guards.values())
 
 
@@ -288,7 +322,9 @@ def test_linha_nova_do_painel_e_mesclada():
     sheet = FakeSheet(1)
     plans, _ = s.build_plan(sheet, parse())
     run(sheet)
-    merged = [r for r in sheet.requests if r.get("mergeCells", {}).get("range", {}).get("sheetId") == s.PANEL]
+    panel = next(n for n, tab, _ in sheet.order if tab == s.PANEL)
+    merged = [r for r in sheet.requests
+              if r.get("mergeCells", {}).get("range", {}).get("sheetId") == panel]
     expected = sum(p.insert * sum(x[0] != x[1] for x in p.block.spans) for p in plans)
     assert len(merged) == expected > 0
 
@@ -296,9 +332,9 @@ def test_linha_nova_do_painel_e_mesclada():
 def test_rodar_de_novo_nao_muda_nada():
     sheet = FakeSheet()
     run(sheet)
-    before = {tab: dict(cells) for tab, cells in sheet.tabs.items()}
+    before = copy.deepcopy((sheet.tabs, sheet.order, sheet.drawn))
     run(sheet)
-    assert sheet.tabs == before
+    assert (sheet.tabs, sheet.order, sheet.drawn) == before
 
 
 def test_encolher_e_crescer_de_novo():
@@ -312,23 +348,23 @@ def test_encolher_e_crescer_de_novo():
 
 
 def rename_tab(sheet):
-    sheet.tabs["Outra"] = sheet.tabs.pop(s.BETS)
+    sheet.rename(v.BETS, "Outra")
 
 
 def change_header(sheet):
-    sheet.tabs[BOARD.tab][20, 2] = "Situação"
+    sheet.tabs[v.BOARD][20, 2] = "Situação"
 
 
 def formula_in_table(sheet):
-    sheet.tabs[BOARD.tab][21, 2] = "=A1"
+    sheet.tabs[v.BOARD][21, 2] = "=A1"
 
 
 def short_formula(sheet):
-    sheet.tabs[s.PANEL][5, 16] = f"=COUNTA('{BOARD.tab}'!C21:C22)"
+    sheet.tabs[s.PANEL][5, 16] = f"=COUNTA('{v.BOARD}'!C21:C22)"
 
 
 def drop_label(sheet):
-    cells = sheet.tabs[s.FRONTS]
+    cells = sheet.tabs[v.FRONTS]
     del cells[next(k for k, v in cells.items() if v == "Marco Agente")]
 
 
@@ -344,6 +380,79 @@ def test_layout_diferente_para_antes_de_gravar(change, message):
     change(sheet)
     with pytest.raises(s.SyncError, match=message):
         s.build_plan(sheet, parse())
+
+
+# ── Abas visuais ──────────────────────────────────────────────────────────────
+
+
+def test_primeira_gravacao_separa_detalhe_e_visual_sem_mudar_a_ordem():
+    sheet = FakeSheet()
+    run(sheet)
+    assert [tab for _, tab, hidden in sheet.order if not hidden] == [s.PANEL, *v.VISUALS, s.FULL]
+    assert {tab for _, tab, hidden in sheet.order if hidden} == set(s.TABS) - {s.PANEL}
+    assert v.detail_name(v.BOARD) in sheet.tabs[s.PANEL][5, 16]
+
+
+def test_visual_apagada_e_recriada():
+    sheet = FakeSheet()
+    run(sheet)
+    sheet.order = [x for x in sheet.order if x[1] != v.BETS]
+    for n, item in enumerate(sheet.order):
+        item[0] = n  # ids sem buraco: a planilha falsa numera pela quantidade de abas
+    sheet.guards.clear()
+    del sheet.tabs[v.BETS]
+    run(sheet)
+    assert [tab for _, tab, hidden in sheet.order if not hidden] == [s.PANEL, *v.VISUALS, s.FULL]
+
+
+def test_visual_mostra_todos_os_itens():
+    sheet = FakeSheet()
+    rows = run(sheet).rows
+    cards = [text.split("\n")[0] for text in sheet.texts(v.BOARD)]
+    for row in rows["Quadro por estado"]:
+        assert v.short(row[2], 58) in cards
+    for tab, block, column in ((v.STAGE, "Entregas da etapa 14", 0), (v.FRONTS, "Planejado", 0),
+                               (v.FRONTS, "Feedback da ed. 262", 0), (v.HISTORY, "Entregas", 2)):
+        for row in rows[block]:
+            assert v.short(row[column], 80) in sheet.texts(tab)
+
+
+def test_visual_grande_demais_para_antes_de_gravar(monkeypatch):
+    sheet, roadmap = FakeSheet(), parse()
+    plan = s.build_plan(sheet, roadmap)
+    monkeypatch.setattr(s, "VISUAL_ROWS", 10)
+    with pytest.raises(s.SyncError, match="VISUAL_ROWS"):
+        s.write(sheet, plan, roadmap)
+    assert sheet.requests == []
+
+
+@pytest.mark.parametrize("state, expected", [
+    ("📏 Em produção, em medição", (3, "📏")),
+    ("🚢 PR A · 🔨 PR B", (1, "🔨")),
+    ("⏳ Aguardando decisão", (0, "⏳")),
+    ("💤 Pausado", (None, "💤")),
+    ("Substituído pelo 1.1", (None, "")),
+])
+def test_etapa_atual(state, expected):
+    assert v.current_stage(state) == expected
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("#108, 09/12; falta conferir. Depois", "Falta conferir"),
+    ("Corroboração do art. 6º: fontes", "Corroboração do art. 6º"),
+    ("Feedback de leitor da ed. 262 (09/12)", "Feedback de leitor da ed. 262"),
+    ("#66 (e v5.5.1 no #67), desde 18/11", "#66 (e v5.5.1 no #67), desde 18/11"),
+    ("pipeline.py: separar em módulos", "pipeline.py"),
+])
+def test_titulo_curto(text, expected):
+    assert v.short(text) == expected
+
+
+def test_card_marca_o_detalhe_na_posicao_da_api():
+    canvas = v.Canvas("t", "s", (100,))
+    v.card(canvas, 1, "🔨 Título", "detalhe", "🔨")
+    _, _, runs = canvas.cells[canvas.row, 1]
+    assert runs[1]["startIndex"] == 9  # o emoji conta 2 em UTF-16
 
 
 def test_dry_run_sem_secrets_so_confere_o_parse(monkeypatch, capsys):
