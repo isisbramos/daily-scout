@@ -110,3 +110,34 @@ Limite conhecido: as 3 entradas atuais são do mesmo dia (17/11) e as mais antig
 - [2026-11-18] `scripts/build_archive.py` gera `archive/editions.json` a partir do arquivo público do Buttondown (sem API key, sem LLM). O site lê esse JSON: `archive/index.html` lista todas as edições com busca, e `index.html` mostra as 3 mais recentes.
 - Roda sozinho pelo workflow `.github/workflows/site-archive.yml`: depois de cada execução do pipeline diário e às 15h BRT. Incremental (~3 s); `--full` reabre todas (~8 min).
 - Edições que não estão no arquivo público do Buttondown (hoje #002 e #065) não aparecem na lista.
+
+## Roadmap no Google Sheets (`sync_roadmap_sheets.py`)
+
+Espelha `data/roadmap.md` na planilha "AYA's Daily — Roadmap". O Markdown continua sendo a fonte da verdade: a planilha é só para leitura. Roda em `sync-roadmap-sheets.yml` a cada push na `main` que mude o roadmap ou o script.
+
+| Aba | Origem em `data/roadmap.md` |
+| --- | --- |
+| Now | "Quadro por estado", menos os 📋 |
+| Next | "Fila única" e Etapa 14 (P1), "Planejado (decidido…)" (P2), 📋 do quadro (P3) |
+| Later | "Apostas (não decididas)" |
+| Fora do Roadmap | "Pausados e descartados" |
+| Shipped | Seção 4, blocos "Fundação" e mensais (`Nov/2026`…). As linhas de mar–jun/2026, que só existem na planilha, são mantidas |
+| Resumo | Aviso, data do sync, modo, foco e descrições. As fórmulas não são tocadas |
+
+- O roadmap não tem P1, P2 e P3: a prioridade vem da seção de origem.
+- ✅ e ⏸ em Now seguem a convenção que as fórmulas do Resumo já contam: ✅ ativo ou concluído, ⏸ aguardando.
+- Se faltam linhas, o script insere dentro do intervalo das fórmulas, que se expandem sozinhas. Se sobram, limpa os valores.
+- Se uma seção, coluna ou rótulo muda de nome, o script para antes de gravar e diz qual.
+
+### Setup (uma vez)
+
+1. Planilha compartilhada com o e-mail da Service Account como **Editor**.
+2. Secrets do repositório. A chave nunca entra no Git:
+   ```bash
+   gh secret set GCP_SA_KEY --repo isisbramos/daily-scout < ~/caminho/da-chave.json
+   gh secret set ROADMAP_SHEET_ID --repo isisbramos/daily-scout   # cole o ID quando pedir
+   ```
+   O ID é o trecho da URL da planilha entre `/d/` e `/edit`.
+3. Actions → "AYA — Sync do roadmap (Google Sheets)" → Run workflow. Com `dry_run` marcado, ele só confere. Desmarcado, grava.
+
+Local, sem credencial: `python scripts/sync_roadmap_sheets.py --dry-run` mostra o parse.
