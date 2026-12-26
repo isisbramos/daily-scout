@@ -193,6 +193,12 @@
       "recency_hours": 72,
       "region": "latam"
     },
+    "model_watch": {
+      "enabled": true,
+      "_comment": "Vigia de modelos, adicionada em 26/12/2026 (sources/model_watch.py). Lê as páginas oficiais de desligamento (OpenAI, Anthropic, Google) e de preço (Google) e avisa quando o aviso é novo ou faltam `milestones` dias. Lacuna: estes avisos não viram post de blog (GPT-5 e o3 desligados em 11/12 sem aparecer nos títulos da AYA). Só gera item em dia de aviso, por isso 0 itens é o normal: confira WARNING no log, não a contagem. Fora do launches: desligamento muda decisão e pode disputar o achado do dia.",
+      "weight": 1.2,
+      "milestones": [30, 14, 3]
+    },
     "tecnoblog": {
       "enabled": true,
       "_comment": "Tecnoblog, editoria de IA (feed do tema, não o geral). Adicionado em 14/12/2026 (ops/fontes.md, 1ª fonte a seguir o checklist): a AYA perdeu o lançamento do Muse da Meta no Brasil (03/12) porque nenhuma fonte BR cobre lançamento de produto. O feed geral (tecnoblog.net/feed/) é firehose de ofertas, tutoriais e telecom (1 de 8 itens era IA na amostra de 11/12); o feed do tema IA trouxe 3 a 4 de 8 itens na zona AYA (lançamento ou efeito para quem usa IA) na amostra de 07-09/12. Peso 0,9, igual ao MIT TR Brasil: imprensa de segunda mão, não fonte primária.",

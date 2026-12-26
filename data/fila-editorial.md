@@ -27,6 +27,20 @@ apague a entrada daqui — este arquivo é só a fila de coisas ainda não trata
 
 **Hipótese a testar.** O [teste de decisão](../prompts/curation_template.txt#L31) pode induzir uma utilidade profissional forçada. Verificar a evidência disponível na curadoria original antes de atribuir a causa. [Critério proposto](../context/identidade/avaliacao.md#impacto-do-achado-do-dia). Nenhuma alteração em produção.
 
+## 2026-12-26 · Vigia de desligamentos e preços (fonte nova `model_watch`, não muda o prompt)
+
+**Problema.** A AYA só lê lugares que publicam notícia, e muita mudança importante só altera uma tabela. O desligamento do GPT-5 e do o3 na API (11/12) não aparece em nenhum título das edições. GPT-4o e GPT-4.1 saem em 14/01/2027.
+
+**Mudança.** A fonte confere todo dia as páginas oficiais de desligamento (OpenAI, Anthropic, Google) e a de preços do Google, que já traz os aumentos com data marcada. Vira candidato na seleção quando o aviso é novo (OpenAI e Anthropic publicam a data do aviso) ou faltam 30, 14 ou 3 dias. Modelos com a mesma data viram um item só. Não tem vaga garantida na edição.
+
+**Por que não a tabela do LiteLLM, ideia inicial.** Conferida em 13 versões de 25/10 a 23/12: o fim do GPT-4o, avisado em 14/10, só entrou nela entre 10 e 18/11, e uma data do Google ficou errada por mais de uma semana.
+
+**Encaixe (passo 1b).** Todo item é um desligamento ou uma mudança de preço com data, ou seja, muda uma decisão de quem usa aquele modelo. O risco é o alcance: parte dos modelos é pouco usada (ex.: voz, prévias).
+
+**Não cobre.** Preço que muda sem aviso prévio (ex.: GPT-5.6 Sol, 02/12) e recurso de produto avisado só na central de ajuda (ex.: fim dos GPTs personalizados, 11/12).
+
+**O que medir.** Quantos avisos viraram notícia; se algum modelo pouco usado tomou lugar de notícia melhor; WARNING `[model_watch]` no log, sinal de que uma página mudou de formato.
+
 ## 2026-12-25 · Trava de repetição confundia empresa com notícia (código, não muda o prompt)
 
 **Problema.** A trava marca repetição quando duas notícias têm 2 nomes em comum. "Anthropic" e "Claude" já somavam 2, então qualquer notícia do Claude contava como repetida por até 7 edições. O mesmo com OpenAI/ChatGPT, Google/Gemini e Meta/Muse. Nas ed. 262 a 278, a trava barrou 24 itens; 12 deles só por empresa + produto, todos de outro assunto (ex.: ed. 277, senhas salvas no Claude, barrada por causa da restrição de pesquisa da ed. 273, e era o achado do dia).
