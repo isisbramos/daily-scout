@@ -5,9 +5,11 @@ o erro aparece no PR, e não no sync depois do merge.
 """
 
 import copy
+import os
 import re
+import subprocess
 from dataclasses import replace
-from datetime import date
+from datetime import date, datetime, timezone
 
 import pytest
 
@@ -15,13 +17,13 @@ from scripts import roadmap_visuals as v
 from scripts import sync_roadmap_sheets as s
 
 MD = s.ROADMAP.read_text(encoding="utf-8")
-TODAY = date(2026, 12, 26)
+NOW = datetime(2026, 12, 26, 17, 0, tzinfo=timezone.utc)
 BLOCK = {b.name: b for b in s.BLOCKS}
 BOARD = BLOCK["Quadro por estado"]
 
 
 def parse(md=MD):
-    return s.parse_roadmap(md, TODAY)
+    return s.parse_roadmap(md, NOW)
 
 
 class FakeSheet:
@@ -183,6 +185,34 @@ def test_estado(text, expected):
 ])
 def test_estado_separado_do_detalhe(text, expected):
     assert s.state_and_detail(text) == expected
+
+
+def test_topo_mostra_as_duas_datas_em_horario_de_brasilia():
+    changed = datetime(2026, 12, 26, 1, 30, tzinfo=timezone.utc)
+    assert s.sync_line(NOW, changed) == (
+        "Roadmap atualizado em 25/12/2026 às 22:30 · "
+        "Último sync em 26/12/2026 às 14:00 (horário de Brasília)")
+    assert s.sync_line(NOW, None) == "Último sync em 26/12/2026 às 14:00 (horário de Brasília)"
+
+
+def test_ultima_mudanca_usa_a_hora_do_merge(tmp_path, monkeypatch):
+    def git(*args, when="2026-01-01T10:00:00+00:00"):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c",
+                        "commit.gpgsign=false", *args], cwd=tmp_path, check=True,
+                       capture_output=True, env={**os.environ, "GIT_COMMITTER_DATE": when})
+
+    monkeypatch.setattr(s, "ROADMAP", tmp_path / "roadmap.md")
+    assert s.last_change() is None  # fora de um repositório
+    git("init", "-b", "main")
+    git("commit", "--allow-empty", "-m", "base")
+    git("checkout", "-b", "pr")
+    s.ROADMAP.write_text("x")
+    git("add", ".")
+    git("commit", "-m", "roadmap", when="2026-01-02T10:00:00+00:00")
+    git("checkout", "main")
+    git("merge", "--no-ff", "pr", when="2026-01-03T10:00:00+00:00")
+    git("commit", "--allow-empty", "-m", "outro", when="2026-01-04T10:00:00+00:00")
+    assert s.last_change() == datetime(2026, 1, 3, 10, tzinfo=timezone.utc)
 
 
 def test_datas():
