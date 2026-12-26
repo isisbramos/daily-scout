@@ -1,6 +1,6 @@
-> **Histórico (até out/2026).** Substituído por [`data/roadmap.md`](../../data/roadmap.md), que junta este documento com `EDITORIAL_IMPROVEMENT_PLAN.md` e corrige o que ficou desatualizado (ex.: status do Qwen Blog). O "Shipped" abaixo continua útil como registro; não use "Now/Next/Later" como status atual.
+> **⚠️ OLD: roadmap antigo, parado em out/2026. Não use como estado atual.** Substituído por [`data/roadmap.md`](../../data/roadmap.md), que junta este documento com `EDITORIAL_IMPROVEMENT_PLAN.md` e corrige o que ficou desatualizado (ex.: status do Qwen Blog). O "Shipped" abaixo continua útil como registro; não use "Now/Next/Later" como status atual.
 
-# AYA's Daily — Roadmap
+# OLD · AYA's Daily — Roadmap (até out/2026)
 
 > Framework: **Now / Next / Later**
 > Última atualização: 05/10/2026

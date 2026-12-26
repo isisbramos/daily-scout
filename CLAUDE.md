@@ -51,7 +51,7 @@ Quando o código e um doc discordarem, o código vence.
 | Arquitetura, como rodar, CI | `README.md` | |
 | Produto, público, métricas | `context/produto.md` | inclui a direção para PMs e as perguntas em aberto |
 | Estado do pipeline | código (`llm_config.py`, `sources_config.json`); resumo em `data/estado-atual.md` | `docs/historico/CURRENT_STATE.md` é de maio, só histórico |
-| Roadmap, status de cada iniciativa e histórico de entregas | `data/roadmap.md` | painel por estado no topo; junta `docs/historico/ROADMAP.md` + `docs/historico/EDITORIAL_IMPROVEMENT_PLAN.md` |
+| Roadmap, status de cada iniciativa e histórico de entregas | `data/roadmap.md` | painel por estado no topo; junta `docs/historico/OLD-ROADMAP-ate-out-2026.md` + `docs/historico/EDITORIAL_IMPROVEMENT_PLAN.md` |
 | Regras editoriais (runtime) | `prompts/` | só muda com dry run (ver regras); o porquê de cada regra está em `context/editorial.md` |
 | Fila de ajustes editoriais | `data/fila-editorial.md` | |
 | Onde medir cada métrica | `data/metricas.md` | separado em leitor/negócio, juiz de IA e operação; sem números reais |

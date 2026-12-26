@@ -1,6 +1,6 @@
 # Roadmap da AYA
 
-> last-reviewed: 2026-12-25 (Etapa 14) · **Fonte da verdade da evolução do produto**: o que a AYA é hoje, o que está mudando, o que vem depois e o que já foi entregue. O detalhe técnico fica nos arquivos de cada área, linkados em cada item: estado do pipeline em `data/estado-atual.md`, métricas em `data/metricas.md`, regras editoriais em `prompts/` (o porquê em `context/editorial.md`), fila editorial em `data/fila-editorial.md`. O `CLAUDE.md` só resume. Histórico anterior a nov/2026: `docs/historico/ROADMAP.md`, `docs/historico/EDITORIAL_IMPROVEMENT_PLAN.md`, `docs/EDITORIAL_RETROSPECTIVE.md`, `docs/DOC_PROCESSO_DAILY_SCOUT.md`.
+> last-reviewed: 2026-12-25 (Etapa 14) · **Fonte da verdade da evolução do produto**: o que a AYA é hoje, o que está mudando, o que vem depois e o que já foi entregue. O detalhe técnico fica nos arquivos de cada área, linkados em cada item: estado do pipeline em `data/estado-atual.md`, métricas em `data/metricas.md`, regras editoriais em `prompts/` (o porquê em `context/editorial.md`), fila editorial em `data/fila-editorial.md`. O `CLAUDE.md` só resume. Histórico anterior a nov/2026: `docs/historico/OLD-ROADMAP-ate-out-2026.md`, `docs/historico/EDITORIAL_IMPROVEMENT_PLAN.md`, `docs/EDITORIAL_RETROSPECTIVE.md`, `docs/DOC_PROCESSO_DAILY_SCOUT.md`.
 
 ## Como ler
 
