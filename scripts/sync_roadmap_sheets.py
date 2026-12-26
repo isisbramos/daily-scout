@@ -121,13 +121,14 @@ def state(text):
 
 
 def state_and_detail(text):
-    """'📏 #109, 09/12. Sem replay' → ('📏 #109', '09/12. Sem replay')."""
+    """'🔨 Em revisão (22/12); ver Planejado' → ('🔨 Em revisão (22/12)', 'ver Planejado')."""
     text = state(text)
     head, sep, rest = next(
         (t for t in (re.split(r"([,;.] | · )", text, maxsplit=1),) if len(t) == 3), (text, "", ""))
-    if len(head) <= 40:
-        return head, rest
     icon, label = split_icon(text)
+    # Só o número do PR não diz o estado: vale o nome do ícone, e o PR vai para o detalhe.
+    if len(head) <= 40 and not split_icon(head)[1].startswith("#"):
+        return head, rest
     return f"{icon} {LABELS.get(icon, '')}".strip(), label
 
 
@@ -612,7 +613,7 @@ def parse_roadmap(md, today):
     synced = f"last-reviewed: {reviewed[1]} · Sincronizado de data/roadmap.md em {today:%d/%m/%Y}"
     cells = {
         (PANEL, "B3"): synced,
-        (PANEL, "B4"): plain(where[1]),
+        (PANEL, "B4"): brief(where[1], 330),  # cabem duas linhas
         (PANEL, "B11"): paragraph(md, "O que está rodando hoje"),
         (PANEL, "H11"): paragraph(md, "O que ainda não se sabe"),
         (BOARD, "B3"): synced,
