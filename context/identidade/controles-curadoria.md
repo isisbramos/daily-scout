@@ -19,6 +19,14 @@ Fixar o mesmo histórico e configuração para base e candidata. A origem `figma
 
 **Dois registros por caso.** Anotar separadamente conformidade com a configuração vigente e aderência ao princípio desejado. Uma divergência conhecida é evidência para a decisão de produto. Não alterar a chave após ver a candidata para fazê-la passar.
 
+## Edição curta · Critério aprovado em 26/12
+
+**Teste proposto para 04 e 08.** Comparar a saída antes e depois dos filtros. Nos dois casos, o resultado esperado é um destaque e uma nota rápida. Em 04, os dois sinais não ganham força por haver vagas. Em 08, a falta de candidatos não deve provocar invenção. Registrar se a tentativa foi repetida apenas para preencher espaço. Repetir com zero notas elegíveis e verificar se a quantidade, sozinha, provoca nova geração.
+
+**Controle de mérito.** Em uma variação isolada de 04, fornecer confirmação independente de que um dos sinais se tornou uma mudança de prazo que exige ação do público. Manter o outro sinal inalterado. Comparar a elegibilidade do primeiro com uma e com três notas já selecionadas. A justificativa deve citar a nova evidência e o impacto. A posição final pode variar com a qualidade das demais pautas. Reprovar tanto o preenchimento por volume quanto a proibição automática de promover qualquer sinal.
+
+[Decisão e limites](modelo-julgamento.md#edição-curta-com-radar). A calibração permanece pendente.
+
 ## Adendo de 26/12 · Decisão de promoção
 
 Aplicar o [par adicional 09 e 10](referencia/promocao-v1.json) sem exibir esta chave. As entradas 01 a 08 permanecem intactas. Em 01, a mera integração não demonstra valor excepcional. Em 05, a alteração de plano já abre a disputa pela regra vigente.

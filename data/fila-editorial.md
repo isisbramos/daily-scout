@@ -21,6 +21,10 @@ apague a entrada daqui — este arquivo é só a fila de coisas ainda não trata
 
 ---
 
+## 2026-12-26 · Edição curta mesmo com itens no Radar
+
+Isis confirmou a [aplicação do art. 10](../context/identidade/modelo-julgamento.md#edição-curta-com-radar). O número de vagas não justifica promover sinais. O item 6 da fila única deve alinhar a instrução de curadoria e o preenchimento automático sem modificar a regra de Lançamentos na mesma rodada.
+
 ## 2026-12-26 · Autonomia para destacar lançamentos
 
 Isis decidiu permitir [promoção por valor excepcional](../context/identidade/modelo-julgamento.md#promoção-excepcional-de-um-lançamento). O teste deve distinguir uma novidade comum de um ganho que supera as demais pautas. Item 5 da fila única. Até a homologação, permanece a regra vigente de Lançamentos no prompt de curadoria.
