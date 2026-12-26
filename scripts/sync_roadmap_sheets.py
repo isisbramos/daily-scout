@@ -23,7 +23,7 @@ import os
 import re
 import subprocess
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable
@@ -31,7 +31,7 @@ from typing import Callable
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from scripts import roadmap_visuals as visuals  # noqa: E402
 from scripts.roadmap_visuals import (  # noqa: E402
-    CHIP_COLORS, LABELS, NO_CHIP, detail_name, rgb, split_icon)
+    CHIP_COLORS, LABELS, NEWS_COLORS, NO_CHIP, detail_name, rgb, split_icon)
 
 ROADMAP = Path(__file__).resolve().parent.parent / "data" / "roadmap.md"
 BRT = timezone(timedelta(hours=-3))
@@ -434,6 +434,7 @@ class Block:
     spans: tuple = ()            # colunas mescladas, ex.: ("BD", "EH", "IM")
     gap: int = 1                 # linhas em branco até a próxima tabela
     prose: bool = False          # vem de texto corrido: `rows` também recebe os avisos
+    mark: int | None = None      # coluna de fundo branco que ganha a cor do que mudou
 
     @property
     def cols(self):
@@ -449,14 +450,16 @@ BOARD, STAGE, FRONTS, BETS, HISTORY = map(detail_name, visuals.VISUALS)
 
 BLOCKS = (
     Block("Próximas decisões", PANEL, ("#", "Próximas Decisões (1 a 3)", "Situação"), decisions,
-          chip=2, spans=("BB", "CK", "LM"), gap=2),
+          chip=2, spans=("BB", "CK", "LM"), gap=2, mark=1),
     Block("Ciclo de medição", PANEL,
           ("Ciclo de Medição (21/12 vs 26/12)", "Avaliação 21/12",
            "Avaliação 26/12 / Próximo Passo"),
-          texts("Ciclo de medição", ("Mudança",)), spans=("BD", "EH", "IM"), gap=2),
+          texts("Ciclo de medição", ("Mudança",)), spans=("BD", "EH", "IM"), gap=2,
+          mark=0),
     Block("Como ler", PANEL,
           ("Como ler — 7 Estados do Ciclo de Vida", "Significado", "Etapa no Fluxo"),
-          texts("Como ler", ("Estado", "Quer dizer")), spans=("BD", "EJ", "KM")),
+          texts("Como ler", ("Estado", "Quer dizer")), spans=("BD", "EJ", "KM"),
+          mark=1),
     Block("Quadro por estado", BOARD,
           ("#", "Estado", "Iniciativa", "1ª Publicação Real",
            "Próximo Passo / Condição para Avançar"), board, chip=1),
@@ -584,10 +587,26 @@ class Roadmap:
     warnings: list
     notes: list      # texto de cada item de NOTES
     full: list       # o Markdown inteiro, para a aba FULL
+    news: "News | None" = None
 
 
-def last_change():
-    """Quando a versão atual do roadmap entrou no branch; None se o Git não souber dizer."""
+@dataclass
+class News:
+    """O que mudou no roadmap. Níveis: 2 = última atualização; 1 = antes, no mesmo dia."""
+    rows: dict       # nome do bloco → nível de cada linha
+    full: list       # nível de cada linha de Roadmap.full
+    day: str         # dia da última atualização
+
+
+@dataclass
+class Versions:
+    changed: datetime  # quando a versão atual entrou no branch
+    previous: str      # o Markdown antes da última atualização
+    day_start: str     # o Markdown antes da primeira atualização daquele dia
+
+
+def versions():
+    """Versões anteriores do roadmap, pelo Git; None se ele não souber dizer."""
     def git(*args):
         return subprocess.run(["git", "-C", str(ROADMAP.parent), *args], check=True, text=True,
                               capture_output=True).stdout.strip()
@@ -596,10 +615,63 @@ def last_change():
         if git("rev-parse", "--is-shallow-repository") != "false":
             return None
         # --first-parent: vale a hora do merge, não a do commit dentro do PR.
-        when = git("log", "-1", "--first-parent", "--format=%cI", "--", str(ROADMAP))
-        return datetime.fromisoformat(when) if when else None
+        def log(*args):
+            return git("log", "--first-parent", *args, "--", str(ROADMAP)).split()
+
+        def text(commits):
+            return git("show", f"{commits[0]}:./{ROADMAP.name}") if commits else ""
+
+        when = log("-1", "--format=%cI")
+        if not when:
+            return None
+        changed = datetime.fromisoformat(when[0])
+        midnight = changed.astimezone(BRT).replace(hour=0, minute=0, second=0)
+        return Versions(changed, text(log("-2", "--format=%H")[1:]),
+                        text(log("-1", f"--before={midnight.isoformat()}", "--format=%H")))
     except (OSError, subprocess.CalledProcessError):
         return None
+
+
+def row_key(row):
+    """O texto da linha. Número de ordem fica fora: inserir um item não muda os de baixo."""
+    return tuple(cell for cell in row if not isinstance(cell, int))
+
+
+def rows_of(md, block):
+    """Linhas do bloco numa versão antiga; None se ela tinha outro formato."""
+    try:
+        rows = block.rows(md, []) if block.prose else block.rows(md)
+    except Exception:  # o destaque é um extra: versão antiga ilegível não pode parar o sync
+        return None
+    found = rows and not any(SEE_FULL in row for row in rows)
+    return {row_key(row) for row in rows} if found else None
+
+
+def compare(roadmap, past):
+    """Marca o que mudou em relação às versões anteriores."""
+    def levels(keys, previous, day_start):
+        if previous is None:
+            return [0] * len(keys)
+        return [2 if key not in previous else
+                1 if day_start is not None and key not in day_start else 0 for key in keys]
+
+    rows = {b.name: levels([row_key(r) for r in roadmap.rows[b.name]],
+                           rows_of(past.previous, b), rows_of(past.day_start, b)) for b in BLOCKS}
+    before, start = ({tuple(row) for row in full_text(md)} for md in (past.previous, past.day_start))
+    news = News(rows, levels([tuple(row) for row in roadmap.full], before, start),
+                f"{past.changed.astimezone(BRT):%d/%m}")
+    return replace(roadmap, news=news)
+
+
+def news_line(news):
+    """Em quais abas olhar."""
+    counts = {}
+    for block in BLOCKS:
+        tab = legacy_name(block.tab)
+        counts[tab] = counts.get(tab, 0) + news.rows[block.name].count(2)
+    counts = {tab: n for tab, n in counts.items() if n} or {FULL: news.full.count(2)}
+    where = " · ".join(f"{tab} ({n})" for tab, n in counts.items() if n)
+    return f"🟣 Mudou na última atualização: {where or 'nenhum item'}"
 
 
 def sync_line(now, changed):
@@ -713,6 +785,18 @@ def locate(grid, block):
     if capacity < max(before, 1):
         raise SyncError(f'Aba "{block.tab}": tabela "{block.name}" sem espaço para os dados.')
     return header_row, capacity, before
+
+
+def paint_news(sheet_id, first, col, last_col, levels, total):
+    """Volta as linhas ao branco e pinta as que mudaram."""
+    def fill(row, count, color):
+        return {"repeatCell": {
+            "range": {**cell_range(sheet_id, row, col, last_col), "endRowIndex": row - 1 + count},
+            "cell": {"userEnteredFormat": {"backgroundColor": rgb(color)}},
+            "fields": "userEnteredFormat.backgroundColor"}}
+
+    return [fill(first, total, NEWS_COLORS[0]),
+            *(fill(first + i, 1, NEWS_COLORS[n]) for i, n in enumerate(levels) if n)]
 
 
 def check_formulas(grids, plans, names):
@@ -914,7 +998,8 @@ def write(sheet, plan, roadmap):
     capacity = FULL_ROWS - FULL_FIRST + 1
     if len(roadmap.full) > capacity:
         raise SyncError(f"O roadmap tem mais de {capacity} linhas de texto. Aumente FULL_ROWS.")
-    canvases = visuals.draw(roadmap.rows, roadmap.cells[PANEL, "B3"])
+    news, synced = roadmap.news, roadmap.cells[PANEL, "B3"]
+    canvases = visuals.draw(roadmap.rows, synced, news and news.rows, news.day if news else "")
     for tab, canvas in canvases.items():
         if canvas.row > VISUAL_ROWS:
             raise SyncError(f'Aba "{tab}" passou de {VISUAL_ROWS} linhas. Aumente VISUAL_ROWS.')
@@ -928,6 +1013,12 @@ def write(sheet, plan, roadmap):
     data = [{"range": f"'{tab}'!{cell}", "values": [[text]]}
             for (tab, cell), text in roadmap.cells.items()]
     requests = []
+    if news:
+        data[0]["values"] = [[f"{synced}\n{news_line(news)}"]]  # data[0] é a B3 do Painel
+        requests.append({"updateDimensionProperties": {
+            "range": {"sheetId": ids[PANEL], "dimension": "ROWS", "startIndex": 2, "endIndex": 3},
+            "properties": {"pixelSize": 44}, "fields": "pixelSize"}})
+        requests += paint_news(ids[FULL], FULL_FIRST, 4, 4, news.full, capacity)
     for note, row, text in zip(NOTES, note_rows, roadmap.notes):
         row = shift(note.tab, row)
         data.append({"range": f"'{note.tab}'!{note.col}{row}", "values": [[text]]})
@@ -943,6 +1034,9 @@ def write(sheet, plan, roadmap):
         data.append({"range": f"'{block.tab}'!{chr(65 + cols[0])}{first}:"
                               f"{chr(65 + cols[-1])}{first + total - 1}", "values": values})
         requests += looks(ids[block.tab], block, first, item.rows)
+        if news and block.mark is not None:
+            col = cols[block.mark]
+            requests += paint_news(ids[block.tab], first, col, col, news.rows[block.name], total)
     full = roadmap.full + [[""] * 4] * (capacity - len(roadmap.full))
     data += [{"range": f"'{FULL}'!B2", "values": [["Roadmap completo — AYA"]]},
              {"range": f"'{FULL}'!B3", "values": [[roadmap.cells[PANEL, "B3"]]]},
@@ -972,6 +1066,8 @@ def connect(key, sheet_id, read_only):
 
 def print_parse(roadmap):
     print(roadmap.cells[PANEL, "B3"])
+    if roadmap.news:
+        print(news_line(roadmap.news))
     for block in BLOCKS:
         rows = roadmap.rows[block.name]
         print(f"\n{block.tab} · {block.name}: {len(rows)} linhas")
@@ -1030,7 +1126,11 @@ def main(argv=None):
     key = os.environ.get("GCP_SA_KEY", "").strip()
     sheet_id = os.environ.get("ROADMAP_SHEET_ID", "").strip()
     try:
-        roadmap = parse_roadmap(ROADMAP.read_text(encoding="utf-8"), datetime.now(BRT), last_change())
+        past = versions()
+        roadmap = parse_roadmap(ROADMAP.read_text(encoding="utf-8"), datetime.now(BRT),
+                                past and past.changed)
+        if past:
+            roadmap = compare(roadmap, past)
         print_parse(roadmap)
         if not (key and sheet_id):
             if args.dry_run:

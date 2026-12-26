@@ -195,14 +195,14 @@ def test_topo_mostra_as_duas_datas_em_horario_de_brasilia():
     assert s.sync_line(NOW, None) == "Último sync em 26/12/2026 às 14:00 (horário de Brasília)"
 
 
-def test_ultima_mudanca_usa_a_hora_do_merge(tmp_path, monkeypatch):
+def test_versoes_usam_a_hora_do_merge(tmp_path, monkeypatch):
     def git(*args, when="2026-01-01T10:00:00+00:00"):
         subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c",
                         "commit.gpgsign=false", *args], cwd=tmp_path, check=True,
                        capture_output=True, env={**os.environ, "GIT_COMMITTER_DATE": when})
 
     monkeypatch.setattr(s, "ROADMAP", tmp_path / "roadmap.md")
-    assert s.last_change() is None  # fora de um repositório
+    assert s.versions() is None  # fora de um repositório
     git("init", "-b", "main")
     git("commit", "--allow-empty", "-m", "base")
     git("checkout", "-b", "pr")
@@ -212,7 +212,14 @@ def test_ultima_mudanca_usa_a_hora_do_merge(tmp_path, monkeypatch):
     git("checkout", "main")
     git("merge", "--no-ff", "pr", when="2026-01-03T10:00:00+00:00")
     git("commit", "--allow-empty", "-m", "outro", when="2026-01-04T10:00:00+00:00")
-    assert s.last_change() == datetime(2026, 1, 3, 10, tzinfo=timezone.utc)
+    past = s.versions()
+    assert past.changed == datetime(2026, 1, 3, 10, tzinfo=timezone.utc)
+    assert past.previous == past.day_start == ""
+    for text, hour in (("y", 11), ("z", 12)):
+        s.ROADMAP.write_text(text)
+        git("commit", "-am", text, when=f"2026-01-05T{hour}:00:00+00:00")
+    past = s.versions()
+    assert (past.previous, past.day_start) == ("y", "x")
 
 
 def test_datas():
@@ -410,6 +417,67 @@ def test_layout_diferente_para_antes_de_gravar(change, message):
     change(sheet)
     with pytest.raises(s.SyncError, match=message):
         s.build_plan(sheet, parse())
+
+
+# ── Destaque do que mudou ─────────────────────────────────────────────────────
+
+
+def compared(previous=MD, day_start=MD):
+    return s.compare(parse(), s.Versions(NOW, previous, day_start))
+
+
+def fills(sheet, tab):
+    """{linha: cor} dos últimos preenchimentos de fundo na aba."""
+    number = next(n for n, title, _ in sheet.order if title == tab)
+    out = {}
+    for request in sheet.requests:
+        cell = request.get("repeatCell", {})
+        if cell.get("fields") == "userEnteredFormat.backgroundColor" and (
+                cell["range"]["sheetId"] == number):
+            for row in range(cell["range"]["startRowIndex"], cell["range"]["endRowIndex"]):
+                out[row + 1] = cell["cell"]["userEnteredFormat"]["backgroundColor"]
+    return out
+
+
+def test_niveis_do_destaque():
+    rows = parse().rows["Quadro por estado"]
+    latest, earlier = rows[0][2][:20], rows[1][2][:20]
+    assert MD.count(latest) and MD.count(earlier)
+    before = MD.replace(latest, "Outro nome")
+    news = compared(before, before.replace(earlier, "Mais um nome")).news
+    assert news.rows["Quadro por estado"][:3] == [2, 1, 0]
+    assert "Quadro Geral (1)" in s.news_line(news)
+    assert 2 in news.full and 1 in news.full
+
+
+def test_sem_mudanca_nada_e_destacado():
+    news = compared().news
+    assert not any(n for levels in news.rows.values() for n in levels) and not any(news.full)
+    assert s.news_line(news).endswith("nenhum item")
+
+
+def test_mudar_a_ordem_nao_destaca():
+    assert s.row_key([1, "a", "b"]) == s.row_key([2, "a", "b"])
+
+
+def test_versao_antiga_em_outro_formato_nao_trava():
+    news = compared("# Outro formato\n", "").news
+    assert not any(n for levels in news.rows.values() for n in levels)
+    assert set(news.full) == {2}
+
+
+def test_destaque_e_pintado_e_some_na_atualizacao_seguinte():
+    sheet = FakeSheet()
+    changed = compared(MD.replace("Como medir o leitor", "Como ver o leitor"))
+    run(sheet, changed)
+    strong = v.rgb(v.NEWS_COLORS[2])
+    assert "🟣" in sheet.tabs[s.PANEL][3, 1]
+    assert list(fills(sheet, s.PANEL).values()).count(strong) == 1
+    assert strong in fills(sheet, s.FULL).values()
+    assert any("🟣" in text for text in sheet.texts(v.BOARD))
+    run(sheet, compared())
+    assert strong not in [*fills(sheet, s.PANEL).values(), *fills(sheet, s.FULL).values()]
+    assert not any("🟣" in text for text in sheet.texts(v.BOARD))
 
 
 # ── Abas visuais ──────────────────────────────────────────────────────────────
