@@ -1,0 +1,120 @@
+{
+  "edition": "276",
+  "audited_at": "2026-12-26T09:13:28.522256-03:00",
+  "audit_version": "v2.1",
+  "editorial_alignment": {
+    "score": 2,
+    "rationale": "O main_find é um item de pesquisa teórica (desmentido da ETH) sem capacidade concreta nomeada e sem decisão direta para quem usa IA no trabalho; o próprio texto admite 'sem decisão imediata'. Além disso, o quick_find do WorkX é pesquisa sem ferramenta disponível, e o DeepMind security oversight é blog oficial sem detalhe acionável — três itens que não passam no TESTE DE DECISÃO. O quick_find do ChatGPT Financial Services é o único claramente acionável.",
+    "issues": [
+      "main_find: 'Disproof of a Flagship Hypothesis' é pesquisa teórica sem capacidade concreta nem resultado aplicável; o body diz 'sem decisão imediata', violando o TESTE DE DECISÃO (main_find precisa de SIM).",
+      "quick_find WorkX: pesquisa sem ferramenta disponível ('Ainda é pesquisa: não há ferramenta para testar') — não passa no TESTE DE DECISÃO nem na regra de pesquisa (capacidade concreta que um produto/time poderia usar).",
+      "quick_find DeepMind security oversight: blog oficial sem detalhe acionável, sem produto disponível; não deveria ser quick_find (o próprio reasoning dizia 'cedo demais, vale acompanhar' e mesmo assim foi promovido de radar para quick_find).",
+      "O reasoning afirma que o main_find 'muda a forma como times de produto pensam em custo computacional', mas o texto publicado admite que não há decisão imediata — contradição entre justificativa e régua."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 3,
+    "rationale": "O tom é contido e sem hype, mas há aumento de certeza e atribuição inventada: o título do main_find afirma 'OpenAI e Anthropic derrubam hipótese' quando o input (Quanta) não nomeia as empresas; o body atribui a refutação à OpenAI e à Anthropic sem que isso esteja no título/summary do input. O quick_find do ChatGPT Financial Services cita 'LSEG' e 'Grata Intelligence' que não aparecem no summary do input.",
+    "issues": [
+      "main_find.title: 'OpenAI e Anthropic derrubam hipótese central' — o input não menciona OpenAI nem Anthropic; atribuição inventada.",
+      "main_find.body: 'a OpenAI refutou essa hipótese, e a Anthropic anunciou dias depois ter feito o mesmo de forma independente' — detalhe não presente no input.",
+      "quick_find ChatGPT Financial Services: cita 'dados de consenso da LSEG e dados de empresas privadas da Grata Intelligence' — não consta no summary do input.",
+      "main_find.bullets: 'O anúncio veio da OpenAI e, horas depois, da Anthropic' — 'horas depois' é detalhe inventado."
+    ]
+  },
+  "diversity": {
+    "score": 4,
+    "rationale": "Fontes variadas (Lobsters, OpenAI Blog, HuggingFace Papers, Google DeepMind Blog, Mistral, Claude Blog, SCMP) e audiências distintas (todos, executivos de negócio, product managers e fundadores). Há dois itens de pesquisa (main_find + WorkX), no limite permitido. Nenhum source repetido mais de uma vez entre main_find + quick_finds.",
+    "issues": []
+  },
+  "correspondent_intro_quality": {
+    "score": 2,
+    "rationale": "A intro é genérica e poderia servir para quase qualquer edição ('três frentes que costumam andar separadas', 'o que a pesquisa derruba, o que os produtos financeiros ganham e o que os sites perdem'). Ela também antecipa o recorte do main_find ('o que a pesquisa derruba') e menciona 'sites perdem', que é o quick_find do Google — funciona como índice, não como recorte.",
+    "issues": [
+      "Intro genérica: 'três frentes que costumam andar separadas' não é específica desta edição.",
+      "Antecipa o achado do main_find ('o que a pesquisa derruba') e do quick_find do Google ('o que os sites perdem'), funcionando como sumário em vez de recorte.",
+      "Frase de volume ('5 achados de 356 posts') é permitida, mas não compensa a falta de especificidade."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 2,
+    "rationale": "O reasoning descreve corretamente vários descartes, mas há contradições: diz que o DeepMind security oversight é 'cedo demais, vale acompanhar' e o coloca em radar, mas o output o promove a quick_find via quick_refills. Diz que o main_find 'muda a forma como times de produto pensam em custo computacional', mas o texto publicado admite 'sem decisão imediata'. Também afirma que o main_find é 'o item mais acionável', o que contradiz a régua de pesquisa.",
+    "issues": [
+      "Contradição: reasoning coloca DeepMind security oversight em radar ('cedo demais'), mas o output o inclui em quick_finds via quick_refills.",
+      "Contradição: reasoning chama o main_find de 'mais acionável', mas o body diz 'sem decisão imediata' — não passa no TESTE DE DECISÃO.",
+      "Reasoning não explica por que o desmentido da ETH (pesquisa teórica) passa na regra de pesquisa, que exige capacidade concreta ou resultado explícito.",
+      "Reasoning menciona 'Kimi 3.2 Flash (repetido da ed.275)' e 'Muse Network (repetido da ed.275)' — descartes por repetição não são verificáveis no input, mas a coerência interna é frágil."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "Managed authorization for Figma in ChatGPT",
+      "source": "Figma Release Notes",
+      "why_should_include": "Admins de planos Enterprise/Organization com SAML SSO podem configurar o plugin Figma no ChatGPT uma vez para o time via identidade OpenAI ou Okta Cross App Access — decisão direta de compliance e rollout de ferramenta para quem usa IA no trabalho.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "Now in beta: Custom Blocks",
+      "source": "Notion Releases",
+      "why_should_include": "Lançamento em beta de recurso do Notion que muda o fluxo de trabalho de quem usa IA em documentos; o leitor pode testar e decidir adotar ou adiar.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "Tencent launches Hy World 3 to turn images into editable 3D worlds",
+      "source": "TechNode",
+      "why_should_include": "Modelo que gera ambientes 3D editáveis a partir de texto/imagem com agentes que quebram cenas em componentes — capacidade concreta que times de produto/conteúdo podem testar ou acompanhar como fornecedor.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "TESTE DE DECISÃO"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "OpenAI e Anthropic derrubam hipótese central da ciência da computação",
+      "field": "main_find",
+      "why_should_discard": "Pesquisa teórica sem capacidade concreta nem resultado aplicável; o próprio body admite 'sem decisão imediata'. Não passa no TESTE DE DECISÃO como main_find e a atribuição a OpenAI/Anthropic não está no input.",
+      "violated_rule": "TESTE DE DECISÃO (main_find exige SIM) + regra de pesquisa (só passa com capacidade concreta ou resultado explícito)"
+    },
+    {
+      "title": "Pesquisa propõe agente de desktop que alterna entre modelo local e nuvem",
+      "field": "quick_finds",
+      "why_should_discard": "Paper sem ferramenta disponível ('Ainda é pesquisa: não há ferramenta para testar'); não nomeia capacidade concreta que um produto/time poderia usar hoje.",
+      "violated_rule": "Regra de pesquisa: paper só passa se nomeia capacidade concreta ou traz resultado explícito"
+    },
+    {
+      "title": "DeepMind apresenta agente de supervisão de segurança em tempo real para agentes de IA",
+      "field": "quick_finds",
+      "why_should_discard": "Blog oficial sem detalhe acionável e sem produto disponível; o próprio reasoning dizia 'cedo demais, vale acompanhar' e o item foi promovido de radar para quick_find.",
+      "violated_rule": "TESTE DE DECISÃO + regra de infraestrutura/blog oficial sem efeito visível para quem usa"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "A regra de pesquisa permite 'resultado explícito', e o desmentido da ETH foi lido como 'resultado' mesmo sendo teórico e sem aplicação — o STEP de pesquisa não distingue resultado teórico de resultado aplicável.",
+      "evidence": "main_find é um desmentido de conjectura teórica, com body admitindo 'sem decisão imediata', e o reasoning o chama de 'mais acionável'.",
+      "suggested_fix": "Explicitar que 'resultado explícito' na regra de pesquisa significa resultado aplicável a produto/time (capacidade, benchmark com número, ferramenta), não refutação teórica."
+    },
+    {
+      "hypothesis": "O mecanismo de quick_refills promove itens de radar para quick_find sem reaplicar o TESTE DE DECISÃO, permitindo que um item marcado como 'cedo demais' entre como quick_find.",
+      "evidence": "DeepMind security oversight aparece no reasoning como radar ('cedo demais, vale acompanhar') e no output como quick_find via quick_refills.",
+      "suggested_fix": "Exigir que quick_refills passe pela mesma régua de quick_find (TESTE DE DECISÃO) e não possa promover item cujo reasoning diga 'cedo demais'."
+    },
+    {
+      "hypothesis": "O prompt não exige que o body/título se limitem ao que está no input; o LLM preencheu entidades (OpenAI, Anthropic, LSEG, Grata) para dar peso ao item.",
+      "evidence": "main_find atribui a refutação a OpenAI e Anthropic sem que o input mencione; quick_find do ChatGPT cita LSEG e Grata Intelligence ausentes do summary.",
+      "suggested_fix": "Adicionar regra explícita: nenhuma entidade, número ou atribuição pode aparecer no texto se não estiver no título/summary do input."
+    }
+  ],
+  "overall_score": 2,
+  "top_issues_summary": "O main_find é pesquisa teórica sem decisão para o leitor e com atribuição inventada a OpenAI/Anthropic; dois quick_finds (WorkX e DeepMind) também não passam no TESTE DE DECISÃO. A intro é genérica e antecipa os achados, e o reasoning contradiz o output ao promover de radar para quick_find um item que ele mesmo disse ser 'cedo demais'. Ficaram de fora lançamentos acionáveis (Figma managed authorization, Notion Custom Blocks)."
+}

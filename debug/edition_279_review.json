@@ -1,0 +1,48 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\"idx\": 0, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento singular e datado (abertura da API de busca por imagem da DeepSeek) com detalhes concretos de produto e preço, fonte TechNode.\"},\n    {\"idx\": 1, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Lançamento de modelo concreto (HappyShrimp 2.0) com capacidades específicas (faixas de 10 min, imitação de voz), evento singular e datado.\"},\n    {\"idx\": 2, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Declaração atribuída a funcionário identificado da Anthropic (Sholto Douglas) sobre comportamento do Opus 5.6, com fonte primária (post do próprio), não é alegação anônima.\"},\n    {\"idx\": 3, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Estudo publicado na Science com achado concreto sobre comportamento de LLMs em contexto médico, fonte primária verificável.\"}\n  ],\n  \"missed\": [\n    {\"candidate\": \"C16\", \"why\": \"Reestruturação do laboratório Youtu da Tencent é evento singular e datado de uma empresa, com implicações estratégicas claras para pesquisa em IA — mais forte que o item 2 (post de funcionário) em verificabilidade e relevância.\"},\n    {\"candidate\": \"C22\", \"why\": \"Já publicado como idx 1; não é candidato não publicado.\"}\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado (abertura da API de busca por imagem da DeepSeek) com detalhes concretos de produto e preço, fonte TechNode."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento de modelo concreto (HappyShrimp 2.0) com capacidades específicas (faixas de 10 min, imitação de voz), evento singular e datado."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Declaração atribuída a funcionário identificado da Anthropic (Sholto Douglas) sobre comportamento do Opus 5.6, com fonte primária (post do próprio), não é alegação anônima."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Estudo publicado na Science com achado concreto sobre comportamento de LLMs em contexto médico, fonte primária verificável."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C16",
+      "title": "Tencent restructures pioneering AI research lab Youtu to bring research closer to products",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/12/26/tencent-restructures-pioneering-ai-research-lab-youtu-to-bring-research-closer-to-products/",
+      "why": "Reestruturação do laboratório Youtu da Tencent é evento singular e datado de uma empresa, com implicações estratégicas claras para pesquisa em IA — mais forte que o item 2 (post de funcionário) em verificabilidade e relevância."
+    },
+    {
+      "candidate": "C22",
+      "title": "Alibaba’s new AI music model can mimic singing styles and generate 10-minute tracks",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/12/26/alibabas-new-ai-music-model-can-mimic-singing-styles-and-generate-10-minute-tracks/",
+      "why": "Já publicado como idx 1; não é candidato não publicado."
+    }
+  ]
+}

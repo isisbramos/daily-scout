@@ -1,0 +1,37 @@
+{
+  "edition": "277",
+  "labeled_at": "2026-12-26T09:14:22.415783-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Neutrino-2 roda modelo de raciocínio de 26B em 4,8 GB",
+      "label": "T",
+      "decision": "Benchmark e compressão de modelo, sem decisão acionável para quem usa IA no negócio."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Sam Altman propõe agência federal para regular segurança de IA",
+      "label": "C",
+      "decision": "Proposta de regulação sem efeito direto em decisão; é contexto político."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Mais da metade da população da China já usa IA generativa",
+      "label": "C",
+      "decision": "Dado de adoção de mercado, sem decisão direta de ferramenta ou fluxo."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Benchmark avalia agentes de IA em sistemas de produção ao vivo",
+      "label": "T",
+      "decision": "Benchmark de pesquisa para agentes, sem ferramenta disponível para decisão."
+    },
+    {
+      "field": "radar[0]",
+      "title": "Plataforma de podcast chinesa acusa Anthropic de scraping agressivo",
+      "label": "C",
+      "decision": "Disputa sobre scraping sem efeito direto em decisão de ferramenta ou compliance."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "edition": "278",
+  "labeled_at": "2026-12-26T09:14:23.974112-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Justiça holandesa proíbe venda de óculos inteligentes da Meta no país",
+      "label": "P",
+      "decision": "Quem usa óculos inteligentes da Meta em contexto profissional ou de eventos na Holanda precisa rever a legalidade e o risco de gravação de terceiros após a proibição de venda."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Pesquisa libera conjunto de 1.500 conversas para testar recusa de modelos",
+      "label": "T",
+      "decision": ""
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Tencent reestrutura equipe do Hunyuan em meio à corrida de IA",
+      "label": "C",
+      "decision": ""
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Baidu lança assistente que acompanha tarefas de trabalho por conta própria",
+      "label": "P",
+      "decision": "Quem avalia ferramentas de agentes para automação de trabalho passa a considerar o Xiaoda e a plataforma Dazi da Baidu como opção de fornecedor."
+    },
+    {
+      "field": "radar[0]",
+      "title": "Pesquisa aponta que defesas contra injeção de prompt falham entre agentes",
+      "label": "T",
+      "decision": ""
+    }
+  ]
+}

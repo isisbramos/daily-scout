@@ -1,0 +1,48 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\"idx\": 0, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Anúncio de modelo de raciocínio de 26B comprimido para 4,8 GB é evento singular de produto/pesquisa com fonte primária (fermionresearch.com), relevante e verificável.\"},\n    {\"idx\": 1, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Proposta concreta de Sam Altman por uma agência federal de segurança de IA é evento datado de uma entidade, com declaração pública no X e cobertura do TechCrunch.\"},\n    {\"idx\": 2, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Dado singular e datado (711 milhões de usuários, 50,6% da população, relatório CNNIC) com fonte primária identificada, não é panorama genérico.\"},\n    {\"idx\": 3, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Benchmark PEB é contribuição de pesquisa concreta (41 tarefas em sistemas de produção) publicada no arXiv, tipo desejado e verificável.\"}\n  ],\n  \"missed\": [\n    {\"candidate\": \"C8\", \"why\": \"Mesmo evento do idx 1 (proposta de agência federal de Sam Altman), com fonte TechCrunch; seria redundante, mas confirma que o item publicado é o mais forte.\"},\n    {\"candidate\": \"C11\", \"why\": \"Claude 3D Builds é lançamento de produto concreto do Claude Blog, com evento singular e fonte primária, potencialmente mais forte que o quick_find de benchmark arXiv (idx 3) para o leitor de tech & AI.\"}\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Anúncio de modelo de raciocínio de 26B comprimido para 4,8 GB é evento singular de produto/pesquisa com fonte primária (fermionresearch.com), relevante e verificável."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Proposta concreta de Sam Altman por uma agência federal de segurança de IA é evento datado de uma entidade, com declaração pública no X e cobertura do TechCrunch."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Dado singular e datado (711 milhões de usuários, 50,6% da população, relatório CNNIC) com fonte primária identificada, não é panorama genérico."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Benchmark PEB é contribuição de pesquisa concreta (41 tarefas em sistemas de produção) publicada no arXiv, tipo desejado e verificável."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C8",
+      "title": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+      "why": "Mesmo evento do idx 1 (proposta de agência federal de Sam Altman), com fonte TechCrunch; seria redundante, mas confirma que o item publicado é o mais forte."
+    },
+    {
+      "candidate": "C11",
+      "title": "Turn ideas into physical objects with Claude 3D Builds",
+      "source": "Claude Blog",
+      "url": "https://claude.com/resources/articles/claude-3d-builds",
+      "why": "Claude 3D Builds é lançamento de produto concreto do Claude Blog, com evento singular e fonte primária, potencialmente mais forte que o quick_find de benchmark arXiv (idx 3) para o leitor de tech & AI."
+    }
+  ]
+}

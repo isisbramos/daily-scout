@@ -1,0 +1,97 @@
+{
+  "edition": "278",
+  "audited_at": "2026-12-26T09:13:59.010593-03:00",
+  "audit_version": "v2.1",
+  "editorial_alignment": {
+    "score": 2,
+    "rationale": "O main_find é regulação com implicação honesta e passa no teste de decisão, mas o reasoning declara QuickGameBench como main_find e o output publica outro item — contradição de seleção. Além disso, o quick_find da Tencent é movimento de negócio sem efeito nomeado para quem usa e o da Baidu é lançamento fora do mercado do leitor, ambos fracos no teste de decisão.",
+    "issues": [
+      "Contradição entre reasoning ('Main_find escolhido: QuickGameBench') e main_find publicado (corte holandês contra óculos da Meta).",
+      "Quick_find Tencent Hunyuan: movimento de negócio sem efeito nomeado para quem usa; o próprio texto admite 'vale acompanhar', não uma decisão.",
+      "Quick_find Baidu Xiaoda: lançamento restrito à China, sem disponibilidade ou efeito para o leitor da AYA; o sinal é 'número de empresas na plataforma', que é panorama, não evento acionável.",
+      "Quick_find Iris Safety Evaluations: pesquisa que passa por nomear capacidade concreta (dataset aberto para testar recusa), mas o uso sugerido ('comparar taxas de recusa antes de escolher fornecedor') é frágil — o leitor não tem como rodar isso sem time técnico."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 4,
+    "rationale": "O texto é factual, sem hype e preserva o nível de certeza das fontes (o item da Tencent mantém 'segundo fonte'). Há um pequeno excesso de inferência no quick_find da Baidu ao dizer que o assistente 'age sem esperar um comando a cada passo', o que vai além do summary.",
+    "issues": [
+      "Quick_find Baidu: 'agentes que agem sem esperar um comando a cada passo' é interpretação não sustentada pelo summary original ('track and advance workplace tasks')."
+    ]
+  },
+  "diversity": {
+    "score": 3,
+    "rationale": "As fontes estão variadas (Reuters/HackerNews, arXiv, SCMP, TechNode), mas a geografia concentra 3 dos 4 itens na China (Tencent, Baidu, e o contexto de modelos chineses no quick_find da Tencent) e a audiência tem dois itens para 'executivos de negócio' e um para 'desenvolvedores', sem item para product managers.",
+    "issues": [
+      "Três dos quatro itens (main_find + quick_finds) têm origem ou foco na China: Tencent, Baidu e o enquadramento de 'modelos chineses' no quick_find da Tencent.",
+      "Nenhum item com primary_audience 'product managers', apesar de ser o leitor central da AYA."
+    ]
+  },
+  "correspondent_intro_quality": {
+    "score": 4,
+    "rationale": "A intro dá o recorte do dia (consentimento e controle) sem recontar o título do main_find nem citar números dele. É específica o suficiente para não servir a qualquer edição, embora 'o que uma empresa precisa mudar quando a regra aperta' seja um pouco genérico.",
+    "issues": []
+  },
+  "reasoning_coherence": {
+    "score": 2,
+    "rationale": "O reasoning é internamente contraditório: declara QuickGameBench como main_find e justifica a escolha, mas o output publica a corte holandesa como main_find e move QuickGameBench para um swap não explicado no reasoning. O reasoning também lista como 'passaram' vários papers que depois foram descartados sem justificativa consistente.",
+    "issues": [
+      "Reasoning afirma 'Main_find escolhido: QuickGameBench' e o output entrega outro item como main_find.",
+      "O reasoning não menciona o swap de main_find nem explica por que a corte holandesa virou main_find.",
+      "O reasoning lista como aprovados no AI Gate itens (scalability laws, subliminal traces, OPSD, nano medical models) que depois são descartados por 'teoria sem capacidade' — a régua é aplicada depois, não no gate, o que torna o gate decorativo."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+      "source": "HackerNews",
+      "why_should_include": "Mudança de categoria explícita de um player central (Nvidia deixa de ser só fornecedor de infra e passa a disputar modelos de fronteira), com efeito potencial sobre fornecedores e custo de modelos para quem usa IA. O leitor pode rever a decisão de dependência de fornecedor de modelo.",
+      "missed_criteria": [
+        "AI Gate",
+        "Sinal de mercado",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "Dutch court bans sale of Meta ‘pervert glasses,’ citing public privacy risks",
+      "source": "TechCrunch",
+      "why_should_include": "É o mesmo evento do main_find, mas com o detalhe da reclamação central (não permitir opt-out de gravação) que o main_find cita no corpo. Não é false negative real — é duplicata da mesma notícia; listado apenas para registrar que o main_find depende de duas fontes para o mesmo fato.",
+      "missed_criteria": [
+        "AI Gate"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "Tencent reestrutura equipe do Hunyuan em meio à corrida de IA",
+      "field": "quick_finds",
+      "why_should_discard": "Movimento de negócio (reorganização de time) sem efeito nomeado para quem usa; o próprio texto diz 'vale acompanhar', não uma decisão. Pela régua, movimento de negócio sem efeito no título/summary não é quick_find.",
+      "violated_rule": "TESTE DE DECISÃO + regra de MOVIMENTO DE NEGÓCIO sem efeito nomeado"
+    },
+    {
+      "title": "Baidu lança assistente que acompanha tarefas de trabalho por conta própria",
+      "field": "quick_finds",
+      "why_should_discard": "Lançamento restrito ao mercado chinês, sem disponibilidade, preço ou efeito para o leitor da AYA; o sinal é um número de clientes da plataforma, que é panorama, não evento acionável.",
+      "violated_rule": "TESTE DE DECISÃO (sem decisão possível para o leitor) + critério de acionabilidade"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "O STEP de seleção do main_find não exige que o reasoning e o output sejam consistentes; o modelo pode justificar um item e publicar outro sem checagem.",
+      "evidence": "Reasoning declara QuickGameBench como main_find; output publica a corte holandesa e registra um main_swap sem explicação no reasoning.",
+      "suggested_fix": "Adicionar regra: o main_find publicado deve ser exatamente o item justificado no reasoning; qualquer swap precisa ser justificado no próprio reasoning."
+    },
+    {
+      "hypothesis": "A régua de 'movimento de negócio sem efeito nomeado' não está sendo aplicada a quick_finds de empresas chinesas, talvez porque o modelo trate 'reorganização' como sinal de mercado suficiente.",
+      "evidence": "Quick_find da Tencent Hunyuan entra com 'vale acompanhar' e claim_status 'especulativo'; quick_find da Baidu entra com número de clientes como sinal.",
+      "suggested_fix": "Reforçar no prompt que reorganização de time e número de clientes de plataforma não são efeito nomeado para quem usa; exigir disponibilidade, preço, regra ou fornecedor no título/summary."
+    },
+    {
+      "hypothesis": "O AI Gate está sendo usado como filtro amplo (lista tudo que toca AI) e a régua de pesquisa/capacidade concreta só é aplicada depois, no descarte, gerando reasoning incoerente.",
+      "evidence": "Reasoning lista scalability laws, subliminal traces, OPSD e nano medical models como 'passaram no AI Gate' e depois os descarta por 'teoria sem capacidade'.",
+      "suggested_fix": "Mover a régua de pesquisa/capacidade concreta para dentro do AI Gate, para que o reasoning já registre o descarte no gate e não depois."
+    }
+  ],
+  "overall_score": 2,
+  "top_issues_summary": "A edição tem contradição grave entre reasoning e output (main_find justificado é QuickGameBench, publicado é a corte holandesa), dois quick_finds fracos no teste de decisão (Tencent e Baidu) e concentração geográfica na China. O tom é correto e a intro funciona, mas a coerência de seleção precisa ser corrigida."
+}

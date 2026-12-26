@@ -1,6 +1,6 @@
 # Etapa 14 · AYA paralela
 
-**v0.6 · 25/12/2026 · Fase A integrada na PR #149. Primeira entrega privada a validar.**
+**v0.7 · 26/12/2026 · Fase A integrada. Primeira entrega recebida após reexecução.**
 
 ## Janela de calibração
 
@@ -10,6 +10,16 @@
 - Aprovação editorial exige pelo menos cinco comparações válidas e 70% melhores entre todas as válidas. Com cinco, seis ou sete comparações são necessárias quatro, cinco ou cinco melhores, respectivamente. Empates entram no denominador. Registrar o desempenho em utilidade imediata e impacto futuro. Se faltar uma categoria, completar com comparação controlada separada antes de generalizar.
 - Conferir precisão, clareza, voz e viabilidade técnica. A preferência de Isis mede o ganho percebido no fluxo real. Para atribuir efeito ao prompt ou estimar custo da futura edição pública, repetir com entradas equivalentes segundo o [protocolo](protocolo-comparacao.md). O custo adicional da cópia privada fica separado do custo da candidata.
 - Resultado possível: aprovar para a próxima comparação, ajustar, rejeitar ou encerrar sem conclusão. Aprovação da experiência não autoriza envio público. Uma falha de isolamento interrompe a LAB.
+
+## Registro da rodada
+
+### 26/12 · Edição 279 · Busca por imagem
+
+- **Entrega.** A [execução privada](https://github.com/isisbramos/daily-scout/actions/runs/51937700683) falhou na primeira tentativa após gerar o texto. A reexecução entregou uma cópia, conferida na caixa de entrada. A causa inicial continua sem confirmação. Contar uma única comparação. Verificar o próximo envio automático.
+- **Comparação.** Título e corpo iguais, como previsto. O quadro oficial sugeriu testar a API antes de contratar outro fornecedor. A LAB tratou a modalidade de busca como escolha de design, mas repetiu parte da explicação sobre preço e combinação de imagem com texto.
+- **Feedback de Isis.** Percebeu que a LAB explorou um pouco mais a visão de produto. Classificação interpretativa para a rodada: melhor, com ganho leve nessa dimensão. A leitura foi assistida, com as versões identificadas. Não extrapolar para leitores ou para as demais dimensões.
+- **Confiabilidade.** A [auditoria da edição oficial](../../debug/edition_279_audit.json) sinalizou excesso de inferência ao dizer que o preço elimina uma barreira de custo. Paridade de preço por consulta não estabelece custo total de integração ou operação. A LAB também requer cautela nesse ponto.
+- **Hipótese para uma rodada futura.** Quando a capacidade muda uma tarefa, mostrar o que o usuário deixa de precisar fazer. Exemplo sugerido após a comparação e considerado interessante por Isis: alguém poderia apontar uma luminária numa foto e pedir uma versão em madeira, sem saber descrever seu formato. É uma hipótese de experiência a testar, não uma funcionalidade comercial comprovada. Não atribuir esse exemplo ao texto da LAB nem alterar a instrução durante a rodada.
 
 ## Preparação técnica da Etapa 14
 

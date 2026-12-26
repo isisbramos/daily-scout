@@ -1,0 +1,48 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\"idx\": 0, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento singular e datado (decisão judicial holandesa contra a Meta) com fonte primária (Reuters) e relevância clara de tech/privacidade.\"},\n    {\"idx\": 1, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Pesquisa concreta com benchmark aberto (1.500 conversas, 15 categorias) e fonte primária (arXiv), tipo desejado.\"},\n    {\"idx\": 2, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento singular de reestruturação na Tencent, com tom especulativo adequado e fonte identificada (SCMP), sem violar regras.\"},\n    {\"idx\": 3, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Lançamento de produto concreto (assistente Xiaoda) e dado verificável (7.000 empresas na plataforma), com fonte TechNode.\"}\n  ],\n  \"missed\": [\n    {\"candidate\": \"C25\", \"why\": \"Cobertura do mesmo evento do main_find com detalhe adicional (cita riscos de privacidade pública) e fonte TechCrunch; seria um quick_find mais forte que o item 2 (especulativo) por ser evento judicial confirmado.\"},\n    {\"candidate\": \"C21\", \"why\": \"Declaração datada e verificável de Jensen Huang sobre a Nvidia se tornar empresa de modelos de IA de fronteira — evento singular com fonte primária (HackerNews) e alto interesse para o leitor de tech/AI.\"}\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado (decisão judicial holandesa contra a Meta) com fonte primária (Reuters) e relevância clara de tech/privacidade."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Pesquisa concreta com benchmark aberto (1.500 conversas, 15 categorias) e fonte primária (arXiv), tipo desejado."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular de reestruturação na Tencent, com tom especulativo adequado e fonte identificada (SCMP), sem violar regras."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento de produto concreto (assistente Xiaoda) e dado verificável (7.000 empresas na plataforma), com fonte TechNode."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C25",
+      "title": "Dutch court bans sale of Meta ‘pervert glasses,’ citing public privacy risks",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/",
+      "why": "Cobertura do mesmo evento do main_find com detalhe adicional (cita riscos de privacidade pública) e fonte TechCrunch; seria um quick_find mais forte que o item 2 (especulativo) por ser evento judicial confirmado."
+    },
+    {
+      "candidate": "C21",
+      "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+      "source": "HackerNews",
+      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+      "why": "Declaração datada e verificável de Jensen Huang sobre a Nvidia se tornar empresa de modelos de IA de fronteira — evento singular com fonte primária (HackerNews) e alto interesse para o leitor de tech/AI."
+    }
+  ]
+}
