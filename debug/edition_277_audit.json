@@ -1,0 +1,110 @@
+{
+  "edition": "277",
+  "audited_at": "2026-12-26T09:13:48.219721-03:00",
+  "audit_version": "v2.1",
+  "editorial_alignment": {
+    "score": 2,
+    "rationale": "O main_find (Neutrino-2) é um paper/relatório de compressão de modelo, não um lançamento de ferramenta que o leitor usa no trabalho; o próprio texto admite que é preciso 'testar se cobre o caso de uso', o que não é um SIM claro no teste de decisão. Além disso, a edição tem 2 itens para desenvolvedores (main_find + PEB) e 1 de pesquisa (PEB), dentro do limite, mas o main_find deveria ser o item mais acionável — e o Claude salvando senhas, que foi rebaixado por 'repetição de edição recente', era o único com decisão concreta de fluxo de trabalho. O quick_find da China é dado de mercado sem evento singular de uma empresa, o que é anti-signal de panorama.",
+    "issues": [
+      "main_find Neutrino-2 é pesquisa/relatório técnico sem capacidade concreta nomeada para produto ou time; o teste de decisão não é SIM — é 'vale testar se cobre o caso de uso'.",
+      "quick_find 'Mais da metade da população da China já usa IA generativa' é panorama de adoção sem evento singular de uma empresa; viola o anti-signal de 'panorama/tendência de mercado sem evento singular'.",
+      "O main_find foi trocado de Claude salvando senhas para Neutrino-2 por 'repetição de edição recente', mas a regra de ranking diz que main_find deve ser o mais acionável; a troca piorou a acionabilidade.",
+      "PEB é pesquisa com capacidade nomeada ('avaliar agentes em sistemas vivos'), mas o próprio signal diz 'ainda é pesquisa, sem ferramenta para testar' — passa no limite, mas é o segundo item de pesquisa e o segundo para desenvolvedores."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 4,
+    "rationale": "O tom é factual e sem hype, com verbos curtos e condicionais preservados ('é proposta, não regra'). Há um pequeno excesso de detalhe no main_find (98,8% em nove benchmarks, 102 tokens/s num MacBook Air) que não estava no título nem no summary do input — o input só trazia o título 'Frontier 26B Reasoning in 4.8 GB', sem esses números; isso é informação possivelmente inventada ou não verificável a partir do input.",
+    "issues": [
+      "main_find.body cita '98,8% da acurácia em nove benchmarks' e '102 tokens por segundo num MacBook Air sem ventoinha' — detalhes que não constam do título nem do summary do input; risco de informação não verificável.",
+      "main_find.body atribui 'construído sobre o Inkling-2-Mini da Thinking Machines Lab' — também ausente do input."
+    ]
+  },
+  "diversity": {
+    "score": 4,
+    "rationale": "Fontes variadas (HackerNews, TechCrunch, TechNode, arXiv, SCMP) sem repetição acima do limite. Audiência tem 'executivos de negócio' e 'desenvolvedores', então não é monoaudience. Geografia: China aparece em 2 itens (TechNode e SCMP), dentro do limite de 2.",
+    "issues": []
+  },
+  "correspondent_intro_quality": {
+    "score": 3,
+    "rationale": "A intro é específica desta edição ('quem decide onde a IA roda, quem responde por ela e quanta gente já depende dela') e não reconta o main_find.title. Porém, ela promete um recorte que a edição não entrega bem: 'quem decide onde a IA roda' aponta para o Neutrino-2, mas o item é pesquisa, não decisão; e 'quanta gente já depende dela' é o dado da China, que é panorama. A intro vende mais decisão do que a edição entrega.",
+    "issues": [
+      "A intro sugere decisões ('quem decide onde a IA roda') que o main_find (pesquisa) não sustenta como decisão concreta."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 2,
+    "rationale": "O reasoning lista corretamente os itens que passaram no AI Gate, mas a justificativa do main_find é contraditória: diz que Claude salvando senhas 'é o item mais acionável — muda um fluxo de trabalho concreto', e ainda assim o main_find é o Neutrino-2, trocado por 'repetição de edição recente'. A regra de ranking diz que main_find é o mais acionável e que tração é tiebreaker, não critério principal; a troca inverte isso. Além disso, o reasoning afirma que 'Muse Network e Claude 3D Builds já apareceram na memória (ed.275 e ed.276) e foram descartados', mas o output não mostra esses itens em lugar nenhum — coerente, mas a menção a 'memória' sem evidência no input é frágil.",
+    "issues": [
+      "Contradição direta: reasoning diz que Claude salvando senhas é o mais acionável, mas o main_find é Neutrino-2.",
+      "A troca de main_find por 'repetição de edição recente' usa um critério que não está na régua de ranking (mais acionável OU maior sinal de mercado).",
+      "O reasoning não explica por que Neutrino-2 passa no teste de decisão com SIM — apenas descreve o número concreto."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "Claude copia ChatGPT e agora salva senhas de sites",
+      "source": "Tecnoblog",
+      "why_should_include": "É o item mais acionável da edição: muda um fluxo de trabalho concreto (login automático em sites) para quem já usa o Claude, com disponibilidade declarada (EUA). O leitor pode decidir hoje se habilita ou não o recurso e revisar permissões de sites.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "Afeta workflows",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "Turn ideas into physical objects with Claude 3D Builds",
+      "source": "Claude Blog",
+      "why_should_include": "Lançamento de produto de uma ferramenta que o leitor já usa (Claude), com capacidade concreta (gerar objetos físicos/3D). O leitor pode testar ou adiar a adoção para prototipagem.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "Now in beta: Custom Blocks",
+      "source": "Notion Releases",
+      "why_should_include": "Mudança de produto numa ferramenta de workflow usada por operadores; o leitor pode rever como organiza processos no Notion. O reasoning diz que já apareceu na memória (ed.273), mas o input não traz evidência disso — se é rehashed, deveria estar explicitado no output.",
+      "missed_criteria": [
+        "AI Gate",
+        "Afeta workflows",
+        "TESTE DE DECISÃO"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "Mais da metade da população da China já usa IA generativa",
+      "field": "quick_finds",
+      "why_should_discard": "É panorama de adoção de mercado sem evento singular de uma empresa; o próprio signal admite 'sem decisão direta de ferramenta'. Viola o anti-signal de panorama/tendência sem evento singular.",
+      "violated_rule": "Anti-signal: roundup ou panorama de tendência de mercado sem evento singular de UMA empresa específica"
+    },
+    {
+      "title": "Neutrino-2 roda modelo de raciocínio de 26B em 4,8 GB",
+      "field": "main_find",
+      "why_should_discard": "É pesquisa/relatório técnico de compressão de modelo, não lançamento de ferramenta que o leitor usa; o teste de decisão não é SIM claro ('vale testar se cobre o caso de uso'). Como main_find, deveria ser o mais acionável — e não é.",
+      "violated_rule": "TESTE DE DECISÃO — pesquisa só passa com capacidade concreta nomeada; main_find precisa de SIM"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "A regra de ranking ('main_find = mais acionável OU maior sinal de mercado') foi sobreposta por um critério de 'repetição de edição recente' que não está na régua, levando a trocar o item mais acionável (Claude senhas) por um paper.",
+      "evidence": "main_swaps troca Claude senhas por Neutrino-2 com reason 'repetição de edição recente', enquanto o reasoning admite que Claude senhas é 'o item mais acionável'.",
+      "suggested_fix": "Explicitar que 'repetição de edição recente' só desempata entre itens igualmente acionáveis, nunca rebaixa o mais acionável para quick_find."
+    },
+    {
+      "hypothesis": "O anti-signal de 'panorama/tendência de mercado sem evento singular' não foi aplicado a dados de adoção de país, permitindo que o dado da China entrasse como quick_find.",
+      "evidence": "quick_find da China é relatório CNNIC de adoção populacional, sem evento de uma empresa; o signal diz 'sem decisão direta de ferramenta'.",
+      "suggested_fix": "Adicionar exemplo explícito no anti-signal: 'relatório de adoção de país/região sem evento de empresa' = descarte."
+    },
+    {
+      "hypothesis": "O modelo preencheu detalhes do main_find (98,8%, 102 tokens/s, Inkling-2-Mini) que não estavam no input, por falta de instrução de 'não inferir números além do título/summary'.",
+      "evidence": "main_find.body cita números e entidade ausentes do título e do summary do input.",
+      "suggested_fix": "Reforçar no STEP de redação: só usar números e nomes presentes no título, summary ou URL; caso contrário, marcar como não verificado."
+    }
+  ],
+  "overall_score": 2,
+  "top_issues_summary": "A edição trocou o item mais acionável (Claude salvando senhas) por um paper de compressão de modelo como main_find, contrariando a régua de ranking e o teste de decisão. Um quick_find é panorama de adoção sem evento singular (anti-signal), e o main_find contém números e entidades não presentes no input. A intro e o reasoning prometem mais decisão do que a edição entrega."
+}

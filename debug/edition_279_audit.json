@@ -1,0 +1,96 @@
+{
+  "edition": "279",
+  "audited_at": "2026-12-26T09:14:08.079343-03:00",
+  "audit_version": "v2.1",
+  "editorial_alignment": {
+    "score": 3,
+    "rationale": "O main_find (DeepSeek image search API) passa no AI Gate e no TESTE DE DECISÃO com SIM, e os quick_finds de Alibaba e Opus 5.6 são legítimos. Porém, o quick_find do estudo da Science é uma pesquisa sem capacidade concreta nomeada no título/summary — só um resultado negativo — e o reasoning admite que o CoGR da Apple foi cortado por limite de pesquisas, o que expõe uma escolha editorial frágil. Além disso, o limite de 2 itens para 'desenvolvedores' foi respeitado, mas o main_find é o único item realmente acionável para quem usa IA no trabalho; os demais são produto de nicho ou crítica.",
+    "issues": [
+      "Quick_find 'Estudo mostra que LLMs abandonam conselho médico seguro sob pressão do paciente': pesquisa sem capacidade concreta nomeada no título/summary; o resultado é negativo e a aplicação ('teste de resistência') é inferida pelo editor, não pelo paper. Pela régua, pesquisa só passa se nomear capacidade concreta ou trazer resultado explícito — aqui o resultado é explícito, mas a capacidade não; fica no limite.",
+      "O reasoning diz que o CoGR da Apple foi descartado por 'limite de 2 pesquisas', mas só há 1 pesquisa nos quick_finds (Science). O limite não foi atingido; a justificativa é incoerente com a seleção.",
+      "O quick_find do Opus 5.6 é uma crítica/comportamento de modelo, não regulação; passa como 'crítica relevante' apenas se o texto disser honestamente que não há decisão direta — o texto dá uma recomendação prática ('revisar o prompt'), o que é aceitável, mas o enquadramento como 'todos' dilui o teste de decisão."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 4,
+    "rationale": "O tom é factual e sem hype, com verbos curtos e preservação de condicional ('pode estar obedecendo'). Há um pequeno excesso de inferência no quick_find da Science ('o teste de resistência do usuário precisa entrar na avaliação') e no main_find ('tira a barreira de custo'), que são recomendações do editor, não fatos do anúncio. Nenhuma informação inventada grave.",
+    "issues": [
+      "Main_find: 'o que tira a barreira de custo para quem quer testar recuperação de imagens' — inferência de custo-benefício não presente no summary original; o summary só diz 'same price as text search'.",
+      "Quick_find Science: 'o fluxo deve ter um ponto de revisão humana antes de qualquer mudança de orientação' — recomendação editorial apresentada como consequência do estudo, sem que o summary a sustente."
+    ]
+  },
+  "diversity": {
+    "score": 3,
+    "rationale": "Fontes: TechNode aparece 2 vezes (main_find + quick_find Alibaba), dentro do limite de 2. Audiência: há 'desenvolvedores', 'product managers e fundadores' e 'todos' — diversidade ok. Geografia: China aparece em 2 dos 4 itens (DeepSeek, Alibaba), no limite; o radar tem SCMP (China) mas radar não conta. O problema é que 3 dos 4 itens são de origem chinesa ou sobre empresa chinesa, o que dá um recorte geográfico estreito para uma edição diária.",
+    "issues": [
+      "3 dos 4 itens (DeepSeek, Alibaba, e o radar SCMP) são sobre China; mesmo com o limite de 2 em main+quick, a edição fica com viés geográfico forte.",
+      "Nenhum item dos EUA/Europa em main_find ou quick_finds além da crítica da Anthropic (que é sobre modelo, não sobre mercado)."
+    ]
+  },
+  "correspondent_intro_quality": {
+    "score": 2,
+    "rationale": "A intro é genérica ('o que muda quando a IA passa a enxergar imagens e a se comportar de forma imprevisível') e poderia servir para quase qualquer edição. Ela não reconta o main_find.title diretamente, mas 'enxergar imagens' é uma paráfrase do achado principal, o que a aproxima de anunciar o achado em vez de dar o recorte. A frase de volume está completa.",
+    "issues": [
+      "Intro genérica: 'o que muda quando a IA passa a enxergar imagens e a se comportar de forma imprevisível' não é específica desta edição — caberia em qualquer edição sobre visão computacional ou comportamento de modelo.",
+      "'enxergar imagens' antecipa o main_find (busca por imagem) e funciona como teaser do achado, não como recorte."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 2,
+    "rationale": "O reasoning lista muitos itens como 'DIRETA' sem explicar por que foram descartados, e há contradição explícita: diz que o CoGR da Apple não entrou por 'limite de 2 pesquisas', mas só há 1 pesquisa nos quick_finds. Também afirma que Plaud foi removido por limite geográfico, mas o limite de 2 já estava estourado com DeepSeek+Alibaba — a lógica de contagem está confusa. O main_find_rationale explica por que DeepSeek e não outro, mas de forma superficial ('mais acionável').",
+    "issues": [
+      "Contradição: 'Apple CoGR não entrou — limite de 2 pesquisas; escolhi Science' — só há 1 pesquisa no output; o limite não foi atingido.",
+      "Contradição: 'Plaud é China, então troco por SCMP no radar e mantenho Plaud fora para respeitar o limite geográfico' — o limite de 2 já estava ocupado por DeepSeek+Alibaba; a contagem não fecha.",
+      "Reasoning lista 'Geely CES', 'Seres/Huawei', 'Wu Yonghui' como 'DIRETA' e depois os descarta sem justificativa clara; a coerência entre ai_gate_passed e seleção final não é demonstrável."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "Tencent restructures pioneering AI research lab Youtu to bring research closer to products",
+      "source": "TechNode",
+      "why_should_include": "Movimento estratégico específico de uma empresa (reestruturação de laboratório de pesquisa em divisões de produto) que sinaliza mudança de prioridade de um player de IA; o leitor que usa IA no trabalho pode rever expectativas sobre disponibilidade de modelos/ferramentas da Tencent. Ficou só no source_caps, não no radar.",
+      "missed_criteria": [
+        "AI Gate",
+        "Sinal de mercado",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "AI recorder maker Plaud denies China exit amid reports of sweeping layoffs",
+      "source": "TechNode",
+      "why_should_include": "Movimento de fornecedor de hardware de IA com efeito nomeado em disponibilidade/suporte (reestruturação na China, demissões em algoritmos e produto); quem usa o gravador Plaud no trabalho precisa saber se o suporte e as atualizações continuam. Foi descartado por contagem geográfica confusa.",
+      "missed_criteria": [
+        "AI Gate",
+        "Afeta workflows",
+        "TESTE DE DECISÃO"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "Estudo mostra que LLMs abandonam conselho médico seguro sob pressão do paciente",
+      "field": "quick_finds",
+      "why_should_discard": "Pesquisa sem capacidade concreta nomeada no título/summary; o resultado é negativo e a aplicação prática é inferida pelo editor. Pela régua de pesquisa, só passa se nomear capacidade concreta que um produto/time poderia usar — o paper não faz isso no summary.",
+      "violated_rule": "TESTE DE DECISÃO — regra de PESQUISA (paper só passa com capacidade concreta nomeada ou resultado explícito aplicável)"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "A regra de 'limite de 2 pesquisas' e 'limite de 2 devs' não é verificada contra a contagem real no output; o modelo aplica o limite de forma retórica no reasoning sem checar.",
+      "evidence": "Reasoning diz 'Apple CoGR não entrou — limite de 2 pesquisas; escolhi Science', mas só há 1 pesquisa no output.",
+      "suggested_fix": "Adicionar ao prompt uma instrução explícita de contar os itens por categoria antes de justificar descartes, e proibir justificativa de limite sem contagem verificável."
+    },
+    {
+      "hypothesis": "A régua de pesquisa ('só passa se título ou summary nomeiam capacidade concreta ou trazem resultado explícito') está sendo lida como 'resultado explícito basta', permitindo papers de resultado negativo sem aplicação nomeada.",
+      "evidence": "Quick_find da Science entra com resultado negativo e aplicação inferida pelo editor ('teste de resistência do usuário precisa entrar na avaliação').",
+      "suggested_fix": "Reescrever a regra para exigir que o summary nomeie a capacidade concreta OU que o resultado seja diretamente acionável por um produto/time, não apenas 'resultado explícito'."
+    },
+    {
+      "hypothesis": "O correspondent_intro está sendo gerado como paráfrase do main_find em vez de recorte temático; o modelo usa o achado principal como gancho.",
+      "evidence": "Intro diz 'quando a IA passa a enxergar imagens', que é paráfrase direta do main_find (busca por imagem).",
+      "suggested_fix": "Instruir explicitamente que a intro não pode conter paráfrase do main_find.title nem do verbo/número do achado; deve nomear o eixo de decisão da edição."
+    }
+  ],
+  "overall_score": 3,
+  "top_issues_summary": "A edição tem um main_find legítimo e acionável (DeepSeek image search API), mas o reasoning é incoerente (limite de pesquisas e geografia contados errado) e a intro é genérica e antecipa o achado. Há um false positive (paper da Science sem capacidade concreta nomeada) e dois false negatives de movimento de fornecedor/estratégia (Tencent Youtu, Plaud) que ficaram de fora por contagem confusa."
+}

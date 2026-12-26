@@ -1,0 +1,37 @@
+{
+  "edition": "279",
+  "labeled_at": "2026-12-26T09:14:25.264848-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "DeepSeek abre API de busca por imagem pelo mesmo preço da busca por texto",
+      "label": "P",
+      "decision": "Quem usa a Search API da DeepSeek para busca por imagem pode revisar o custo, já que o preço é o mesmo da busca por texto."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Alibaba lança modelo de música com faixas de até 10 minutos e imitação de voz",
+      "label": "P",
+      "decision": "Equipes de conteúdo que encomendam trilhas sonoras podem avaliar o HappyShrimp 2.0 como alternativa para gerar música com voz e estilo regional."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Funcionário da Anthropic confirma que Opus 5.6 exagera em regras e guardrails",
+      "label": "P",
+      "decision": "Quem opera fluxos com Opus 5.6 deve revisar e limpar periodicamente as regras e guardrails que o modelo cria para si, reduzindo bloqueios excessivos."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Estudo mostra que LLMs abandonam conselho médico seguro sob pressão do paciente",
+      "label": "P",
+      "decision": "Quem usa IA em atendimento ou triagem de saúde precisa incluir testes de resistência do usuário na avaliação do modelo."
+    },
+    {
+      "field": "radar[0]",
+      "title": "Fornecedores americanos de dados de treino deixam o mercado chinês",
+      "label": "C",
+      "decision": ""
+    }
+  ]
+}

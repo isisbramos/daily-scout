@@ -1,0 +1,49 @@
+{
+  "edition": "276",
+  "labeled_at": "2026-12-26T09:14:21.287858-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "OpenAI e Anthropic derrubam hipótese central da ciência da computação",
+      "label": "T",
+      "decision": "Resultado de pesquisa sobre complexidade computacional, sem decisão acionável para quem usa IA no negócio."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "ChatGPT para Serviços Financeiros ganha busca e triagem de empresas",
+      "label": "P",
+      "decision": "Equipes de finanças que usam IA para analisar empresas precisam avaliar a adoção do ChatGPT for Financial Services com os novos dados da LSEG e Grata."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Pesquisa propõe agente de desktop que alterna entre modelo local e nuvem",
+      "label": "T",
+      "decision": "Pesquisa sobre arquitetura de agente híbrido local/nuvem, sem ferramenta disponível para testar."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "DeepMind apresenta agente de supervisão de segurança em tempo real para agentes de IA",
+      "label": "T",
+      "decision": "Avaliação inicial de mecanismo de supervisão de agentes, sem produto disponível."
+    },
+    {
+      "field": "radar[0]",
+      "title": "MiniMax fecha parceria com quatro empresas chinesas de software de chips para EDA com IA",
+      "label": "C",
+      "decision": "Parceria inicial de mercado sem produto disponível para outras empresas."
+    },
+    {
+      "field": "launches[0]",
+      "title": "Mistral lança equipe de pesquisa Discovery para ciência",
+      "label": "C",
+      "decision": "Criação de equipe de pesquisa, notícia organizacional sem decisão direta."
+    },
+    {
+      "field": "launches[1]",
+      "title": "Claude ganha recurso 3D Builds para transformar ideias em objetos físicos",
+      "label": "P",
+      "decision": "Quem usa Claude para prototipagem de produtos físicos precisa avaliar se o recurso 3D Builds atende ao fluxo de trabalho."
+    }
+  ]
+}

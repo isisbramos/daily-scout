@@ -1,0 +1,48 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\n      \"idx\": 0,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Evento singular e datado (refutação da ETH por OpenAI e Anthropic, reportado pela Quanta) com fonte verificável e forte relevância para o leitor de tech/AI.\"\n    },\n    {\n      \"idx\": 1,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Atualização concreta de produto (Company Screeners e busca financeira no ChatGPT for Financial Services) com dados de parceiros, não é apenas resultado financeiro.\"\n    },\n    {\n      \"idx\": 2,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Pesquisa com método concreto (alternância entre inferência local e nuvem em agentes de desktop) publicada em arXiv/HuggingFace, tipo desejado.\"\n    },\n    {\n      \"idx\": 3,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Publicação de avaliação inicial de um agente de supervisão de segurança pelo DeepMind, com fonte primária e ângulo claro de AI/tech.\"\n    }\n  ],\n  \"missed\": [\n    {\n      \"candidate\": \"C30\",\n      \"why\": \"Tencent lança Hy World 3 para transformar imagens em mundos 3D editáveis: evento singular, datado, de uma empresa, com produto concreto e relevante para o leitor de AI/tech.\"\n    },\n    {\n      \"candidate\": \"C6\",\n      \"why\": \"MiniMax se une a quatro empresas chinesas de software de chips para impulsionar ferramentas de EDA com IA: parceria estratégica singular e datada, com ângulo real de AI aplicada a semicondutores.\"\n    }\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado (refutação da ETH por OpenAI e Anthropic, reportado pela Quanta) com fonte verificável e forte relevância para o leitor de tech/AI."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Atualização concreta de produto (Company Screeners e busca financeira no ChatGPT for Financial Services) com dados de parceiros, não é apenas resultado financeiro."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Pesquisa com método concreto (alternância entre inferência local e nuvem em agentes de desktop) publicada em arXiv/HuggingFace, tipo desejado."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Publicação de avaliação inicial de um agente de supervisão de segurança pelo DeepMind, com fonte primária e ângulo claro de AI/tech."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C30",
+      "title": "Tencent launches Hy World 3 to turn images into editable 3D worlds",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/12/23/tencent-launches-hy-world-3-to-turn-images-into-editable-3d-worlds/",
+      "why": "Tencent lança Hy World 3 para transformar imagens em mundos 3D editáveis: evento singular, datado, de uma empresa, com produto concreto e relevante para o leitor de AI/tech."
+    },
+    {
+      "candidate": "C6",
+      "title": "MiniMax teams up with 4 Chinese chip software firms to boost AI-powered EDA tools",
+      "source": "SCMP Tech",
+      "url": "https://www.scmp.com/tech/tech-trends/article/3379127/minimax-teams-four-chinese-chip-software-firms-boost-ai-powered-eda-tools",
+      "why": "MiniMax se une a quatro empresas chinesas de software de chips para impulsionar ferramentas de EDA com IA: parceria estratégica singular e datada, com ângulo real de AI aplicada a semicondutores."
+    }
+  ]
+}
