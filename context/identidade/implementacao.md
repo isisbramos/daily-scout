@@ -101,9 +101,21 @@ Nenhuma das 120 entradas tem contagem acima de um. São controles de preservaç�
 
 **Método.** Pontuações iguais e Reddit primeiro para acionar a barreira. O subreddit não integra a configuração da AYA. Inverter o par mantém o Guardian como vencedor e a barreira específica do Reddit deixa de se aplicar. O ensaio usa a configuração de agrupamento da base (0,70), sem simular a coleta ou o restante da curadoria. Passar pela barreira não assegura publicação. A chave foi atribuída durante a investigação, sem segunda revisão humana. As linhas são variações de um caso, não quatro notícias independentes.
 
-**Reprodução.** Executar `python -m scripts.t2_sources /tmp/AYA-T2-Fontes-Reais.html` e `python -m pytest tests/test_t2_sources.py -rx`. A falha com os títulos originais está marcada como esperada e estrita. A aprovação técnica da suíte não encerra a validação. Quando a candidata recuperar a evidência, retirar a marca após verificar a causa e revalidar as demais condições.
+**Reprodução.** Executar `python -m scripts.t2_sources /tmp/AYA-T2-Fontes-Reais.html` e `python -m pytest tests/test_t2_sources.py -rx`. Na [#172](https://github.com/isisbramos/daily-scout/pull/172), a falha com os títulos originais foi marcada como esperada e estrita. A aprovação técnica da suíte não encerra a validação. A revisão seguinte registra a retirada da marca.
 
-**Próximo teste proposto.** Verificar se uma ligação explícita entre alegações revisadas recupera evidência fora do grupo de títulos sem juntar assuntos parecidos. Usar como controles a taxa de 85%, a repetição do Guardian, ausência de revisão e inversão de ordem. Não reduzir globalmente o limiar nem alterar a ordem da edição nesta rodada. A implementação atual continua desligada.
+**Proposta registrada na #172.** Verificar se uma ligação explícita entre alegações revisadas recupera evidência fora do grupo de títulos sem juntar assuntos parecidos. Usar como controles a taxa de 85%, a repetição do Guardian, ausência de revisão e inversão de ordem. Não reduzir globalmente o limiar nem alterar a ordem da edição nesta rodada. A implementação atual continua desligada.
+
+#### T2.1 · Associação por afirmação
+
+26/12/2026 · [Estados no roadmap](../../data/roadmap.md#t2--corroboração-de-evidências). A [#172](https://github.com/isisbramos/daily-scout/pull/172) foi integrada. Esta variante corrige a perda de evidência no caso reconstruído. O agrupamento, a circulação, o limiar de 0,70 e a ordem permanecem iguais.
+
+**Contrato da simulação.** Passar [ReviewedClaims](../../corroboration.py) em `reviewed_evidence` somente para o pacote da edição em teste. O revisor indica uma afirmação por URL candidata e, para cada afirmação, os registros de evidência por URL. A mesma reportagem pode servir a duas afirmações com origens diferentes. Apenas URLs do pacote filtrado e dos grupos preservados são consultadas. Falta de vínculo, afirmação divergente ou registro não independente não soma confirmação. O mapa simples da T2 permanece restrito ao grupo original para comparação e reversão. A flag continua desligada por padrão e sem efeito em produção.
+
+**Resultados.** Na simulação com títulos originais, o post e o Guardian continuam contando uma origem. A Ars entra como segunda origem para a observação pontual, sem alterar a contagem de circulação. A taxa permanece atribuída somente à Promptfoo. A chave foi fornecida ao ensaio. Não houve extração automática de afirmações, inferência pelo modelo ou revisão humana independente. São quatro variações de um único caso. A marca de falha esperada foi substituída por um teste que reproduz o bloqueio anterior e exige a correção na T2.1.
+
+**Verificação.** Repetir os comandos de fontes reais acima e a captura T1. O HTML compara a lógica de produção, a T2 e a T2.1. Conferir também a substituição de destaque, ordem invertida, origem repetida, ausência de revisão e referência fora do pacote em `tests/test_t2_sources.py`. Para desativar toda a simulação, remover a flag.
+
+**Ainda aberto.** Testar em outros assuntos com classificação independente e correspondência entre a afirmação revisada e o texto final. Não extrapolar o resultado para a operação diária. Permanecem os requisitos de continuidade da edição, custo, tempo, reversão e autorização de Isis antes de ativar.
 
 ## Operação da LAB
 

@@ -503,7 +503,7 @@ def main_find_below_bar(item: dict, items_by_url: dict, low_trust=LOW_TRUST_MAIN
         from corroboration import origins
         if src_item is None:
             return "URL sem vínculo com a coleta"
-        if src_item.source_id in low_trust and len(origins(src_item, reviews)) < 2:
+        if src_item.source_id in low_trust and len(origins(src_item, reviews, items_by_url.values())) < 2:
             return f"{src_item.source_id} sem duas origens independentes verificadas"
         return None
     if src_item is None:
