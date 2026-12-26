@@ -1,0 +1,44 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AYA · T2.2 | De onde vem a informação?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060a09;color:#f4f2ea;font:16px/1.55 system-ui,sans-serif}
+main{width:min(1000px,90%);margin:32px auto 70px}header,nav,.pair,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between;border-bottom:1px solid #345042;padding-bottom:18px}strong{font:bold 27px Georgia;letter-spacing:4px}
+small,header,button,footer{font:12px/1.5 monospace;letter-spacing:.05em;text-transform:uppercase;color:#b6cfc2}
+h1,h2{font:normal clamp(36px,5vw,60px)/1.04 Georgia;margin:32px 0 16px}h2{font-size:30px}h3{font:normal 25px Georgia;margin:10px 0}
+p{max-width:78ch;color:#c8d8ce;margin:10px 0 20px}i,b,a{color:#1fe070}em,.alert{color:#ffc17e;font-style:normal}
+article,.metrics{background:#0e1612;border:1px solid #304b3e;border-radius:17px;padding:22px;margin:12px 0}
+.metrics,.pair{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.metrics b{font:38px Georgia;display:block}.metrics p{margin:4px 0}.pair{grid-template-columns:1fr 1fr;align-items:stretch}.pair div{border-top:1px solid #365342;padding:10px 0;overflow-wrap:anywhere}.pair p{margin:5px 0 0;font-size:14px}
+button{border:1px solid #597567;border-radius:30px;background:none;color:inherit;padding:8px 14px;cursor:pointer}button[aria-pressed=true]{background:#1fe070;color:#060a09}
+nav{margin-bottom:18px}summary{cursor:pointer}details{padding-top:12px}a{text-underline-offset:4px}
+@media(max-width:700px){.pair,.metrics{grid-template-columns:1fr}article{padding:16px}.metrics{gap:10px}.metrics b{font-size:30px}}
+@media print{body,article,.metrics{background:white;color:black}p,small,b,i,em,a,footer,.alert{color:#243}nav{display:none}article,article[hidden]{display:block;break-inside:avoid}}
+</style><main>
+<header><strong>AYA</strong><span>T2.2 / Inteligência editorial · 26 dez 2026</span><em>Somente simulação</em></header>
+<h1>De onde vem<br><i>a informação?</i></h1>
+<p>A T2.1 recebeu as relações entre fontes já revisadas. A T2.2 procura sinais de autoria nos trechos, sem receber essas relações. A hipótese serve para revisão. Ela nunca libera um destaque.</p>
+<section class="metrics">
+{% for n,u,t in coverage %}<div><small>{{'Arquivo de 17/11' if loop.first else 'Recorte do Reddit'}}</small><b>{{t}} / {{n}}</b><p>entradas com resumo ou trecho · {{u}} URLs distintas</p></div>{% endfor %}
+<div><small>Material adicional</small><b>{{passed}} / {{rows|length}}</b><p>comparações de trechos com resultado esperado</p></div></section>
+<h2>O que muda com mais contexto?</h2>
+<p>Com os títulos sozinhos, a regra se abstém. Para testar a leitura, selecionamos trechos e termos de busca manualmente. Quatro pares foram usados no desenvolvimento. Um quinto foi testado depois, sem ajuste na regra. Ao todo, há quatro afirmações. Eles não fazem parte das 120 entradas arquivadas.</p>
+<nav><button aria-pressed="true">Todos</button><button aria-pressed="false">Origem comum</button><button aria-pressed="false">Testes separados</button><button aria-pressed="false">Inconclusivos</button></nav>
+{% for r in rows %}<article data-group="{{1 if r.decision.startswith('Origem') else 2 if r.decision.startswith('Verificar') else 3}}">
+<small>0{{loop.index}} / {{r.date}} · {{'Conforme a chave' if r.ok else 'Revisão necessária'}}</small>
+<h3>{{r.name}}</h3><b class="{{'' if r.ok else 'alert'}}">{{r.decision}}</b>
+<p>Esperado · {{r.expected}}<br>{{r.reason}}</p>
+<div class="pair">{% for doc,s in r.documents %}<div><a href="{{doc[0]}}">{{doc[0].split('/')[2]}} ↗</a>
+<p>{{s.kind}} · {{s.origin or 'origem desconhecida'}}</p></div>{% endfor %}</div>
+<details><summary>Examinar trechos e termos</summary><p>{{r.terms|join(' · ')}}</p>{% for doc,s in r.documents %}<p lang="en">{{doc[1]}}</p>{% endfor %}</details>
+</article>{% endfor %}
+<h2>Decisão da rodada</h2>
+<p>Manter a ativação bloqueada. A sigla Ars não coincide com o domínio arstechnica.com. O detector não confirma esse vínculo. Dois testemunhos de teste também podem chegar a conclusões opostas.</p>
+<p>A regra acertou três dos quatro pares de desenvolvimento. O quarto par teve uma regra ajustada para relatos em terceira pessoa. No quinto, duas frases iguais ficaram sem atribuição. O detector não reconhece a empresa implícita nem compara cópias literais. Falta validação independente em material novo. A chave fica em arquivo separado. Os cortes estão marcados com […].</p>
+<p>Nenhuma chamada de IA ou de rede no ensaio. Custo e tempo da edição completa não foram medidos. O arquivo de novembro não representa necessariamente a coleta atual.</p>
+<footer>Base 744ac8e · T2.1 integrada · T2.2 experimental <span>Flag desligada</span></footer></main>
+<script>
+document.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{
+document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))
+document.querySelectorAll('article').forEach(a=>a.hidden=i!==0&&Number(a.dataset.group)!==i)
+})
+</script></html>
