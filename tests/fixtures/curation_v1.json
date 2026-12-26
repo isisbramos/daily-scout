@@ -1,0 +1,61 @@
+{
+  "base": "11cc6cb3b44e4451f1d03de917cb31c9b049e7d6",
+  "manifest": {
+    "itens": "bf7623a945d18435f0a7f74c6945e232b79ff6aa8aa9ce8550b646ee3bd83c3e",
+    "lancamentos": "af076f59fd76366a4f3d6b4a833c786a168d13808086c9b9bebe66d41a5a4b17",
+    "direta": {
+      "ordem": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08"
+      ],
+      "modelo": "deepseek-v4-flash",
+      "mensagens": [
+        "424df6eb97568edd641c1ac7105a089cc5b6b786f7c258b1ed9560fa8fbfd5a1",
+        "0aac16ce5b06ae5326ebcbfa06006abdcaeb8575166e4e7bb3be4de70dcb0dc5"
+      ],
+      "solicitacao": "e3a075bf4ff04e5ce7f1939c46ddcf33d8500631f3c63c76ad977fae6b485a5d"
+    },
+    "inversa": {
+      "ordem": [
+        "08",
+        "07",
+        "06",
+        "05",
+        "04",
+        "03",
+        "02",
+        "01"
+      ],
+      "modelo": "deepseek-v4-flash",
+      "mensagens": [
+        "424df6eb97568edd641c1ac7105a089cc5b6b786f7c258b1ed9560fa8fbfd5a1",
+        "5f5d5ce838a046a1470bf53f8a1633d76503ca95a5cb88a16072f99246f8c062"
+      ],
+      "solicitacao": "8aea1170e3644156b6acf53be7b5e70e91965d303a6fee5c4d56eabe2cddbe90"
+    },
+    "memoria_simulada": {
+      "ordem": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08"
+      ],
+      "modelo": "deepseek-v4-flash",
+      "mensagens": [
+        "424df6eb97568edd641c1ac7105a089cc5b6b786f7c258b1ed9560fa8fbfd5a1",
+        "754029bde4b5111feb70364c62a2276bc167a15f9688dbb5e0cae53722569ead"
+      ],
+      "solicitacao": "a77f69b49816023540290ebb6f303a43cb5f990c2c6d772aec75cf581034a625"
+    }
+  }
+}
