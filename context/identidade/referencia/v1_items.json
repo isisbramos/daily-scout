@@ -1,0 +1,99 @@
+[
+  {
+    "title": "Introducing OpenAI for Chile",
+    "source": "OpenAI Blog",
+    "source_id": "openai_blog",
+    "score": 0,
+    "comments": 0,
+    "url": "https://openai.com/index/introducing-openai-for-chile",
+    "cross_source_count": 1,
+    "cross_source_ids": [
+      "openai_blog"
+    ]
+  },
+  {
+    "title": "Daydream’s new AI agent acts as your personal stylist — and can shop for you, too",
+    "source": "TechCrunch",
+    "source_id": "techcrunch",
+    "score": 0,
+    "comments": 0,
+    "url": "https://techcrunch.com/2026/11/17/daydreams-new-ai-agent-acts-as-your-personal-stylist-and-can-shop-for-you-too/",
+    "cross_source_count": 1,
+    "cross_source_ids": [
+      "techcrunch"
+    ]
+  },
+  {
+    "title": "Science Corporation’s brain tech is worth $3.5 billion after new funding",
+    "source": "TechCrunch",
+    "source_id": "techcrunch",
+    "score": 0,
+    "comments": 0,
+    "url": "https://techcrunch.com/2026/11/17/science-corporations-brain-tech-is-worth-3-5-billion-after-new-funding/",
+    "cross_source_count": 1,
+    "cross_source_ids": [
+      "techcrunch"
+    ]
+  },
+  {
+    "title": "Proton’s Lumo, a privacy-focused alternative to ChatGPT and Claude, arrives on desktop",
+    "source": "TechCrunch",
+    "source_id": "techcrunch",
+    "score": 0,
+    "comments": 0,
+    "url": "https://techcrunch.com/2026/11/17/protons-lumo-a-privacy-focused-alternative-to-chatgpt-and-claude-arrives-on-desktop/",
+    "cross_source_count": 1,
+    "cross_source_ids": [
+      "techcrunch"
+    ]
+  },
+  {
+    "title": "Former Meituan and Feishu executives reportedly team up to build an AI recording ring",
+    "source": "TechNode",
+    "source_id": "technode",
+    "score": 0,
+    "comments": 0,
+    "url": "https://technode.com/2026/11/17/former-meituan-and-feishu-executives-reportedly-team-up-to-build-an-ai-recording-ring/",
+    "cross_source_count": 1,
+    "cross_source_ids": [
+      "technode"
+    ]
+  },
+  {
+    "title": "New Evidence Shows School Phone Bans Are Gradually Improving Test Scores",
+    "source": "HackerNews",
+    "source_id": "hackernews",
+    "score": 329,
+    "comments": 161,
+    "url": "https://www.nytimes.com/2026/11/17/upshot/school-phone-bans-study-scores.html",
+    "cross_source_count": 1,
+    "cross_source_ids": [
+      "hackernews"
+    ]
+  },
+  {
+    "title": "Apple adds generative AI compliance filings to App Store Connect in China",
+    "source": "TechNode",
+    "source_id": "technode",
+    "score": 0,
+    "comments": 0,
+    "url": "https://technode.com/2026/11/17/apple-adds-generative-ai-compliance-filings-to-app-store-connect-in-china/",
+    "cross_source_count": 1,
+    "cross_source_ids": [
+      "technode"
+    ]
+  },
+  {
+    "title": "Termination Lag: Coding Agents Solve Early but Stop Late",
+    "source": "HuggingFace Papers",
+    "source_id": "huggingface_papers",
+    "score": 3,
+    "comments": 1,
+    "url": "https://huggingface.co/papers/2611.14960",
+    "cross_source_count": 1,
+    "cross_source_ids": [
+      "huggingface_papers"
+    ],
+    "summary": "Coding agents can solve a task well before they stop working on it. We characterize termination lag--the number of steps between an agent's first correct patch and the end of its run--across five models, two agent frameworks, and three SWE-bench datasets by recording and testing every distinct repository patch…"
+  }
+]
