@@ -1,6 +1,31 @@
 # Etapa 14 · AYA paralela
 
-**v0.5 · 25/12/2026 · Fase A integrada na PR #149. Primeira entrega privada a validar.**
+**v0.6 · 25/12/2026 · Fase A integrada na PR #149. Primeira entrega privada a validar.**
+
+## Janela de calibração
+
+**14.1 e 14.2 · 26/12/2026 a 01/01/2027.** Sete oportunidades de comparação. Em 02/01, consolidar as respostas. Se faltarem evidências, prorrogar uma única vez até 04/01. Encerrar mesmo se o resultado continuar inconclusivo, mantendo a versão vigente. A agenda fica preservada. O feedback pode chegar depois da leitura.
+
+- Registrar edição, data, recebimento, versão, avaliação de Isis (melhor, equivalente ou pior), motivo, erro factual, contexto disponível e categoria de valor. Uma comparação válida exige as duas versões legíveis da mesma pauta e um julgamento registrado. Duplicatas e falta de entrega ficam no registro operacional. Uma avaliação negativa ou erro factual não se exclui do denominador.
+- Aprovação editorial exige pelo menos cinco comparações válidas e 70% melhores entre todas as válidas. Com cinco, seis ou sete comparações são necessárias quatro, cinco ou cinco melhores, respectivamente. Empates entram no denominador. Registrar o desempenho em utilidade imediata e impacto futuro. Se faltar uma categoria, completar com comparação controlada separada antes de generalizar.
+- Conferir precisão, clareza, voz e viabilidade técnica. A preferência de Isis mede o ganho percebido no fluxo real. Para atribuir efeito ao prompt ou estimar custo da futura edição pública, repetir com entradas equivalentes segundo o [protocolo](protocolo-comparacao.md). O custo adicional da cópia privada fica separado do custo da candidata.
+- Resultado possível: aprovar para a próxima comparação, ajustar, rejeitar ou encerrar sem conclusão. Aprovação da experiência não autoriza envio público. Uma falha de isolamento interrompe a LAB.
+
+## Preparação técnica da Etapa 14
+
+**Plano de trabalho proposto em 25/12.** Estas tarefas apoiam as [dez entregas](../../data/roadmap.md#implementação-da-inteligência-editorial). Podem avançar isoladamente enquanto a LAB coleta feedback. Não alterar a rodada em curso. Os critérios abaixo distinguem a conclusão técnica de cada tarefa da validação do efeito editorial.
+
+| Trabalho | DoR · Pode começar quando | DoD · Evidência para encerrar |
+| --- | --- | --- |
+| 1. Congelar a referência | Commit da base identificado, casos datados, ordem, relógio, memória e configuração controláveis. | Capturar localmente mensagens e parâmetros antes de chamar o modelo. Duas execuções idênticas produzem a mesma entrada e uma alteração deliberada é detectada. Zero chamadas externas, envios e escritas oficiais. |
+| 2. Corroboração, art. 6º | Ensaio da [matriz](matriz-rastreabilidade.md) reproduzido, critério de origem conhecido e política explícita para origem desconhecida. | Testes distinguem duplicação no mesmo canal, veículos citando uma origem e apurações independentes. Só o terceiro cenário demonstra corroboração. Preservar a circulação como sinal distinto e verificar a barreira na seleção e substituição do destaque. |
+| 3. Auditoria com memória | Dez ocorrências do Figma identificadas, histórico da data separado de fatos posteriores e categoria para dados ausentes. | Classificar as dez, com justificativa, em novidade, repetição, desdobramento ou inconclusivo. Testar um fato novo real ou simulado. O relatório separa ocorrências de histórias únicas e exclui lacunas das omissões confirmadas. |
+| 4. Comparação controlada | Base capturada, chave do [Golden Set](conjunto-referencia.md) isolada da geração e versões identificadas. | Ensaio com respostas simuladas mantém ordem igual em cada par e inversa no segundo. Detecta saída ausente, erro, empate e violação. Produz a ficha cega dos oito casos e registra custo e tempo indisponíveis sem tratá-los como zero. Comparação com modelo real fica em rodada própria. |
+| 5. Modularização sem mudança editorial | Referência atualizada após cada correção aceita. Contratos, blocos e ordem definidos na [arquitetura](arquitetura-prompts.md). | Comparar mensagens antes e depois, incluindo espaços, exemplos, memória e parâmetros. Exigir igualdade e nenhuma chamada adicional. Rodar testes, ensaio sem envio e replay aplicáveis antes de integrar. Manter mudanças de comportamento em PR separada. |
+
+**Primeira tarefa recomendada.** Capturar a montagem atual sem rede antes de corrigir o artigo 6º. Isso permite atribuir cada diferença à mudança que a originou. A primeira correção de comportamento é a corroboração. A revisão de omissões pode começar em paralelo nos registros históricos. A voz e a curadoria integral seguem 14.3 e 14.4.
+
+**Pronto para promover.** Para alteração editorial, o [protocolo v1](protocolo-comparacao.md) exige base pareada, evidência por caso, testes do repositório, avaliação privada aplicável, custo, tempo e reversão demonstrada. Respeitar a janela de medição em curso e a regra de uma mudança editorial por vez. Uma falha em princípio inegociável bloqueia a promoção. A decisão pública permanece separada e cabe a Isis.
 
 ## Operação da LAB
 

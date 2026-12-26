@@ -19,7 +19,9 @@
 | 11 | [Sistema de Avaliação](avaliacao.md) | v1.0 · Direção definida |
 | 12 | [Arquitetura de Memória e Conhecimento](memoria.md) | v1.0 aprovada |
 | 13 | [Arquitetura de Aprendizado e Evolução Editorial](aprendizado.md) | v1.0 aprovada |
-| 14 | [Arquitetura e implementação](implementacao.md) | [Dez entregas](../../data/roadmap.md#implementação-da-inteligência-editorial) · 14.1 e 14.2 a validar |
+| 14 | [Arquitetura e implementação](implementacao.md) | [Dez entregas](../../data/roadmap.md#implementação-da-inteligência-editorial) · [DoR e DoD](implementacao.md#preparação-técnica-da-etapa-14) · 14.1 e 14.2 a validar |
+
+**Frente transversal · 25/12/2026.** [Desenho da engenharia de prompts](engenharia-prompts.md) concluído. Isis aprovou o [protocolo v1 e os limites](protocolo-comparacao.md). A aplicação das regras e a validação editorial seguem abertas.
 
 ## Como retomar
 
