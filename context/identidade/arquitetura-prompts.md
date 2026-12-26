@@ -1,10 +1,10 @@
 # Arquitetura modular dos prompts da AYA
 
-25/12/2026 · Proposta para revisão de Isis · [Etapa 14](../../data/roadmap.md#engenharia-de-prompts) · [Base examinada](https://github.com/isisbramos/daily-scout/tree/f9226ffa8ce3f2c030401d5adeae989dc33b666c)
+25/12/2026 · Direção técnica aprovada por Isis · [Etapa 14](../../data/roadmap.md#engenharia-de-prompts) · [Base examinada](https://github.com/isisbramos/daily-scout/tree/f9226ffa8ce3f2c030401d5adeae989dc33b666c)
 
-**Decisão proposta.** Montar a instrução de cada tarefa a partir de blocos pequenos e versionados. A primeira versão preserva as chamadas atuais. A curadoria continua selecionando e escrevendo em uma mesma solicitação por tentativa. O código monta a instrução antes de chamar o modelo. Cada bloco tem uma função, uma origem e um teste.
+**Direção aprovada.** Montar a instrução de cada tarefa a partir de blocos pequenos e versionados. A primeira versão preserva as chamadas atuais. A curadoria continua selecionando e escrevendo em uma mesma solicitação por tentativa. O código monta a instrução antes de chamar o modelo. Cada bloco tem uma função, uma origem e um teste.
 
-O [inventário](diagnostico-prompts.md) registra o comportamento atual. A [matriz](matriz-rastreabilidade.md) indica conflitos e lacunas. O desenho abaixo é uma proposta. Nenhum módulo novo foi ativado.
+O [inventário](diagnostico-prompts.md) registra o comportamento atual. A [matriz](matriz-rastreabilidade.md) indica conflitos e lacunas. A aprovação cobre a divisão em blocos e a montagem por tarefa. Nenhum módulo novo foi ativado.
 
 ## 1. O que cada parte precisa saber
 
@@ -64,4 +64,4 @@ Medir entrada, saída, cache, erros e duração por etapa com [telemetria](https
 3. **Versionar e comparar.** Registrar versão dos blocos, modelo, parâmetros, entrada, saída, tempo, custo e decisão. Testar primeiro equivalência da montagem. Depois comparar uma alteração por vez, incluindo casos que deveriam permanecer iguais.
 4. **Homologar e decidir.** Preservar a rodada privada atual. Testar a mudança candidata isoladamente, com reversão para o conjunto anterior de blocos e parâmetros. Se inconclusivo, manter a versão vigente. Adoção pública depende de autorização explícita de Isis.
 
-**Estado.** Desenho disponível para revisão. A divisão em blocos e o limite de 10% são propostas. Correção do art. 6, reavaliação das omissões, implementação, medições comparativas e validação continuam abertas.
+**Estado.** Isis aprovou a direção da arquitetura modular em 25/12/2026. O limite quantitativo de 10% continua como proposta para o teste futuro. A [primeira versão dos exemplos](exemplos-prompts.md) está em revisão. Correção do art. 6, reavaliação das omissões, implementação, medições comparativas e validação continuam abertas.
