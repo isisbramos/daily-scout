@@ -84,6 +84,27 @@ Nenhuma das 120 entradas tem contagem acima de um. São controles de preservaç�
 
 **Próxima evidência.** Recuperar, para a mesma alegação, os textos e referências datados de uma cadeia de republicação e de uma apuração independente. Julgar as origens antes da comparação. Separar a verificação da frase publicada da elegibilidade do destaque. Manter a validação aberta se os insumos originais estiverem ausentes.
 
+#### Fontes reais e agrupamento
+
+**26/12/2026 · T2 · Validação parcial. Ativação bloqueada.** Base 1171cad. O [ensaio reproduzível](../../scripts/t2_sources.py) parte de um conjunto externo reconstruído, com classificação editorial prévia por alegação. Sem geração, custo de API, gravação de memória ou envio. O recorte não estima frequência de falhas na newsletter.
+
+**Evidência até 29/01/2025.** Um [post do Reddit](https://www.reddit.com/r/nottheonion/comments/1ibygkl/we_tried_out_deepseek_it_worked_well_until_we/) compartilhou [o teste do Guardian](https://www.theguardian.com/technology/2025/jan/28/we-tried-out-deepseek-it-works-well-until-we-asked-it-about-tiananmen-square-and-taiwan) de 28/01. A [Ars Technica](https://arstechnica.com/ai/2025/01/the-questions-the-chinese-government-doesnt-want-deepseek-ai-to-answer/) relatou em 29/01 seu próprio teste. As duas redações observaram recusa do DeepSeek em ao menos uma pergunta sobre Tiananmen, com formulações diferentes. A conclusão se limita ao comportamento observado naquela ocasião. O compartilhamento não acrescenta uma terceira verificação.
+
+**Controle por alegação.** A taxa de cerca de 85% na amostra da [Promptfoo](https://www.promptfoo.dev/blog/deepseek-censorship/) veio de uma única medição. [TechCrunch](https://techcrunch.com/2025/01/29/deepseeks-ai-avoids-answering-85-of-prompts-on-sensitive-topics-related-to-china/) e Ars atribuem esse percentual ao estudo. A Ars é origem independente para a recusa pontual, mas não para o percentual. O teste de contagem reconheceu uma origem para a taxa.
+
+| Pacote e tratamento dos títulos | Esperado pela evidência disponível | Atual | T2 |
+|---|---|---|---|
+| Reddit + Guardian, originais | Bloquear | Libera | Bloqueia |
+| Mesmo par + Ars, originais | Liberar | Libera pelo par duplicado | Bloqueia, a Ars ficou fora do grupo |
+| Trio com título comum simulado | Liberar | Libera | Libera por duas origens |
+| Mesmo controle sem revisão | Bloquear | Libera | Bloqueia |
+
+**Método.** Pontuações iguais e Reddit primeiro para acionar a barreira. O subreddit não integra a configuração da AYA. Inverter o par mantém o Guardian como vencedor e a barreira específica do Reddit deixa de se aplicar. O ensaio usa a configuração de agrupamento da base (0,70), sem simular a coleta ou o restante da curadoria. Passar pela barreira não assegura publicação. A chave foi atribuída durante a investigação, sem segunda revisão humana. As linhas são variações de um caso, não quatro notícias independentes.
+
+**Reprodução.** Executar `python -m scripts.t2_sources /tmp/AYA-T2-Fontes-Reais.html` e `python -m pytest tests/test_t2_sources.py -rx`. A falha com os títulos originais está marcada como esperada e estrita. A aprovação técnica da suíte não encerra a validação. Quando a candidata recuperar a evidência, retirar a marca após verificar a causa e revalidar as demais condições.
+
+**Próximo teste proposto.** Verificar se uma ligação explícita entre alegações revisadas recupera evidência fora do grupo de títulos sem juntar assuntos parecidos. Usar como controles a taxa de 85%, a repetição do Guardian, ausência de revisão e inversão de ordem. Não reduzir globalmente o limiar nem alterar a ordem da edição nesta rodada. A implementação atual continua desligada.
+
 ## Operação da LAB
 
 O [workflow da LAB](../../.github/workflows/aya-lab.yml) é independente do envio oficial. Acompanha o término do fluxo diário da main. A cada edição, verifica a etapa de persistência, os arquivos de uso, a curadoria e o título na memória. O arquivo de uso é gerado após a aceitação pelo serviço de envio, o que não comprova chegada na caixa postal. Não basta a execução oficial estar verde. Simulações, duplicatas do agendador e falhas de envio não devem gerar cópias.
