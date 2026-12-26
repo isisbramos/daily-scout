@@ -228,16 +228,199 @@ def texts(title, header):
     return lambda md: [[plain(c) for c in row] for row in table(md, title, header)]
 
 
-def paragraph(md, title, limit=480):
-    """Parágrafo que abre com **título**, em frases inteiras até `limit` caracteres."""
-    match = re.search(rf"^\*\*{re.escape(title)}\.?\*\*\s*(.+)$", md, re.M)
-    if not match:
-        raise SyncError(f'Painel sem o parágrafo "{title}".')
+def sentences(text):
+    return re.split(r"(?<=[.!?])(?<!\bed\.)\s+(?=[A-ZÀ-Ú0-9])", plain(text))
+
+
+def brief(text, limit=480):
+    """Texto simples em frases inteiras até `limit` caracteres. A primeira entra sempre."""
     out = ""
-    for sentence in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ú])", plain(match[1])):
+    for sentence in sentences(text):
         if out and len(out) + len(sentence) > limit:
             break
         out = f"{out} {sentence}".strip()
+    return out
+
+
+def paragraph(md, title, limit=480):
+    """Parágrafo que abre com **título**, resumido."""
+    match = re.search(rf"^\*\*{re.escape(title)}\.?\*\*\s*(.+)$", md, re.M)
+    if not match:
+        raise SyncError(f'Painel sem o parágrafo "{title}".')
+    return brief(match[1], limit)
+
+
+# ── Texto corrido ─────────────────────────────────────────────────────────────
+# Trechos sem tabela no Markdown. Se um rótulo mudar, a célula aponta para a aba com o
+# texto completo e o log avisa: melhor que travar o sync ou deixar um resumo velho.
+
+FULL = "Roadmap completo"
+SEE_FULL = f'Ver a aba "{FULL}".'
+
+
+def labeled(md, title, label, limit=450):
+    """'- **Rótulo:** texto' ou '**Rótulo.** texto' dentro da seção."""
+    for line in section(md, title):
+        match = re.match(rf"(?:- )?\*\*{re.escape(label)}[^*]*\*\*\s*(.+)", line)
+        if match:
+            text = brief(match[1], limit)
+            return text[:1].upper() + text[1:]
+    raise SyncError(f'"{title}" sem o trecho "{label}".')
+
+
+def opening(md, title):
+    """Estado de abertura da seção: '📏 **Em produção, em medição.** …' ou '**… · 🔨 …**'."""
+    for line in section(md, title):
+        if line.strip() and not line.startswith(("|", "-", "#")):
+            return plain(line)
+    raise SyncError(f'"{title}" sem parágrafo de abertura.')
+
+
+def icon_state(text):
+    """Primeiro estado com ícone citado no texto, por extenso."""
+    found = [(text.index(icon), icon) for icon in LABELS if icon in text]
+    if found:
+        icon = min(found)[1]
+    elif re.search(r"em (preparação|andamento)", text):
+        icon = "🔨"
+    elif "Planejado" in text:
+        icon = "📋"
+    else:
+        return "—"
+    return f"{icon} {LABELS[icon]}"
+
+
+FRONT_SECTIONS = ("Pauta repetida entre edições", "Recorte PM", "Mix de fontes e pesos",
+                  "Calibrar os instrumentos de avaliação")
+
+
+def soft(warnings, read, *args, **kwargs):
+    try:
+        return read(*args, **kwargs)
+    except SyncError as error:
+        warnings.append(f"{error} A célula aponta para a aba {FULL}.")
+        return SEE_FULL
+
+
+def fronts(md, warnings):
+    out = []
+    for title in FRONT_SECTIONS:
+        state_text = soft(warnings, opening, md, title)
+        out.append([title, icon_state(state_text) if state_text != SEE_FULL else "—",
+                    *(soft(warnings, labeled, md, title, label)
+                      for label in ("Problema", "Evidência disponível", "Próximo passo"))])
+    return out
+
+
+def steps(md, title, label):
+    """Lista numerada depois de **label** → (número, título, estado, detalhe)."""
+    lines, out = section(md, title), []
+    start = next((i for i, line in enumerate(lines) if line.startswith(f"**{label}")), None)
+    for line in lines[start + 1:] if start is not None else []:
+        match = re.match(r"(\d+)\.\s+(\S+)\s+(.+)", line)
+        if match:
+            text = plain(match[3])
+            # Título até o primeiro ":", "(" ou ";". O resto é detalhe.
+            head = re.match(r"[^:(;]+", text)[0].strip()
+            out.append((int(match[1]), head.rstrip("."), icon_state(match[2]),
+                        text[len(head):].lstrip(":; ")))
+        elif out and line.strip():
+            break
+    if not out:
+        raise SyncError(f'"{title}" sem a lista numerada "{label}".')
+    return out
+
+
+def step_rows(title, label, prefix=""):
+    def rows(md, warnings):
+        found = soft(warnings, steps, md, title, label)
+        if found == SEE_FULL:
+            return [["—", SEE_FULL, "—", ""]]
+        return [[f"{prefix}{n}" if prefix else n, *rest] for n, *rest in found]
+    return rows
+
+
+def planned(md, warnings):
+    out = []
+    for title in ("Repertório interno da AYA", "Sinalização de erros e retificações"):
+        text = soft(warnings, opening, md, title)
+        out.append([title, "—" if text == SEE_FULL else icon_state(text),
+                    brief(split_icon(text)[1])])
+    return out
+
+
+BALANCE = "Balanço editorial de"
+
+
+def balance(md, warnings):
+    """Bullets do balanço. O texto segue na ordem, dividido entre evidência e leitura: a
+    fonte abre cada item com os números e fecha com a interpretação."""
+    out = []
+    try:
+        for line in section(md, BALANCE):
+            match = re.match(r"- \*\*(.+?)\*\*\s*(.+)", line)
+            if match:
+                evidence = brief(match[2], len(plain(match[2])) // 2)
+                out.append([plain(match[1]).rstrip(".:"), evidence,
+                            plain(match[2])[len(evidence):].strip(), ""])
+    except SyncError as error:
+        warnings.append(str(error))
+    out.append(["Próximos passos aprovados", "", "",
+                soft(warnings, labeled, md, BALANCE, "Próximos passos", limit=900)])
+    return out
+
+
+def rules(md):
+    items = [plain(line[2:]) for line in section(md, "Como ler") if line.startswith("- ")]
+    if not items:
+        raise SyncError('"Como ler" sem a lista de regras.')
+    return "Regras de evidência: " + " ".join(items)
+
+
+def bets_notes(md):
+    lines = [plain(line) for line in section(md, "Apostas (não decididas)")
+             if re.match(r"\*\*\d", line)]
+    if not lines:
+        raise SyncError('"Apostas" sem as notas datadas.')
+    return " ".join(lines)
+
+
+def metrics(md, first):
+    """Passo 2: o que já se sabe e a decisão pendente (first), depois o que falta."""
+    items = [plain(line[2:]) for line in section(md, "Passo 2: confirmar")
+             if line.startswith("- ")]
+    if len(items) < 3:
+        raise SyncError('"Passo 2" com menos itens que o esperado.')
+    return " ".join(items[:2] if first else items[2:])
+
+
+def full_text(md):
+    """O roadmap inteiro, uma linha por parágrafo, item ou linha de tabela."""
+    out, chapter, topic, header, fence = [], "", "", None, False
+    for line in md.splitlines():
+        if line.startswith("```"):
+            fence = not fence
+        heading = re.match(r"(#{1,6})\s+(.*)", line)
+        if fence or line.startswith("```") or not line.strip() or re.fullmatch(r"-{3,}", line):
+            header = None
+        elif heading:
+            header, level = None, len(heading[1])
+            if level <= 2:
+                chapter, topic = plain(heading[2]), ""
+            else:
+                topic = plain(heading[2])
+        elif line.startswith("|"):
+            cells = [plain(c) for c in split_row(line)]
+            if header is None:
+                header = cells
+            elif not all(re.fullmatch(r":?-+:?", c) for c in cells):
+                text = " · ".join(f"{h}: {c}" for h, c in zip(header, cells) if c not in ("", "—"))
+                out.append([chapter, topic, "Tabela", text])
+        else:
+            header = None
+            item = re.match(r"\s*(?:-|\d+\.)\s+", line)
+            text = plain(line[item.end():] if item else line.removeprefix(">"))
+            out.append([chapter, topic, "Item" if item else "Texto", text])
     return out
 
 
@@ -255,6 +438,7 @@ class Block:
     footer: str | None = None    # linha fixa colada no fim da tabela
     spans: tuple = ()            # colunas mescladas, ex.: ("BD", "EH", "IM")
     gap: int = 1                 # linhas em branco até a próxima tabela
+    prose: bool = False          # vem de texto corrido: `rows` também recebe os avisos
 
     @property
     def cols(self):
@@ -297,6 +481,9 @@ BLOCKS = (
           ("Passo", "Frente / Objetivo", "Estado", "Próximo Passo / Critério"),
           lambda md: [[f"Passo {plain(a)}", plain(b), state(c), plain(d)] for a, b, c, d in
                       table(md, "Ordem de execução", ("Passo", "O que é", "Estado"))], chip=2),
+    Block("Frentes em curso", FRONTS,
+          ("Frente", "Estado", "Problema / Decisão", "Evidência Atual",
+           "Próximo Passo / Critério"), fronts, chip=1, prose=True),
     Block("Feedback da ed. 262", FRONTS,
           ("Feedback de Leitor da Ed. 262 (Head de TI / Tech Operator)", "Camada", "Estado",
            "Observação / Pendência"),
@@ -305,6 +492,13 @@ BLOCKS = (
           ("Planejado (Tooling & Avaliação)", "Tipo", "Estado", "Critério / Próximo Passo"),
           lambda md: [[plain(a), plain(b), state(c), plain(d)] for a, b, c, d in
                       table(md, "Planejado (decidido", ("Item", "Tipo", "Estado"))], chip=2),
+    Block("Passos do deep dive", FRONTS, ("Passo", "Entrega / Critério", "Estado", "Detalhe"),
+          step_rows("Marco agente", "Ordem.", "Passo "), chip=2, prose=True),
+    Block("Passos do LinkedIn", FRONTS,
+          ("Etapa", "Ação / Próximo Passo", "Estado", "Condição"),
+          step_rows("Distribuição: leitura", "Próximos passos."), chip=2, prose=True),
+    Block("Frentes futuras", BETS, ("Item", "Estado", "Escopo / Direção"), planned,
+          chip=1, footer="Notas de", prose=True),
     Block("Apostas", BETS, ("Aposta", "Por quê / Papel", "Gate / Pré-condição"),
           texts("Apostas (não decididas)", ("Aposta", "Por quê"))),
     Block("Pausados e descartados", BETS, ("Item", "Estado", "Motivo / Decisão"),
@@ -313,6 +507,9 @@ BLOCKS = (
           lambda md: [[plain(a), plain(b), " · ".join(x for x in (plain(c), plain(d)) if x != "—")]
                       for a, b, c, d in table(md, "Propostas técnicas separadas",
                                               ("Proposta", "Benefício", "Risco"))]),
+    Block("Balanço", HISTORY,
+          ("Dimensão", "Evidência / Métrica", "Achado / Diagnóstico", "Próximo Passo"),
+          balance, prose=True),
     Block("Entregas", HISTORY,
           ("Período / Data", "Estado", "Entrega / Marco", "Aprendizado / Diagnóstico"),
           history, chip=1, dates="d/m/yyyy"),
@@ -327,6 +524,56 @@ BLOCKS = (
           chip=2, dates="d/m/yyyy"),
 )
 TABS = tuple(dict.fromkeys(b.tab for b in BLOCKS))
+
+
+
+@dataclass(frozen=True)
+class Note:
+    """Célula de texto fora das tabelas, achada pelo começo do rótulo na coluna B."""
+    tab: str
+    label: str
+    down: int            # linhas abaixo do rótulo
+    col: str
+    text: Callable
+    chars: int = 0       # caracteres por linha; se dado, ajusta a altura (célula mesclada)
+    chip: bool = False
+
+
+def state_of(title):
+    return lambda md: icon_state(opening(md, title))
+
+
+def opening_of(title, limit=700):
+    return lambda md: brief(opening(md, title), limit)
+
+
+IDENTITY, PROMPTS = "Identidade e autonomia editorial", "Engenharia de prompts"
+DEEP_DIVE, LINKEDIN = "Marco agente", "Distribuição: leitura"
+
+NOTES = (
+    Note(PANEL, "Regras de evidência", 0, "B", rules, 190),
+    Note(STAGE, "Identidade e Autonomia", 1, "B", state_of(IDENTITY), chip=True),
+    Note(STAGE, "Identidade e Autonomia", 1, "C", opening_of(IDENTITY), 210),
+    Note(STAGE, "Engenharia de Prompts", 1, "B", state_of(PROMPTS), chip=True),
+    Note(STAGE, "Engenharia de Prompts", 1, "C", opening_of(PROMPTS), 210),
+    Note(STAGE, "Backlog AYA Studio", 0, "C",
+         lambda md: labeled(md, "T2 · Corroboração", "Backlog do AYA Studio", 900), 210),
+    Note(STAGE, "Regra de saída", 0, "C",
+         lambda md: labeled(md, "Fila única", "Regra de saída", 900), 100),
+    Note(FRONTS, "Passo 2: Confirmar", 1, "B", lambda md: metrics(md, True), 215),
+    Note(FRONTS, "Passo 2: Confirmar", 2, "B", lambda md: metrics(md, False), 215),
+    Note(FRONTS, "Marco Agente", 0, "C", state_of(DEEP_DIVE), chip=True),
+    Note(FRONTS, "Marco Agente", 1, "B",
+         lambda md: "Guardrails: " + labeled(md, DEEP_DIVE, "Guardrails", 700), 165),
+    Note(FRONTS, "Distribuição: Leitura", 0, "C", state_of(LINKEDIN), chip=True),
+    Note(FRONTS, "Distribuição: Leitura", 1, "B",
+         lambda md: labeled(md, LINKEDIN, "O que é", 700), 165),
+    Note(BETS, "Notas de", 0, "C", bets_notes, 125),
+    Note(HISTORY, "Dimensão", -2, "B", lambda md: next(
+        plain(x)[4:] for x in md.splitlines() if x.startswith("### " + BALANCE))),
+    Note(HISTORY, "Dimensão", -1, "B",
+         lambda md: "Decisão de Isis: " + labeled(md, BALANCE, "Decisão", 600), 185),
+)
 
 # Títulos fixos acima dos textos do topo. Conferidos antes de gravar.
 ANCHORS = {(PANEL, "B10"): "O que está rodando hoje",
@@ -347,11 +594,13 @@ class Roadmap:
     rows: dict       # nome do bloco → linhas
     cells: dict      # (aba, célula) → texto do topo
     warnings: list
+    notes: list      # texto de cada item de NOTES
+    full: list       # o Markdown inteiro, para a aba FULL
 
 
 def parse_roadmap(md, today):
     warnings = []
-    rows = {b.name: b.rows(md) for b in BLOCKS}
+    rows = {b.name: b.rows(md, warnings) if b.prose else b.rows(md) for b in BLOCKS}
     history(md, warnings)
     for row in rows["Quadro por estado"]:
         if split_icon(row[1])[0] not in LABELS:
@@ -367,8 +616,11 @@ def parse_roadmap(md, today):
         (PANEL, "B11"): paragraph(md, "O que está rodando hoje"),
         (PANEL, "H11"): paragraph(md, "O que ainda não se sabe"),
         (BOARD, "B3"): synced,
+        (STAGE, "B3"): synced,
+        (HISTORY, "B3"): synced,
     }
-    return Roadmap(rows, cells, warnings)
+    notes = [soft(warnings, note.text, md) for note in NOTES]
+    return Roadmap(rows, cells, list(dict.fromkeys(warnings)), notes, full_text(md))
 
 
 # ── Planilha ──────────────────────────────────────────────────────────────────
@@ -391,6 +643,19 @@ class Grid:
         return all(str(self.get(row, col)).strip() == "" for col in range(1, 13))
 
 
+def locate_note(grid, note):
+    """Linha da nota. O rótulo precisa ser único e a célula não pode ter fórmula."""
+    found = [r for r in range(1, len(grid.values) + 1)
+             if str(grid.get(r, 1)).startswith(note.label)]
+    if len(found) != 1:
+        raise SyncError(f'Aba "{note.tab}": rótulo "{note.label}…" '
+                        f'{"repetido" if found else "não encontrado"}. A planilha mudou de layout?')
+    row = found[0] + note.down
+    if str(grid.get(row, ord(note.col) - 65)).startswith("="):
+        raise SyncError(f'Aba "{note.tab}", {note.col}{row}: há fórmula no lugar do texto.')
+    return row
+
+
 @dataclass
 class BlockPlan:
     block: Block
@@ -404,9 +669,14 @@ class BlockPlan:
         return max(0, len(self.rows) - self.capacity)
 
 
+def heading(text):
+    """Cabeçalho sem o período entre parênteses: 'Métrica (ed. 250–279)' → 'Métrica'."""
+    return re.sub(r"\s*\(ed\. .*\)$", "", str(text))
+
+
 def locate(grid, block):
-    found = [r for r in range(1, len(grid.values) + 1)
-             if all(grid.get(r, col) == text for col, text in zip(block.cols, block.header))]
+    found = [r for r in range(1, len(grid.values) + 1) if all(
+        heading(grid.get(r, col)) == text for col, text in zip(block.cols, block.header))]
     if len(found) != 1:
         raise SyncError(f'Aba "{block.tab}": cabeçalho da tabela "{block.name}" '
                         f'{"repetido" if found else "não encontrado"}. A planilha mudou de layout?')
@@ -452,7 +722,9 @@ def check_formulas(grids, plans):
 
 
 def build_plan(sheet, roadmap):
-    """Lê a planilha, confere se é a esperada e calcula o que muda. Não grava."""
+    """Lê a planilha, confere se é a esperada e calcula o que muda. Não grava.
+
+    Devolve o plano das tabelas e a linha atual de cada nota."""
     titles = {s["properties"]["title"] for s in sheet.fetch_sheet_metadata()["sheets"]}
     missing = [tab for tab in TABS if tab not in titles]
     if missing:
@@ -466,7 +738,7 @@ def build_plan(sheet, roadmap):
             raise SyncError(f'Aba "{tab}", {cell}: esperava "{text}". A planilha mudou de layout?')
     plans = [BlockPlan(b, roadmap.rows[b.name], *locate(grids[b.tab], b)) for b in BLOCKS]
     check_formulas(grids, plans)
-    return plans
+    return plans, [locate_note(grids[note.tab], note) for note in NOTES]
 
 
 def rgb(color):
@@ -497,19 +769,41 @@ def insert_rows(sheet, ids, plans):
         sheet.batch_update({"requests": requests})
 
 
+def chip(sheet_id, row, col, state_text):
+    background, text = CHIP_COLORS.get(split_icon(str(state_text))[0], NO_CHIP)
+    return {"repeatCell": {
+        "range": cell_range(sheet_id, row, col, col),
+        "cell": {"userEnteredFormat": {
+            "backgroundColor": rgb(background),
+            "textFormat": {"foregroundColor": rgb(text)}}},
+        "fields": "userEnteredFormat.backgroundColor,"
+                  "userEnteredFormat.textFormat.foregroundColor"}}
+
+
+def auto_height(sheet_id, first, count):
+    return {"autoResizeDimensions": {"dimensions": {
+        "sheetId": sheet_id, "dimension": "ROWS",
+        "startIndex": first - 1, "endIndex": first - 1 + count}}}
+
+
+def note_looks(sheet_id, note, row, text):
+    requests = []
+    if note.chip:
+        requests.append(chip(sheet_id, row, ord(note.col) - 65, text))
+    if note.chars:  # célula mesclada não tem altura automática
+        height = 18 * -(-len(text) // note.chars) + 18
+        requests.append({"updateDimensionProperties": {
+            "range": {"sheetId": sheet_id, "dimension": "ROWS",
+                      "startIndex": row - 1, "endIndex": row},
+            "properties": {"pixelSize": height}, "fields": "pixelSize"}})
+    return requests
+
+
 def looks(sheet_id, block, first, rows):
     requests = []
     for i, row in enumerate(rows):
         if block.chip is not None:
-            col = block.cols[block.chip]
-            background, text = CHIP_COLORS.get(split_icon(str(row[block.chip]))[0], NO_CHIP)
-            requests.append({"repeatCell": {
-                "range": cell_range(sheet_id, first + i, col, col),
-                "cell": {"userEnteredFormat": {
-                    "backgroundColor": rgb(background),
-                    "textFormat": {"foregroundColor": rgb(text)}}},
-                "fields": "userEnteredFormat.backgroundColor,"
-                          "userEnteredFormat.textFormat.foregroundColor"}})
+            requests.append(chip(sheet_id, first + i, block.cols[block.chip], row[block.chip]))
         if block.dates and isinstance(row[0], int):
             requests.append({"repeatCell": {
                 "range": cell_range(sheet_id, first + i, 1, 1),
@@ -517,32 +811,100 @@ def looks(sheet_id, block, first, rows):
                     "numberFormat": {"type": "DATE", "pattern": block.dates}}},
                 "fields": "userEnteredFormat.numberFormat"}})
     if not block.spans:  # o ajuste automático ignora células mescladas e cortaria o texto
-        requests.append({"autoResizeDimensions": {"dimensions": {
-            "sheetId": sheet_id, "dimension": "ROWS",
-            "startIndex": first - 1, "endIndex": first - 1 + len(rows)}}})
+        requests.append(auto_height(sheet_id, first, len(rows)))
     return requests
 
 
-def write(sheet, plans, cells):
-    ids = {s["properties"]["title"]: s["properties"]["sheetId"]
-           for s in sheet.fetch_sheet_metadata()["sheets"]}
+GUARD = "sync-roadmap: a planilha é um espelho de data/roadmap.md"
+FULL_FIRST, FULL_ROWS, FULL_WIDTHS = 6, 2000, (21, 240, 300, 80, 900)
+FULL_HEADER = ("Seção", "Assunto", "Tipo", "Texto")
+
+
+def prepare_sheets(sheet):
+    """Cria a aba FULL e o aviso de edição, se faltarem. Devolve {aba: id}."""
+    sheets = sheet.fetch_sheet_metadata()["sheets"]
+    ids = {x["properties"]["title"]: x["properties"]["sheetId"] for x in sheets}
+    if FULL not in ids:
+        reply = sheet.batch_update({"requests": [{"addSheet": {"properties": {
+            "title": FULL, "gridProperties": {
+                "rowCount": FULL_ROWS, "columnCount": len(FULL_WIDTHS),
+                "frozenRowCount": FULL_FIRST - 1, "hideGridlines": True}}}}]})
+        ids[FULL] = reply["replies"][0]["addSheet"]["properties"]["sheetId"]
+        sheet.batch_update({"requests": full_format(ids[FULL])})
+    guarded = {x["properties"]["title"] for x in sheets
+               if any(p.get("description") == GUARD for p in x.get("protectedRanges", []))}
+    requests = [{"addProtectedRange": {"protectedRange": {
+        "range": {"sheetId": ids[tab]}, "description": GUARD, "warningOnly": True}}}
+        for tab in (*TABS, FULL) if tab not in guarded]
+    if requests:
+        sheet.batch_update({"requests": requests})
+    return ids
+
+
+def full_format(sheet_id):
+    """Mesmo visual das outras abas."""
+    def paint(first, last, background, color, size, bold):
+        return {"repeatCell": {
+            "range": {"sheetId": sheet_id, "startRowIndex": first - 1, "endRowIndex": last,
+                      "startColumnIndex": 1, "endColumnIndex": len(FULL_WIDTHS)},
+            "cell": {"userEnteredFormat": {
+                "backgroundColor": rgb(background), "wrapStrategy": "WRAP",
+                "verticalAlignment": "MIDDLE",
+                "padding": {"top": 6, "bottom": 6, "left": 8, "right": 8},
+                "textFormat": {"foregroundColor": rgb(color), "fontFamily": "Inter",
+                               "fontSize": size, "bold": bold}}},
+            "fields": "userEnteredFormat(backgroundColor,wrapStrategy,verticalAlignment,"
+                      "padding,textFormat)"}}
+
+    merges = [{"mergeCells": {"range": cell_range(sheet_id, row, 1, len(FULL_WIDTHS) - 1),
+                              "mergeType": "MERGE_ALL"}} for row in (2, 3)]
+    widths = [{"updateDimensionProperties": {
+        "range": {"sheetId": sheet_id, "dimension": "COLUMNS", "startIndex": i, "endIndex": i + 1},
+        "properties": {"pixelSize": width}, "fields": "pixelSize"}}
+        for i, width in enumerate(FULL_WIDTHS)]
+    return [*merges, *widths,
+            paint(2, 2, "#0f172a", "#f8fafc", 16, True),
+            paint(3, 3, "#0f172a", "#ccd4e0", 10, False),
+            paint(FULL_FIRST - 1, FULL_FIRST - 1, "#0f172a", "#f8fafc", 10, True),
+            paint(FULL_FIRST, FULL_ROWS, "#ffffff", "#0f172a", 10, False)]
+
+
+def write(sheet, plan, roadmap):
+    plans, note_rows = plan
+    capacity = FULL_ROWS - FULL_FIRST + 1
+    if len(roadmap.full) > capacity:
+        raise SyncError(f"O roadmap tem mais de {capacity} linhas de texto. Aumente FULL_ROWS.")
+    ids = prepare_sheets(sheet)
     insert_rows(sheet, ids, plans)
 
+    def shift(tab, row):
+        return row + sum(p.insert for p in plans if p.block.tab == tab and p.header_row < row)
+
     # Uma chamada só, com as linhas que sobraram em branco: ou grava tudo, ou nada.
-    data = [{"range": f"'{tab}'!{cell}", "values": [[text]]} for (tab, cell), text in cells.items()]
+    data = [{"range": f"'{tab}'!{cell}", "values": [[text]]}
+            for (tab, cell), text in roadmap.cells.items()]
     requests = []
-    for plan in plans:
-        block, cols = plan.block, plan.block.cols
-        first = plan.header_row + 1 + sum(
-            p.insert for p in plans if p.block.tab == block.tab and p.header_row < plan.header_row)
-        total = plan.capacity + plan.insert
-        rows = plan.rows + [[""] * len(cols)] * (total - len(plan.rows))
+    for note, row, text in zip(NOTES, note_rows, roadmap.notes):
+        row = shift(note.tab, row)
+        data.append({"range": f"'{note.tab}'!{note.col}{row}", "values": [[text]]})
+        requests += note_looks(ids[note.tab], note, row, text)
+    for item in plans:
+        block, cols = item.block, item.block.cols
+        first = shift(block.tab, item.header_row) + 1
+        total = item.capacity + item.insert
+        rows = item.rows + [[""] * len(cols)] * (total - len(item.rows))
         # None = não mexer: são as células escondidas pela mesclagem.
         values = [[row[cols.index(c)] if c in cols else None for c in range(cols[0], cols[-1] + 1)]
                   for row in rows]
         data.append({"range": f"'{block.tab}'!{chr(65 + cols[0])}{first}:"
                               f"{chr(65 + cols[-1])}{first + total - 1}", "values": values})
-        requests += looks(ids[block.tab], block, first, plan.rows)
+        requests += looks(ids[block.tab], block, first, item.rows)
+    full = roadmap.full + [[""] * 4] * (capacity - len(roadmap.full))
+    data += [{"range": f"'{FULL}'!B2", "values": [["Roadmap completo — AYA"]]},
+             {"range": f"'{FULL}'!B3", "values": [[roadmap.cells[PANEL, "B3"]]]},
+             {"range": f"'{FULL}'!B{FULL_FIRST - 1}:E{FULL_ROWS}",
+              "values": [list(FULL_HEADER), *full]}]
+    requests.append(auto_height(ids[FULL], FULL_FIRST, len(roadmap.full)))
     sheet.values_batch_update({"valueInputOption": "RAW", "data": data})
     sheet.batch_update({"requests": requests})
 
@@ -568,6 +930,8 @@ def print_parse(roadmap):
         print(f"\n{block.tab} · {block.name}: {len(rows)} linhas")
         for row in rows:
             print("  - " + " | ".join(str(c)[:60] for c in row[:3]))
+    print(f"\nTextos fora das tabelas: {len(roadmap.notes)}")
+    print(f"{FULL}: {len(roadmap.full)} linhas")
     for warning in roadmap.warnings:
         print(f"\nAviso: {warning}")
 
@@ -586,12 +950,12 @@ def sync(key, sheet_id, roadmap, dry_run):
     # Os logs do Actions são públicos: mensagem curta, sem o corpo da resposta do Google.
     try:
         sheet = connect(key, sheet_id, read_only=dry_run)
-        plans = build_plan(sheet, roadmap)
-        print_plan(plans)
+        plan = build_plan(sheet, roadmap)
+        print_plan(plan[0])
         if dry_run:
             print("\nDry run: nada foi gravado.")
             return
-        write(sheet, plans, roadmap.cells)
+        write(sheet, plan, roadmap)
         print("\nPlanilha atualizada.")
     except SpreadsheetNotFound:
         raise SyncError("Planilha não encontrada. Confira o ROADMAP_SHEET_ID.") from None

@@ -5,6 +5,7 @@ o erro aparece no PR, e não no sync depois do merge.
 """
 
 import re
+from dataclasses import replace
 from datetime import date
 
 import pytest
@@ -27,7 +28,7 @@ class FakeSheet:
 
     def __init__(self, filled=3):
         self.tabs = {tab: {} for tab in s.TABS}
-        self.requests = []
+        self.requests, self.guards = [], {}
         next_row = dict.fromkeys(s.TABS, 20)
         for (tab, cell), text in s.ANCHORS.items():
             self.tabs[tab][int(cell[1:]), ord(cell[0]) - 65] = text
@@ -44,9 +45,15 @@ class FakeSheet:
                 cells[row, 1] = block.footer + " (texto fixo)"
                 row += 1
             next_row[block.tab] = row + block.gap
+        # Rótulos soltos ficam no fim da aba, onde qualquer inserção acima os desloca.
+        for note in s.NOTES:
+            cells = self.tabs[note.tab]
+            if not any(c == 1 and str(v).startswith(note.label) for (_, c), v in cells.items()):
+                cells[max(r for r, _ in cells) + 4, 1] = note.label
 
     def fetch_sheet_metadata(self):
-        return {"sheets": [{"properties": {"title": t, "sheetId": t}} for t in self.tabs]}
+        return {"sheets": [{"properties": {"title": t, "sheetId": t},
+                            "protectedRanges": self.guards.get(t, [])} for t in self.tabs]}
 
     def values_batch_get(self, ranges, params):
         assert params == {"valueRenderOption": "FORMULA"}
@@ -76,7 +83,17 @@ class FakeSheet:
 
     def batch_update(self, body):
         self.requests += body["requests"]
+        replies = []
         for request in body["requests"]:
+            if "addSheet" in request:
+                title = request["addSheet"]["properties"]["title"]
+                assert title not in self.tabs
+                self.tabs[title] = {}
+                replies.append({"addSheet": {"properties": {"sheetId": title}}})
+            if "addProtectedRange" in request:
+                guard = request["addProtectedRange"]["protectedRange"]
+                assert guard["warningOnly"]
+                self.guards.setdefault(guard["range"]["sheetId"], []).append(guard)
             if "insertDimension" not in request:
                 continue
             span = request["insertDimension"]["range"]
@@ -88,6 +105,7 @@ class FakeSheet:
                     if str(value).startswith("=") and f"'{tab}'!" in value:
                         cells[key] = re.sub(r"\d+", lambda m: str(
                             int(m[0]) + count * (int(m[0]) > at)), value)
+        return {"replies": replies}
 
     def read(self, block):
         """Linhas preenchidas da tabela, achada pelo cabeçalho."""
@@ -99,8 +117,7 @@ class FakeSheet:
 
 def run(sheet, roadmap=None):
     roadmap = roadmap or parse()
-    plans = s.build_plan(sheet, roadmap)
-    s.write(sheet, plans, roadmap.cells)
+    s.write(sheet, s.build_plan(sheet, roadmap), roadmap)
     return roadmap
 
 
@@ -177,6 +194,44 @@ def test_markdown_fora_do_formato_para_antes_de_gravar(old, new):
         parse(MD.replace(old, new))
 
 
+def test_texto_corrido_do_roadmap_real_e_encontrado():
+    roadmap = parse()
+    texts = [*roadmap.notes, *(c for rows in roadmap.rows.values() for row in rows for c in row)]
+    assert s.SEE_FULL not in texts
+    assert all(roadmap.notes)
+
+
+def test_texto_corrido_que_mudou_de_nome_nao_trava_o_sync():
+    roadmap = parse(MD.replace("### Marco agente", "### Agente").replace("**Problema:**", "**Dor:**"))
+    assert roadmap.rows["Passos do deep dive"] == [["—", s.SEE_FULL, "—", ""]]
+    assert roadmap.rows["Frentes em curso"][0][2] == s.SEE_FULL
+    assert any("Marco agente" in w for w in roadmap.warnings)
+
+
+def test_passos_numerados():
+    md = "### X\n\n**Ordem.**\n0. ✅ API de busca: Tavily.\n1. 📋 Plano (algo).\n\n**Fim.**\n2. 📋 Fora\n"
+    assert s.steps(md, "X", "Ordem.") == [
+        (0, "API de busca", "✅ Concluído", "Tavily."), (1, "Plano", "📋 Planejado", "(algo).")]
+
+
+def test_balanco_divide_o_texto_sem_perder_nada():
+    bullets = [s.plain(x) for x in s.section(MD, s.BALANCE) if x.startswith("- **")]
+    rows = parse().rows["Balanço"]
+    assert len(rows) == len(bullets) + 1
+    for bullet, row in zip(bullets, rows):
+        assert bullet.endswith(f"{row[1]} {row[2]}".strip())
+
+
+def test_aba_completa_tem_todas_as_secoes_e_todo_o_texto():
+    full = parse().full
+    headings = [s.plain(h) for h in re.findall(r"^#{3,6} (.+)$", MD, re.M)]
+    assert set(headings) <= {row[1] for row in full}
+    text = " ".join(row[3] for row in full)
+    for line in MD.splitlines():
+        if line.startswith("- "):
+            assert s.plain(line[2:]) in text
+
+
 # ── Gravação ──────────────────────────────────────────────────────────────────
 
 
@@ -191,6 +246,36 @@ def test_grava_todas_as_tabelas(filled):
     assert len(footers) == 2
 
 
+def test_notas_ficam_no_lugar_depois_de_inserir_linhas():
+    sheet = FakeSheet(1)
+    roadmap = run(sheet)
+    for note, text in zip(s.NOTES, roadmap.notes):
+        cells = sheet.tabs[note.tab]
+        if note.label == "Regras de evidência":
+            assert text in cells.values()
+            continue
+        row = next(r for (r, c), v in cells.items() if c == 1 and str(v).startswith(note.label))
+        assert cells[row + note.down, ord(note.col) - 65] == text
+
+
+def test_aba_completa_e_aviso_de_edicao_sao_criados_uma_vez():
+    sheet = FakeSheet()
+    roadmap = run(sheet)
+    run(sheet)
+    full = sheet.tabs[s.FULL]
+    assert [[full.get((s.FULL_FIRST + i, c), "") for c in range(1, 5)]
+            for i in range(len(roadmap.full))] == roadmap.full
+    assert set(sheet.guards) == {*s.TABS, s.FULL}
+    assert all(len(g) == 1 for g in sheet.guards.values())
+
+
+def test_aba_completa_limpa_o_que_sobra():
+    sheet, roadmap = FakeSheet(), parse()
+    run(sheet, roadmap)
+    run(sheet, replace(roadmap, full=roadmap.full[:10]))
+    assert max(r for r, _ in sheet.tabs[s.FULL]) == s.FULL_FIRST + 9
+
+
 def test_formula_cobre_as_linhas_novas():
     sheet = FakeSheet()
     roadmap = run(sheet)
@@ -200,10 +285,10 @@ def test_formula_cobre_as_linhas_novas():
 
 def test_linha_nova_do_painel_e_mesclada():
     sheet = FakeSheet(1)
-    roadmap = run(sheet)
-    merged = [r for r in sheet.requests if "mergeCells" in r]
-    expected = sum((len(roadmap.rows[b.name]) - 1) * sum(x[0] != x[1] for x in b.spans)
-                   for b in s.BLOCKS)
+    plans, _ = s.build_plan(sheet, parse())
+    run(sheet)
+    merged = [r for r in sheet.requests if r.get("mergeCells", {}).get("range", {}).get("sheetId") == s.PANEL]
+    expected = sum(p.insert * sum(x[0] != x[1] for x in p.block.spans) for p in plans)
     assert len(merged) == expected > 0
 
 
@@ -219,7 +304,7 @@ def test_encolher_e_crescer_de_novo():
     sheet, roadmap = FakeSheet(), parse()
     run(sheet, roadmap)
     rows = roadmap.rows[BOARD.name]
-    run(sheet, s.Roadmap(roadmap.rows | {BOARD.name: rows[:5]}, roadmap.cells, []))
+    run(sheet, replace(roadmap, rows=roadmap.rows | {BOARD.name: rows[:5]}))
     assert sheet.read(BOARD) == rows[:5]
     run(sheet, roadmap)
     assert sheet.read(BOARD) == rows
@@ -241,11 +326,17 @@ def short_formula(sheet):
     sheet.tabs[s.PANEL][5, 16] = f"=COUNTA('{BOARD.tab}'!C21:C22)"
 
 
+def drop_label(sheet):
+    cells = sheet.tabs[s.FRONTS]
+    del cells[next(k for k, v in cells.items() if v == "Marco Agente")]
+
+
 @pytest.mark.parametrize("change, message", [
     (rename_tab, "Abas não encontradas na planilha: Apostas"),
     (change_header, "Quadro por estado"),
     (formula_in_table, "há fórmula na tabela"),
     (short_formula, "cobre só parte"),
+    (drop_label, 'rótulo "Marco Agente'),
 ])
 def test_layout_diferente_para_antes_de_gravar(change, message):
     sheet = FakeSheet()

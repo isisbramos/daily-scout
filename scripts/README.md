@@ -115,18 +115,28 @@ Limite conhecido: as 3 entradas atuais são do mesmo dia (17/11) e as mais antig
 
 Espelha `data/roadmap.md` na planilha "AYA's Daily — Roadmap". O Markdown continua sendo a fonte da verdade: a planilha é só para leitura. Roda em `sync-roadmap-sheets.yml` a cada push na `main` que mude o roadmap ou o script.
 
-| Aba | Tabelas sincronizadas (mesmo nome em `data/roadmap.md`) | Continua manual |
-| --- | --- | --- |
-| Painel | "O que está rodando hoje", "O que ainda não se sabe", próximas decisões, ciclo de medição, "Como ler" e data do sync | Regras de evidência no rodapé. KPIs e gráficos são fórmulas |
-| Quadro Geral | Quadro por estado e "O que mudou recentemente" | — |
-| Etapa 14 & Fila | Entregas da etapa 14, T2 e fila única | Textos do topo, backlog do AYA Studio e regra de saída |
-| Frentes Ativas | Ordem de execução, feedback da ed. 262 e planejado | Passo 2, quadro de frentes, etapas do deep dive e do LinkedIn |
-| Apostas & Descartados | Apostas, pausados e descartados, propostas técnicas | Tabela do topo |
-| Histórico & Balanço | Entregas da seção 4 ("Fundação" e meses), feedback das ed. 245–260 e frente editorial PM | Balanço editorial do topo |
+| Aba | Origem em `data/roadmap.md` |
+| --- | --- |
+| Painel | "O que está rodando hoje", "O que ainda não se sabe", próxima decisão, ciclo de medição e "Como ler" com as regras. KPIs e gráficos são fórmulas |
+| Quadro Geral | Quadro por estado e "O que mudou recentemente" |
+| Etapa 14 & Fila | Identidade, engenharia de prompts, entregas da etapa 14, T2, backlog do AYA Studio, fila única e regra de saída |
+| Frentes Ativas | Ordem de execução, passo 2, as 4 frentes em medição ou andamento, feedback da ed. 262, planejado, deep dive e LinkedIn |
+| Apostas & Descartados | Repertório interno, retificações, apostas, pausados e descartados, propostas técnicas |
+| Histórico & Balanço | Balanço editorial, entregas da seção 4, feedback das ed. 245–260 e frente editorial PM |
+| Roadmap completo | O arquivo inteiro, uma linha por parágrafo, item ou linha de tabela. O script cria a aba se ela não existir |
 
-- "Continua manual" são textos resumidos à mão, sem uma tabela equivalente no Markdown. O sync não os atualiza.
-- Cada tabela é achada pelo cabeçalho. Pode mudar de linha, mas não de nome: se uma aba, seção ou coluna for renomeada, o script para antes de gravar e diz qual.
+- Trechos de texto corrido entram resumidos em frases inteiras. O texto completo está em "Roadmap completo".
+- Cada tabela é achada pelo cabeçalho. Pode mudar de linha, mas não de nome: se uma aba, tabela ou coluna for renomeada, o script para antes de gravar e diz qual.
+- Se um trecho de texto corrido mudar de nome no roadmap, o sync não para: a célula aponta para "Roadmap completo" e o log avisa.
 - Se faltam linhas, o script insere dentro da tabela, e as fórmulas e os gráficos se expandem sozinhos. Se sobram, limpa os valores.
+- O "Quadro Kanban de Produto" não é alterado pelo script.
+
+### Regras de uso da planilha
+
+- **Ler, filtrar e comentar:** livre. Para filtrar ou ordenar, use uma visualização com filtro, que não mexe nas linhas.
+- **Mudar algo:** comente na célula e avise no projeto. O pedido é avaliado e, se aprovado pela Isis, entra em `data/roadmap.md` por PR. O sync leva de volta para a planilha.
+- **Editar células:** evite. O próximo sync sobrescreve. O script liga um aviso de edição do Google em cada aba que grava.
+- **Renomear ou apagar abas, tabelas e colunas:** só junto com o script.
 
 ### Setup (uma vez)
 
