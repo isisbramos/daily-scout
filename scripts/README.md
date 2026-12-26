@@ -118,13 +118,16 @@ Espelha `data/roadmap.md` na planilha "AYA's Daily — Roadmap". O Markdown cont
 | Aba | Origem em `data/roadmap.md` |
 | --- | --- |
 | Painel | "O que está rodando hoje", "O que ainda não se sabe", próxima decisão, ciclo de medição e "Como ler" com as regras. KPIs e gráficos são fórmulas |
-| Quadro Geral | Quadro por estado e "O que mudou recentemente" |
-| Etapa 14 & Fila | Identidade, engenharia de prompts, entregas da etapa 14, T2, backlog do AYA Studio, fila única e regra de saída |
-| Frentes Ativas | Ordem de execução, passo 2, as 4 frentes em medição ou andamento, feedback da ed. 262, planejado, deep dive e LinkedIn |
-| Apostas & Descartados | Repertório interno, retificações, apostas, pausados e descartados, propostas técnicas |
-| Histórico & Balanço | Balanço editorial, entregas da seção 4, feedback das ed. 245–260 e frente editorial PM |
+| Quadro Geral | Board de cards por estado, com "O que mudou recentemente" |
+| Etapa 14 & Fila | Trilha das entregas da etapa 14, T2 e fila única |
+| Frentes Ativas | Trilhas: ordem de execução, frentes em curso, feedback da ed. 262, planejado, deep dive e LinkedIn |
+| Apostas & Descartados | Cards: frentes futuras, apostas, pausados e descartados, propostas técnicas |
+| Histórico & Balanço | Balanço editorial e trilhas: entregas da seção 4, frente editorial PM e feedback das ed. 245–260 |
+| "… (detalhe)", ocultas | As tabelas completas de cada uma das cinco abas acima. Alimentam as fórmulas do Painel |
 | Roadmap completo | O arquivo inteiro, uma linha por parágrafo, item ou linha de tabela. O script cria a aba se ela não existir |
 
+- **Abas visuais** (`roadmap_visuals.py`): as cinco abas de board e trilha são redesenhadas inteiras a cada sync, com textos curtos. Na primeira gravação, as abas que tinham as tabelas são renomeadas para "… (detalhe)" e ocultadas. As fórmulas acompanham a mudança. Para ver uma tabela completa: menu ☰ no rodapé da planilha → aba "… (detalhe)".
+- Na trilha, a etapa acesa é a atual. Se o estado tem mais de um ícone, vale o menos avançado.
 - Trechos de texto corrido entram resumidos em frases inteiras. O texto completo está em "Roadmap completo".
 - Cada tabela é achada pelo cabeçalho. Pode mudar de linha, mas não de nome: se uma aba, tabela ou coluna for renomeada, o script para antes de gravar e diz qual.
 - Se um trecho de texto corrido mudar de nome no roadmap, o sync não para: a célula aponta para "Roadmap completo" e o log avisa.
@@ -135,6 +138,7 @@ Espelha `data/roadmap.md` na planilha "AYA's Daily — Roadmap". O Markdown cont
 
 - **Ler, filtrar e comentar:** livre. Para filtrar ou ordenar, use uma visualização com filtro, que não mexe nas linhas.
 - **Mudar algo:** comente na célula e avise no projeto. O pedido é avaliado e, se aprovado pela Isis, entra em `data/roadmap.md` por PR. O sync leva de volta para a planilha.
+- **Comentários nas abas visuais:** ficam presos à posição, não ao item. Se o item mudar de lugar num sync, o comentário não vai junto: cite o nome do item.
 - **Editar células:** evite. O próximo sync sobrescreve. O script liga um aviso de edição do Google em cada aba que grava.
 - **Renomear ou apagar abas, tabelas e colunas:** só junto com o script.
 

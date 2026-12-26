@@ -9,6 +9,7 @@ on:
     paths:
       - 'data/roadmap.md'
       - 'scripts/sync_roadmap_sheets.py'
+      - 'scripts/roadmap_visuals.py'
   workflow_dispatch:
     inputs:
       dry_run:

@@ -27,6 +27,11 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from scripts import roadmap_visuals as visuals  # noqa: E402
+from scripts.roadmap_visuals import (  # noqa: E402
+    CHIP_COLORS, LABELS, NO_CHIP, detail_name, rgb, split_icon)
+
 ROADMAP = Path(__file__).resolve().parent.parent / "data" / "roadmap.md"
 BRT = timezone(timedelta(hours=-3))
 
@@ -100,18 +105,6 @@ def table(md, title, header):
         if rows:
             return rows
     raise SyncError(f'"{title}": tabela com colunas {", ".join(header)} não encontrada ou vazia.')
-
-
-def split_icon(text):
-    match = re.match(r"([^\w\s(]+)\s*(.*)", text)
-    return (match.group(1).replace("\ufe0f", ""), match.group(2)) if match else ("", text)
-
-
-LABELS = {
-    "📋": "Planejado", "🔨": "Em andamento", "🚢": "Mergeado, aguardando publicação",
-    "📏": "Em produção, em medição", "🎯": "Avaliado", "✅": "Concluído",
-    "⏳": "Aguardando decisão", "💤": "Pausado", "❌": "Descartado",
-}
 
 
 def state(text):
@@ -449,8 +442,9 @@ class Block:
         return list(range(1, len(self.header) + 1))
 
 
-PANEL, BOARD, STAGE = "Painel", "Quadro Geral", "Etapa 14 & Fila"
-FRONTS, BETS, HISTORY = "Frentes Ativas", "Apostas & Descartados", "Histórico & Balanço"
+PANEL = "Painel"
+# As tabelas completas ficam nas abas de detalhe, ocultas. As visuais usam o nome curto.
+BOARD, STAGE, FRONTS, BETS, HISTORY = map(detail_name, visuals.VISUALS)
 
 BLOCKS = (
     Block("Próximas decisões", PANEL, ("#", "Próximas Decisões (1 a 3)", "Situação"), decisions,
@@ -581,14 +575,6 @@ ANCHORS = {(PANEL, "B10"): "O que está rodando hoje",
            (PANEL, "H10"): "⚠️ O que ainda não se sabe",
            (BOARD, "B2"): "Quadro Geral — Roadmap da AYA"}
 
-# Cores que a planilha já usava em cada estado: (fundo, texto).
-CHIP_COLORS = {
-    "📋": ("#f1f5f9", "#475569"), "🔨": ("#e0e7ff", "#3730a3"), "🚢": ("#cffafe", "#155e75"),
-    "📏": ("#dbeafe", "#1e40af"), "🎯": ("#dcfce7", "#166534"), "✅": ("#dcfce7", "#166534"),
-    "⏳": ("#fef3c7", "#92400e"), "💤": ("#fee2e2", "#991b1b"), "❌": ("#fee2e2", "#991b1b"),
-}
-NO_CHIP = ("#ffffff", "#0f172a")
-
 
 @dataclass
 class Roadmap:
@@ -705,14 +691,14 @@ def locate(grid, block):
     return header_row, capacity, before
 
 
-def check_formulas(grids, plans):
+def check_formulas(grids, plans, names):
     """Nenhuma fórmula dentro das tabelas, e as que apontam para elas cobrem todas as linhas."""
     for plan in plans:
         block, first, last = plan.block, plan.header_row + 1, plan.header_row + plan.capacity
         for row in range(first, last + 1):
             if any(str(grids[block.tab].get(row, col)).startswith("=") for col in block.cols):
                 raise SyncError(f'Aba "{block.tab}", linha {row}: há fórmula na tabela.')
-        pattern = re.compile(rf"'{re.escape(block.tab)}'!\$?[A-Z]+\$?{first}:\$?[A-Z]+\$?(\d+)")
+        pattern = re.compile(rf"'{re.escape(names[block.tab])}'!\$?[A-Z]+\$?{first}:\$?[A-Z]+\$?(\d+)")
         for grid in grids.values():
             for line in grid.values:
                 for cell in line:
@@ -722,28 +708,30 @@ def check_formulas(grids, plans):
                                         f"(linhas {first} a {last}): {cell}")
 
 
+def legacy_name(tab):
+    """Nome da aba antes de existir a versão visual: sem o "(detalhe)"."""
+    return tab.removesuffix(" (detalhe)")
+
+
 def build_plan(sheet, roadmap):
     """Lê a planilha, confere se é a esperada e calcula o que muda. Não grava.
 
     Devolve o plano das tabelas e a linha atual de cada nota."""
     titles = {s["properties"]["title"] for s in sheet.fetch_sheet_metadata()["sheets"]}
-    missing = [tab for tab in TABS if tab not in titles]
+    names = {tab: tab if tab in titles else legacy_name(tab) for tab in TABS}
+    missing = [name for name in names.values() if name not in titles]
     if missing:
         raise SyncError(f"Abas não encontradas na planilha: {', '.join(missing)}. "
                         "Foram renomeadas, ou o ROADMAP_SHEET_ID é de outra planilha?")
-    response = sheet.values_batch_get([f"'{tab}'!A1:Q1000" for tab in TABS],
+    response = sheet.values_batch_get([f"'{name}'!A1:Q1000" for name in names.values()],
                                       params={"valueRenderOption": "FORMULA"})
     grids = {tab: Grid(r.get("values", [])) for tab, r in zip(TABS, response["valueRanges"])}
     for (tab, cell), text in ANCHORS.items():
         if grids[tab].a1(cell) != text:
             raise SyncError(f'Aba "{tab}", {cell}: esperava "{text}". A planilha mudou de layout?')
     plans = [BlockPlan(b, roadmap.rows[b.name], *locate(grids[b.tab], b)) for b in BLOCKS]
-    check_formulas(grids, plans)
+    check_formulas(grids, plans, names)
     return plans, [locate_note(grids[note.tab], note) for note in NOTES]
-
-
-def rgb(color):
-    return {k: int(color[i:i + 2], 16) / 255 for k, i in (("red", 1), ("green", 3), ("blue", 5))}
 
 
 def cell_range(sheet_id, row, first_col, last_col):
@@ -818,11 +806,38 @@ def looks(sheet_id, block, first, rows):
 
 GUARD = "sync-roadmap: a planilha é um espelho de data/roadmap.md"
 FULL_FIRST, FULL_ROWS, FULL_WIDTHS = 6, 2000, (21, 240, 300, 80, 900)
+VISUAL_ROWS = 400
 FULL_HEADER = ("Seção", "Assunto", "Tipo", "Texto")
 
 
+def split_visuals(sheet):
+    """Na 1ª vez, a aba com as tabelas vira "… (detalhe)", oculta, e a visual ocupa o lugar.
+
+    Renomear preserva as fórmulas do Painel. Um pedido só por planilha: ou muda tudo, ou nada."""
+    sheets = {x["properties"]["title"]: x["properties"]
+              for x in sheet.fetch_sheet_metadata()["sheets"]}
+    requests, added = [], 0
+    for tab in visuals.VISUALS:
+        if detail_name(tab) not in sheets:
+            requests.append({"updateSheetProperties": {
+                "properties": {"sheetId": sheets[tab]["sheetId"], "title": detail_name(tab),
+                               "hidden": True}, "fields": "title,hidden"}})
+        elif tab in sheets:
+            continue
+        old = sheets.get(tab) or sheets[detail_name(tab)]
+        requests.append({"addSheet": {"properties": {
+            "title": tab, "index": old["index"] + added,  # cada aba nova empurra as seguintes
+            **({"tabColor": old["tabColor"]} if "tabColor" in old else {}),
+            "gridProperties": {"rowCount": VISUAL_ROWS, "columnCount": 14,
+                               "frozenRowCount": 3, "hideGridlines": True}}}})
+        added += 1
+    if requests:
+        sheet.batch_update({"requests": requests})
+
+
 def prepare_sheets(sheet):
-    """Cria a aba FULL e o aviso de edição, se faltarem. Devolve {aba: id}."""
+    """Cria o que faltar: abas visuais, aba FULL e aviso de edição. Devolve {aba: id}."""
+    split_visuals(sheet)
     sheets = sheet.fetch_sheet_metadata()["sheets"]
     ids = {x["properties"]["title"]: x["properties"]["sheetId"] for x in sheets}
     if FULL not in ids:
@@ -836,7 +851,7 @@ def prepare_sheets(sheet):
                if any(p.get("description") == GUARD for p in x.get("protectedRanges", []))}
     requests = [{"addProtectedRange": {"protectedRange": {
         "range": {"sheetId": ids[tab]}, "description": GUARD, "warningOnly": True}}}
-        for tab in (*TABS, FULL) if tab not in guarded]
+        for tab in (*TABS, *visuals.VISUALS, FULL) if tab not in guarded]
     if requests:
         sheet.batch_update({"requests": requests})
     return ids
@@ -875,6 +890,10 @@ def write(sheet, plan, roadmap):
     capacity = FULL_ROWS - FULL_FIRST + 1
     if len(roadmap.full) > capacity:
         raise SyncError(f"O roadmap tem mais de {capacity} linhas de texto. Aumente FULL_ROWS.")
+    canvases = visuals.draw(roadmap.rows, roadmap.cells[PANEL, "B3"])
+    for tab, canvas in canvases.items():
+        if canvas.row > VISUAL_ROWS:
+            raise SyncError(f'Aba "{tab}" passou de {VISUAL_ROWS} linhas. Aumente VISUAL_ROWS.')
     ids = prepare_sheets(sheet)
     insert_rows(sheet, ids, plans)
 
@@ -908,6 +927,8 @@ def write(sheet, plan, roadmap):
     requests.append(auto_height(ids[FULL], FULL_FIRST, len(roadmap.full)))
     sheet.values_batch_update({"valueInputOption": "RAW", "data": data})
     sheet.batch_update({"requests": requests})
+    sheet.batch_update({"requests": [
+        request for tab, canvas in canvases.items() for request in canvas.requests(ids[tab])]})
 
 
 def connect(key, sheet_id, read_only):
@@ -938,6 +959,7 @@ def print_parse(roadmap):
 
 
 def print_plan(plans):
+    print(f"\nAbas visuais, redesenhadas a cada sync: {', '.join(visuals.VISUALS)}")
     print("\nPlanilha (linhas preenchidas, antes → depois):")
     for plan in plans:
         extra = f", {plan.insert} linhas inseridas" if plan.insert else ""
