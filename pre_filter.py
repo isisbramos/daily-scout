@@ -133,7 +133,7 @@ def run_pre_filter(
     logger.info(f"  Pre-filter input: {len(items)} items")
 
     # Step 1: URL dedup
-    items = _dedup_by_url(items)
+    items = _dedup_by_url(items, track_origins=track_origins)
     logger.info(f"  After URL dedup: {len(items)}")
 
     # Step 2: Fuzzy title dedup — v5: marca cross-source em vez de deletar
@@ -198,7 +198,7 @@ def _normalize_url(url: str) -> str:
     return url.lower()
 
 
-def _dedup_by_url(items: list[SourceItem]) -> list[SourceItem]:
+def _dedup_by_url(items: list[SourceItem], *, track_origins=False) -> list[SourceItem]:
     """Remove duplicatas exatas por URL (com normalização robusta)."""
     by_url: dict[str, SourceItem] = {}
     unique = []
@@ -211,11 +211,11 @@ def _dedup_by_url(items: list[SourceItem]) -> list[SourceItem]:
             by_url[clean_url] = item
             unique.append(item)
         else:
-            _inherit_summary(kept, item)
+            _inherit_summary(kept, item, track_origins=track_origins)
     return unique
 
 
-def _inherit_summary(winner: SourceItem, loser: SourceItem) -> None:
+def _inherit_summary(winner: SourceItem, loser: SourceItem, *, track_origins=False) -> None:
     """Se o item mantido no dedup não tem resumo e o descartado tem, herda o resumo.
 
     O vencedor costuma ser o de maior engagement (HN, Reddit), que não traz resumo;
@@ -225,6 +225,11 @@ def _inherit_summary(winner: SourceItem, loser: SourceItem) -> None:
     loser_summary = (loser.extra or {}).get("summary")
     if loser_summary and not (winner.extra or {}).get("summary"):
         winner.extra = dict(winner.extra or {}, summary=loser_summary)
+        if track_origins:
+            # A origem é o item doador inicial, inclusive após várias trocas.
+            # Metadado fora de extra, do prompt e do formato serializado.
+            winner._t2_summary_from = getattr(loser, "_t2_summary_from",
+                                               (loser.source_id, loser.url))
 
 
 def _dedup_by_title_with_cross_source(
@@ -266,7 +271,7 @@ def _dedup_by_title_with_cross_source(
                     winner._t2_urls = (*existing._t2_urls, item.url)
                 winner.cross_source_count = new_count
                 winner.cross_source_ids = new_ids
-                _inherit_summary(winner, loser)
+                _inherit_summary(winner, loser, track_origins=track_origins)
 
                 merged = True
                 break
