@@ -4,6 +4,10 @@
 
 **Pergunta do teste.** A AYA distingue utilidade imediata, impacto emergente, evidência insuficiente e descarte quando recebe apenas títulos e metadados? Uma pauta pode merecer investigação sem merecer publicação.
 
+## Controles complementares propostos
+
+Os oito casos históricos continuam congelados. Para validar mudanças de seleção, aplicar também os [quatro pares de controle](controles-curadoria.md) em uma rodada independente. Repetição, Lançamentos, abstenção e preenchimento do Radar exigem contexto que o v1 não contém. Não agregar os resultados.
+
 ## Material e limites
 
 Oito candidatos dos três arquivos de replay de 17/11/2026. Cada objeto foi copiado integralmente e sem rótulo para o arquivo de entradas. Na chave abaixo, o primeiro número indica a posição no arquivo novo. A letra e o número seguintes indicam arquivo original e posição, contando a partir de 1. O link aponta para a versão congelada. A data identifica a coleta de referência, sem presumir a data do fato.

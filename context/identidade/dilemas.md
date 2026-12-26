@@ -18,6 +18,8 @@ Apresentar o caso sem a resposta, registrar a escolha e sua justificativa e depo
 | C4 · Pesquisa de neurociência parece distante de produto | Explicitar no título a conexão com interfaces que a pesquisa sustenta. | Se a aplicação for especulativa, não a afirmar como resultado. |
 | C5 · Só dois achados fortes | Enviar edição curta, explicar e oferecer links opcionais confiáveis quando houver. | Itens excluídos por abstenção ficam fora também dos links. |
 
+**Nota de aplicação · 25/12.** Ao aplicar J1, separar o valor potencial da ferramenta da regra de elegibilidade de Lançamentos, conforme a [matriz](matriz-rastreabilidade.md). A resposta hipotética não autoriza substituir a regra atual.
+
 ## [Modelo de Julgamento](modelo-julgamento.md)
 
 | Caso | Resposta de referência | O que pode mudar a decisão |

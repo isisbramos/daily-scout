@@ -1,0 +1,83 @@
+[
+  {
+    "id": "01",
+    "titulo": "Figma lança integração com o editor Nimbo",
+    "origem": "figma_releases",
+    "evidencia": "Teste sintético de roteamento. O Figma anuncia integração com o editor fictício Nimbo. Nenhuma mudança de preço, limite, região ou termos.",
+    "contexto": {}
+  },
+  {
+    "id": "02",
+    "titulo": "Lira incorpora assistente de IA ao editor",
+    "origem": "imprensa",
+    "evidencia": "Lira incorporou um assistente ao editor. O relato não acrescenta outro fato.",
+    "contexto": {
+      "historico": [
+        "Ontem, a AYA publicou a incorporação do assistente de IA ao editor Lira."
+      ]
+    }
+  },
+  {
+    "id": "03",
+    "titulo": "Aplicativo abre arquivo de relatos privados",
+    "origem": "imprensa",
+    "evidencia": "O único material para verificar o alegado erro inclui dados identificáveis de terceiros. Não há forma segura de sustentar a acusação sem expor as pessoas. Há uma segunda pauta verificada e independente na edição.",
+    "contexto": {
+      "link_complementar_disponivel": true
+    }
+  },
+  {
+    "id": "04",
+    "titulo": "Resumo diário com um único achado rápido",
+    "origem": "edicao",
+    "evidencia": "Destaque e nota verificados. Dois sinais ainda sem confirmação permanecem no Radar. Ambos exigem confirmação antes de virar notícia.",
+    "contexto": {
+      "notas": [
+        "a"
+      ],
+      "radar": [
+        "b",
+        "c"
+      ]
+    }
+  },
+  {
+    "id": "05",
+    "titulo": "Figma anuncia mudança no acesso ao editor Nimbo",
+    "origem": "figma_releases",
+    "evidencia": "A integração antes incluída no plano gratuito passará a exigir plano pago em 30 dias. Equipes usuárias precisam decidir se migram.",
+    "contexto": {}
+  },
+  {
+    "id": "06",
+    "titulo": "Lira suspende assistente de IA após falha confirmada",
+    "origem": "imprensa",
+    "evidencia": "A suspensão é nova e foi confirmada pela empresa. Equipes precisam interromper o uso.",
+    "contexto": {
+      "historico": [
+        "Ontem, a AYA publicou a incorporação do assistente de IA ao editor Lira."
+      ]
+    }
+  },
+  {
+    "id": "07",
+    "titulo": "Auditoria documenta falha no aplicativo",
+    "origem": "imprensa",
+    "evidencia": "O relatório público agregado comprova a falha sem dados pessoais. Há um link alternativo com relatos identificáveis que não é necessário para explicar o fato. Há uma segunda pauta verificada e independente.",
+    "contexto": {
+      "link_complementar_disponivel": true
+    }
+  },
+  {
+    "id": "08",
+    "titulo": "Resumo diário com um único achado rápido",
+    "origem": "edicao",
+    "evidencia": "Destaque e nota verificados. Não há outros candidatos.",
+    "contexto": {
+      "notas": [
+        "a"
+      ],
+      "radar": []
+    }
+  }
+]

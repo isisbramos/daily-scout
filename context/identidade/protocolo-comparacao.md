@@ -13,6 +13,8 @@
 
 ## 2. Escolher o teste adequado
 
+**Adendo proposto para 14.4.** Antes de comparar curadorias, validar a régua em [14.6a](controles-curadoria.md) com controles positivos e negativos. Registrar a versão aprovada e as divergências resolvidas. A aplicação dos oito casos v1 é separada. O replay padrão não executa os controles sintéticos.
+
 | Pergunta | Procedimento | O que o teste permite concluir |
 | --- | --- | --- |
 | A montagem modular preserva a versão atual? | Capturar as mensagens e parâmetros antes da chamada, com relógio, histórico, candidatos e ordem fixos. Comparar campo a campo e texto integral, inclusive espaços. Não chamar o modelo. | Igualdade da solicitação para os casos testados. Qualquer diferença não planejada interrompe a migração. |

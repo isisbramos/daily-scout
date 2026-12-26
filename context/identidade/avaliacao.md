@@ -19,6 +19,10 @@ Uma aplicação imediata pode valer mais que uma análise de impacto futuro. Nã
 
 Acompanhar a evolução por dimensão, sem nota única. Separar feedback, assinaturas, cancelamentos e correções conforme a disponibilidade dos [dados](../../data/metricas.md). Nenhum sinal isolado determina qualidade.
 
+## Calibração antes da curadoria integral
+
+**Plano proposto.** Em 14.6a, verificar se a régua distingue respostas aceitáveis de falhas deliberadas nos [pares de controle](controles-curadoria.md). Esta evidência é pré-requisito para 14.4. Em 14.6b, concluir a cobertura dos 15 dilemas e a sinalização de regressões. A janela da LAB permanece inalterada.
+
 ## Resposta a quedas recorrentes
 
 **Início · A.** Apenas sinalizar a queda no Content Report. Sem diagnóstico automático, proposta de mudança ou experimento. A intervenção de Isis é facultativa.

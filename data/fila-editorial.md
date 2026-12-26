@@ -1,5 +1,7 @@
 # Fila de ajustes editoriais
 
+**Registro de observações.** A ordem de implementação e publicação fica exclusivamente na [fila única do roadmap](roadmap.md#fila-única-de-mudanças-editoriais).
+
 > Movido de `docs/EDITOR_NOTES.md` (migração de contexto, Fase 2). Mesmas instruções de uso de antes.
 
 Espaço livre pra você (Isis, como leitora) anotar, assim que perceber, quando um
