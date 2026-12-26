@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AYA • T2 | Corroboração de evidências</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060A09;color:#f4f2ea;font:16px/1.5 system-ui,sans-serif;--green:#1fe070;--line:#294136;--dim:#b6c6bd}
+main{width:min(1110px,92%);margin:auto;padding:30px 0 60px}header,nav,.bars div{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:20px;justify-content:space-between}
+strong{font: bold 25px Georgia;letter-spacing:4px}small,header,label,dt,button{font:12px/1.5 monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
+i{color:var(--green);font-weight:400}h1,h2{font:normal clamp(36px,5vw,65px)/1.07 Georgia;margin:30px 0 14px}h2{font-size:32px}p{color:var(--dim);max-width:74ch;margin:8px 0 21px}
+.panel,dl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.panel,article{border:1px solid var(--line);border-radius:14px;background:#0e1612;padding:22px}
+.bars{grid-column:span 2}.bars div{margin:12px 0}.bars span{width:90px}meter{flex:1;min-width:40px}progress{appearance:none;flex:1;width:30px;height:9px;border:none;background:#27372e}
+progress::-webkit-progress-bar{background:#27372e}progress::-webkit-progress-value{background:var(--color)}progress::-moz-progress-bar{background:var(--color)}
+b{color:var(--green)}.number{display:block;font:40px Georgia}dl{margin:21px 0 25px}dd{margin:4px 0 0}dt{border-top:1px solid var(--line);padding-top:12px}
+nav{gap:8px;margin-bottom:16px}button{cursor:pointer;border:1px solid #587565;border-radius:25px;background:none;padding:8px 15px}button[aria-pressed=true]{background:var(--green);color:#060A09;border-color:var(--green)}
+article{margin-bottom:10px;padding:16px 20px}article:not([hidden]){display:grid;grid-template-columns:2.3fr repeat(3,1fr) .9fr;align-items:center;gap:12px}
+article p{font-size:14px;margin:5px 0}article small{font-size:11px}article span{display:block;font-size:15px}em{color:#ffc480;font-style:normal}.bad{color:#ff9c91}.same{color:#c2d4ca}
+footer{margin-top:32px;border-top:1px solid var(--line)}code{overflow-wrap:anywhere}
+@media(max-width:800px){.panel,dl,article:not([hidden]){grid-template-columns:1fr 1fr}article section{grid-column:span 2}header{gap:6px}.panel{padding:14px}}
+@media print{body{background:white;color:#111;--green:#056335;--line:#aaa;--dim:#333}article,.panel{background:white;break-inside:avoid}nav{display:none}article[hidden]{display:block}em,.same,.bad{color:#222}}
+</style>
+<main>
+<header><strong>AYA <i>◉</i></strong><span>Inteligência editorial &nbsp; / &nbsp; T2 &nbsp; / &nbsp; Art. 6º</span><span>26 dez 2026 · Ensaio offline</span></header>
+<h1>Quantas origens sustentam<br><i>a mesma afirmação?</i></h1>
+<p>Dois veículos podem repetir um comunicado. A candidata exige evidências independentes para liberar um destaque do Reddit. Os dois percursos recebem os mesmos casos sintéticos.</p>
+<div class="panel">
+<section class="bars"><small>Decisões conforme o esperado</small>
+{% for name,n,color in [('Atual',baseline,'#b6c6bd'),('Candidata',passed,'#1fe070')] %}
+<div><span>{{name}}</span><progress aria-label="{{name}}" style="--color:{{color}}" value="{{n}}" max="{{rows|length}}"></progress>{{n}}/{{rows|length}}</div>
+{% endfor %}</section>
+<section><small>Correções</small><b class="number">{{gains}}</b>decisões corrigidas</section>
+<section><small>Regressões</small><b class="number {{'bad' if losses}}">{{losses}}</b>nos casos testados</section></div>
+<dl><div><dt>Implementação</dt><dd>Candidata isolada</dd></div><div><dt>Merge</dt><dd>Pendente</dd></div><div><dt>Validação</dt><dd>Editorial pendente</dd></div><div><dt>Produção</dt><dd><em>Flag desligada</em></dd></div></dl>
+<h2>Decisões por cenário</h2>
+<p>A e B identificam origens revisadas para o destaque inicial. A contagem de itens considera URLs distintas. “Substituir” usa a primeira opção. “Abster” encerra o ensaio sem envio.</p>
+<nav aria-label="Filtrar resultados">{% for name in ['Todos','Ganho','Estável','Regressão','Falha'] %}<button aria-pressed="{{'true' if loop.first else 'false'}}">{{name}}</button>{% endfor %}<small id="total" aria-live="polite">{{rows|length}} casos</small></nav>
+{% for r in rows %}
+<article data-status="{{r.status}}">
+<section><small>{{'%02d'|format(loop.index)}} / {{r.channels|join(' + ')}}</small><div>{{r.case.name}}</div><p>{{r.case.why}}</p>
+<small>Itens {{r.count}} · Origens {{r.origins|join(' + ')|upper or 'sem confirmação'}}</small></section>
+{% for title,value in [('Atual',r.before),('Esperado',r.case.expected),('Candidata',r.after)] %}<div><small>{{title}}</small><span>{{value}}</span></div>{% endfor %}
+<b class="{{'bad' if not r.ok else 'same' if r.status=='Estável' else ''}}">{{r.status}}</b>
+</article>{% endfor %}
+<footer><h2>Limites do teste</h2>
+<p>A versão atual usa a lógica com a flag desligada. A candidata recebe origens classificadas previamente. O teste verifica o agrupamento, a barreira e a troca do destaque. A régua ainda precisa ser aplicada a matérias reais. Não houve busca, geração de texto, envio ou alteração da LAB.</p>
+<p>Uma regressão ocorre se a candidata perde um acerto da base ou altera a circulação. Uma falha indica decisão ainda incorreta. Nenhum resultado autoriza ativação. Custo e tempo da edição completa permanecem sem medição.</p>
+<small>Base 5d47bd1 · T2 v1 · <code>AYA_T2_CORROBORATION</code> · somente em simulação</small></footer>
+</main>
+<script>
+const buttons=document.querySelectorAll('button'), cases=document.querySelectorAll('article')
+buttons.forEach(btn=>btn.onclick=()=>{
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))
+ let n=0
+ cases.forEach(c=>{c.hidden=btn.textContent!=='Todos'&&c.dataset.status!==btn.textContent;if(!c.hidden)n++})
+ document.querySelector('#total').textContent=n?n+' caso(s)':'Nenhum caso nesta categoria'
+})
+</script></html>

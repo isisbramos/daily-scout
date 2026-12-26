@@ -47,6 +47,26 @@ Para investigar uma diferença, comparar localmente os objetos de `capture(caso)
 
 **Pronto para promover.** Para alteração editorial, o [protocolo v1](protocolo-comparacao.md) exige base pareada, evidência por caso, testes do repositório, avaliação privada aplicável, custo, tempo e reversão demonstrada. Respeitar a janela de medição em curso e a regra de uma mudança editorial por vez. Uma falha em princípio inegociável bloqueia a promoção. A decisão pública permanece separada e cabe a Isis.
 
+### Ensaio T2
+
+26/12/2026 · Art. 6º · [Estados no roadmap](../../data/roadmap.md#t2--corroboração-de-evidências). A T1 passou na [suíte do merge 3967d84](../../ci/test_runs.jsonl) com 527 testes. O ensaio da matriz foi reproduzido na base 5d47bd1. Duas entradas do Reddit podiam liberar o destaque.
+
+**Governança aprovada por Isis.** Uma intervenção editorial ativa, flag desligada por padrão e relatório HTML comparativo. A candidata exige simultaneamente DRY_RUN=true e AYA_T2_CORROBORATION=true no pipeline. Sem a flag, conservar a base. Em envio real, ignorar a flag mesmo que definida por engano. Nenhum workflow deve ligá-la. A simulação do pipeline completo pode consumir API. Para o teste offline, executar apenas os comandos abaixo na raiz com as dependências de desenvolvimento.
+
+```sh
+python -m scripts.prompt_snapshot
+python -m pytest tests/test_t2.py
+python -m scripts.t2_report /tmp/AYA-T2.html
+```
+
+O [gerador](../../scripts/t2_report.py) alterna a flag apenas no processo local, recria os itens por versão e usa o mesmo agrupamento e a mesma barreira do pipeline. O HTML mostra a fotografia da rodada v1. Gera o arquivo mesmo diante de divergência de decisão e retorna erro nesse caso. Conferir também os testes do prompt e de isolamento, que ficam fora dos 12 casos. Nenhum envio, modelo ou memória oficial nesses comandos.
+
+**Critério operacional da candidata.** A circulação continua no score. A instrução e o exemplo 9 qualificam a circulação apenas na simulação. Para o destaque do Reddit, exigir duas origens independentes com referências distintas para a mesma alegação. A URL normalizada elimina duplicatas antes do agrupamento. Os registros revisados são um mapa separado da coleta, passado por quem executa o ensaio em `reviewed_evidence` (URL exata para [Evidence](../../corroboration.py), com alegação, origem canônica, referência e confirmação de independência). Identificadores de veículos, títulos similares e campos enviados pelo modelo não comprovam independência. Sem revisão, a origem é desconhecida e não soma confirmação. URL do destaque sem vínculo com a coleta fica inelegível na simulação. A regra especial continua restrita às fontes já sujeitas à barreira.
+
+**Resultado técnico.** Base 5/12, candidata 12/12, sete correções, cinco decisões estáveis e nenhuma regressão observada nos casos sintéticos. A substituição percorre notas elegíveis, respeita repetições e a barreira é reaplicada após o revisor final. Sem substituto, registrar abstenção e encerrar apenas a simulação antes de renderizar, sem fallback ou nova tentativa. Essa contenção é provisória. Não define publicação em outra seção.
+
+**Ainda sem validação pública.** Verificar origens com textos reais da data, inclusive a correspondência entre alegação revisada e redação final. Não existe classificador automático de independência. Antes de ativar, demonstrar continuidade sem destaque e coerência de assunto, abertura e seções, tratar conflitos conforme arts. 21 e 22, medir custo e tempo pelo protocolo v1 e validar reversão em privado. O relatório não mede percepção de leitores. Para voltar à referência, remover a flag e reproduzir a captura T1. Manter a referência congelada. Produção exige outra mudança autorizada por Isis.
+
 ## Operação da LAB
 
 O [workflow da LAB](../../.github/workflows/aya-lab.yml) é independente do envio oficial. Acompanha o término do fluxo diário da main. A cada edição, verifica a etapa de persistência, os arquivos de uso, a curadoria e o título na memória. O arquivo de uso é gerado após a aceitação pelo serviço de envio, o que não comprova chegada na caixa postal. Não basta a execução oficial estar verde. Simulações, duplicatas do agendador e falhas de envio não devem gerar cópias.

@@ -25,6 +25,7 @@ from markupsafe import Markup, escape
 
 from llm_config import DEEPSEEK_MODEL, DEEPSEEK_EXTRA_BODY
 import llm_usage
+import corroboration
 from sources.base import SourceRegistry, SourceItem, clean_summary
 # Importar sources registra elas automaticamente no registry
 import sources.reddit
@@ -164,7 +165,7 @@ def filter_items(items: list[SourceItem], config: dict) -> list[SourceItem]:
     logger.info("PHASE 2: PRE-FILTER — dedup, score, trim")
     logger.info("=" * 50)
 
-    filtered = run_pre_filter(items, config)
+    filtered = run_pre_filter(items, config, track_origins=corroboration.enabled(dry_run=DRY_RUN))
     enrich_with_excerpts(filtered, config.get("article_fetch"))
     return filtered
 
@@ -689,11 +690,34 @@ def _prompt_entry(item: SourceItem, launch_ids: frozenset = frozenset()) -> dict
     return entry
 
 
+def check_highlight(content, filtered_items, recent_editions, *, reviews=None):
+    """Na base, manter o aviso histórico. Na candidata, abster se não houver troca."""
+    by_url = {it.url: it for it in filtered_items}
+    old = content.get("main_find", {})
+    reason = main_find_below_bar(old, by_url, reviews=reviews)
+    if not reason:
+        return
+    idx = find_eligible_quick_find(content.get("quick_finds", []), by_url, recent_editions,
+                                  reviews=reviews)
+    if idx is None:
+        if reviews is not None:
+            raise corroboration.NoEligibleHighlight(f"{old.get('url')}: {reason}, sem substituto")
+        logger.warning(f"Main-find bar: '{old.get('title', '')}' ({reason}) e nenhum quick_find "
+                       "elegível para substituir — mantido (revisar manualmente)")
+        return
+    promoted = content["quick_finds"].pop(idx)
+    content["main_find"] = promote_quick_find_to_main(promoted)
+    note_main_swap(content, old, f"barra do destaque: {reason}")
+    logger.warning(f"Main-find bar: '{old.get('title', '')}' ({reason}) — substituído por "
+                   f"'{promoted.get('title', '')[:50]}'")
+
+
 def curate_and_write(
     filtered_items: list[SourceItem],
     raw_count: int = 0,
     source_breakdown: dict[str, int] | None = None,
     max_retries: int = 5,
+    *, reviewed_evidence=None,
 ) -> dict:
     """Envia items pré-filtrados para o DeepSeek e recebe curadoria estruturada (v5).
 
@@ -758,7 +782,10 @@ def curate_and_write(
         recent_editions = []
         memory_block = ""
 
-    user_prompt = CURATION_PROMPT_TEMPLATE.format(
+    trial = corroboration.enabled(dry_run=DRY_RUN)
+    reviews = (reviewed_evidence or {}) if trial else None
+    template = corroboration.prompt_for_trial(CURATION_PROMPT_TEMPLATE) if trial else CURATION_PROMPT_TEMPLATE
+    user_prompt = template.format(
         context_block=context_block,
         memory_block=memory_block,
     ) + json.dumps(items_for_prompt, ensure_ascii=False, indent=2)
@@ -937,34 +964,12 @@ def curate_and_write(
                 except Exception as guard_err:
                     logger.warning(f"Dedup guard falhou (não-bloqueante): {guard_err}")
 
-            # ── Barra mínima do main_find (Rec. 2) ──
-            # Destaque vindo de fonte de baixa confiança (Reddit) sem corroboração é trocado,
-            # de forma determinística, pelo primeiro quick_find elegível (e que não repita
-            # edição recente). Roda DEPOIS do dedup guard pra validar o main_find final.
-            # Sem candidato: mantém e avisa. Blindado: erro aqui nunca quebra a curadoria.
+            # Após a trava de repetição, verificar também qualquer destaque promovido.
             try:
-                items_by_url = {it.url: it for it in filtered_items}
-                reason = main_find_below_bar(content.get("main_find", {}), items_by_url)
-                if reason:
-                    old_main = content["main_find"]
-                    old_title = old_main.get("title", "")
-                    idx = find_eligible_quick_find(
-                        content.get("quick_finds", []), items_by_url, recent_editions
-                    )
-                    if idx is not None:
-                        promoted = content["quick_finds"].pop(idx)
-                        content["main_find"] = promote_quick_find_to_main(promoted)
-                        note_main_swap(content, old_main, f"barra do destaque: {reason}")
-                        logger.warning(
-                            f"Main-find bar: '{old_title[:50]}' ({reason}) — substituído por "
-                            f"'{promoted.get('title', '')[:50]}'"
-                        )
-                    else:
-                        logger.warning(
-                            f"Main-find bar: '{old_title[:50]}' ({reason}) e nenhum quick_find "
-                            "elegível para substituir — mantido (revisar manualmente)"
-                        )
+                check_highlight(content, filtered_items, recent_editions, reviews=reviews)
             except Exception as bar_err:
+                if reviews is not None:
+                    raise
                 logger.warning(f"Main-find bar falhou (não-bloqueante): {bar_err}")
 
             # ── RADAR: link válido em todo item (o LLM às vezes omite url/display_url) ──
@@ -1034,6 +1039,8 @@ def curate_and_write(
                 logger.info(f"  [RADAR] {ri.get('title', 'N/A')}: {ri.get('why_watch', '')}")
             return content
 
+        except corroboration.NoEligibleHighlight:
+            raise
         except json.JSONDecodeError as e:
             logger.warning(f"Attempt {attempt + 1}: invalid JSON — {e}")
             if attempt < max_retries - 1:
@@ -1239,7 +1246,7 @@ def render_email(
 # send_via_buttondown e send_fallback importados de delivery.py
 
 # ── Pipeline principal ───────────────────────────────────────────────
-def run_pipeline():
+def run_pipeline(*, reviewed_evidence=None):
     """Executa o pipeline completo: Config → Fetch → Pre-Filter → Curate → Render → Send."""
     start_time = time.time()
 
@@ -1281,6 +1288,7 @@ def run_pipeline():
             filtered_items,
             raw_count=len(raw_items),
             source_breakdown=source_breakdown,
+            reviewed_evidence=reviewed_evidence,
         )
 
         # ── Step 3a: Revisor final (Rec. 1) — modo em sources_config.json: final_review.mode ──
@@ -1289,6 +1297,10 @@ def run_pipeline():
             content, filtered_items, config.get("final_review", {}),
             recent_editions=load_recent_editions(7),
         )
+
+        if corroboration.enabled(dry_run=DRY_RUN):
+            # O revisor em enforce pode substituir o destaque depois da primeira trava.
+            check_highlight(content, filtered_items, load_recent_editions(7), reviews=reviewed_evidence or {})
 
         # ── Step 3a-bis: Coerência (Rec. 6) — se algum guard trocou o destaque, a introdução
         # (que o leitor vê) é reescrita pro novo destaque. Falha aberta: nunca bloqueia o envio.
@@ -1429,7 +1441,7 @@ def run_pipeline():
 
         # ── Step 7: Generate social content (isolated — failures don't affect newsletter) ──
         social_success = False
-        if SOCIAL_ENABLED:
+        if SOCIAL_ENABLED and not corroboration.enabled(dry_run=DRY_RUN):
             try:
                 from social.content_adapter import adapt_for_linkedin, save_social_artifacts
 
@@ -1463,9 +1475,14 @@ def run_pipeline():
         logger.info(f"  Runtime: {total_time}")
         logger.info("=" * 50)
 
+    except corroboration.NoEligibleHighlight as exc:
+        logger.warning("[T2] Abstenção na simulação: %s", exc)
+        sys.exit(1)
     except (FetchError, CurationError) as e:
         # Falha na coleta ou curadoria — envia fallback e falha o job
         logger.error(f"{type(e).__name__}: {e}")
+        if corroboration.enabled(dry_run=DRY_RUN):
+            sys.exit(1)
         try:
             send_fallback(str(e))
         except Exception as fallback_err:
@@ -1479,6 +1496,8 @@ def run_pipeline():
     except Exception as e:
         # Erro inesperado — trata igual a FetchError/CurationError
         logger.error(f"PIPELINE FAILED (unexpected): {e}", exc_info=True)
+        if corroboration.enabled(dry_run=DRY_RUN):
+            sys.exit(1)
         try:
             send_fallback(str(e))
         except Exception as fallback_err:

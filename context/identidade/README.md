@@ -21,7 +21,7 @@
 | 13 | [Arquitetura de Aprendizado e Evolução Editorial](aprendizado.md) | v1.0 aprovada |
 | 14 | [Arquitetura e implementação](implementacao.md) | [Dez entregas](../../data/roadmap.md#implementação-da-inteligência-editorial) · [DoR e DoD](implementacao.md#preparação-técnica-da-etapa-14) · 14.1 e 14.2 em validação · [#279](implementacao.md#registro-da-rodada) |
 
-**Frente transversal · 25/12/2026.** [Desenho da engenharia de prompts](engenharia-prompts.md) concluído. Isis aprovou o [protocolo v1 e os limites](protocolo-comparacao.md). A aplicação das regras e a validação editorial seguem abertas.
+**Frente transversal · 25/12/2026.** [Desenho da engenharia de prompts](engenharia-prompts.md) concluído. Isis aprovou o [protocolo v1 e os limites](protocolo-comparacao.md). A aplicação das regras e a validação editorial seguem abertas. [Ensaio T2 e relatório reproduzível](implementacao.md#ensaio-t2) em 26/12.
 
 ## Como retomar
 

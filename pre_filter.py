@@ -117,6 +117,7 @@ def _load_theme_weights() -> dict[str, float]:
 def run_pre_filter(
     items: list[SourceItem],
     config: dict,
+    *, track_origins: bool = False,
 ) -> list[SourceItem]:
     """
     Pipeline de pré-filtragem (v5):
@@ -137,7 +138,7 @@ def run_pre_filter(
 
     # Step 2: Fuzzy title dedup — v5: marca cross-source em vez de deletar
     threshold = pf_config.get("dedup_similarity_threshold", 0.7)
-    items = _dedup_by_title_with_cross_source(items, threshold)
+    items = _dedup_by_title_with_cross_source(items, threshold, track_origins=track_origins)
     logger.info(f"  After title dedup (cross-source): {len(items)}")
 
     # Step 3: Recency filter
@@ -227,7 +228,7 @@ def _inherit_summary(winner: SourceItem, loser: SourceItem) -> None:
 
 
 def _dedup_by_title_with_cross_source(
-    items: list[SourceItem], threshold: float = 0.7
+    items: list[SourceItem], threshold: float = 0.7, *, track_origins: bool = False
 ) -> list[SourceItem]:
     """
     v5: Dedup que MARCA cross-source signal em vez de deletar.
@@ -237,6 +238,8 @@ def _dedup_by_title_with_cross_source(
     unique: list[SourceItem] = []
 
     for item in items:
+        if track_origins:
+            item._t2_urls = (item.url,)
         title_lower = item.title.lower().strip()
         merged = False
 
@@ -258,6 +261,9 @@ def _dedup_by_title_with_cross_source(
                     unique[i] = item
                 else:
                     winner, loser = existing, item
+                if track_origins:
+                    # URLs já deduplicadas. Preservar o grupo mesmo se o vencedor mudar.
+                    winner._t2_urls = (*existing._t2_urls, item.url)
                 winner.cross_source_count = new_count
                 winner.cross_source_ids = new_ids
                 _inherit_summary(winner, loser)
