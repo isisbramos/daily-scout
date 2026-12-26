@@ -1,0 +1,4 @@
+# Só para scripts/sync_roadmap_sheets.py (sync-roadmap-sheets.yml).
+# Fora do requirements.txt de propósito: o envio diário não depende disto.
+gspread==6.2.1
+google-auth==2.63.7

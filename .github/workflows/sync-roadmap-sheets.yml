@@ -1,0 +1,66 @@
+name: AYA — Sync do roadmap (Google Sheets)
+
+# Espelha data/roadmap.md na planilha do roadmap. Isolado do pipeline da newsletter:
+# uma falha aqui não afeta o envio diário. Setup dos secrets em scripts/README.md.
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'data/roadmap.md'
+      - 'scripts/sync_roadmap_sheets.py'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Só conferir, sem gravar na planilha'
+        type: boolean
+        default: true
+        required: false
+
+permissions:
+  contents: read
+
+# Dois merges seguidos: um sync por vez, e vale o mais recente.
+concurrency:
+  group: sync-roadmap-sheets
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+      ROADMAP_SHEET_ID: ${{ secrets.ROADMAP_SHEET_ID }}
+
+    steps:
+      # Sem os secrets, o push não falha: só avisa. O disparo manual falha com o motivo.
+      - name: Check secrets
+        id: secrets
+        run: |
+          if [ -n "$GCP_SA_KEY" ] && [ -n "$ROADMAP_SHEET_ID" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            echo "::warning::Sync pulado: cadastre GCP_SA_KEY e ROADMAP_SHEET_ID (scripts/README.md)."
+          else
+            echo "::error::Faltam os secrets GCP_SA_KEY e/ou ROADMAP_SHEET_ID (scripts/README.md)."
+            exit 1
+          fi
+
+      - name: Checkout repository
+        if: steps.secrets.outputs.ready == 'true'
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        if: steps.secrets.outputs.ready == 'true'
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        if: steps.secrets.outputs.ready == 'true'
+        run: pip install -r requirements-sheets.txt
+
+      - name: Sync roadmap
+        if: steps.secrets.outputs.ready == 'true'
+        run: python scripts/sync_roadmap_sheets.py ${{ inputs.dry_run && '--dry-run' || '' }}

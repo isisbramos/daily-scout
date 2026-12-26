@@ -44,3 +44,13 @@ uploads/
 # Relatório JUnit gerado por tests.yml/record_test_run.py — efêmero, o que
 # persiste é o resumo em ci/test_runs.jsonl.
 pytest-results.xml
+
+# Chaves do Google Cloud (Service Account). O repo é público: a chave vive só no
+# secret GCP_SA_KEY. O último padrão é o nome padrão do download (projeto-<12 hex>.json).
+*service-account*.json
+*service_account*.json
+*credentials*.json
+*sa-key*.json
+*sa_key*.json
+gcp-*.json
+*-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].json
