@@ -32,6 +32,7 @@ import sources.hackernews
 import sources.techcrunch
 import sources.lobsters
 import sources.rss_generic  # v5: AI lab blogs + geographic diversity sources
+import sources.model_watch  # desligamentos e preços anunciados, nas páginas oficiais
 import sources.huggingface_papers  # API JSON oficial — huggingface.co/papers não tem RSS
 from pre_filter import run_pre_filter
 from article_fetch import enrich_with_excerpts

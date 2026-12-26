@@ -123,7 +123,7 @@ def enrich_with_excerpts(items: list[SourceItem], config: dict | None) -> dict:
 
     targets = []
     for item in items[: int(cfg["top_n"])]:
-        if _should_skip(item.url):
+        if _should_skip(item.url) or (item.extra or {}).get("no_excerpt"):
             stats["skipped"] += 1
         else:
             targets.append(item)
