@@ -4,6 +4,8 @@
 
 **Pergunta de investigação.** Quando uma notícia amplia a visão de quem constrói produtos, mas ainda não justifica uma ação, a AYA consegue selecioná-la, explicar o ganho e reconhecer a qualidade dessa explicação na auditoria?
 
+**Atualização de 25/12.** [Inventário completo do código atual e diagnóstico com edições reais](diagnostico-prompts.md). Abaixo, o recorte que originou a investigação.
+
 ## Primeiro recorte | Achado do Dia
 
 O [modelo de julgamento](modelo-julgamento.md) admite tanto o ganho imediato quanto uma nova forma de entender o que pode mudar. Acompanhar um mesmo princípio ao longo do fluxo ajuda a localizar onde ele se perde.
@@ -36,11 +38,11 @@ Teste de especificidade sugerido para a avaliação humana. Se a frase couber em
 
 | Entrega | Evidência de conclusão |
 | --- | --- |
-| Inventário, iniciado | Listar instruções ativas em arquivos e em código, entradas, saídas, ponto de execução e alcance. Identificar caminhos opcionais e experimentais. |
+| [Inventário, concluído](diagnostico-prompts.md) | Listar instruções ativas em arquivos e em código, entradas, saídas, ponto de execução e alcance. Identificar caminhos opcionais e experimentais. |
 | Matriz de rastreabilidade, iniciada | Ligar princípios prioritários a instruções, exemplos, verificações e lacunas. Justificar cada proposta de preservar, reformular, consolidar, retirar ou mover para código, memória ou avaliação. |
 | Arquitetura modular | Definir o que é comum e o que depende da tarefa, precedência em conflitos e limites de custo e latência. Um módulo não exige uma chamada adicional. |
 | Exemplos e contraexemplos, iniciados | Documentar pares com justificativa e limites de inferência para cada comportamento em teste. |
 | Conjunto de referência | Fixar casos reais de utilidade imediata, impacto emergente, evidência insuficiente e descarte, com fontes disponíveis à época e critérios para aceitar leituras diferentes. |
 | Versões e comparação | Especificar como reproduzir a versão de referência, comparar qualidade, regressões, custo e tempo e reverter uma candidata. Registrar o que depende de validação futura. |
 
-**Próxima decisão.** Rastrear uma pauta selecionada e uma descartada da mesma edição, quando houver registros suficientes. Identificar se a primeira perda ocorreu na evidência, na seleção, na escrita ou na avaliação. Se faltar o registro, documentar a lacuna. Só então priorizar a primeira intervenção para teste isolado.
+**Resultado do rastreamento.** A edição 273 destacou a Anthropic. O revisor e a auditoria pediram a integração Figma e Slack, já destacada na 270. A causa da exclusão não está registrada. A [análise das 30 auditorias](diagnostico-prompts.md) propõe conferir as omissões com o histórico de cada dia antes de ajustar a seleção.
