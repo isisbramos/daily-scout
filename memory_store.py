@@ -491,7 +491,7 @@ def find_clean_quick_find(quick_finds: list[dict], records: list[dict], min_shar
 LOW_TRUST_MAIN_SOURCES = frozenset({"reddit"})
 
 
-def main_find_below_bar(item: dict, items_by_url: dict, low_trust=LOW_TRUST_MAIN_SOURCES) -> str | None:
+def main_find_below_bar(item: dict, items_by_url: dict, low_trust=LOW_TRUST_MAIN_SOURCES, *, reviews=None) -> str | None:
     """Barra mínima do destaque: retorna o MOTIVO se o item não pode ser main_find, senão None.
 
     Regra: item de fonte de baixa confiança só vale como main_find se outra fonte
@@ -499,6 +499,13 @@ def main_find_below_bar(item: dict, items_by_url: dict, low_trust=LOW_TRUST_MAIN
     url -> SourceItem (do pre-filter); item desconhecido nunca é bloqueado (falha aberta).
     """
     src_item = items_by_url.get((item or {}).get("url", ""))
+    if reviews is not None:
+        from corroboration import origins
+        if src_item is None:
+            return "URL sem vínculo com a coleta"
+        if src_item.source_id in low_trust and len(origins(src_item, reviews)) < 2:
+            return f"{src_item.source_id} sem duas origens independentes verificadas"
+        return None
     if src_item is None:
         return None
     if src_item.source_id in low_trust and src_item.cross_source_count <= 1:
@@ -507,12 +514,12 @@ def main_find_below_bar(item: dict, items_by_url: dict, low_trust=LOW_TRUST_MAIN
 
 
 def find_eligible_quick_find(quick_finds: list[dict], items_by_url: dict, records: list[dict] | None = None,
-                             min_shared: int = 2, low_trust=LOW_TRUST_MAIN_SOURCES) -> int | None:
+                             min_shared: int = 2, low_trust=LOW_TRUST_MAIN_SOURCES, *, reviews=None) -> int | None:
     """Índice do primeiro quick_find que passa na barra do main_find E (se `records` vier)
     não repete edição recente. None se não houver candidato."""
     covered = _covered_entities(records) if records else []
     for i, qf in enumerate(quick_finds):
-        if main_find_below_bar(qf, items_by_url, low_trust):
+        if main_find_below_bar(qf, items_by_url, low_trust, reviews=reviews):
             continue
         if covered and _overlap(qf, covered, min_shared) is not None:
             continue

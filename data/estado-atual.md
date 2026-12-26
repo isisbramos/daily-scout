@@ -12,6 +12,8 @@ O judge (`audit_agent.py`) usa o mesmo modelo por padrão; pode trocar por env v
 
 [Captura T1](../context/identidade/implementacao.md#captura-t1) executada manualmente ou pelos testes. Fora do envio diário e da LAB.
 
+[Corroboração T2](../context/identidade/implementacao.md#ensaio-t2) em simulação. A flag AYA_T2_CORROBORATION fica desligada por padrão e é ignorada em envio real. Nenhuma alteração de workflow ou configuração da LAB. [Estados e próximos critérios](roadmap.md#t2--corroboração-de-evidências).
+
 ## Framework editorial
 
 Versão v5.5.3 (calibração v5.5 de 17/11, PRs #66–#69) + achado do dia exige TESTE DE DECISÃO com SIM (#91, desde a edição de 04/12) + score fora do texto (#109, desde 10/12) + seção Lançamentos e memória da chamada (#121/#122, desde 20/12; a trava de chamada repetida também barra a fórmula "IA/agentes + entra/sai/vira/chega" no começo da chamada, PR de 21/12), em `prompts/curation_template.txt` + `prompts/system_instruction.txt`. Pipeline de curadoria:
