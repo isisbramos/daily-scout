@@ -22,6 +22,10 @@ NO_CHIP = ("#ffffff", "#0f172a")
 DARK, LIGHT, MUTED, LINE = "#0f172a", "#f8fafc", "#64748b", "#e2e8f0"
 DONE, TODO, WAITING, GREEN, WHITE = "#bbf7d0", "#f1f5f9", "#f59e0b", "#21c45e", "#ffffff"
 
+# Destaque do que mudou no roadmap: 2 = na última atualização; 1 = antes, no mesmo dia.
+# Lilás porque nenhum estado usa.
+NEWS_COLORS = {0: WHITE, 1: "#fae8ff", 2: "#f0abfc"}
+
 STAGES = (("📋", "Planejado"), ("🔨", "Fazendo"), ("🚢", "Mergeado"), ("📏", "Medindo"),
           ("🎯", "Avaliado"))
 STAGE_OF = {icon: i for i, (icon, _) in enumerate(STAGES)} | {"⏳": 0, "✅": 4}
@@ -97,7 +101,8 @@ class Canvas:
         self.cells, self.merges, self.heights = {}, [], {}
         self.row = 1
         for text, size, color, bold, height in (
-                (title, 16, LIGHT, True, 40), (subtitle, 10, "#ccd4e0", False, 26)):
+                (title, 16, LIGHT, True, 40),
+                (subtitle, 10, "#ccd4e0", False, 26 + 18 * subtitle.count("\n"))):
             line = {"bottom": edge(GREEN, "SOLID_MEDIUM")} if text == subtitle else None
             self.span(1, len(self.widths) - 1, text, style(DARK, color, size, bold, borders=line))
             self.next(height)
@@ -162,8 +167,10 @@ TRACK_WIDTHS = (330, 130, *[96] * len(STAGES), 380)
 TRACK, NOTE = 3, 3 + len(STAGES)  # colunas da 1ª etapa e da observação
 
 
-def trail(canvas, title, rows, headers=("Item", "Tipo", "Observação")):
-    """Uma linha por item (nome, tipo, estado, observação), com a etapa atual acesa."""
+def trail(canvas, title, rows, news, headers=("Item", "Tipo", "Observação")):
+    """Uma linha por item (nome, tipo, estado, observação), com a etapa atual acesa.
+
+    `news` traz o nível de destaque de cada linha (ver NEWS_COLORS)."""
     canvas.heading(title)
     head = style(DARK, LIGHT, bold=True)
     canvas.put(1, headers[0], head)
@@ -172,8 +179,8 @@ def trail(canvas, title, rows, headers=("Item", "Tipo", "Observação")):
         canvas.put(TRACK + i, f"{icon} {label}", style(DARK, LIGHT, 9, True, "CENTER"))
     canvas.put(NOTE, headers[2], head)
     canvas.next(32)
-    for name, kind, state, note in rows:
-        canvas.put(1, short(name, 80), style(bold=True, borders=UNDERLINE))
+    for (name, kind, state, note), new in zip(rows, news):
+        canvas.put(1, short(name, 80), style(NEWS_COLORS[new], bold=True, borders=UNDERLINE))
         canvas.put(2, short(kind, 40), style(color=MUTED, size=9, borders=UNDERLINE))
         canvas.put(NOTE, short(note, 110), style(color="#475569", size=9, borders=UNDERLINE))
         stage, icon = current_stage(state)
@@ -198,18 +205,18 @@ def trail(canvas, title, rows, headers=("Item", "Tipo", "Observação")):
 # ── Cards ─────────────────────────────────────────────────────────────────────
 
 
-def card(canvas, col, title, detail, icon):
+def card(canvas, col, title, detail, icon, new=0):
     """Card numa célula só: título em negrito e uma linha de detalhe."""
     title, detail = short(title, 58), short(detail, 60) if detail not in ("", "—") else ""
     text = f"{title}\n{detail}" if detail else title
     color = CHIP_COLORS.get(icon, NO_CHIP)[1]
     line = edge("#cbd5e1")
-    fmt = style(bold=True, borders={"left": edge(color, "SOLID_THICK"), "top": line,
+    fmt = style(NEWS_COLORS[new], bold=True, borders={"left": edge(color, "SOLID_THICK"), "top": line,
                                     "right": line, "bottom": line})
     start = len(title.encode("utf-16-le")) // 2  # a API conta em UTF-16
     runs = [{"startIndex": 0, "format": {"bold": True}},
             {"startIndex": start, "format": {
-                "bold": False, "fontSize": 9, "foregroundColor": rgb(MUTED)}}] if detail else None
+                "bold": False, "fontSize": 9, "foregroundColor": rgb("#334155" if new else MUTED)}}] if detail else None
     canvas.put(col, text, fmt, runs)
 
 
@@ -219,7 +226,7 @@ def spaced(width, count):
 
 
 def grid(canvas, title, cards, count):
-    """Cards (título, detalhe, ícone) lado a lado, `count` por linha."""
+    """Cards (título, detalhe, ícone, destaque) lado a lado, `count` por linha."""
     canvas.heading(title)
     for i in range(0, len(cards), count):
         for j, item in enumerate(cards[i:i + count]):
@@ -228,13 +235,13 @@ def grid(canvas, title, cards, count):
         canvas.next(8)
 
 
-def board(rows, subtitle, changes):
+def board(rows, news, subtitle, changes, changes_news):
     columns = {icon: [] for icon, _ in COLUMNS}
     stopped = []
-    for _, state, name, _, step in rows:
+    for (_, state, name, _, step), new in zip(rows, news):
         icon = split_icon(state)[0]
         icon = "🎯" if icon == "✅" else icon
-        columns.get(icon, stopped).append((name, step, icon))
+        columns.get(icon, stopped).append((name, step, icon, new))
     canvas = Canvas("Quadro Geral", subtitle, spaced(205, len(COLUMNS)))
     for i, (icon, label) in enumerate(COLUMNS):
         canvas.put(1 + 2 * i, f"{icon} {label} · {len(columns[icon])}",
@@ -251,9 +258,10 @@ def board(rows, subtitle, changes):
         grid(canvas, "Fora do fluxo", stopped, len(COLUMNS))
     canvas.heading("O que mudou recentemente")
     last = 2 * len(COLUMNS) - 1
-    for when, change, state, _ in changes:
+    for (when, change, state, _), new in zip(changes, changes_news):
         canvas.put(1, day(when), style(color=MUTED, borders=UNDERLINE))
-        canvas.span(2, last - 3, short(change, 110), style(bold=True, borders=UNDERLINE))
+        canvas.span(2, last - 3, short(change, 110),
+                    style(NEWS_COLORS[new], bold=True, borders=UNDERLINE))
         canvas.span(last - 2, last, state,
                     style(*CHIP_COLORS.get(split_icon(state)[0], NO_CHIP), 9, True,
                           borders=UNDERLINE))
@@ -273,79 +281,116 @@ def detail_name(tab):
     return f"{tab} (detalhe)"
 
 
-def draw(rows, synced):
-    """{aba: Canvas} a partir das linhas de cada tabela (nome do bloco → linhas)."""
-    sub = f"{synced} · Texto inteiro na aba Roadmap completo"
+def legend(news, day):
+    """Diz quantos itens mudaram e o que a cor significa."""
+    latest, earlier = news.count(2), news.count(1)
+    parts = ["Nada mudou nesta aba na última atualização"]
+    if latest:
+        parts = [f"🟣 Em lilás: {latest} {'item mudou' if latest == 1 else 'itens mudaram'} "
+                 "na última atualização"]
+    if earlier:
+        parts.append(f"Lilás claro: {earlier} {'mudou' if earlier == 1 else 'mudaram'} "
+                     f"antes, em {day}")
+    return " · ".join(parts)
 
-    stage = Canvas("Etapa 14 & Fila", sub, TRACK_WIDTHS)
+
+def draw(rows, synced, news=None, since=""):
+    """{aba: Canvas} a partir das linhas de cada tabela (nome do bloco → linhas).
+
+    `news`: nome do bloco → nível de destaque de cada linha; None se não há com o que comparar."""
+    def sub(*blocks):
+        line = f"{synced} · Texto inteiro na aba Roadmap completo"
+        return line if news is None else (
+            f"{line}\n{legend([n for name in blocks for n in news[name]], since)}")
+
+    new = news or {name: [0] * len(lines) for name, lines in rows.items()}
+
+    stage = Canvas(STAGE, sub("Entregas da etapa 14", "T2", "Fila única"), TRACK_WIDTHS)
     trail(stage, "As 10 entregas da etapa 14" if len(rows["Entregas da etapa 14"]) == 10
           else "Entregas da etapa 14",
           [(name, "", state, done) for name, state, _, done in rows["Entregas da etapa 14"]],
-          ("Entrega", "", "Para concluir"))
+          new["Entregas da etapa 14"], ("Entrega", "", "Para concluir"))
     stage.heading("T2 · Corroboração de evidências")
-    for name, *steps in rows["T2"]:
-        stage.put(1, name, style(bold=True, borders=UNDERLINE))
+    for (name, *steps), mark in zip(rows["T2"], new["T2"]):
+        stage.put(1, name, style(NEWS_COLORS[mark], bold=True, borders=UNDERLINE))
         spans = ((2, 3), (4, 5), (6, 7), (8, 8))
         for (a, b), label, text in zip(spans, ("Implementação", "Merge", "Validação", "Produção"),
                                        steps):
             stage.span(a, b, f"{label}\n{short(text, 60)}", style(TODO, size=9, borders=GAPS))
-        stage.next(64)
+        stage.next(80)
     stage.heading("Fila única: uma mudança editorial por vez, nesta ordem")
-    for order, change, condition in rows["Fila única"]:
+    for (order, change, condition), mark in zip(rows["Fila única"], new["Fila única"]):
         # Ordem 0 é o que já está no ar; 1 é a próxima da fila.
         icon = {"0": "📏", "1": "🔨"}.get(str(order)[:1] if not isinstance(order, int)
                                          else str(order), "📋")
         stage.put(1, f"{order} · {short(change, 80)}" if isinstance(order, int)
                   else short(change, 80), style(*CHIP_COLORS[icon], bold=True, borders=GAPS))
-        stage.span(2, NOTE, brief_line(condition), style(color="#475569", size=9,
-                                                        borders=UNDERLINE))
+        stage.span(2, NOTE, brief_line(condition),
+                   style(NEWS_COLORS[mark], "#475569", 9, borders=UNDERLINE))
         stage.next()
 
-    fronts = Canvas("Frentes Ativas", sub, TRACK_WIDTHS)
+    fronts = Canvas(FRONTS, sub(
+        "Ordem de execução", "Frentes em curso", "Feedback da ed. 262", "Planejado",
+        "Passos do deep dive", "Passos do LinkedIn"), TRACK_WIDTHS)
     trail(fronts, "Ordem de execução",
           [(what, step, state, then) for step, what, state, then in rows["Ordem de execução"]],
+          new["Ordem de execução"],
           ("Frente", "Passo", "Para avançar"))
     trail(fronts, "Frentes em curso",
           [(name, "", state, step) for name, state, _, _, step in rows["Frentes em curso"]],
+          new["Frentes em curso"],
           ("Frente", "", "Próximo passo"))
-    trail(fronts, "Feedback de leitor da ed. 262", rows["Feedback da ed. 262"])
-    trail(fronts, "Planejado", rows["Planejado"], ("Item", "Tipo", "Depende de"))
+    trail(fronts, "Feedback de leitor da ed. 262", rows["Feedback da ed. 262"],
+          new["Feedback da ed. 262"])
+    trail(fronts, "Planejado", rows["Planejado"], new["Planejado"], ("Item", "Tipo", "Depende de"))
     trail(fronts, "Deep dive autônomo",
           [(what, step, state, note) for step, what, state, note in rows["Passos do deep dive"]],
+          new["Passos do deep dive"],
           ("Entrega", "Passo", "Observação"))
     trail(fronts, "Post pessoal no LinkedIn",
           [(what, f"Etapa {n}", state, note)
            for n, what, state, note in rows["Passos do LinkedIn"]],
+          new["Passos do LinkedIn"],
           ("Ação", "Etapa", "Observação"))
 
-    bets = Canvas("Apostas & Descartados", sub, spaced(290, 4))
+    bets = Canvas(BETS, sub("Frentes futuras", "Apostas", "Pausados e descartados",
+                            "Propostas técnicas"), spaced(290, 4))
     grid(bets, "Frentes futuras", [(name, re.sub(r"^.*?(?:implementação|#\d+)\. ", "", scope),
-                                    split_icon(state)[0])
-                                   for name, state, scope in rows["Frentes futuras"]], 4)
+                                    split_icon(state)[0], mark)
+                                   for (name, state, scope), mark in
+                                   zip(rows["Frentes futuras"], new["Frentes futuras"])], 4)
     grid(bets, "Apostas (não decididas)",
-         [(name, gate, "⏳") for name, _, gate in rows["Apostas"]], 4)
+         [(name, gate, "⏳", mark) for (name, _, gate), mark in
+          zip(rows["Apostas"], new["Apostas"])], 4)
     grid(bets, "Pausados e descartados",
-         [(f"{split_icon(state)[0]} {name}", why, split_icon(state)[0])
-          for name, state, why in rows["Pausados e descartados"]], 4)
+         [(f"{split_icon(state)[0]} {name}", why, split_icon(state)[0], mark)
+          for (name, state, why), mark in
+          zip(rows["Pausados e descartados"], new["Pausados e descartados"])], 4)
     grid(bets, "Propostas técnicas",
-         [(name, benefit, "📋") for name, benefit, _ in rows["Propostas técnicas"]], 4)
+         [(name, benefit, "📋", mark) for (name, benefit, _), mark in
+          zip(rows["Propostas técnicas"], new["Propostas técnicas"])], 4)
 
-    past = Canvas("Histórico & Balanço", sub, TRACK_WIDTHS)
+    past = Canvas(HISTORY, sub("Balanço", "Entregas", "Frente editorial PM",
+                               "Feedback das ed. 245–260"), TRACK_WIDTHS)
     past.heading("Balanço editorial")
-    for name, evidence, reading, step in rows["Balanço"]:
-        past.span(1, 2, name, style(bold=True, borders=UNDERLINE))
+    for (name, evidence, reading, step), mark in zip(rows["Balanço"], new["Balanço"]):
+        past.span(1, 2, name, style(NEWS_COLORS[mark], bold=True, borders=UNDERLINE))
         past.span(3, NOTE, brief_line(evidence or reading or step, 230),
                   style(color="#475569", size=9, borders=UNDERLINE))
         past.next(48)
     trail(past, "Linha do tempo das entregas",
           [(name, day(when), state, note) for when, state, name, note in
-           reversed(rows["Entregas"])], ("Entrega", "Data", "Aprendizado"))
+           reversed(rows["Entregas"])], new["Entregas"][::-1], ("Entrega", "Data", "Aprendizado"))
     trail(past, "Frente editorial PM",
           [(name, day(when), state, note) for when, name, state, note in
-           reversed(rows["Frente editorial PM"])], ("Passo", "Data", "Observação"))
-    trail(past, "Feedback das ed. 245–260", rows["Feedback das ed. 245–260"])
+           reversed(rows["Frente editorial PM"])], new["Frente editorial PM"][::-1],
+          ("Passo", "Data", "Observação"))
+    trail(past, "Feedback das ed. 245–260", rows["Feedback das ed. 245–260"],
+          new["Feedback das ed. 245–260"])
 
-    return {BOARD: board(rows["Quadro por estado"], sub, rows["O que mudou recentemente"]),
+    states, recent = "Quadro por estado", "O que mudou recentemente"
+    return {BOARD: board(rows[states], new[states], sub(states, recent), rows[recent],
+                         new[recent]),
             STAGE: stage, FRONTS: fronts, BETS: bets, HISTORY: past}
 
 
