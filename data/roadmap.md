@@ -30,7 +30,7 @@ Revisão de 25/12 restrita à identidade e à engenharia editorial. As demais in
 
 **O que está rodando hoje.** Uma newsletter diária de IA para quem constrói **com** IA, com foco em Product Managers (recorte decidido em 15/11). Uma persona de IA escolhe e escreve a edição sem curadoria humana. O pipeline roda sozinho às 7h55 BRT: 30 fontes → pre-filter → curadoria por LLM com o TESTE DE DECISÃO → travas em código → envio pelo Buttondown. Duas vezes por semana a AYA manda por e-mail um brief (fato, implicação, tensão, perguntas) para a Isis escrever um post no LinkedIn pessoal, na voz dela. Todo sábado o Content Report avalia as últimas 30 edições. Detalhe técnico: `data/estado-atual.md`.
 
-**O que ainda não se sabe.** Se a AYA entrega valor para o leitor. Abertura, CTR (taxa de clique), retenção e engaged subs **não existem hoje**: o plano free do Buttondown não tem analytics (confirmado pela Isis em 19/12). Sobram o voto 🔥/👍/😐 (mistura votos da Isis e de leitores até ela marcar o navegador, item G) e o clique por achado (gravado na planilha, fora do repo). O juiz P/T/C foi comparado com a leitura humana em 23/12 (80%, só pelo título); o audit e o revisor final ainda não foram calibrados.
+**O que ainda não se sabe.** Se a AYA entrega valor para o leitor. Abertura, CTR (taxa de clique), retenção e engaged subs **não existem hoje**: o plano free do Buttondown não tem analytics (confirmado pela Isis em 19/12). Sobram o voto 🔥/👍/😐 (desde 23/12 o voto da Isis sai das contas; os anteriores seguem sem identificação) e o clique por achado (gravado na planilha, fora do repo). O juiz P/T/C foi comparado com a leitura humana em 23/12 (80%, só pelo título); o audit e o revisor final ainda não foram calibrados.
 
 ### Quadro por estado
 
@@ -60,6 +60,7 @@ Revisão de 25/12 restrita à identidade e à engenharia editorial. As demais in
 | 🎯 Avaliado | Envio às 7h55 BRT com disparo externo e guard (#59, #60, #120) | Ed. 241 (18/11) | Renovar o token `aya-dispatch` até meados de out/2027 |
 | 🎯 Avaliado | Diversidade por fonte na saída (#84) | Edição seguinte ao merge de 23/11 | Content Reports de 19/12 e 21/12: nenhuma edição com 3 ou mais itens da mesma fonte. Manter |
 | 🎯 Avaliado | Replay automático em PR que toca `prompts/` (#112) | 1º comentário conferido: PR #121 (19/12) | Roda e comenta (conferido nos PRs #121 e #122). Manter |
+| 🎯 Avaliado | Voto da Isis separado do voto de leitor (item G, #142) | 1º voto marcado: 23/12 (ed. 276) | Content Report de 26/12: 3 votos da editora fora das contas, 20 sem identificação, 0 de leitores. Manter. Em aberto: o voto dela ainda pesa no pre-filter, por assunto; tirar é mudança de seleção |
 | 🎯 Avaliado | Tokens e latência por chamada de LLM (#95) | Ed. de 08/12 | 12 edições em `memory/llm_usage.jsonl`. Usar quando o deep dive voltar |
 
 ### Próxima decisão
@@ -84,6 +85,7 @@ Revisão de 25/12 restrita à identidade e à engenharia editorial. As demais in
 | --- | --- | --- | --- |
 | 25/12 | Trava de repetição: empresa e produto principal (Anthropic/Claude, Google/Gemini…) contam como um nome só | 🔨 em revisão | PR de 25/12 |
 | 25/12 | Janela de 48h para os blogs da Anthropic e da OpenAI (posts eram cortados por data de meia-noite) | 🚢 vale da ed. de 26/12 | #153 |
+| 22/12 | Voto da Isis separado do voto de leitor no Content Report | 🎯 conferido em 26/12 | #142 |
 | 21/12 | Juiz e P/T/C enxergam a seção Lançamentos (audit v2.1) | 🎯 Lançamentos visíveis no relatório de 26/12 | #135 |
 | 21/12 | Trava da chamada barra a fórmula "IA entra/sai/vira" | 🚢 vale da ed. de 22/12 | #134 |
 | 21/12 | Content Report rodado de novo: ed. 245–274 todas na régua v2 (overall 2,8) | 🎯 reauditoria concluída | #127, #129 |
@@ -332,7 +334,6 @@ C, D, passo 2.4 e pilar 5 estão na [fila única](#fila-única-de-mudanças-edit
 
 | Item | Tipo | Estado | Depende de |
 | --- | --- | --- | --- |
-| **G** — separar o voto da Isis do voto de leitor no feedback. O navegador dela é marcado uma vez (`feedback.html?origem=editora`) e o Content Report mostra leitores, editora e sem identificação. O peso por assunto do pre-filter segue usando todos os votos, para não mudar a edição durante a medição. Pronto quando um voto dela aparecer como "editora" no relatório | Tooling | 🔨 Em revisão (22/12) | Merge; Isis marcar cada navegador em que vota (`docs/FEEDBACK_SETUP.md`); conferir no primeiro Content Report depois disso |
 | **B** — revisor final calibrado contra o audit v2 | Tooling | 📋 | Reauditoria |
 | Calibrar o juiz P/T/C | Tooling | 🔨 1ª rodada em 23/12 (#145) | Decisão da Isis sobre "enxergar antes" |
 | Replay retroativo do #91 e do #109 (entraram sem replay) | Avaliação | 📋 opcional | O workflow aceitar uma base anterior ao #91 |
@@ -518,7 +519,7 @@ Leitor real (ed. 257 e 260) e LLM-as-a-judge; detalhe em `data/fila-editorial.md
 | **E** — linha do link mostra o título original da peça | Higiene (template) | ✅ #101, 07/12 |
 | **A** — `audit_agent.py` usa o TESTE DE DECISÃO; re-auditar 245+ | Tooling | 🎯 Régua v2 mergeada em 14/12 (#119); correção do download (#127) e da sobrescrita pela cobertura (#129) em 19/12. Content Report de 21/12: ed. 245–274 todas na v2 (overall 2,8). Régua v2.1 com a seção Lançamentos em 21/12 (#135). Notas v1 e v2 não são comparáveis |
 | **H** — checagem de cobertura: lançamentos da semana nos agregadores (Google News pt-BR/en-US, HN) que não chegaram à curadoria; seção 2c (`coverage_check.py`) | Tooling, sem LLM, não muda a edição | 📏 #128, 1º relatório em 19/12. Casamento por palavras do título (lista a conferir, não veredito). Só os ~40 itens pré-filtrados de cada edição ficam guardados, então não distingue "nunca entrou no pool" de "cortado no pré-filtro" |
-| **G** — separar o voto da Isis do voto de leitor | Tooling | 🔨 Em revisão (22/12); ver Planejado |
+| **G** — separar o voto da Isis do voto de leitor | Tooling | 🎯 #142, mergeado em 22/12 e conferido no Content Report de 26/12 |
 | **D** — quick finds com a mesma régua do achado do dia | Editorial (prompt) | Dependência histórica de C · [ordem atual](#fila-única-de-mudanças-editoriais) |
 | **B** — revisor final calibrado contra o audit realinhado | Tooling | 📋 Depois da reauditoria |
 | **F** — preço e comparativo em lançamento de modelo | Feature | 📋 Dentro do deep dive |
