@@ -116,7 +116,7 @@ MAX_FETCH_WORKERS = 10
 
 
 # ── Fetch: all sources (config-driven) ──────────────────────────────
-def fetch_all_sources(config: dict) -> list[SourceItem]:
+def fetch_all_sources(config: dict, *, trace=None) -> list[SourceItem]:
     """Instancia sources do config e faz fetch em paralelo, com graceful degradation.
 
     Cada source.safe_fetch() já isola exceção e tem timeout (ver sources/base.py::fetch_feed),
@@ -128,6 +128,10 @@ def fetch_all_sources(config: dict) -> list[SourceItem]:
     logger.info("=" * 50)
 
     sources = SourceRegistry.create_sources(config)
+    if trace is not None:
+        for source in sources:
+            if source.source_id == "reddit":
+                source.diagnostics = trace.data["reddit"]
     logger.info(f"Active sources: {[s.source_id for s in sources]}")
 
     all_items: list[SourceItem] = []
@@ -717,7 +721,7 @@ def curate_and_write(
     raw_count: int = 0,
     source_breakdown: dict[str, int] | None = None,
     max_retries: int = 5,
-    *, reviewed_evidence=None,
+    *, reviewed_evidence=None, trace=None,
 ) -> dict:
     """Envia items pré-filtrados para o DeepSeek e recebe curadoria estruturada (v5).
 
@@ -783,6 +787,8 @@ def curate_and_write(
         memory_block = ""
 
     trial = corroboration.enabled(dry_run=DRY_RUN)
+    if trial and trace is not None:
+        trace.inputs(shuffled_items, items_for_prompt)
     reviews = (reviewed_evidence or {}) if trial else None
     template = corroboration.prompt_for_trial(CURATION_PROMPT_TEMPLATE) if trial else CURATION_PROMPT_TEMPLATE
     user_prompt = template.format(
@@ -855,6 +861,8 @@ def curate_and_write(
             # Títulos como a curadoria escreveu, antes dos filtros: a coerência compara com o que
             # sobrou para saber se a Transmissão ou a chamada citam um item que saiu (19/12/2026).
             snapshot_items(content)
+            if trial and trace is not None:
+                trace.stage("model", content)
 
             # Validação: quick_finds não pode estar vazio (mas aceita na última tentativa)
             if not content.get("quick_finds"):
@@ -1258,6 +1266,11 @@ def run_pipeline(*, reviewed_evidence=None):
     # ── Fail fast: valida env vars antes de qualquer I/O ──
     _validate_env()
     llm_usage.reset()
+    trace = None
+    if DEBUG_SAVE and corroboration.enabled(dry_run=DRY_RUN):
+        from t2_trace import Trace
+        trace = Trace(EDITION_NUMBER)
+    trace_args = {"trace": trace} if trace is not None else {}
 
     try:
         # ── Step 0: Load config ──
@@ -1270,7 +1283,7 @@ def run_pipeline(*, reviewed_evidence=None):
         logger.info(f"Config: {len(active_sources)} sources enabled: {active_sources}")
 
         # ── Step 1: Fetch ──
-        raw_items = fetch_all_sources(config)
+        raw_items = fetch_all_sources(config, **trace_args)
         if not raw_items:
             raise FetchError("Nenhuma fonte respondeu. Possível rate limit ou instabilidade.")
 
@@ -1289,7 +1302,10 @@ def run_pipeline(*, reviewed_evidence=None):
             raw_count=len(raw_items),
             source_breakdown=source_breakdown,
             reviewed_evidence=reviewed_evidence,
+            **trace_args,
         )
+        if trace is not None:
+            trace.stage("after_filters", content)
 
         # ── Step 3a: Revisor final (Rec. 1) — modo em sources_config.json: final_review.mode ──
         # off (default) | shadow (só registra) | enforce (remove itens reprovados). Falha aberta.
@@ -1314,6 +1330,9 @@ def run_pipeline(*, reviewed_evidence=None):
             )
         except Exception as coh_err:
             logger.warning(f"Coerência falhou (não-bloqueante): {coh_err}")
+
+        if trace is not None:
+            trace.stage("final", content)
 
         # ── Step 3b: Save debug artifacts (para audit agent / PE study) ──
         if DEBUG_SAVE:
@@ -1476,6 +1495,8 @@ def run_pipeline(*, reviewed_evidence=None):
         logger.info("=" * 50)
 
     except corroboration.NoEligibleHighlight as exc:
+        if trace is not None:
+            trace.data["abstained"] = True
         logger.warning("[T2] Abstenção na simulação: %s", exc)
         sys.exit(1)
     except (FetchError, CurationError) as e:
@@ -1503,6 +1524,12 @@ def run_pipeline(*, reviewed_evidence=None):
         except Exception as fallback_err:
             logger.error(f"Fallback also failed: {fallback_err}")
         sys.exit(1)
+    finally:
+        if trace is not None:
+            try:
+                trace.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "debug"))
+            except OSError as error:
+                logger.warning("[T2] Não foi possível salvar registro: %s", type(error).__name__)
 
 
 if __name__ == "__main__":

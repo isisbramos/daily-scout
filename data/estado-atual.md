@@ -12,7 +12,7 @@ O judge (`audit_agent.py`) usa o mesmo modelo por padrão; pode trocar por env v
 
 [Captura T1](../context/identidade/implementacao.md#captura-t1) executada manualmente ou pelos testes. Fora do envio diário e da LAB.
 
-[Corroboração T2.1](../context/identidade/implementacao.md#t21--associação-por-afirmação) em simulação com vínculos explícitos entre afirmações e origens. A flag AYA_T2_CORROBORATION fica desligada por padrão e é ignorada em envio real. A [T2.2](../context/identidade/implementacao.md#t22--indícios-de-origem) é um ensaio local sem ligação com a curadoria. Nenhuma alteração de workflow ou configuração da LAB. [Estados e próximos critérios](roadmap.md#t2--corroboração-de-evidências).
+[Corroboração T2.1](../context/identidade/implementacao.md#t21--associação-por-afirmação) em simulação com vínculos explícitos entre afirmações e origens. A flag AYA_T2_CORROBORATION fica desligada por padrão e é ignorada em envio real. A [T2.2](../context/identidade/implementacao.md#t22--indícios-de-origem) é um ensaio local sem ligação com a curadoria. A [T2.3](../context/identidade/implementacao.md#t23--disponibilidade-e-proveniência) preserva o doador do resumo em memória só na simulação. A [T2.4](../context/identidade/implementacao.md#t24--integridade-da-coleta-e-rastreabilidade) instrumenta o Reddit e a disponibilidade de evidências em simulação com DEBUG_SAVE. Nenhuma alteração de workflow ou configuração da LAB. [Estados e próximos critérios](roadmap.md#t2--corroboração-de-evidências).
 
 ## Framework editorial
 

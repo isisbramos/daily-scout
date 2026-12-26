@@ -1,0 +1,52 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AYA · T2.3 | Evidências da curadoria</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060a09;color:#f4f2ea;font:16px/1.55 system-ui,sans-serif}
+main{width:min(1050px,91%);margin:30px auto 64px}header,nav,.legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #33503f;padding-bottom:15px}strong{font:bold 28px Georgia;letter-spacing:4px}
+small,header,button,dt{font:12px/1.5 monospace;letter-spacing:.04em;text-transform:uppercase;color:#c2d2ca}
+h1,h2{font:normal clamp(36px,5vw,60px)/1.06 Georgia;margin:32px 0 16px}h2{font-size:30px}
+p{max-width:82ch;color:#c8d8ce;margin:10px 0 20px}i,b,a{color:#1fe070}em{color:#ffc17e;font-style:normal}
+section,article{background:#0e1612;border:1px solid #304b3e;border-radius:17px;padding:22px;margin:12px 0}
+.stats,dl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stats b{font:38px Georgia;display:block}dd{margin:4px 0}
+.bar{display:flex;overflow:hidden;border-radius:4px;height:20px;background:#23342d;margin:20px 0 12px}
+.legend span:before{content:"";display:inline-block;background:var(--c);width:10px;height:10px;margin-right:6px;border-radius:2px}
+button{border:1px solid #597567;border-radius:30px;background:none;color:inherit;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true]{background:#1fe070;color:#060a09}nav{margin:16px 0}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.4fr 2fr;align-items:center;gap:8px;border-top:1px solid #324b3f;padding:12px 0;font-variant-numeric:tabular-nums}
+.row small{display:block}.row[hidden]{display:none}summary{cursor:pointer}code{overflow-wrap:anywhere}
+@media(max-width:720px){.stats,dl{grid-template-columns:1fr}.row{grid-template-columns:1fr 1fr 1fr}section,article{padding:16px}.stats b{font-size:32px}small{font-size:11px}}
+@media print{body,article,section{background:white;color:black}p,small,b,i,em,a,dt,header{color:#243}nav{display:none}.row[hidden]{display:grid}article,.row{break-inside:avoid}}
+</style><main>
+<header><strong>AYA</strong><span>Inteligência editorial · T2.3</span><em>20 a 26 dez 2026 / #273–279</em></header>
+<h1>O que a AYA tinha em mãos<br><i>para escolher o destaque?</i></h1>
+<p>Em seis das sete edições, o destaque tinha resumo ou trecho de artigo disponível. Na #278, sobre os óculos da Meta, o item vinha do Hacker News e ocupava a posição 28 antes do embaralhamento. A busca de trechos alcançava apenas as dez primeiras posições.</p>
+<section><div class="stats"><div><small>Com contexto textual</small><b>{{t.context}} / {{t.candidates}}</b>74,3% das entradas</div>
+<div><small>Sem resumo nem trecho</small><b>{{t.missing}}</b>título e metadados</div><div><small>Reddit antes dos filtros</small><b>{{t.reddit}} itens</b>em sete execuções</div></div>
+{% set cats=[('Só resumo',t.summaries-t.both,'#1fe070'),('Ambos',t.both,'#85b6ee'),('Só trecho',t.excerpts-t.both,'#d8c5fb'),('Nenhum',t.missing,'#ffc17e')] %}
+<div class="bar">{% for label,n,c in cats %}<span style="width:{{100*n/t.candidates}}%;background:{{c}}"></span>{% endfor %}</div>
+<div class="legend">{% for label,n,c in cats %}<span style="--c:{{c}}">{{label}} · {{n}}</span>{% endfor %}</div></section>
+<h2>Evidências por edição</h2>
+<p>Os números incluem o destaque. Um item pode ter os dois tipos de texto. Cada link abre o registro da execução no GitHub.</p>
+<nav><button aria-pressed="true">Todas</button><button aria-pressed="false">Destaque sem contexto</button><button aria-pressed="false">Destaque só com trecho</button></nav>
+{% for r in rows %}<div class="row" data-kind="{{1 if not r.main_summary and not r.main_excerpt else 2 if not r.main_summary else 0}}">
+<div><small>Edição</small><a href="https://github.com/isisbramos/daily-scout/actions/runs/{{r.run}}">#{{r.edition}} ↗</a></div>
+<div><small>Coleta</small>{{r.raw}}</div><div><small>Resumo</small>{{r.summaries}}</div><div><small>Trecho</small>{{r.excerpts}}</div><div><small>Com texto</small>{{r.context}} / {{r.candidates}}</div>
+<div><small>Destaque · {{r.main_position}}º</small>{% if r.main_summary %}Resumo{% elif r.main_excerpt %}Trecho{% else %}<em>Sem os dois</em>{% endif %}</div></div>{% endfor %}
+<article><small>Da coleta à curadoria · ocorrências acumuladas</small>
+<dl>{% for label,n in [('Coleta',t.raw),('Após agrupar URLs',t.url),('Após agrupar títulos',t.title),('Após filtro de data',t.recent),('Após diversidade',t.diverse),('Candidatos finais',t.candidates)] %}<div><dt>{{label}}</dt><dd>{{n}}</dd></div>{% endfor %}</dl>
+<p>Em {{t.grouped}} entradas finais a contagem de publicações passou de um. Nenhuma delas registrou dois canais distintos. A contagem, sozinha, poderia sugerir uma confirmação inexistente.</p></article>
+<h2>O que foi possível preservar?</h2>
+<article><small>Simulação · resumo herdado</small><p>O post do Reddit vence o agrupamento e herda o resumo de um blog após duas junções. A versão atual não registra o doador. Na candidata, a origem registrada é <b>{{donor[0] if donor else 'desconhecida'}}</b>. Entrada da curadoria {{'idêntica' if same else 'alterada'}}.</p>
+<small>Simulação · link compartilhado</small><p>Com um único marcador explícito no HTML de exemplo, o ensaio recuperou <code>{{target}}</code>. Sem destino inequívoco, o resultado fica em aberto. Nenhuma página foi visitada. O endereço compartilhado não comprova autoria.</p></article>
+<h2>Limites da leitura</h2>
+<p>O arquivo de candidatos registra resumos. Os trechos foram reconstruídos pela posição, pelos domínios excluídos e pelos logs de cada edição. Das 70 posições, seis foram puladas e uma tentativa falhou. Não foi possível recuperar o texto exato enviado ao modelo nem determinar retrospectivamente todos os doadores de resumo.</p>
+<p>O total de entradas inclui repetições entre dias. Presença de texto não mede qualidade, correção ou independência. A causa dos retornos vazios do Reddit permanece desconhecida. A janela de novembro da T2.2 tem outra composição e não serve para calcular evolução.</p>
+<small>Base 6a21e83 · Implementação experimental · Merge pendente · Validação parcial · Produção desligada</small>
+</main><script>
+document.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{
+document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))
+document.querySelectorAll('.row').forEach(a=>a.hidden=i!==0&&Number(a.dataset.kind)!==i)
+})
+</script></html>
