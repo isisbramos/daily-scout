@@ -26,6 +26,7 @@ class RedditSource(BaseSource):
 
     def __init__(self, config: dict | None = None):
         super().__init__(config)
+        self.diagnostics = None
         self.subreddits = self.config.get("subreddits", DEFAULT_SUBREDDITS)
         self.limit_per_sub = self.config.get("limit_per_sub", 10)
         self.rate_limit_delay = self.config.get("rate_limit_delay", 0.5)
@@ -34,8 +35,13 @@ class RedditSource(BaseSource):
         items = []
         for sub in self.subreddits:
             url = f"https://www.reddit.com/r/{sub}/hot.rss?limit={self.limit_per_sub}"
+            start = len(items)
+            status = "processing_error"
             try:
                 feed = fetch_feed(url)
+                if self.diagnostics is not None:
+                    from t2_trace import feed_status
+                    status = feed_status(feed)
                 if feed.bozo and not feed.entries:
                     logger.debug(f"    r/{sub}: RSS parse error")
                     continue
@@ -56,8 +62,21 @@ class RedditSource(BaseSource):
                     ))
                 logger.debug(f"    r/{sub}: {len(feed.entries)} posts")
             except Exception as e:
-                logger.debug(f"    r/{sub}: erro — {e}")
+                if self.diagnostics is not None:
+                    from t2_trace import failure
+                    status = failure(e)
+                    logger.debug("    r/%s: %s", sub, status)
+                else:
+                    logger.debug(f"    r/{sub}: erro — {e}")
+            finally:
+                if self.diagnostics is not None:
+                    self.diagnostics.append({"community": sub, "status": status,
+                                             "items": len(items) - start})
             time.sleep(self.rate_limit_delay)
+        if self.diagnostics is not None:
+            from collections import Counter
+            totals = Counter(row["status"] for row in self.diagnostics)
+            logger.info("[T2] Reddit por comunidade: %s", dict(totals))
         return items
 
 
