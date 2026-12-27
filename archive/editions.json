@@ -1,7 +1,14 @@
 {
  "source": "https://buttondown.com/ramosdisis/archive/",
- "count": 277,
+ "count": 278,
  "editions": [
+  {
+   "num": 280,
+   "title": "O que roda no seu laptop já alcança o que só a nuvem fazia",
+   "url": "https://buttondown.com/ramosdisis/archive/aya-280-o-que-roda-no-seu-laptop-ja-alcanca-o-que/",
+   "date": "2026-12-27",
+   "excerpt": ""
+  },
   {
    "num": 279,
    "title": "DeepSeek abre API de busca por imagem pelo mesmo preço da busca por texto",
