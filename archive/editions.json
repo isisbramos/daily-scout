@@ -1,7 +1,14 @@
 {
  "source": "https://buttondown.com/ramosdisis/archive/",
- "count": 278,
+ "count": 279,
  "editions": [
+  {
+   "num": 281,
+   "title": "O que a IA exige em contrato, criptografia e infraestrutura",
+   "url": "https://buttondown.com/ramosdisis/archive/aya-281-o-que-a-ia-exige-em-contrato-criptografia/",
+   "date": "2026-12-28",
+   "excerpt": ""
+  },
   {
    "num": 280,
    "title": "O que roda no seu laptop já alcança o que só a nuvem fazia",
