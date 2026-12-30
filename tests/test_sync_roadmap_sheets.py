@@ -506,13 +506,30 @@ def test_visual_apagada_e_recriada():
 def test_visual_mostra_todos_os_itens():
     sheet = FakeSheet()
     rows = run(sheet).rows
-    cards = [text.split("\n")[0] for text in sheet.texts(v.BOARD)]
-    for row in rows["Quadro por estado"]:
-        assert v.short(row[2], 58) in cards
+    titles = [text.split("\n")[0] for text in sheet.texts(v.BOARD)]
+    notes = " ".join(c.get("note", "") for r in sheet.drawn[v.BOARD] for c in r["values"])
+    for row, (title, *_) in zip(rows["Quadro por estado"], parse().cards):
+        assert title in titles
+        assert row[2] in notes and row[4] in notes  # segunda camada, sem cortes
     for tab, block, column in ((v.STAGE, "Entregas da etapa 14", 0), (v.FRONTS, "Planejado", 0),
                                (v.FRONTS, "Feedback da ed. 262", 0), (v.HISTORY, "Entregas", 2)):
         for row in rows[block]:
             assert v.short(row[column], 80) in sheet.texts(tab)
+
+
+def test_todo_card_tem_texto_curto_e_completo():
+    for title, what, now in parse().cards:
+        assert len(title) <= 45 and len(what) <= 120 and len(now) <= 100, title
+
+
+def test_card_sem_texto_proprio_usa_resumo_e_avisa():
+    roadmap = parse(re.sub(r"\*\*Agora:\*\*", "Agora:", MD, count=1))
+    assert roadmap.cards[0] is None and roadmap.cards[1] is not None
+    assert any("No quadro" in w for w in roadmap.warnings)
+    sheet = FakeSheet()
+    run(sheet, roadmap)
+    first = v.short(roadmap.rows["Quadro por estado"][0][2], 58)
+    assert any(text.startswith(first) for text in sheet.texts(v.BOARD))
 
 
 def test_visual_grande_demais_para_antes_de_gravar(monkeypatch):

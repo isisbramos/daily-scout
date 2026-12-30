@@ -145,7 +145,19 @@ def number(text):
 def board(md):
     rows = table(md, "Quadro por estado", ("Estado", "Iniciativa", "1ª publicação real"))
     return [[i, state(st), plain(item), plain(published), plain(step)]
-            for i, (st, item, published, step) in enumerate(rows, 1)]
+            for i, (st, item, published, step, *_) in enumerate(rows, 1)]
+
+
+def cards(md, warnings):
+    """Texto de cada card do Quadro Geral, da coluna "No quadro": (título, o que é, agora)."""
+    out = []
+    for _, item, _, _, *extra in table(md, "Quadro por estado", ("Estado", "Iniciativa")):
+        match = re.match(r"\*\*(.+?)\.?\*\* (.+?) \*\*Agora:\*\* (.+)", extra[0] if extra else "")
+        if not match:
+            warnings.append(f'Sem o texto da coluna "No quadro", o card fica resumido: '
+                            f'"{plain(item)[:60]}"')
+        out.append(tuple(plain(part) for part in match.groups()) if match else None)
+    return out
 
 
 def recent(md):
@@ -587,6 +599,7 @@ class Roadmap:
     warnings: list
     notes: list      # texto de cada item de NOTES
     full: list       # o Markdown inteiro, para a aba FULL
+    cards: list      # texto de cada card do Quadro Geral; None se faltar
     news: "News | None" = None
 
 
@@ -703,7 +716,9 @@ def parse_roadmap(md, now, changed=None):
         (HISTORY, "B3"): synced,
     }
     notes = [soft(warnings, note.text, md) for note in NOTES]
-    return Roadmap(rows, cells, list(dict.fromkeys(warnings)), notes, full_text(md))
+    texts_of_cards = cards(md, warnings)
+    return Roadmap(rows, cells, list(dict.fromkeys(warnings)), notes, full_text(md),
+                   texts_of_cards)
 
 
 # ── Planilha ──────────────────────────────────────────────────────────────────
@@ -999,7 +1014,8 @@ def write(sheet, plan, roadmap):
     if len(roadmap.full) > capacity:
         raise SyncError(f"O roadmap tem mais de {capacity} linhas de texto. Aumente FULL_ROWS.")
     news, synced = roadmap.news, roadmap.cells[PANEL, "B3"]
-    canvases = visuals.draw(roadmap.rows, synced, news and news.rows, news.day if news else "")
+    canvases = visuals.draw(roadmap.rows, roadmap.cards, synced, news and news.rows,
+                            news.day if news else "")
     for tab, canvas in canvases.items():
         if canvas.row > VISUAL_ROWS:
             raise SyncError(f'Aba "{tab}" passou de {VISUAL_ROWS} linhas. Aumente VISUAL_ROWS.')
