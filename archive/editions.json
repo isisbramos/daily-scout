@@ -1,7 +1,14 @@
 {
  "source": "https://buttondown.com/ramosdisis/archive/",
- "count": 281,
+ "count": 282,
  "editions": [
+  {
+   "num": 284,
+   "title": "Dois prazos de desligamento e um alerta de privacidade no assistente",
+   "url": "https://buttondown.com/ramosdisis/archive/aya-284-dois-prazos-de-desligamento-e-um-alerta-de/",
+   "date": "2026-12-31",
+   "excerpt": ""
+  },
   {
    "num": 283,
    "title": "Testar app de iPhone sem Mac e o que a IA ainda erra ao julgar agentes",
