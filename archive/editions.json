@@ -1,7 +1,14 @@
 {
  "source": "https://buttondown.com/ramosdisis/archive/",
- "count": 283,
+ "count": 284,
  "editions": [
+  {
+   "num": 286,
+   "title": "Microsoft apresenta TRELLIS.3, modelo que gera e edita geometria 3D por região",
+   "url": "https://buttondown.com/ramosdisis/archive/aya-286-microsoft-apresenta-trellis3-modelo-que/",
+   "date": "2027-01-02",
+   "excerpt": ""
+  },
   {
    "num": 285,
    "title": "O código que sai do seu editor sem você saber",
