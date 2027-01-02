@@ -1,0 +1,48 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\n      \"idx\": 0,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Evento datado e verificável em página oficial da OpenAI sobre desligamento de modelos, com impacto concreto para desenvolvedores.\"\n    },\n    {\n      \"idx\": 1,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Anúncio concreto do Google DeepMind sobre salvaguardas de criptoanálise para o Gemini, com fonte primária e relevância direta em segurança de IA.\"\n    },\n    {\n      \"idx\": 2,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Lançamento em beta de serviço de armazenamento em nuvem da Tencent para agentes de IA, evento singular e datado com detalhes de plano.\"\n    },\n    {\n      \"idx\": 3,\n      \"verdict\": \"PASS\",\n      \"rule\": \"none\",\n      \"why\": \"Dado concreto e datado do CCID sobre participação da China em envios de robôs humanoides em 2026, com número verificável e relevância para o setor.\"\n    }\n  ],\n  \"missed\": [\n    {\n      \"candidate\": \"C33\",\n      \"why\": \"Evento singular e verificável: Ant Group barra Anthropic de usar seu modelo de IA, com restrições de plataformas chinesas ao Claude — mais forte que o item 3 publicado por ser ação corporativa concreta com implicações geopolíticas.\"\n    },\n    {\n      \"candidate\": \"C5\",\n      \"why\": \"Compra concreta de US$322 milhões em chips e serviços da Enflame pela Tencent, com plano até 2028, evento datado e verificável com impacto em cadeia de suprimentos de IA.\"\n    }\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento datado e verificável em página oficial da OpenAI sobre desligamento de modelos, com impacto concreto para desenvolvedores."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Anúncio concreto do Google DeepMind sobre salvaguardas de criptoanálise para o Gemini, com fonte primária e relevância direta em segurança de IA."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento em beta de serviço de armazenamento em nuvem da Tencent para agentes de IA, evento singular e datado com detalhes de plano."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Dado concreto e datado do CCID sobre participação da China em envios de robôs humanoides em 2026, com número verificável e relevância para o setor."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C33",
+      "title": "Ant Group bars Anthropic from using its AI model as Chinese platforms restrict Claude",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/12/28/ant-group-bars-anthropic-from-using-its-ai-model-as-chinese-platforms-restrict-claude/",
+      "why": "Evento singular e verificável: Ant Group barra Anthropic de usar seu modelo de IA, com restrições de plataformas chinesas ao Claude — mais forte que o item 3 publicado por ser ação corporativa concreta com implicações geopolíticas."
+    },
+    {
+      "candidate": "C5",
+      "title": "Tencent buys US$322m of Enflame chips and services, eyes more through 2028 amid US curbs",
+      "source": "SCMP Tech",
+      "url": "https://www.scmp.com/tech/tech-trends/article/3379566/tencent-buys-us322m-enflame-chips-and-services-eyes-more-through-2028-amid-us-curbs",
+      "why": "Compra concreta de US$322 milhões em chips e serviços da Enflame pela Tencent, com plano até 2028, evento datado e verificável com impacto em cadeia de suprimentos de IA."
+    }
+  ]
+}

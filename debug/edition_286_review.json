@@ -1,0 +1,54 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\"idx\": 0, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento singular e verificável: lançamento do modelo TRELLIS.3 pela Microsoft, com página oficial e detalhes técnicos concretos.\"},\n    {\"idx\": 1, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Pesquisa com benchmark nomeado e fonte primária (arXiv), dentro do escopo de AI/tech.\"},\n    {\"idx\": 2, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Proposta de pesquisa com ferramenta concreta (compilador Assayer) e fonte primária (arXiv), relevante para agentes em edge.\"},\n    {\"idx\": 3, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento datado e confirmado em página oficial da OpenAI: desligamento de modelo da API com prazo definido.\"},\n    {\"idx\": 4, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Retrospectiva anual de fonte reconhecida com dados e análise concreta sobre adoção de agentes e código gerado por IA; não é opinião sem lastro.\"}\n  ],\n  \"missed\": [\n    {\"candidate\": \"C30\", \"why\": \"Evento singular e datado (Travis CI encerrando em julho de 2027) com impacto direto para desenvolvedores, fonte verificável via HN; mais forte que itens de pesquisa especulativa.\"},\n    {\"candidate\": \"C27\", \"why\": \"Alegação concreta e quantificada sobre contas suspeitas em Polymarket antes de ataque ao Irã, com potencial de corroboração; evento singular e relevante para tech/IA.\"}\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e verificável: lançamento do modelo TRELLIS.3 pela Microsoft, com página oficial e detalhes técnicos concretos."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Pesquisa com benchmark nomeado e fonte primária (arXiv), dentro do escopo de AI/tech."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Proposta de pesquisa com ferramenta concreta (compilador Assayer) e fonte primária (arXiv), relevante para agentes em edge."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento datado e confirmado em página oficial da OpenAI: desligamento de modelo da API com prazo definido."
+    },
+    {
+      "idx": 4,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Retrospectiva anual de fonte reconhecida com dados e análise concreta sobre adoção de agentes e código gerado por IA; não é opinião sem lastro."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C30",
+      "title": "Tell HN: Travis CI shutting down by July 2027",
+      "source": "HackerNews",
+      "url": "https://news.ycombinator.com/item?id=51150413",
+      "why": "Evento singular e datado (Travis CI encerrando em julho de 2027) com impacto direto para desenvolvedores, fonte verificável via HN; mais forte que itens de pesquisa especulativa."
+    },
+    {
+      "candidate": "C27",
+      "title": "174 new Polymarket accounts bet 18.6x normal before the Iran strike",
+      "source": "HackerNews",
+      "url": "https://www.petervijeh.com/projects/iran-strike",
+      "why": "Alegação concreta e quantificada sobre contas suspeitas em Polymarket antes de ataque ao Irã, com potencial de corroboração; evento singular e relevante para tech/IA."
+    }
+  ]
+}

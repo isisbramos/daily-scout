@@ -1,0 +1,55 @@
+{
+  "edition": "280",
+  "labeled_at": "2027-01-02T09:53:40.611460-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Modelos abertos que cabem num laptop alcançam o frontier em ~11 meses",
+      "label": "C",
+      "decision": "Curiosidade de mercado sobre ritmo de abertura de modelos, sem decisão direta."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Ant Group aplica licença que barra a Anthropic em modelo aberto",
+      "label": "C",
+      "decision": "Disputa de licenciamento entre fornecedores, sem efeito prático na escolha de ferramenta."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Ataques com IA miram links de pagamento corporativo na China",
+      "label": "P",
+      "decision": "Quem opera pagamentos corporativos na China revisa controles de segurança e limites de liquidação diante de ataques com IA."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Hackers norte-coreanos usam Gemini, Claude e ChatGPT em ataques a cripto",
+      "label": "P",
+      "decision": "Quem usa IA em fluxos de verificação de identidade ou cripto revisa o risco de engenharia social assistida por IA."
+    },
+    {
+      "field": "quick_finds[3]",
+      "title": "Política de LLM do projeto Rust não funciona, aponta análise",
+      "label": "C",
+      "decision": "Discussão de política de open source sem decisão acionável para quem usa IA no negócio."
+    },
+    {
+      "field": "radar[0]",
+      "title": "Intel diz que software da GPU D270 está pronto para modelos de IA em evolução",
+      "label": "C",
+      "decision": "Anúncio de infraestrutura sem preço nem disponibilidade, apenas para acompanhar."
+    },
+    {
+      "field": "launches[0]",
+      "title": "GitHub mostra agente de analytics que aprende entre requisições",
+      "label": "P",
+      "decision": "Quem avalia ferramentas de analytics com agente pode considerar o Qubot como opção de fluxo de consultas."
+    },
+    {
+      "field": "launches[1]",
+      "title": "GitHub lista as skills de Copilot que seus funcionários usam todo dia",
+      "label": "C",
+      "decision": "Relato de uso interno do GitHub, sem decisão direta de ferramenta ou custo."
+    }
+  ]
+}

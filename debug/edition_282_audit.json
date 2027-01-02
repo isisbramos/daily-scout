@@ -1,0 +1,91 @@
+{
+  "edition": "282",
+  "audited_at": "2027-01-02T09:52:32.397718-03:00",
+  "audit_version": "v2.1",
+  "editorial_alignment": {
+    "score": 3,
+    "rationale": "O main_find passa no teste de decisão com SIM (reajuste de preço com prazo de 3 dias). Porém, dois quick_finds falham: Tencent Hypa é movimento de negócio/pesquisa sem efeito nomeado para quem usa IA no trabalho, e as previsões de cibersegurança são panorama sem evento singular de uma empresa. Além disso, o quick_find do Claude Desktop é sobre um app de desktop, mas o texto não nomeia uma decisão concreta de ferramenta/fluxo — apenas sugere 'rodar a checagem'.",
+    "issues": [
+      "Quick_find 'Tencent adapta arquitetura do Claude Code e do Codex para controlar robôs': é pesquisa/framework sem capacidade concreta para o leitor; o próprio texto admite 'ainda é pesquisa, sem produto para testar'. Viola a regra de que movimento de negócio/pesquisa sem efeito nomeado não é quick_find.",
+      "Quick_find 'Previsões de cibersegurança para 2027': é panorama/roundup de tendência sem evento singular de UMA empresa; o texto diz 'sem decisão imediata'. A regra permite regulação/crítica com honestidade, mas aqui é previsão genérica, não regulação.",
+      "Quick_find 'Ferramenta verifica se checagem escondida do Claude Desktop rodou no seu PC': o item é sobre um app de desktop e a decisão sugerida ('rodar a checagem e confirmar com o time de segurança') é vaga; não fica claro qual decisão de ferramenta, fornecedor ou compliance o leitor toma. Passa no AI Gate, mas o teste de decisão é fraco.",
+      "O main_find é legítimo (preço de API com prazo), mas o título 'Google dobra preço de seis modelos Gemini' afirma 'dobra' para todos os seis; o summary mostra que os Robotics ER 2 Preview também dobram, então está correto, mas o corpo diz 'dobra na entrada e na saída para os modelos Flash e Flash-Lite TTS listados' — omite os Robotics, criando inconsistência com o título."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 4,
+    "rationale": "O tom é factual e sem hype. Há uma imprecisão no main_find: o corpo diz que o valor 'dobra na entrada e na saída para os modelos Flash e Flash-Lite TTS listados', mas o título e os bullets incluem os Robotics ER 2 Preview, que também dobram — a frase do corpo subespecifica. No quick_find do Claude Desktop, a expressão 'checagem escondida' preserva o tom do título original ('hidden device check'), mas o texto não explica o que a checagem faz, o que pode soar alarmista sem base.",
+    "issues": [
+      "Main_find.body: 'o valor por milhão de tokens dobra na entrada e na saída para os modelos Flash e Flash-Lite TTS listados' — omite os dois modelos Robotics ER 2 Preview, que também dobram segundo o summary; o título diz 'seis modelos', então o corpo deveria ser consistente.",
+      "Quick_find Claude Desktop: 'checagem escondida' é literal do título, mas o signal não descreve o que a verificação faz nem o que o repositório checa; o leitor fica sem saber se é telemetria, licenciamento ou outra coisa."
+    ]
+  },
+  "diversity": {
+    "score": 4,
+    "rationale": "Fontes variadas (model_watch, HackerNews, TechNode, MIT Tech Review, Rest of World) e audiências diferentes (product managers/fundadores, executivos de negócio). Há dois itens da China (Tencent e data centers), dentro do limite de 2. Nenhum source repetido mais de uma vez entre main_find + quick_finds.",
+    "issues": []
+  },
+  "correspondent_intro_quality": {
+    "score": 2,
+    "rationale": "A intro recontа o main_find ao dizer 'preço de API que sobe na virada do ano' e 'checagem escondida no seu computador' — os dois primeiros achados são anunciados, não apenas recortados. A frase 'Separei 4 achados de 361 posts' é volume, mas a edição tem 1 main + 3 quick + 2 radar = 6 itens, então o número '4' não bate com o que é publicado.",
+    "issues": [
+      "Reconta o main_find: 'preço de API que sobe na virada do ano' repete o fato e o timing do título.",
+      "Reconta o quick_find do Claude Desktop: 'checagem escondida no seu computador' antecipa o achado.",
+      "Diz '4 achados' mas a edição publica 1 main_find + 3 quick_finds + 2 radar = 6 itens; o número não corresponde ao output."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 3,
+    "rationale": "O reasoning lista corretamente os itens que passaram no AI Gate e os descartados, e explica o main_find com prazo. Porém, há contradição: o reasoning diz que Tencent Hypa é 'sinal de mercado' e o inclui como quick_find, mas a regra diz que movimento de negócio sem efeito nomeado nunca é main_find e só é quick_find se o efeito estiver no título ou summary — o summary não nomeia efeito para quem usa IA. Também o reasoning lista 'Kimi K3.2 Flash API' como quick_find, mas o output não o inclui (aparece só em _curated_titles e no corpo do main_find).",
+    "issues": [
+      "Reasoning afirma que Kimi K3.2 Flash API é quick_find, mas o output não tem esse item em quick_finds — contradição entre reasoning e seleção.",
+      "Reasoning classifica Tencent Hypa como 'sinal de mercado' e o mantém como quick_find, mas o próprio texto do quick_find admite 'ainda é pesquisa, sem produto para testar' — contradiz a régua de que pesquisa sem capacidade concreta não passa.",
+      "Reasoning diz que 'previsões de cibersegurança' é 'regulação/crítica com dado concreto', mas o item é panorama de tendência sem evento singular de uma empresa; a justificativa não se sustenta."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "Moonshot AI opens Kimi K3.2 Flash API with output pricing of $1.20 per million tokens",
+      "source": "TechNode",
+      "why_should_include": "É um lançamento de API com preço explícito (US$ 0,30 entrada / US$ 1,20 saída, cache 98% mais barato), diretamente comparável ao reajuste do Gemini — o leitor pode decidir trocar de fornecedor ou testar o modelo. O reasoning até o lista como quick_find, mas ele não aparece no output.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "TESTE DE DECISÃO"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "Tencent adapta arquitetura do Claude Code e do Codex para controlar robôs",
+      "field": "quick_find",
+      "why_should_discard": "É framework de pesquisa sem produto para testar; o próprio texto diz 'ainda é pesquisa, sem produto para testar'. Movimento de negócio/pesquisa sem efeito nomeado para quem usa IA não é quick_find.",
+      "violated_rule": "Regra de MOVIMENTO DE NEGÓCIO/PESQUISA: sem efeito nomeado no título ou summary, não é quick_find; e pesquisa só passa com capacidade concreta."
+    },
+    {
+      "title": "Previsões de cibersegurança para 2027 apontam mais falhas descobertas por IA",
+      "field": "quick_find",
+      "why_should_discard": "É panorama/roundup de tendência sem evento singular de UMA empresa; o texto admite 'sem decisão imediata'. Não é regulação nem crítica com implicação honesta — é previsão genérica.",
+      "violated_rule": "Anti-signal: roundup ou panorama de tendência de mercado sem evento singular de uma empresa específica."
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "A regra de que 'movimento de negócio sem efeito nomeado nunca é main_find; só é quick_find se o efeito estiver no título ou summary' não foi aplicada a itens de pesquisa/framework (Tencent Hypa). O modelo tratou 'sinal de mercado' como suficiente para quick_find.",
+      "evidence": "Quick_find da Tencent diz 'ainda é pesquisa, sem produto para testar' e mesmo assim foi incluído; o reasoning o chama de 'sinal de mercado'.",
+      "suggested_fix": "Reforçar no prompt que pesquisa/framework sem capacidade concreta nomeada no título ou summary é descarte, mesmo que venha de empresa grande e seja 'sinal de mercado'."
+    },
+    {
+      "hypothesis": "A exceção 'regulação ou crítica relevante passa, se o texto disser com honestidade que não há decisão direta' foi usada de forma ampla demais para incluir panorama de tendência (previsões de cibersegurança).",
+      "evidence": "Quick_find do MIT Tech Review diz 'sem decisão imediata' e foi mantido como 'regulação/crítica' no reasoning, mas o item é previsão genérica, não regulação.",
+      "suggested_fix": "Restringir a exceção a regulação governamental ou crítica com evento singular; previsão/panorama sem evento de uma empresa é anti-signal."
+    },
+    {
+      "hypothesis": "O correspondent_intro não tem instrução explícita para não recontar os achados e para bater o número de itens com o output; o modelo repetiu o main_find e o primeiro quick_find e errou a contagem.",
+      "evidence": "Intro diz 'preço de API que sobe na virada do ano' e 'checagem escondida no seu computador', e afirma '4 achados' quando há 6 itens publicados.",
+      "suggested_fix": "Adicionar ao prompt do correspondent_intro: não citar fato/verbo/número do main_find nem de quick_finds; conferir a contagem de itens contra o output final."
+    }
+  ],
+  "overall_score": 3,
+  "top_issues_summary": "O main_find é sólido e acionável, mas dois quick_finds violam a régua (Tencent Hypa é pesquisa sem capacidade concreta; previsões de cibersegurança são panorama sem evento singular). O reasoning contradiz o output ao citar Kimi K3.2 Flash como quick_find sem que ele apareça, e a intro recontа os achados e erra a contagem de itens."
+}

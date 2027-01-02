@@ -1,0 +1,54 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\"idx\": 0, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Issue verificável no repositório da OpenAI sobre comportamento concreto do Codex Desktop, com fonte primária e relevância direta para devs.\"},\n    {\"idx\": 1, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento singular e datado (segundo alerta urgente em três dias) com fonte jornalística e ângulo claro de segurança/IA.\"},\n    {\"idx\": 2, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Anúncio de produto concreto (AI Memory+ da Timekettle) com funcionalidade específica e fonte setorial.\"},\n    {\"idx\": 3, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Paper propõe benchmark novo e verificável para agentes de código, tipo pesquisa desejado.\"},\n    {\"idx\": 4, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Paper propõe e avalia banco de dados de compliance para agentes de IA sob regulações específicas, com contribuição concreta.\"}\n  ],\n  \"missed\": [\n    {\"candidate\": \"C22\", \"why\": \"Modelo open-weight de 2,66T parâmetros é evento singular e verificável, mais forte que itens como o preview da Timekettle.\"},\n    {\"candidate\": \"C12\", \"why\": \"Aprovação de projeto de lei criminalizando conteúdo sexual criado por IA sem autorização é evento legislativo datado e concreto, relevante para o leitor.\"}\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Issue verificável no repositório da OpenAI sobre comportamento concreto do Codex Desktop, com fonte primária e relevância direta para devs."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado (segundo alerta urgente em três dias) com fonte jornalística e ângulo claro de segurança/IA."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Anúncio de produto concreto (AI Memory+ da Timekettle) com funcionalidade específica e fonte setorial."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Paper propõe benchmark novo e verificável para agentes de código, tipo pesquisa desejado."
+    },
+    {
+      "idx": 4,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Paper propõe e avalia banco de dados de compliance para agentes de IA sob regulações específicas, com contribuição concreta."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C22",
+      "title": "River-1-Base: 2.66T-parameter open-weight model",
+      "source": "HackerNews",
+      "url": "https://river.ai/river-1-base",
+      "why": "Modelo open-weight de 2,66T parâmetros é evento singular e verificável, mais forte que itens como o preview da Timekettle."
+    },
+    {
+      "candidate": "C12",
+      "title": "Comissão aprova projeto que criminaliza conteúdo sexual criado por IA sem autorização",
+      "source": "Agência Câmara",
+      "url": "https://www.camara.leg.br/noticias/1332967-comissao-aprova-projeto-que-criminaliza-conteudo-sexual-criado-por-ia-sem-autorizacao",
+      "why": "Aprovação de projeto de lei criminalizando conteúdo sexual criado por IA sem autorização é evento legislativo datado e concreto, relevante para o leitor."
+    }
+  ]
+}

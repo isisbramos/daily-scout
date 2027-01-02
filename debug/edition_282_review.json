@@ -1,0 +1,48 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\"idx\": 0, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento singular e datado (reajuste de preços de modelos Gemini a partir de 01/01/2027) com fonte oficial verificável e relevância direta para o leitor de tech/AI.\"},\n    {\"idx\": 1, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Ferramenta concreta e verificável (repositório no GitHub) que permite checar a execução de verificação de dispositivo no Claude Desktop, com ângulo de privacidade/segurança relevante.\"},\n    {\"idx\": 2, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento singular de uma empresa (Tencent apresentou o framework Hypa) com fonte jornalística e ângulo claro de AI/robótica.\"},\n    {\"idx\": 3, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Ainda que seja um texto de previsões, o resumo cita um episódio concreto e datado (falhas em novembro derrubando sistemas de Microsoft, AWS, JPMorgan), o que evita a violação de 'panorama' sem evento.\"}\n  ],\n  \"missed\": [\n    {\"candidate\": \"C34\", \"why\": \"Evento singular e datado de uma empresa (Moonshot AI abre API do Kimi K3.2 Flash com preço de saída de US$ 1,20 por milhão de tokens), fonte verificável e relevância direta para leitores de AI; mais forte que o item idx 3, que é um texto de previsões.\"},\n    {\"candidate\": \"C20\", \"why\": \"Lançamento concreto de produto (AgiBot apresenta o robô humanoide NORA) por uma empresa identificável, com fonte jornalística; evento singular e relevante para o leitor de tech/AI, mais forte que o item idx 3.\"}\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado (reajuste de preços de modelos Gemini a partir de 01/01/2027) com fonte oficial verificável e relevância direta para o leitor de tech/AI."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Ferramenta concreta e verificável (repositório no GitHub) que permite checar a execução de verificação de dispositivo no Claude Desktop, com ângulo de privacidade/segurança relevante."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular de uma empresa (Tencent apresentou o framework Hypa) com fonte jornalística e ângulo claro de AI/robótica."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Ainda que seja um texto de previsões, o resumo cita um episódio concreto e datado (falhas em novembro derrubando sistemas de Microsoft, AWS, JPMorgan), o que evita a violação de 'panorama' sem evento."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C34",
+      "title": "Moonshot AI opens Kimi K3.2 Flash API with output pricing of $1.20 per million tokens",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/12/29/moonshot-ai-opens-kimi-k3-2-flash-api-with-output-pricing-of-1-20-per-million-tokens/",
+      "why": "Evento singular e datado de uma empresa (Moonshot AI abre API do Kimi K3.2 Flash com preço de saída de US$ 1,20 por milhão de tokens), fonte verificável e relevância direta para leitores de AI; mais forte que o item idx 3, que é um texto de previsões."
+    },
+    {
+      "candidate": "C20",
+      "title": "AgiBot debuts NORA humanoid robot with human-like looks, dance skills and outfit-changing capabilities",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/12/29/agibot-debuts-nora-humanoid-robot-with-human-like-looks-dance-skills-and-outfit-changing-capabilities/",
+      "why": "Lançamento concreto de produto (AgiBot apresenta o robô humanoide NORA) por uma empresa identificável, com fonte jornalística; evento singular e relevante para o leitor de tech/AI, mais forte que o item idx 3."
+    }
+  ]
+}

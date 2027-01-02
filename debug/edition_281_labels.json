@@ -1,0 +1,43 @@
+{
+  "edition": "281",
+  "labeled_at": "2027-01-02T09:53:42.254701-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "OpenAI desliga GPT-5.2 e GPT-5.4 com residência de dados na UE em 11/01/2027",
+      "label": "P",
+      "decision": "Quem usa GPT-5.2/5.4 com residência de dados na UE precisa migrar de modelo ou revisar o fluxo de processamento antes do desligamento em 11/01/2027."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Google adiciona salvaguardas criptográficas ao Gemini",
+      "label": "P",
+      "decision": "Quem usa o Gemini para tarefas de segurança ou criptografia deve revisar se as novas salvaguardas afetam seus casos de uso."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Tencent testa armazenamento em nuvem para agentes de IA compartilharem arquivos",
+      "label": "P",
+      "decision": "Times que conectam agentes a várias ferramentas podem avaliar o armazenamento compartilhado da Tencent para reduzir integrações manuais."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "China concentra mais de 90% dos envios globais de robôs humanoides em 2026",
+      "label": "C",
+      "decision": ""
+    },
+    {
+      "field": "radar[0]",
+      "title": "Ataques cibernéticos com IA miram links de pagamento corporativo na China",
+      "label": "P",
+      "decision": "Times financeiros e de segurança devem revisar controles de links de pagamento e acesso à internet diante da onda de ataques com IA."
+    },
+    {
+      "field": "launches[0]",
+      "title": "Git 2.98 acelera pushes em repositórios grandes",
+      "label": "T",
+      "decision": ""
+    }
+  ]
+}

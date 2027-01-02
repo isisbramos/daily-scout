@@ -1,0 +1,98 @@
+{
+  "edition": "285",
+  "audited_at": "2027-01-02T09:53:10.992754-03:00",
+  "audit_version": "v2.1",
+  "editorial_alignment": {
+    "score": 3,
+    "rationale": "O main_find passa no teste de decisão com SIM e é acionável, mas a edição tem dois quick_finds de pesquisa (webProgramBench e ZizkaDB) que não nomeiam capacidade concreta nem resultado utilizável para quem usa IA no trabalho, violando a regra de pesquisa. Além disso, o main_find é marcado como primary_audience 'desenvolvedores', e há outro item para desenvolvedores (webProgramBench), atingindo o limite de 2 — mas o main_find deveria ser para quem usa IA no trabalho, não só devs.",
+    "issues": [
+      "webProgramBench (quick_find) é benchmark de pesquisa sem capacidade concreta ou resultado explícito; o próprio texto diz 'ainda é pesquisa, sem ferramenta para testar' — deveria ser descartado, não quick_find.",
+      "ZizkaDB (quick_find) é paper que avalia um banco de dados de compliance; não nomeia capacidade concreta que um produto/time poderia usar nem traz resultado explícito aplicável — deveria ser descartado ou, no máximo, radar.",
+      "main_find tem primary_audience 'desenvolvedores', mas o leitor da AYA é quem usa IA no trabalho; o item é relevante para devs, mas a edição já tem 2 itens para desenvolvedores (main_find + webProgramBench), no limite."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 4,
+    "rationale": "O tom é factual e sem hype, preservando o condicional onde necessário. Há um pequeno excesso de detalhe técnico no main_find (HTTP 200, requisição do modelo) que pode não ser o que o leitor da AYA precisa, mas não é erro de tom. Nenhuma informação inventada identificada.",
+    "issues": [
+      "main_find.body inclui detalhes técnicos ('requisição do modelo reportou que o cliente de analytics nativo estava desativado', 'HTTP 200') que são precisos, mas podem ser ruído para o leitor de negócio; não é falha de tom, é de foco."
+    ]
+  },
+  "diversity": {
+    "score": 4,
+    "rationale": "Fontes variadas (HackerNews, SCMP, TechNode, HuggingFace, arXiv) e audiências diferentes (desenvolvedores, executivos de negócio, todos). Geografia: 2 itens da China (alerta e Timekettle), dentro do limite. O radar tem Grok 5 (EUA) e a menção a River-1-Base em source_caps. Não há mais de 2 itens do mesmo source entre main_find + quick_finds.",
+    "issues": []
+  },
+  "correspondent_intro_quality": {
+    "score": 2,
+    "rationale": "A intro recontra o main_find ao dizer 'o que um agente de código envia para fora', que é exatamente o achado do Codex Desktop. Também é genérica ao listar temas ('o que um alerta de segurança chinês revela sobre pagamentos e o que a pesquisa está tentando medir') sem dar o recorte específico da edição. A frase de volume está completa, mas não salva a repetição.",
+    "issues": [
+      "Reconta o main_find: 'o que um agente de código envia para fora' é o fato do Codex Desktop.",
+      "Genérica: 'o que a pesquisa está tentando medir em agentes que ainda não sabem se comportar' poderia servir para qualquer edição sobre pesquisa em agentes."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 3,
+    "rationale": "O reasoning lista corretamente os itens que passaram no AI Gate e explica a escolha do main_find, mas há contradição: diz que 'webProgramBench' e 'banco de compliance' são pesquisa e deveriam ser descartados se não nomeiam capacidade concreta, mas os mantém como quick_finds. Também afirma que 'Rednote fica de fora para respeitar limite de 2 asiáticos', mas a edição tem 2 itens asiáticos (alerta da China e Timekettle) — correto — porém não explica por que Timekettle (lançamento futuro, sem disponibilidade) passou no teste de decisão.",
+    "issues": [
+      "Contradição: o reasoning reconhece que pesquisa sem capacidade concreta deve ser descartada, mas mantém webProgramBench e ZizkaDB como quick_finds.",
+      "Não explica por que Timekettle (prévia, sem data de disponibilidade) passa no teste de decisão — o leitor não pode tomar decisão agora.",
+      "A justificativa do main_find ('mais acionável') é correta, mas não menciona que é um item para desenvolvedores, o que conflita com o limite de 2 itens para essa audiência."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "Tell HN: Opus 5.5 is aggressively checking licenses",
+      "source": "HackerNews",
+      "why_should_include": "Mudança de comportamento de uma ferramenta que quem usa IA no trabalho já usa (Claude/Opus) pode afetar decisão de uso e compliance; o leitor poderia rever se o modelo está adequado ao seu fluxo.",
+      "missed_criteria": [
+        "AI Gate",
+        "Sinal de mercado",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "Honest errors or fraud? AI audits of scientific papers raise host of questions",
+      "source": "HackerNews",
+      "why_should_include": "Crítica relevante sobre auditoria com IA que pode afetar decisão de confiar em ferramentas de auditoria; passa como regulação/crítica com implicação honesta.",
+      "missed_criteria": [
+        "AI Gate",
+        "Afeta workflows",
+        "TESTE DE DECISÃO"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "Benchmark webProgramBench testa se agentes de código reconstroem aplicações reais do zero",
+      "field": "quick_find",
+      "why_should_discard": "Benchmark de pesquisa sem capacidade concreta nem resultado explícito; o próprio texto admite 'ainda é pesquisa, sem ferramenta para testar'.",
+      "violated_rule": "Regra de PESQUISA: paper/benchmark só passa se nomeia capacidade concreta ou traz resultado explícito."
+    },
+    {
+      "title": "Paper avalia banco de dados de compliance para agentes de IA sob AI Act, DORA e GDPR",
+      "field": "quick_find",
+      "why_should_discard": "Paper que avalia um banco de dados específico (ZizkaDB) sem nomear capacidade concreta que um produto/time poderia usar nem resultado aplicável; é pesquisa técnica.",
+      "violated_rule": "Regra de PESQUISA: paper sem capacidade concreta ou resultado explícito = descarte (nem radar)."
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "A regra de PESQUISA no prompt permite 'resultado explícito', e o modelo interpretou os números do paper (7/9/15 alterações detectadas) como resultado explícito suficiente para quick_find, mesmo sem capacidade concreta.",
+      "evidence": "ZizkaDB e webProgramBench foram mantidos como quick_finds com base em resultados parciais de paper, apesar de o texto admitir que é pesquisa sem ferramenta.",
+      "suggested_fix": "Reforçar que 'resultado explícito' significa resultado utilizável por quem usa IA no trabalho (ex.: preço, disponibilidade, mudança de comportamento de produto), não métrica de paper."
+    },
+    {
+      "hypothesis": "O limite de 2 itens para 'desenvolvedores' foi tratado como permissivo, e o modelo não considerou que o main_find já consome uma vaga, deixando webProgramBench como segundo item para devs.",
+      "evidence": "main_find tem primary_audience 'desenvolvedores' e webProgramBench também; o reasoning não menciona o limite ao justificar a seleção.",
+      "suggested_fix": "No STEP de seleção, exigir contagem explícita de itens por audiência antes de fechar a edição."
+    },
+    {
+      "hypothesis": "A intro foi gerada como resumo dos temas em vez de recorte editorial, porque o prompt não proíbe explicitamente recontar o main_find na intro.",
+      "evidence": "correspondent_intro repete 'o que um agente de código envia para fora', que é o fato do main_find.",
+      "suggested_fix": "Adicionar regra explícita: a intro não pode conter o verbo/fato do main_find; deve dizer o tipo de decisão que a edição ajuda a tomar."
+    }
+  ],
+  "overall_score": 3,
+  "top_issues_summary": "A edição tem um main_find forte e acionável, mas inclui dois quick_finds de pesquisa que violam a regra de descarte (webProgramBench e ZizkaDB) e uma intro que recontra o achado principal. O reasoning reconhece a regra de pesquisa mas não a aplica, e há false negatives relevantes (Opus 5.5 e auditoria de papers com IA) que o leitor poderia usar para decidir."
+}

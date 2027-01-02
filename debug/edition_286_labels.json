@@ -1,0 +1,49 @@
+{
+  "edition": "286",
+  "labeled_at": "2027-01-02T09:53:50.882523-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Microsoft apresenta TRELLIS.3, modelo que gera e edita geometria 3D por região",
+      "label": "T",
+      "decision": "Modelo de geração/edição de geometria 3D por região; sem decisão acionável para quem usa IA no negócio."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Benchmark FullStackArena testa agentes de navegador em apps web dinâmicos",
+      "label": "T",
+      "decision": "Benchmark de agentes de navegador; método de avaliação, sem decisão direta de negócio."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Assayer propõe compilador de agentes com gate de segurança para dispositivos de borda",
+      "label": "T",
+      "decision": "Compilador de agentes com gate de segurança para borda; infraestrutura de desenvolvedor."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "OpenAI desliga gpt-5.5-cyber-preview da API em 01/02/2027",
+      "label": "P",
+      "decision": "Quem chama o gpt-5.5-cyber-preview na API precisa migrar fluxos de análise de segurança ou revisão de código antes do desligamento em 01/02/2027."
+    },
+    {
+      "field": "quick_finds[3]",
+      "title": "Retrospectiva de 2026 em LLMs aponta agentes e código gerado por IA como padrão",
+      "label": "C",
+      "decision": "Retrospectiva de mercado sobre adoção de agentes e código gerado por IA, sem decisão direta."
+    },
+    {
+      "field": "radar[0]",
+      "title": "Discussão no Hacker News sobre ferramentas para evitar lock-in de IA",
+      "label": "C",
+      "decision": "Discussão aberta sobre lock-in de fornecedor; ainda sem ferramentas ou padrões concretos."
+    },
+    {
+      "field": "radar[1]",
+      "title": "Ensaio questiona se agentes de IA realmente alucinam",
+      "label": "C",
+      "decision": "Ensaio de opinião sobre alucinação de agentes, sem efeito direto em decisão."
+    }
+  ]
+}

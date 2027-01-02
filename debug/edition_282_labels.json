@@ -1,0 +1,43 @@
+{
+  "edition": "282",
+  "labeled_at": "2027-01-02T09:53:43.692287-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Google dobra preço de seis modelos Gemini na virada para 2027",
+      "label": "P",
+      "decision": "Quem usa Gemini via API em produtos ou automações precisa revisar o orçamento mensal e decidir se migra de modelo ou renegocia o uso antes do reajuste em 1º de janeiro."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Ferramenta verifica se checagem escondida do Claude Desktop rodou no seu PC",
+      "label": "P",
+      "decision": "Quem usa Claude Desktop em máquinas com dados de clientes deve rodar a checagem e confirmar com o time de segurança se a verificação de dispositivo está sendo executada."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Tencent adapta arquitetura do Claude Code e do Codex para controlar robôs",
+      "label": "T",
+      "decision": ""
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Previsões de cibersegurança para 2027 apontam mais falhas descobertas por IA",
+      "label": "C",
+      "decision": ""
+    },
+    {
+      "field": "radar[0]",
+      "title": "Pesquisa propõe agente de uso de computador em tempo real com executor e supervisor",
+      "label": "T",
+      "decision": ""
+    },
+    {
+      "field": "radar[1]",
+      "title": "Boom de data centers de IA na China atrai empresas de fora da tecnologia e dívida",
+      "label": "C",
+      "decision": ""
+    }
+  ]
+}

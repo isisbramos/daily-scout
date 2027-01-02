@@ -1,0 +1,105 @@
+{
+  "edition": "281",
+  "audited_at": "2027-01-02T09:52:18.368792-03:00",
+  "audit_version": "v2.1",
+  "editorial_alignment": {
+    "score": 3,
+    "rationale": "O main_find passa no teste de decisão (migração de configuração de API com data marcada), mas é um aviso de desligamento de modelos com 14 dias de antecedência e escopo estreito (residência UE + fast/priority), o que o torna um achado de manutenção, não o mais acionável ou de maior sinal de mercado da edição. Os quick_finds são majoritariamente legítimos, mas o item de robôs humanoides é panorama de mercado sem evento singular de uma empresa e o de salvaguardas criptográficas é uma decisão de segurança sem efeito nomeado para quem usa IA no trabalho.",
+    "issues": [
+      "main_find: aviso de deprecação com escopo restrito (EU data residency + service_tier fast/priority) e prazo de 14 dias — passa no teste de decisão, mas é fraco como 'mais acionável OU maior sinal de mercado' da edição; há itens com efeito mais amplo para quem usa IA (ex.: restrição de licença do Ant Group contra Anthropic, ataques com IA a links de pagamento).",
+      "quick_find 'China concentra mais de 90% dos envios globais de robôs humanoides': é panorama/tendência de mercado (dado de CCID) sem evento singular de UMA empresa — viola o critério 2 e o anti-signal de 'roundup ou panorama de tendência de mercado sem evento singular'.",
+      "quick_find 'Google adiciona salvaguardas criptográficas ao Gemini': decisão de segurança sem efeito nomeado para o leitor (não muda ferramenta, fluxo, fornecedor, custo ou compliance de quem usa IA no trabalho); o próprio texto admite 'vale conferir se as novas salvaguardas mudam o que o modelo aceita responder' — condicional, não decisão.",
+      "quick_find 'Tencent testa armazenamento em nuvem para agentes': beta na China, sem disponibilidade nomeada para o leitor da AYA; o efeito ('pode reduzir integrações manuais') é especulativo e não há decisão concreta além de 'vale testar o beta'.",
+      "Limite de audiência: 1 item para 'desenvolvedores' (Google/Gemini) — dentro do limite de 2, sem falha aqui."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 4,
+    "rationale": "O tom é factual e sem hype, com verbos diretos e preservação de condicional onde o original é condicional. Há uma pequena extrapolação no quick_find de robôs humanoides ao afirmar que 'o CCID espera que volumes maiores reduzam custos de fabricação em 2027' — detalhe que não aparece no summary fornecido — e uma inferência de custo/latência no main_find que é plausível mas não está no aviso oficial.",
+    "issues": [
+      "quick_find robôs humanoides: 'O CCID espera que volumes maiores reduzam custos de fabricação em 2027, com manufatura industrial, armazenagem e logística entre as primeiras aplicações a atingir rentabilidade' — não consta no summary do input; informação adicionada.",
+      "main_find bullet 2: 'o que pode mudar latência e custo por chamada' — inferência razoável, mas não está no aviso oficial; usar condicional explícito ('pode') já mitiga parcialmente.",
+      "Sem palavras de hype detectadas (revolucion*, bombástic*, massiv*, game-changer etc.)."
+    ]
+  },
+  "diversity": {
+    "score": 3,
+    "rationale": "Há duas fontes TechNode entre os quick_finds (Tencent cloud storage e robôs humanoides), dentro do limite de 2 por fonte, mas a edição concentra 3 dos 4 itens principais em temas China/Ásia (Tencent, China humanoides, e o radar SCMP) e apenas 1 item para 'desenvolvedores'. A audiência está razoavelmente distribuída (PMs/fundadores, desenvolvedores, executivos), mas a geografia pende para a China.",
+    "issues": [
+      "3 dos 4 itens principais (quick_finds + radar) são sobre China/Ásia: Tencent cloud storage, China humanoides, ataques cibernéticos na China (radar).",
+      "Dois quick_finds da mesma fonte (TechNode) — no limite, mas reduz diversidade de fontes.",
+      "Apenas 1 item com primary_audience 'desenvolvedores' — dentro do limite, mas a edição fica sem cobertura para o leitor técnico que usa IA no trabalho."
+    ]
+  },
+  "correspondent_intro_quality": {
+    "score": 3,
+    "rationale": "A intro é específica desta edição ao nomear os eixos (prazo de desligamento, salvaguarda criptográfica, infraestrutura para agentes) e não recontar o main_find.title literalmente. Porém, 'prazo de desligamento' e 'salvaguarda criptográfica' ecoam diretamente os dois primeiros achados, funcionando quase como um índice do main_find + primeiro quick_find, e a frase 'Analisei 347 posts para separar 4 achados' é volume sem recorte.",
+    "issues": [
+      "'prazo de desligamento' e 'salvaguarda criptográfica' antecipam os dois primeiros itens de forma quase enumerativa — a intro vira índice, não recorte.",
+      "A frase de volume ('Analisei 347 posts para separar 4 achados') é permitida, mas não acrescenta recorte.",
+      "Não há falha grave de recontar o main_find.title (não repete 'GPT-5.2', 'GPT-5.4' nem a data 11/01/2027)."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 3,
+    "rationale": "Campo reasoning ausente (observability, não editorial) — não avaliável. Score neutro conforme instrução.",
+    "issues": [
+      "campo reasoning ausente (observability, não editorial)"
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "Ant Group bars Anthropic from using its AI model as Chinese platforms restrict Claude",
+      "source": "TechNode",
+      "why_should_include": "É um movimento estratégico singular de uma empresa (Ant Group) com efeito nomeado: restrição de licença que proíbe Anthropic de usar o modelo RefineICL-2 para treinar/avaliar sistemas. O leitor que usa IA no trabalho pode rever decisão de fornecedor/modelo e risco de licença em contratos.",
+      "missed_criteria": [
+        "AI Gate",
+        "Sinal de mercado",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "‘Unplug the internet’: Chinese firms scramble to halt cyberattacks on bank payment links",
+      "source": "SCMP Tech",
+      "why_should_include": "Ataques com IA a links de pagamento corporativo forçaram empresas a desconectar computadores da internet — evento singular com efeito nomeado em risco/compliance. O leitor pode rever controles de pagamento e exposição de contas corporativas.",
+      "missed_criteria": [
+        "AI Gate",
+        "Afeta workflows",
+        "TESTE DE DECISÃO"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "China concentra mais de 90% dos envios globais de robôs humanoides em 2026",
+      "field": "quick_finds",
+      "why_should_discard": "É panorama/tendência de mercado (dado de CCID) sem evento singular de UMA empresa; o efeito para o leitor ('vale acompanhar se os preços caem em 2027') não é decisão concreta.",
+      "violated_rule": "Critério 2 (sinal de mercado exige evento singular de uma empresa) + anti-signal de panorama de tendência"
+    },
+    {
+      "title": "Google adiciona salvaguardas criptográficas ao Gemini",
+      "field": "quick_finds",
+      "why_should_discard": "Decisão de segurança sem efeito nomeado para quem usa IA no trabalho; o texto só sugere 'conferir se muda o que o modelo aceita responder', sem decisão de ferramenta, fluxo, fornecedor, custo ou compliance.",
+      "violated_rule": "TESTE DE DECISÃO (não passa com SIM) + critério 3 (afeta workflows) não demonstrado"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "O critério 2 ('sinal de mercado') não deixa explícito que dado de indústria/panorama de país (ex.: % de envios globais) não conta como evento singular de uma empresa, mesmo quando vem de fonte oficial como CCID.",
+      "evidence": "quick_find 'China concentra mais de 90% dos envios globais de robôs humanoides' foi selecionado apesar de ser panorama sem empresa singular.",
+      "suggested_fix": "Adicionar exemplo explícito de anti-signal: 'dado de indústria/país (market share, volume de envios) sem empresa nomeada por trás = descarte'."
+    },
+    {
+      "hypothesis": "O TESTE DE DECISÃO permite 'regulação ou crítica relevante' passar mesmo sem decisão direta, e o modelo pode estar classificando decisões de segurança de fornecedor (guardrails de criptografia) como 'crítica relevante' sem exigir que o texto diga honestamente que não há decisão direta.",
+      "evidence": "quick_find do Gemini usa 'vale conferir se as novas salvaguardas mudam o que o modelo aceita responder' — condicional, sem decisão nomeada.",
+      "suggested_fix": "Reforçar que a exceção de regulação/crítica exige frase explícita de 'não há decisão direta; acompanhe X' e que 'vale conferir' não conta como decisão."
+    },
+    {
+      "hypothesis": "A régua de ranking do main_find ('mais acionável OU maior sinal de mercado') pode estar sendo aplicada como 'qualquer item que passa no teste de decisão', sem penalizar escopo estreito e prazo curto de manutenção (aviso de deprecação).",
+      "evidence": "main_find é um aviso de desligamento com escopo restrito (EU residency + fast/priority) e 14 dias, enquanto itens com efeito mais amplo (restrição de licença Ant/Anthropic, ataques a pagamento) ficaram de fora ou no radar.",
+      "suggested_fix": "Adicionar ao ranking: 'aviso de deprecação/manutenção com escopo restrito não é main_find se houver item com efeito mais amplo para quem usa IA no trabalho'."
+    }
+  ],
+  "overall_score": 3,
+  "top_issues_summary": "A edição é correta no tom e no main_find passa no teste de decisão, mas o achado principal é um aviso de deprecação de escopo estreito e dois quick_finds violam a régua (panorama de mercado sem empresa singular e decisão de segurança sem efeito nomeado). Ficaram de fora dois itens com efeito mais direto para quem usa IA no trabalho (restrição de licença Ant/Anthropic e ataques com IA a links de pagamento), e a intro funciona como índice dos dois primeiros achados."
+}

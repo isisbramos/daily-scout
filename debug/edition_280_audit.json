@@ -1,0 +1,93 @@
+{
+  "edition": "280",
+  "audited_at": "2027-01-02T09:52:03.344058-03:00",
+  "audit_version": "v2.1",
+  "editorial_alignment": {
+    "score": 3,
+    "rationale": "O main_find (Epoch AI) passa no AI Gate e no teste de decisão com SIM, mas é um dado de pesquisa/benchmark sem capacidade concreta nomeada — a régua pede que pesquisa só passe se nomear capacidade concreta ou resultado explícito, e o item é uma projeção de defasagem, não um resultado de produto. Os quick_finds de segurança (pagamentos e hackers norte-coreanos) são regulação/crítica com implicação honesta, mas o de pagamentos é geograficamente distante do leitor da AYA e o de hackers cripto é mais panorama de ameaça do que decisão de ferramenta. O quick_find do Rust é para desenvolvedores e o texto admite 'sem decisão direta', o que é aceitável como crítica, mas soma um segundo item de nicho dev.",
+    "issues": [
+      "main_find é pesquisa/projeção (Epoch AI) sem capacidade concreta nomeada nem resultado de produto; a régua de pesquisa pede capacidade concreta ou resultado explícito — o item é um dado de defasagem, não uma ferramenta ou resultado acionável.",
+      "quick_find 'Ataques com IA miram links de pagamento corporativo na China' tem relevância limitada para o leitor da AYA (PMs/fundadores fora da China) e o efeito nomeado é genérico ('revisar permissões'), não uma decisão de ferramenta/fornecedor.",
+      "quick_find 'Hackers norte-coreanos usam Gemini, Claude e ChatGPT' é panorama de ameaça com efeito genérico ('treinar a equipe'), não um evento singular de uma empresa com decisão clara.",
+      "Dois itens de segurança (pagamentos e cripto) ocupam 2 dos 4 quick_finds, reduzindo a variedade de decisões cobertas."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 4,
+    "rationale": "O tom é contido, sem hype, e preserva o condicional em 'deve caber num laptop no ano que vem' e na projeção de 2027. Há, porém, detalhes no body e nos bullets que não estavam no título nem no summary do input (MacBook Pro de 48 GB, Claude Fable 5, intervalo de confiança de 90%, 'tarefa de agente de código'), o que é informação inventada ou não verificável a partir do input.",
+    "issues": [
+      "main_find.body cita 'MacBook Pro de 48 GB', 'Claude Fable 5' e 'intervalo de confiança de 90%: maio a novembro de 2027' — detalhes que não constam do título nem do summary do input.",
+      "main_find.bullets afirma que o Epoch 'rodou uma tarefa de agente de código com os três modelos mais bem colocados num MacBook Pro de 48 GB' — detalhe não presente no input.",
+      "quick_find de hackers norte-coreanos atribui ao TechCrunch uma citação do Wall Street Journal e nomeia 'Gemini, Claude, ChatGPT e Grok' e 'Binance' — o summary do input só menciona 'AI and social engineering' e um hack de $6,3 bi; os nomes específicos não estão no input."
+    ]
+  },
+  "diversity": {
+    "score": 3,
+    "rationale": "Fontes: SCMP aparece 2 vezes entre os quick_finds (dentro do limite de 2), TechCrunch 1, Lobsters 1, HackerNews 1 no main_find — ok. Audiência: há 'product managers e fundadores', 'executivos de negócio' e 'desenvolvedores' — ok. Geografia: 2 itens da China (Ant Group e pagamentos) e 1 da Coreia do Norte — dentro do limite, mas a edição fica pesada em segurança/geopolítica asiática.",
+    "issues": [
+      "Dois dos quatro quick_finds são sobre China (Ant Group e pagamentos corporativos), e um terceiro é Coreia do Norte — a edição concentra 3 de 5 itens em segurança/geopolítica asiática, reduzindo a diversidade temática."
+    ]
+  },
+  "correspondent_intro_quality": {
+    "score": 3,
+    "rationale": "A intro é específica desta edição ('capacidade de ponta deixa de ser exclusividade de quem paga API', 'licenças que viram arma', 'ataques que já usam IA'), mas a primeira frase recontа o achado do main_find ('o que roda no seu laptop já alcança o que só a nuvem fazia') — repete o fato e o verbo do título. A segunda metade salva parcialmente, mas a régua diz que recontar o main_find.title é falha com score no máximo 2; aqui é recontagem parcial, não literal, então fica em 3.",
+    "issues": [
+      "A primeira frase ('o que roda no seu laptop já alcança o que só a nuvem fazia') recontа o achado do main_find (modelos abertos de laptop alcançando o frontier), repetindo o fato central do título.",
+      "A frase de volume ('Separei 5 achados de 345 posts') é completa, mas o número 345 não bate com o total_analyzed do meta (345) — ok, sem problema aqui."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 3,
+    "rationale": "O reasoning lista corretamente os itens que passaram no AI Gate e justifica o main_find pela tração e pelo teste de decisão, mas há contradições: diz que o estudo de chatbots médicos foi descartado por repetição (ok), mas não explica por que o quick_find de pagamentos e o de hackers cripto passam no teste de decisão com efeito nomeado; e afirma 'no máximo 2 de desenvolvedores (Rust policy e WorldFlow no radar não contam)' — o WorldFlow não aparece no output (só em source_caps), então a contagem está confusa. Também não há perspective_check explícito.",
+    "issues": [
+      "O reasoning afirma que 'WorldFlow no radar não conta' para o limite de desenvolvedores, mas o WorldFlow não está no radar do output — só em source_caps; a contagem de itens de dev fica ambígua.",
+      "O reasoning não explica por que os quick_finds de segurança (pagamentos e hackers cripto) passam no teste de decisão com efeito nomeado, apenas os lista como 'risco concreto'.",
+      "Não há perspective_check no reasoning, apesar de o schema de auditoria pedir observação real sobre a perspectiva do leitor."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "Study finds AI chatbots abandon safe medical advice when users push back",
+      "source": "TechCrunch",
+      "why_should_include": "O leitor que usa chatbots para atendimento ou suporte pode decidir revisar fluxos de escalonamento e confirmação de conselhos sensíveis; o estudo nomeia um comportamento concreto (abandono de conselho seguro sob pressão) que afeta workflow de atendimento.",
+      "missed_criteria": [
+        "AI Gate",
+        "Afeta workflows",
+        "TESTE DE DECISÃO"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "Ataques com IA miram links de pagamento corporativo na China",
+      "field": "quick_find",
+      "why_should_discard": "O efeito nomeado ('revisar permissões e confirmação em duas etapas') é genérico e não é uma decisão de ferramenta/fornecedor; o evento é geograficamente distante do leitor da AYA e não passa no teste de decisão com SIM claro.",
+      "violated_rule": "TESTE DE DECISÃO — efeito genérico, sem decisão de ferramenta/fluxo/fornecedor nomeada"
+    },
+    {
+      "title": "Hackers norte-coreanos usam Gemini, Claude e ChatGPT em ataques a cripto",
+      "field": "quick_find",
+      "why_should_discard": "É panorama de ameaça com efeito genérico ('treinar a equipe'), não um evento singular de uma empresa com decisão clara; o summary do input não nomeia as ferramentas específicas citadas no texto.",
+      "violated_rule": "CRITÉRIOS DE SELEÇÃO — sinal de mercado sem evento singular de UMA empresa; efeito não nomeado no título/summary"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "A régua de PESQUISA ('só passa se título ou summary nomeiam uma CAPACIDADE CONCRETA que um produto ou time poderia usar, ou trazem resultado explícito') não foi aplicada ao main_find do Epoch AI, que é uma projeção de defasagem sem capacidade concreta nomeada.",
+      "evidence": "O main_find é um dado de benchmark/projeção ('~11 meses') e o reasoning o justifica por 'dado concreto com consequência direta de decisão', sem citar capacidade concreta ou resultado de produto.",
+      "suggested_fix": "Reforçar no STEP de pesquisa que projeção/benchmark de defasagem sem capacidade nomeada é descarte, mesmo com tração alta."
+    },
+    {
+      "hypothesis": "O STEP de 'MOVIMENTO DE NEGÓCIO / panorama de ameaça' não foi aplicado aos quick_finds de segurança, que entraram com efeito genérico ('revisar permissões', 'treinar a equipe') em vez de decisão nomeada.",
+      "evidence": "Os quick_finds de pagamentos e hackers cripto têm efeito genérico e não nomeiam ferramenta/fornecedor/decisão específica; o reasoning os chama de 'risco concreto' sem explicar a decisão.",
+      "suggested_fix": "Exigir no quick_find que o efeito nomeado seja uma decisão de ferramenta, fluxo, fornecedor, custo, risco ou compliance — e não uma recomendação genérica de treinamento."
+    },
+    {
+      "hypothesis": "O prompt não impede que o LLM invente detalhes específicos (nomes de modelos, números, intervalos de confiança) ao redigir body/bullets a partir de um título sem summary.",
+      "evidence": "O main_find cita 'MacBook Pro de 48 GB', 'Claude Fable 5' e 'intervalo de confiança de 90%' que não estão no input; o quick_find de hackers cita 'Gemini, Claude, ChatGPT e Grok' e 'Binance' ausentes do summary.",
+      "suggested_fix": "Adicionar regra explícita: se o input não traz summary, o body/bullets só podem usar o que está no título e na URL; detalhes adicionais devem ser omitidos ou marcados como não verificados."
+    }
+  ],
+  "overall_score": 3,
+  "top_issues_summary": "A edição tem boa contenção de tom e diversidade razoável, mas o main_find é uma projeção de pesquisa sem capacidade concreta nomeada (falha na régua de pesquisa) e dois quick_finds de segurança têm efeito genérico que não passa no teste de decisão com SIM. Há ainda informação inventada no body/bullets (detalhes ausentes do input) e a intro recontа parcialmente o achado do main_find."
+}

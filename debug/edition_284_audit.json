@@ -1,0 +1,99 @@
+{
+  "edition": "284",
+  "audited_at": "2027-01-02T09:52:58.225331-03:00",
+  "audit_version": "v2.1",
+  "editorial_alignment": {
+    "score": 3,
+    "rationale": "O main_find passa no teste de decisão com SIM e é o item mais acionável da edição. Porém, o quick_find do WoRV-0 é pesquisa sem capacidade concreta para o leitor da AYA e ocupa uma das duas vagas de pesquisa; o quick_find da Tencent é movimento de negócio sem efeito nomeado, o que a régua proíbe para quick_find. A edição também tem dois itens de pesquisa (WoRV-0 e, no radar, nenhum) e um item para desenvolvedores, dentro dos limites, mas a seleção de quick_finds mistura níveis de acionabilidade.",
+    "issues": [
+      "WoRV-0 (quick_find): pesquisa de controle de robô sem capacidade concreta que um produto ou time possa usar hoje; o próprio texto admite 'ainda é pesquisa, sem ferramenta para testar'. Pela régua, pesquisa só passa com capacidade concreta nomeada ou resultado explícito aplicável — o benchmark é resultado, mas não há decisão que o leitor possa tomar.",
+      "Tencent overhaul (quick_find): movimento de negócio sem efeito nomeado para quem usa; a régua diz que movimento de negócio só é quick_find se o efeito estiver no título ou summary. O texto diz 'vale acompanhar se isso vira produto', ou seja, não há efeito hoje.",
+      "O quick_find da Tencent foi preenchido via quick_refills a partir do radar, mas o critério de quick_find não é atendido — deveria ter ficado só no radar."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 4,
+    "rationale": "O tom é factual e sem hype, com verbos diretos e condicionais preservados onde necessário ('teria sido treinado'). Há um pequeno excesso de inferência no main_find ao afirmar que 'muitos fluxos de atendimento, classificação e geração de texto em produção' usam esses modelos — detalhe não presente no aviso oficial. No quick_find do WoRV-0, a frase 'o número a observar é a distância entre modelos abertos e os de ponta' é interpretação razoável, mas o título do item ('Pesquisa mostra modelo aberto de 9B controlando robô') suaviza o fato de que o modelo aberto está muito atrás (2,6–18,5% vs 92,1%).",
+    "issues": [
+      "main_find.body: 'é por eles que passam muitos fluxos de atendimento, classificação e geração de texto em produção' — afirmação de adoção não sustentada pelo aviso oficial de depreciação.",
+      "quick_find WoRV-0: o título destaca o controle do robô pelo modelo aberto sem sinalizar no título que ele está muito atrás dos modelos de ponta; o corpo corrige, mas o título pode induzir leitura otimista."
+    ]
+  },
+  "diversity": {
+    "score": 4,
+    "rationale": "Fontes variadas (Vigia de modelos, TechNode, HuggingFace Papers, SCMP Tech), sem mais de 2 itens do mesmo source entre main_find e quick_finds. Audiência: apenas WoRV-0 é 'desenvolvedores', os demais são PMs/fundadores — dentro do limite. Geografia: dois itens asiáticos (Ant Group e Tencent) e um global (OpenAI), dentro do limite de 2 por região.",
+    "issues": []
+  },
+  "correspondent_intro_quality": {
+    "score": 3,
+    "rationale": "A intro é específica desta edição ao mencionar 'calendário' e 'privacidade no assistente', mas 'Dois prazos de desligamento' antecipa o main_find (depreciação OpenAI) e o radar (depreciação Gemini), funcionando quase como anúncio do achado. A frase 'Separei 4 achados e 2 sinais' é volume, aceitável, mas a contagem não bate com o output (3 quick_finds + 1 radar = 4 achados e 1 sinal, não 4 e 2).",
+    "issues": [
+      "A intro recontra o recorte do main_find ao citar 'dois prazos de desligamento', que é exatamente o tema do main_find e do radar.",
+      "Contagem incorreta: '4 achados e 2 sinais' não corresponde ao output (3 quick_finds + 1 radar)."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 3,
+    "rationale": "O reasoning lista corretamente os itens descartados e justifica o main_find pela urgência e acionabilidade. Porém, há contradição entre o reasoning e o output: o reasoning diz que o quick_find de Grok/Anthropic e o de Claude Sift foram selecionados ('Quick finds: ... Grok/Anthropic ... Claude Sift ...'), mas nenhum dos dois aparece no output final — os _curated_titles os listam, mas o JSON entregue não os contém. Além disso, o reasoning afirma que Tencent é 'radar', mas o output o coloca como quick_find via quick_refills.",
+    "issues": [
+      "Contradição: reasoning cita Grok/Anthropic e Claude Sift como quick_finds, mas o output não os inclui (só aparecem em _curated_titles).",
+      "Contradição: reasoning classifica Tencent como radar, mas o output o promove a quick_find.",
+      "O reasoning não explica por que WoRV-0 passou como quick_find apesar de ser pesquisa sem capacidade concreta — apenas diz 'pesquisa com resultado explícito', sem confrontar a régua de pesquisa."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "Grok teria sido treinado indevidamente com IA da Anthropic",
+      "source": "Tecnoblog",
+      "why_should_include": "Risco de fornecedor e compliance: quem usa modelos da xAI ou avalia fornecedores precisa saber de alegação de uso não autorizado de dados da Anthropic; é crítica relevante com implicação de risco.",
+      "missed_criteria": [
+        "AI Gate",
+        "Sinal de mercado",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "Claude Sift Beacon Evidence",
+      "source": "HackerNews",
+      "why_should_include": "Privacidade em assistente: usuário mostra que Claude Desktop enviava títulos de conversa a rastreador de fraude — decisão direta de risco/compliance para quem usa Claude no trabalho.",
+      "missed_criteria": [
+        "AI Gate",
+        "Afeta workflows",
+        "TESTE DE DECISÃO"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "Pesquisa mostra modelo aberto de 9B controlando robô com memória e raciocínio",
+      "field": "quick_finds",
+      "why_should_discard": "Pesquisa sem capacidade concreta que um produto ou time possa usar hoje; o próprio texto admite 'ainda é pesquisa, sem ferramenta para testar'. Pela régua, pesquisa só passa com capacidade concreta nomeada ou resultado aplicável.",
+      "violated_rule": "TESTE DE DECISÃO — regra de pesquisa (paper só passa se nomeia capacidade concreta ou resultado explícito aplicável)"
+    },
+    {
+      "title": "Tencent promete reorganizar toda a empresa em torno de IA em 2027",
+      "field": "quick_finds",
+      "why_should_discard": "Movimento de negócio sem efeito nomeado para quem usa; a régua diz que movimento de negócio só é quick_find se o efeito estiver no título ou summary. O texto diz 'vale acompanhar se isso vira produto', confirmando ausência de efeito hoje.",
+      "violated_rule": "Regra de movimento de negócio — quick_find só com efeito nomeado no título/summary"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "A régua de pesquisa ('só passa se título ou summary nomeiam uma CAPACIDADE CONCRETA que um produto ou time poderia usar, ou trazem resultado explícito') pode estar sendo lida como 'resultado explícito no benchmark basta', permitindo WoRV-0 como quick_find mesmo sem aplicação prática.",
+      "evidence": "WoRV-0 entrou como quick_find com o argumento de 'resultado explícito no benchmark RoboMME', mas o próprio texto admite que não há ferramenta para testar.",
+      "suggested_fix": "Explicitar que 'resultado explícito' só vale quando há capacidade nomeada que um time possa adotar ou testar; benchmark de pesquisa sem aplicação vai para radar ou descarte."
+    },
+    {
+      "hypothesis": "A regra de movimento de negócio ('NUNCA é main_find; só é quick_find se o efeito estiver no título ou summary') não está sendo aplicada no preenchimento via quick_refills, que promove itens do radar a quick_find sem revalidar o critério.",
+      "evidence": "Tencent foi promovido de radar para quick_find via quick_refills, apesar de o texto dizer 'vale acompanhar se isso vira produto'.",
+      "suggested_fix": "No STEP de quick_refills, exigir que o item promovido passe novamente pelo teste de efeito nomeado no título/summary antes de virar quick_find."
+    },
+    {
+      "hypothesis": "O reasoning pode estar sendo gerado antes da montagem final do JSON, causando divergência entre itens citados no reasoning e itens efetivamente no output.",
+      "evidence": "Reasoning cita Grok/Anthropic e Claude Sift como quick_finds, mas o output não os contém; _curated_titles os lista, sugerindo corte posterior sem atualização do reasoning.",
+      "suggested_fix": "Gerar o reasoning depois de fechar a lista final de itens, ou validar que todo item citado no reasoning existe no output."
+    }
+  ],
+  "overall_score": 3,
+  "top_issues_summary": "O main_find é sólido e acionável, mas a edição inclui dois quick_finds que violam a régua (pesquisa sem capacidade concreta e movimento de negócio sem efeito nomeado) e deixa de fora dois itens de risco/compliance que o leitor poderia usar para decidir. Há ainda contradição entre o reasoning e o output final, e a intro recontra o recorte do main_find com contagem incorreta."
+}

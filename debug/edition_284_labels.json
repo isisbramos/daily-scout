@@ -1,0 +1,37 @@
+{
+  "edition": "284",
+  "labeled_at": "2027-01-02T09:53:47.037364-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "OpenAI desliga gpt-4o, gpt-4o-mini, gpt-4.1 e gpt-4.1-mini da API em 14/01/2027",
+      "label": "P",
+      "decision": "Quem opera fluxos via API com GPT-4o, GPT-4o-mini, GPT-4.1 ou GPT-4.1-mini precisa planejar a migração para o gpt-6-luna antes do desligamento em 14/01/2027."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "Ant Group abre modelo de voz que escuta e fala ao mesmo tempo",
+      "label": "P",
+      "decision": "Quem avalia atendimento por voz pode considerar o LLaDA3.0-Live como opção open source para interação em tempo real com interrupção."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Pesquisa mostra modelo aberto de 9B controlando robô com memória e raciocínio",
+      "label": "T",
+      "decision": ""
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Tencent promete reorganizar toda a empresa em torno de IA em 2027",
+      "label": "C",
+      "decision": ""
+    },
+    {
+      "field": "radar[0]",
+      "title": "Google desliga três modelos de voz da API em 30/01/2027",
+      "label": "P",
+      "decision": "Quem tem fluxos de voz na API do Google precisa verificar se ainda usa os modelos TTS que serão desligados em 30/01/2027 e migrar para os modelos 3.8."
+    }
+  ]
+}

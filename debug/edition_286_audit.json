@@ -1,0 +1,111 @@
+{
+  "edition": "286",
+  "audited_at": "2027-01-02T09:53:22.898647-03:00",
+  "audit_version": "v2.1",
+  "editorial_alignment": {
+    "score": 2,
+    "rationale": "O main_find (TRELLIS.3) é um lançamento de modelo 3D da Microsoft, mas o texto não nomeia uma decisão concreta para quem usa IA no trabalho — apenas sugere 'testar se reduz retrabalho' e 'conferir licença'. Os quick_finds incluem dois papers de pesquisa (FullStackArena e Assayer) que não nomeiam capacidade concreta utilizável por produto/time, e a retrospectiva de Simon Willison é panorama sem evento singular. O desligamento do gpt-5.5-cyber-preview é o único item claramente acionável (prazo de 30 dias), mas foi rebaixado a quick_find.",
+    "issues": [
+      "main_find TRELLIS.3: não passa no TESTE DE DECISÃO com SIM — o leitor não consegue tomar, rever ou adiar uma decisão concreta; o texto só diz 'vale testar' e 'conferir licença'.",
+      "quick_find FullStackArena: paper/benchmark sem capacidade concreta nomeada nem resultado explícito; viola a regra de pesquisa ('foi publicado' = descarte).",
+      "quick_find Assayer: paper de compilador de agentes para edge; o próprio texto admite 'hoje é pesquisa, sem ferramenta disponível' — não deveria ser quick_find.",
+      "quick_find '2026 in LLMs': retrospectiva/panorama sem evento singular de uma empresa; anti-signal de roundup/panorama.",
+      "Limite de 2 itens para 'desenvolvedores' foi respeitado (FullStackArena, Assayer), mas o limite de 2 itens de pesquisa foi estourado: há 2 papers + 1 retrospectiva = 3 itens de pesquisa/panorama."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 4,
+    "rationale": "O tom é contido, sem hype e sem palavras proibidas. Há um pequeno excesso de detalhe técnico no main_find (blocos de 16³ voxels, condições de alinhamento e continuidade de superfície) que não estava no título/summary do input e pode ter sido inferido da página do projeto — não é invenção grave, mas é detalhe não verificado no material fornecido. O quick_find do gpt-5.5-cyber-preview preserva a certeza do aviso oficial.",
+    "issues": [
+      "main_find.body: detalhes como 'blocos de 16³ voxels' e 'condições opcionais de alinhamento e continuidade de superfície' não constam do título/summary do input; podem ser inferência da página, mas não há confirmação no material auditado.",
+      "main_find.bullets: 'o mesmo conjunto de pesos serve para rascunhar uma forma inteira ou refinar detalhes' é afirmação técnica não presente no input."
+    ]
+  },
+  "diversity": {
+    "score": 3,
+    "rationale": "Fontes: HackerNews aparece 2 vezes (main_find + radar), arXiv aparece 2 vezes (quick_finds), Simon Willison 1 vez — dentro do limite de 2 por fonte. Audiência: há 'product managers e fundadores' e 'todos', então não é só 'developers'. Geografia: todos os itens são dos EUA/global, sem concentração asiática, mas também sem variedade geográfica real.",
+    "issues": [
+      "Concentração geográfica: todos os itens selecionados são de fontes dos EUA/global (HackerNews, arXiv, Simon Willison, OpenAI); nenhum item de outra região.",
+      "Dois quick_finds consecutivos de arXiv (FullStackArena, Assayer) mais a retrospectiva de Simon Willison formam um bloco de 3 itens de pesquisa/panorama, o que reduz a diversidade de tipo de achado."
+    ]
+  },
+  "correspondent_intro_quality": {
+    "score": 3,
+    "rationale": "A intro é específica desta edição ('como medir se ele funciona num site de verdade, como impedir que ele faça algo proibido e até quando um modelo continua no ar') e não recontra o título do main_find (TRELLIS.3). Porém, ela descreve os quick_finds (FullStackArena, Assayer, desligamento) e não o main_find, criando uma desconexão entre a promessa da intro e o achado principal. A frase de volume está completa.",
+    "issues": [
+      "A intro promete 'medir se ele funciona num site de verdade' e 'impedir que ele faça algo proibido', que são os quick_finds de pesquisa, mas o main_find é sobre geração 3D — o recorte não corresponde ao destaque.",
+      "A intro não menciona o tema do main_find (geração/edição 3D), o que pode confundir o leitor sobre por que aquele é o achado principal."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 2,
+    "rationale": "O reasoning lista corretamente os itens que passaram no AI Gate, mas há contradições: diz que o paper de compliance (ZizkaDB) foi descartado por já ter aparecido na ed.285, mas o output não inclui esse item — ok; porém, o reasoning afirma que 'Qualified to audit' entrou como quick_find, e ele não aparece no output (só em _curated_titles e source_caps). Além disso, o reasoning justifica o main_find TRELLIS.3 como 'mais acionável', mas o próprio texto do main_find não nomeia uma decisão concreta, contradizendo o TESTE DE DECISÃO. O reasoning também diz que 'FullStackArena' e 'Assayer' são quick_finds de pesquisa, mas não explica por que passam na regra de pesquisa (capacidade concreta/resultado).",
+    "issues": [
+      "Contradição: o reasoning afirma que 'Qualified to audit' entrou como quick_find, mas o item não está no output (aparece apenas em _curated_titles e source_caps).",
+      "O reasoning justifica TRELLIS.3 como main_find por ser 'o item mais acionável', mas o corpo do main_find não nomeia uma decisão concreta — contradição com o TESTE DE DECISÃO.",
+      "O reasoning não explica por que FullStackArena e Assayer passam na regra de pesquisa (capacidade concreta ou resultado explícito), apenas os lista como 'pesquisa/dado'.",
+      "O reasoning diz que 'Agents Don't Hallucinate' é 'opinião que pode virar debate', mas o radar não deveria ser usado para opinião sem evento — falta justificativa."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "Tell HN: Travis CI shutting down by July 2027",
+      "source": "HackerNews",
+      "why_should_include": "É um shutdown de plataforma major (CI/CD) com prazo definido; quem usa IA no trabalho e depende de Travis CI precisa decidir migração de pipeline antes de julho/2027. Passa no AI Gate pela exceção de magnitude (shutdown de plataforma major) e no TESTE DE DECISÃO com SIM (decisão de fornecedor/infra).",
+      "missed_criteria": [
+        "AI Gate (exceção: shutdown de plataforma major)",
+        "Acionável",
+        "Afeta workflows",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "Ask HN: What tools are you using to avoid AI lock in?",
+      "source": "HackerNews",
+      "why_should_include": "Discussão com 499 comentários sobre ferramentas para evitar lock-in de IA; o leitor pode usar as respostas para decidir portabilidade de fornecedor. Passa no AI Gate (decisão de empresa/ferramenta de AI) e no TESTE DE DECISÃO com SIM (decisão de fornecedor). Foi colocado no radar, mas poderia ser quick_find por ser acionável.",
+      "missed_criteria": [
+        "Acionável",
+        "TESTE DE DECISÃO"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "Benchmark FullStackArena testa agentes de navegador em apps web dinâmicos",
+      "field": "quick_find",
+      "why_should_discard": "Paper/benchmark sem capacidade concreta nomeada nem resultado explícito; o texto só diz 'vale acompanhar esse tipo de teste'. Viola a regra de pesquisa: 'foi publicado' = descarte (nem radar).",
+      "violated_rule": "Regra de PESQUISA: paper/benchmark só passa se título ou summary nomeiam capacidade concreta utilizável ou trazem resultado explícito."
+    },
+    {
+      "title": "Assayer propõe compilador de agentes com gate de segurança para dispositivos de borda",
+      "field": "quick_find",
+      "why_should_discard": "Paper de pesquisa sem ferramenta disponível; o próprio texto admite 'hoje é pesquisa, sem ferramenta disponível'. Não nomeia capacidade concreta que um produto/time poderia usar agora.",
+      "violated_rule": "Regra de PESQUISA: teoria sem aplicação ou 'foi publicado' = descarte."
+    },
+    {
+      "title": "Retrospectiva de 2026 em LLMs aponta agentes e código gerado por IA como padrão",
+      "field": "quick_find",
+      "why_should_discard": "Retrospectiva/panorama de tendência sem evento singular de uma empresa; anti-signal de roundup/panorama. Não passa no TESTE DE DECISÃO com SIM (não há decisão concreta, apenas calibração de expectativa).",
+      "violated_rule": "Anti-signal: roundup ou panorama de tendência de mercado sem evento singular de UMA empresa específica."
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "STEP de seleção de main_find: a regra 'main_find = mais acionável OU maior sinal de mercado' pode ter sido interpretada como 'maior tração (score 805 no HN)' em vez de 'decisão concreta'. O TRELLIS.3 tem score alto, mas o texto não nomeia decisão.",
+      "evidence": "main_find TRELLIS.3: o corpo só diz 'vale testar se reduz retrabalho' e 'conferir licença', sem decisão concreta; o reasoning o justifica como 'mais acionável' sem demonstrar.",
+      "suggested_fix": "Reforçar no STEP que tração/score é tiebreaker e que o main_find precisa nomear uma decisão explícita (testar, adotar, trocar, evitar) no corpo."
+    },
+    {
+      "hypothesis": "Regra de PESQUISA: o prompt permite 'capacidade concreta que um produto ou time poderia usar', mas não exige que a capacidade esteja nomeada no título/summary. Papers como FullStackArena e Assayer foram aceitos por descreverem uma técnica, não uma capacidade utilizável.",
+      "evidence": "FullStackArena e Assayer entraram como quick_finds mesmo sem ferramenta disponível ou resultado explícito; o texto de Assayer admite 'hoje é pesquisa'.",
+      "suggested_fix": "Exigir que o título ou summary do paper nomeie uma capacidade concreta (ex: 'ferramenta X disponível', 'resultado Y em benchmark') ou um resultado numérico explícito; caso contrário, descartar."
+    },
+    {
+      "hypothesis": "Limite de 2 itens de pesquisa (quick_finds + radar): o prompt não deixa claro se a retrospectiva de Simon Willison conta como 'pesquisa' ou 'panorama'. Ela foi tratada como dado, mas é panorama sem evento singular.",
+      "evidence": "A edição tem 2 papers (FullStackArena, Assayer) + 1 retrospectiva (2026 in LLMs) = 3 itens de pesquisa/panorama, estourando o limite de 2.",
+      "suggested_fix": "Incluir explicitamente 'retrospectiva/panorama anual' na categoria de pesquisa para contagem de limite e como anti-signal quando não houver evento singular."
+    }
+  ],
+  "overall_score": 2,
+  "top_issues_summary": "O main_find (TRELLIS.3) não passa no TESTE DE DECISÃO com SIM — o texto não nomeia uma decisão concreta, apenas sugere 'testar'. Dois quick_finds são papers de pesquisa sem capacidade concreta ou resultado explícito (FullStackArena, Assayer), e a retrospectiva de Simon Willison é panorama sem evento singular, estourando o limite de 2 itens de pesquisa. O item mais acionável da edição (desligamento do gpt-5.5-cyber-preview, com prazo de 30 dias) foi rebaixado a quick_find, enquanto o main_find ficou com um lançamento de modelo 3D de nicho."
+}

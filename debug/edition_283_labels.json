@@ -1,0 +1,49 @@
+{
+  "edition": "283",
+  "labeled_at": "2027-01-02T09:53:45.424759-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "ChatGPT passa a testar apps para iPhone e iPad sem precisar de um Mac",
+      "label": "P",
+      "decision": "Quem valida apps iOS sem Mac pode adotar o Codex Cloud para prévias interativas e revisar a dependência de hardware Apple no fluxo de desenvolvimento."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "HyperCLOVA X OMNI conclui 88,3% de tarefas em benchmark de sites coreanos",
+      "label": "T",
+      "decision": ""
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Alibaba lança Qwen-Audio-4 com modelos de voz treinados em chips próprios",
+      "label": "P",
+      "decision": "Quem escolhe fornecedor de voz para atendimento ou produto pode avaliar a linha Qwen-Audio-4 como alternativa de custo e capacidade em tempo real."
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Comissão da Câmara aprova projeto que criminaliza conteúdo sexual com IA sem autorização",
+      "label": "C",
+      "decision": ""
+    },
+    {
+      "field": "quick_finds[3]",
+      "title": "Pesquisa questiona se juízes de LLM avaliam agentes pelo resultado ou pelo processo",
+      "label": "T",
+      "decision": ""
+    },
+    {
+      "field": "radar[0]",
+      "title": "Hong Kong planeja testes de defesa cibernética com IA contra ameaças também movidas a IA",
+      "label": "C",
+      "decision": ""
+    },
+    {
+      "field": "radar[1]",
+      "title": "Horizon Robotics supera Nvidia em chips de assistência à direção na China",
+      "label": "C",
+      "decision": ""
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "edition": "285",
+  "labeled_at": "2027-01-02T09:53:48.546896-03:00",
+  "source": "curation",
+  "items": [
+    {
+      "field": "main_find",
+      "title": "Codex Desktop envia diffs brutos do Git para analytics mesmo com coleta desligada",
+      "label": "P",
+      "decision": "Quem usa o Codex Desktop em código proprietário deve revisar a exposição de diffs do Git a analytics e considerar desativar ou restringir a ferramenta até a OpenAI esclarecer o vazamento."
+    },
+    {
+      "field": "quick_finds[0]",
+      "title": "China emite segundo alerta em 3 dias sobre hackers com IA drenando contas corporativas",
+      "label": "P",
+      "decision": "Times de segurança e finanças devem revisar autenticação e controles de pagamento corporativo diante do alerta de ataques com IA a contas empresariais."
+    },
+    {
+      "field": "quick_finds[1]",
+      "title": "Timekettle prévia recurso de tradução com IA que lembra nomes e termos entre conversas",
+      "label": "C",
+      "decision": ""
+    },
+    {
+      "field": "quick_finds[2]",
+      "title": "Benchmark webProgramBench testa se agentes de código reconstroem aplicações reais do zero",
+      "label": "T",
+      "decision": ""
+    },
+    {
+      "field": "quick_finds[3]",
+      "title": "Paper avalia banco de dados de compliance para agentes de IA sob AI Act, DORA e GDPR",
+      "label": "T",
+      "decision": ""
+    },
+    {
+      "field": "radar[0]",
+      "title": "Grok 5 é anunciado pela SpaceX Super Intelligence com benchmarks internos",
+      "label": "P",
+      "decision": "Quem avalia modelos para uso no trabalho deve adiar a decisão de adoção do Grok 5 até avaliações independentes confirmarem os benchmarks internos."
+    }
+  ]
+}

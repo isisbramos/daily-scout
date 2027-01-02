@@ -1,0 +1,92 @@
+{
+  "edition": "283",
+  "audited_at": "2027-01-02T09:52:45.264872-03:00",
+  "audit_version": "v2.1",
+  "editorial_alignment": {
+    "score": 3,
+    "rationale": "O main_find passa no teste de decisão com SIM e é um lançamento de ferramenta que o leitor já usa. Porém, dois quick_finds são papers sem capacidade concreta ou resultado explícito (juízes de LLM e HyperCLOVA X OMNI), e o limite de 2 itens de pesquisa foi atingido com um deles sendo apenas um alerta metodológico. Além disso, o quick_find da Câmara é regulação sem decisão direta, mas o texto é honesto ao dizer que não há decisão imediata.",
+    "issues": [
+      "Quick_find 'Pesquisa questiona se juízes de LLM avaliam agentes pelo resultado ou pelo processo' (arXiv 2612.45506) não nomeia capacidade concreta nem traz resultado explícito; é um alerta metodológico que não passa no critério de pesquisa da AYA.",
+      "Quick_find 'HyperCLOVA X OMNI conclui 88,3%...' é um paper com resultado explícito, mas o benchmark é interno e em sites coreanos; o texto reconhece isso, mas o item ainda é de pesquisa e ocupa uma das 2 vagas permitidas.",
+      "A edição tem 2 itens de pesquisa (HyperCLOVA e juízes de LLM), no limite máximo; o item de juízes de LLM é o mais fraco dos dois e poderia ter sido descartado para dar espaço a um item acionável."
+    ]
+  },
+  "tone_accuracy": {
+    "score": 4,
+    "rationale": "O tom é factual e sem hype, com verbos diretos e preservação de condicional onde necessário. Há uma pequena imprecisão no main_find ao afirmar que 'o Mac sempre foi exigência para compilar e simular apps iOS' — isso é verdade para o fluxo tradicional, mas a frase soa absoluta; e o bullet 'Antes de adotar, confira no anúncio oficial' é uma recomendação genérica que não estava no título.",
+    "issues": [
+      "Main_find bullet 2: 'Historicamente, testar apps iOS exige um Mac com Xcode' — a palavra 'exige' é absoluta; o título original não faz essa afirmação e o texto poderia usar 'exigia' ou 'normalmente exige'.",
+      "Main_find bullet 3: 'Antes de adotar, confira no anúncio oficial quais tipos de app e recursos são suportados' — recomendação genérica não presente no título/summary; não é invenção de fato, mas é adição editorial."
+    ]
+  },
+  "diversity": {
+    "score": 4,
+    "rationale": "As fontes são variadas (Tecnoblog, HuggingFace Papers, TechNode, Agência Câmara, arXiv) e não há mais de 2 itens do mesmo source. A audiência é majoritariamente 'product managers e fundadores', com um item para 'executivos de negócio' — não há todos developers. A geografia tem 2 itens da China (Qwen e Câmara? não, Câmara é Brasil) — na verdade Qwen é China, HyperCLOVA é Coreia, Câmara é Brasil, juízes é global; dentro do limite.",
+    "issues": []
+  },
+  "correspondent_intro_quality": {
+    "score": 3,
+    "rationale": "A intro é específica desta edição ao mencionar 'prévia de app no celular' e 'juiz automático de agentes', mas recontá o main_find ao citar 'prévia de app no celular' — que é exatamente o fato do main_find. A frase de volume está completa. O recorte é razoável, mas a repetição do achado principal é uma falha.",
+    "issues": [
+      "A intro menciona 'prévia de app no celular', que é o fato central do main_find.title ('testar apps para iPhone e iPad sem precisar de um Mac'); isso recontá o achado e deveria ser evitado."
+    ]
+  },
+  "reasoning_coherence": {
+    "score": 2,
+    "rationale": "O reasoning é confuso e contraditório: ele descreve uma sequência de ajustes de diversidade geográfica que não corresponde ao output final (fala em 'troquei o segundo asiático por HyperCLOVA', 'reduzi', 'substituí o item da China por HyperCLOVA', mas o output mantém Qwen (China) e HyperCLOVA (Coreia) e não inclui o item da China que ele diz ter substituído). Além disso, o reasoning afirma que 'No Claude' foi descartado por ser follow-up, mas não explica por que o item da Câmara entrou como quick_find mesmo sendo regulação sem decisão direta — apenas diz que é regulação. A justificativa do main_find é correta, mas o restante é ruído.",
+    "issues": [
+      "O reasoning descreve uma série de trocas geográficas ('troquei', 'reduzi', 'substituí') que não se refletem no output final; há contradição entre o que o texto diz ter feito e o que foi selecionado.",
+      "O reasoning não explica por que o paper de juízes de LLM (sem capacidade concreta) passou, enquanto outros papers foram descartados; a coerência com a régua de pesquisa é fraca.",
+      "O reasoning menciona 'perspective_check' e 'main_find_rationale' como se fossem campos, mas o output não os contém; é um texto de raciocínio interno que vazou para o campo reasoning."
+    ]
+  },
+  "false_negatives": [
+    {
+      "title": "When Agents Can Rewrite Model Weights",
+      "source": "HuggingFace Papers",
+      "why_should_include": "O paper traz resultado explícito (GPT-6.3 com 95,6% de conformidade em cinco regras de saída; recuperação de 78,2% do score perdido em 12 runs de RL danificados) e nomeia uma capacidade concreta: agentes de código que editam pesos para corrigir falhas de treino e formato de resposta. Um PM que usa agentes para manutenção de modelos pode decidir testar essa abordagem.",
+      "missed_criteria": [
+        "AI Gate",
+        "Pesquisa com resultado explícito",
+        "TESTE DE DECISÃO"
+      ]
+    },
+    {
+      "title": "How Many Agents Can an LLM Route Over? Accuracy, Latency, and Cost in a Production Multi-Agent Routing System",
+      "source": "arXiv (CS.AI)",
+      "why_should_include": "O paper aborda roteamento de sub-agentes em produção com abordagem training-free e três estágios, o que é uma capacidade concreta para quem opera sistemas multi-agente. O leitor pode decidir rever a arquitetura de roteamento ou testar a abordagem.",
+      "missed_criteria": [
+        "AI Gate",
+        "Acionável",
+        "TESTE DE DECISÃO"
+      ]
+    }
+  ],
+  "false_positives": [
+    {
+      "title": "Pesquisa questiona se juízes de LLM avaliam agentes pelo resultado ou pelo processo",
+      "field": "quick_find",
+      "why_should_discard": "É um paper que não nomeia capacidade concreta nem traz resultado explícito; é um alerta metodológico sobre validação de juízes. Pela régua da AYA, pesquisa sem capacidade concreta ou resultado explícito é descarte, nem radar.",
+      "violated_rule": "Critério de pesquisa: paper sem capacidade concreta nem resultado explícito = descarte"
+    }
+  ],
+  "prompt_hypotheses": [
+    {
+      "hypothesis": "A regra de pesquisa ('só passa se título ou summary nomeiam uma CAPACIDADE CONCRETA... ou trazem resultado explícito') não está sendo aplicada com rigor para papers de arXiv que soam aplicados ao negócio, como o de juízes de LLM.",
+      "evidence": "O quick_find de juízes de LLM entrou mesmo sem resultado explícito nem capacidade nomeada; o reasoning não justifica a exceção.",
+      "suggested_fix": "Reforçar no STEP de pesquisa que 'alerta metodológico' ou 'propõe revisar' não conta como capacidade concreta nem resultado; exigir número ou ferramenta nomeada."
+    },
+    {
+      "hypothesis": "O reasoning está sendo usado como rascunho interno com idas e voltas de edição, em vez de justificativa final coerente com o output.",
+      "evidence": "O campo reasoning contém frases como 'troquei', 'reduzi', 'substituí' e menciona campos inexistentes (perspective_check, main_find_rationale), contradizendo o output final.",
+      "suggested_fix": "Instruir o modelo a escrever o reasoning como justificativa final, sem narrar edições intermediárias, e a não citar campos que não existem no schema."
+    },
+    {
+      "hypothesis": "A regra do correspondent_intro ('não recontar o achado') não está sendo verificada contra o main_find.title; a intro cita 'prévia de app no celular', que é o fato do main_find.",
+      "evidence": "correspondent_intro menciona 'prévia de app no celular' e o main_find é sobre testar apps para iPhone/iPad sem Mac.",
+      "suggested_fix": "Adicionar checagem explícita: a intro não pode conter o verbo ou o objeto central do main_find.title; deve falar do recorte (ex: 'o que a IA já entrega no fluxo de trabalho e onde ainda precisa de supervisão')."
+    }
+  ],
+  "overall_score": 3,
+  "top_issues_summary": "A edição acerta no main_find (Codex Cloud no ChatGPT) e na diversidade de fontes, mas inclui um paper sem capacidade concreta nem resultado (juízes de LLM) e deixa de fora papers com resultado explícito (When Agents Can Rewrite Model Weights; roteamento multi-agente). O reasoning é contraditório e narra edições que não correspondem ao output, e a intro recontá o achado principal."
+}

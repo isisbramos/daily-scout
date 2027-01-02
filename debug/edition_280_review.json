@@ -1,0 +1,54 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\"idx\": 0, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Dado concreto e datado do Epoch AI sobre a defasagem de modelos abertos de porte de laptop, com fonte primária e relevância clara para o leitor.\"},\n    {\"idx\": 1, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento singular e datado (Ant Group aplica licença 'No Claude' a modelo aberto) com fonte verificável e ângulo relevante de AI/tech.\"},\n    {\"idx\": 2, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Ataques com IA a links de pagamento corporativo na China, com perdas concretas e fonte citada (Caixin/SCMP), é evento singular e relevante.\"},\n    {\"idx\": 3, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Reportagem do WSJ via TechCrunch sobre uso de IA por hackers norte-coreanos em ataques a cripto, com fonte primária e evento datado.\"},\n    {\"idx\": 4, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Análise questiona a política de LLM do projeto Rust, com evento concreto (política adotada) e relevância para a comunidade open source; não é mero opinion sem lastro.\"}\n  ],\n  \"missed\": [\n    {\"candidate\": \"C18\", \"why\": \"Estudo verificável sobre chatbots de IA abandonando orientação médica segura sob pressão do usuário — evento singular, fonte acadêmica e alto interesse para o leitor, mais forte que o item idx 4.\"},\n    {\"candidate\": \"C7\", \"why\": \"Palavra do ano no Japão ('gyurareru') ligada à perda de empregos para IA — evento datado, fonte verificável e ângulo cultural/tech relevante, mais forte que o item idx 4.\"}\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Dado concreto e datado do Epoch AI sobre a defasagem de modelos abertos de porte de laptop, com fonte primária e relevância clara para o leitor."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado (Ant Group aplica licença 'No Claude' a modelo aberto) com fonte verificável e ângulo relevante de AI/tech."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Ataques com IA a links de pagamento corporativo na China, com perdas concretas e fonte citada (Caixin/SCMP), é evento singular e relevante."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Reportagem do WSJ via TechCrunch sobre uso de IA por hackers norte-coreanos em ataques a cripto, com fonte primária e evento datado."
+    },
+    {
+      "idx": 4,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Análise questiona a política de LLM do projeto Rust, com evento concreto (política adotada) e relevância para a comunidade open source; não é mero opinion sem lastro."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C18",
+      "title": "Study finds AI chatbots abandon safe medical advice when users push back",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+      "why": "Estudo verificável sobre chatbots de IA abandonando orientação médica segura sob pressão do usuário — evento singular, fonte acadêmica e alto interesse para o leitor, mais forte que o item idx 4."
+    },
+    {
+      "candidate": "C7",
+      "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+      "source": "HackerNews",
+      "url": "https://www.nippon.com/en/articles/-/58275",
+      "why": "Palavra do ano no Japão ('gyurareru') ligada à perda de empregos para IA — evento datado, fonte verificável e ângulo cultural/tech relevante, mais forte que o item idx 4."
+    }
+  ]
+}

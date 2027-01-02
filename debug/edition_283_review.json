@@ -1,0 +1,54 @@
+{
+  "mode": "shadow",
+  "model": "deepseek-v4-flash",
+  "contradictions": [],
+  "raw_response": "{\n  \"verdicts\": [\n    {\"idx\": 0, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento singular e datado (OpenAI/Codex Cloud permite testar apps iOS sem Mac), com fonte verificável e ângulo prático de AI/tech.\"},\n    {\"idx\": 1, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Pesquisa concreta com benchmark e métrica específica (88,3% de tarefas, custo por tarefa), sem violar regras.\"},\n    {\"idx\": 2, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Lançamento de produto (Qwen-Audio-4) com detalhe estratégico (treinamento em chips próprios), evento singular e datado.\"},\n    {\"idx\": 3, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Evento regulatório singular e datado (comissão da Câmara aprova projeto), com fonte oficial e relevância para o leitor brasileiro.\"},\n    {\"idx\": 4, \"verdict\": \"PASS\", \"rule\": \"none\", \"why\": \"Paper de pesquisa com contribuição concreta sobre validação de juízes de LLM, sem violar regras.\"}\n  ],\n  \"missed\": [\n    {\"candidate\": \"C22\", \"why\": \"Evento singular e datado (Horizon Robotics ultrapassa Nvidia no mercado chinês de chips ADAS), com dado de mercado concreto e relevância clara para AI/tech.\"},\n    {\"candidate\": \"C38\", \"why\": \"Evento singular e datado (Moonshot AI lança toolkit de ciências da vida para descoberta de fármacos), com produto concreto e ângulo de aplicação de AI.\"}\n  ]\n}",
+  "verdicts": [
+    {
+      "idx": 0,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento singular e datado (OpenAI/Codex Cloud permite testar apps iOS sem Mac), com fonte verificável e ângulo prático de AI/tech."
+    },
+    {
+      "idx": 1,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Pesquisa concreta com benchmark e métrica específica (88,3% de tarefas, custo por tarefa), sem violar regras."
+    },
+    {
+      "idx": 2,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Lançamento de produto (Qwen-Audio-4) com detalhe estratégico (treinamento em chips próprios), evento singular e datado."
+    },
+    {
+      "idx": 3,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Evento regulatório singular e datado (comissão da Câmara aprova projeto), com fonte oficial e relevância para o leitor brasileiro."
+    },
+    {
+      "idx": 4,
+      "verdict": "PASS",
+      "rule": "none",
+      "why": "Paper de pesquisa com contribuição concreta sobre validação de juízes de LLM, sem violar regras."
+    }
+  ],
+  "missed": [
+    {
+      "candidate": "C22",
+      "title": "Horizon Robotics overtakes Nvidia in China’s advanced driver-assistance chip market",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/12/30/horizon-robotics-overtakes-nvidia-in-chinas-advanced-driver-assistance-chip-market/",
+      "why": "Evento singular e datado (Horizon Robotics ultrapassa Nvidia no mercado chinês de chips ADAS), com dado de mercado concreto e relevância clara para AI/tech."
+    },
+    {
+      "candidate": "C38",
+      "title": "Moonshot AI brings Kimi into drug discovery with new life sciences toolkit",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/12/30/moonshot-ai-brings-kimi-into-drug-discovery-with-new-life-sciences-toolkit/",
+      "why": "Evento singular e datado (Moonshot AI lança toolkit de ciências da vida para descoberta de fármacos), com produto concreto e ângulo de aplicação de AI."
+    }
+  ]
+}
